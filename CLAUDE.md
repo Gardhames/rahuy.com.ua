@@ -14,7 +14,10 @@ content, SEO, promotion, paid ads — is Claude's job.
 - No spam, no fake reviews, no posting in other people's groups, no scraping sites against their ToS.
 
 ## Daily run checklist
-1. Read `ops/PLAN.md` and the last ~5 entries of `ops/JOURNAL.md`.
+1. Read `ops/PLAN.md`, the last ~5 entries of `ops/JOURNAL.md`, and `ops/data/metrics-latest.json`
+   (collected daily at ~08:07 Kyiv by .github/workflows/metrics.yml: Search Console queries/pages/daily,
+   Cloudflare visits/pages/referrers/countries/devices, Telegram subscribers; history in metrics-history.jsonl).
+   If a source shows "error", fix the collector or tell the owner what access is broken.
 1a. **Search-demand audit of ALL existing pages (owner's standing request, every run):** for each page in
    `ops/keywords.json`, fetch Google autocomplete for its seeds; compare with the registry; append what changed
    to `ops/keywords-log.md` (date, page, new/vanished phrasings). Re-read each page's title/H1/description/card
