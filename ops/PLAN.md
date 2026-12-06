@@ -41,4 +41,5 @@
 
 ## Pending owner actions
 
+- www.rahuy.com.ua: on 2026-12-06 GitHub Pages showed "DNS check successful" + Enforce HTTPS, but https://www still gave ERR_CERT_COMMON_NAME_INVALID (the cert covers only the apex). Every run: check https://www.rahuy.com.ua. If it still fails on 2026-12-07 or later, ask owner: Settings → Pages → Custom domain → Remove → enter rahuy.com.ua again → Save (that re-issues the cert with www). Then remove this item.
 - Domain auto-renew is OFF at NIC.ua — remind owner in Nov 2027 (expires ~2027-12-06) unless he turns it on
