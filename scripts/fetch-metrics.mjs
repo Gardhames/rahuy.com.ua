@@ -54,9 +54,13 @@ async function cloudflare() {
   const H = { authorization: `Bearer ${token}`, "content-type": "application/json" };
   const accounts = await j("https://api.cloudflare.com/client/v4/accounts", { headers: H });
   const accountTag = process.env.CF_ACCOUNT_ID || accounts.result?.[0]?.id;
-  const sites = await j(`https://api.cloudflare.com/client/v4/accounts/${accountTag}/rum/site_info/list`, { headers: H });
-  const site = (sites.result || []).find((s) => s.site_token === process.env.CF_SITE_TOKEN || s.host === "rahuy.com.ua") || sites.result?.[0];
-  if (!site) return { error: "no Web Analytics site found" };
+  // Map beacon token -> siteTag via the RUM site list; if the token lacks that permission, fall back to the token itself.
+  let site;
+  try {
+    const sites = await j(`https://api.cloudflare.com/client/v4/accounts/${accountTag}/rum/site_info/list`, { headers: H });
+    site = (sites.result || []).find((s) => s.site_token === process.env.CF_SITE_TOKEN || s.host === "rahuy.com.ua") || sites.result?.[0];
+  } catch (e) { console.log("rum site list unavailable:", String(e.message).slice(0, 120)); }
+  if (!site) site = { host: "rahuy.com.ua", site_tag: process.env.CF_SITE_TOKEN };
   const query = `query($a:String!,$t:String!,$s:Date!,$e:Date!){viewer{accounts(filter:{accountTag:$a}){
     daily: rumPageloadEventsAdaptiveGroups(limit:60,filter:{siteTag:$t,date_geq:$s,date_leq:$e},orderBy:[date_ASC]){count sum{visits} dimensions{date}}
     pages: rumPageloadEventsAdaptiveGroups(limit:50,filter:{siteTag:$t,date_geq:$s,date_leq:$e},orderBy:[count_DESC]){count sum{visits} dimensions{requestPath}}
