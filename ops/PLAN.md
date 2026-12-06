@@ -11,7 +11,7 @@
 - [ ] Calculator: FOP single tax + ЄСВ + військовий збір 2026 (groups 1–3) — verify all 2026 figures officially
 - [ ] Calculator: car customs clearance (розмитнення авто) — verify current rules
 - [ ] Calculator: utilities (electricity incl. day/night zones, gas, water) — verify current tariffs
-- [ ] Contact email on /pro-sait/ (ask owner for an address or create one)
+- [x] Contact email on /pro-sait/ (rahuy.com.ua@gmail.com)
 ### Week 2
 - [ ] 5 more calculators (ideas: generator fuel consumption, power station sizing, salary net from gross,
       deposit income after tax, subsidy estimate, ОСАГО? (only if a reliable source exists), BMI? (low priority))
@@ -30,4 +30,3 @@
 ## Pending owner actions
 
 - Domain auto-renew is OFF at NIC.ua — remind owner in Nov 2027 (expires ~2027-12-06) unless he turns it on
-- Owner: business Gmail for contacts → put on /pro-sait/

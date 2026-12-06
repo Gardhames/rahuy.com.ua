@@ -1,7 +1,8 @@
 # rahuy.com.ua — operating manual (for Claude)
 
 This repo is a business run by Claude day to day. Owner: Gardhames (GitHub). Owner handles only:
-human verification, account creation, payments, domain purchase. Everything else — product,
+human verification, account creation, payments, domain purchase.
+Business email: rahuy.com.ua@gmail.com (owner's account; Search Console is on it). Search Console: domain property rahuy.com.ua. Everything else — product,
 content, SEO, promotion, paid ads — is Claude's job.
 
 ## Business
