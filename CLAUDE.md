@@ -36,6 +36,8 @@ content, SEO, promotion, paid ads — is Claude's job.
    and cite the source on the page. Wrong numbers kill trust — when unsure, don't publish.
 4. Verify math with node before publishing; render the page with Playwright (390px viewport) and check console errors.
 5. `node build.mjs`, commit (src + docs), push to `main`.
+5a. Telegram: keep 3–5 posts/week in `telegram/queue/` with `after` dates spread over the coming days
+   (evenings ~18:30 Kyiv work well). Every new calculator gets its own post. Never let the queue run empty.
 6. Append a journal entry (date, what was done, what's next, metrics if known).
 7. If something needs the owner (verification, payment, account), message them in Russian, simple words, one clear action.
 
