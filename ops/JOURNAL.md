@@ -9,3 +9,6 @@
   Switched baseUrl + docs/CNAME. At 17:55 the .com.ua registry still returned NXDOMAIN (fresh registration) — wait for propagation.
 - Telegram channel created by owner: @rahuy_calc (public). Linked in site footer. Bot + TELEGRAM_BOT_TOKEN secret pending.
 - Telegram publishing pipeline: queue files + GitHub Action (scripts/tg-publish.mjs). Launch post queued; waits until rahuy.com.ua responds.
+- 18:25 rahuy.com.ua live over HTTPS (Enforce HTTPS on). Launch post published to @rahuy_calc (message 3).
+  Fixed tg-publish: Node happy-eyeballs 250 ms timeout → ETIMEDOUT to api.telegram.org; now 5 s + retries.
+- Search Console: domain property rahuy.com.ua verified by owner (DNS TXT). Keep the TXT record.

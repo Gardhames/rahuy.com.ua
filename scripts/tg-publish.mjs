@@ -25,6 +25,7 @@ const SENT = "telegram/sent";
 
 if (!TOKEN) { console.error("TELEGRAM_BOT_TOKEN secret is missing"); process.exit(1); }
 
+if (!fs.existsSync(QUEUE)) { console.log("queue empty"); process.exit(0); }
 const files = fs.readdirSync(QUEUE).filter((f) => f.endsWith(".html")).sort();
 for (const f of files) {
   const raw = fs.readFileSync(path.join(QUEUE, f), "utf8");

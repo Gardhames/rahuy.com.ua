@@ -19,7 +19,7 @@
 ### Week 3
 - [ ] Internal linking between related calculators, page speed check
 - [ ] Affiliate programs for electronics stores (owner signs up)
-- [ ] Google Search Console (owner verifies), submit sitemap
+- [x] Google Search Console verified (domain property, 2026-12-06); [ ] sitemap submitted
 - [ ] AdSense application once ≥10 solid pages
 ### Week 4
 - [ ] Review Search Console impressions, improve pages that get impressions; first report to owner
@@ -29,6 +29,5 @@
 
 ## Pending owner actions
 
-- After DNS propagates: Settings → Pages → tick "Enforce HTTPS" (check https://rahuy.com.ua works first)
 - Domain auto-renew is OFF at NIC.ua — remind owner in Nov 2027 (expires ~2027-12-06) unless he turns it on
-- Search Console: add property for https://rahuy.com.ua once the domain works
+- Owner: submit sitemap.xml in Search Console (asked 2026-12-06); business Gmail for contacts → put on /pro-sait/
