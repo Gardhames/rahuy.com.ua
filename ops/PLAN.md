@@ -20,6 +20,14 @@
 - [ ] 5 more calculators (ideas: generator fuel consumption, power station sizing, salary net from gross,
       deposit income after tax, subsidy estimate, ОСАГО? (only if a reliable source exists), BMI? (low priority))
 - [ ] Telegram channel: owner creates channel + bot; Claude posts via GitHub Actions (bot token in repo secrets)
+### Before monetization (must)
+- [ ] Move hosting GitHub Pages → Cloudflare Pages (GitHub Pages ToS: not for running an online business).
+      Prepare config, then guide owner (~20 min): Cloudflare Pages project from repo, output dir docs/, custom domain.
+### Growth ideas (owner discussion 2026-12-06)
+- [ ] Embeddable calculator widget for other sites (iframe) with a branded, nofollow/plain credit link — no keyword-anchor links
+- [ ] Linkable asset: data table/article media can cite (e.g. «скільки протримає акумулятор»), then owner sends pitches I draft
+- [ ] Google Ads Keyword Planner (free) for real search volumes once owner has an Ads account
+- [ ] Month 3 ads test can double as title A/B test (headline CTR → page titles)
 ### Week 3
 - [ ] Internal linking between related calculators, page speed check
 - [ ] Affiliate programs for electronics stores (owner signs up)
