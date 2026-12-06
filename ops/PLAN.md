@@ -29,4 +29,6 @@
 
 ## Pending owner actions
 
-- Buy domain rahuy.com.ua (check availability first)
+- After DNS propagates: Settings → Pages → tick "Enforce HTTPS" (check https://rahuy.com.ua works first)
+- Domain auto-renew is OFF at NIC.ua — remind owner in Nov 2027 (expires ~2027-12-06) unless he turns it on
+- Search Console: add property for https://rahuy.com.ua once the domain works

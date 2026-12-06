@@ -1,6 +1,7 @@
 {
   "name": "Рахуй",
   "tagline": "Калькулятори для життя в Україні",
-  "baseUrl": "https://gardhames.github.io/rahuy.com.ua",
-  "lang": "uk"
+  "baseUrl": "https://rahuy.com.ua",
+  "lang": "uk",
+  "domain": "rahuy.com.ua"
 }

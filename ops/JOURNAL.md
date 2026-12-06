@@ -5,3 +5,5 @@
 - Built static site generator, layout, styles; 2 calculators: battery+inverter runtime, credit/installment real APR.
 - Math checked: 30 000 UAH / 12 mo / 0% + 2.5% monthly fee → real APR ≈ 65.5%; 100 Ah AGM @ 38 W → ≈11.3 h.
 - Next: owner enables Pages; then FOP tax calculator (needs 2026 figures verified).
+- Domain rahuy.com.ua bought by owner at NIC.ua (712.79 UAH/yr, 2026-12-06). DNS: 4×A → GitHub Pages, www CNAME → gardhames.github.io.
+  Switched baseUrl + docs/CNAME. At 17:55 the .com.ua registry still returned NXDOMAIN (fresh registration) — wait for propagation.
