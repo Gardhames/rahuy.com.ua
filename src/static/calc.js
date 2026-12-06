@@ -105,10 +105,10 @@ window.R = {
     sync();
     new MutationObserver(sync).observe(big, { childList: true, characterData: true, subtree: true });
     bar.querySelector("button").addEventListener("click", () => result.scrollIntoView({ behavior: "smooth", block: "center" }));
-    const form = document.getElementById("calc");
-    let formSeen = false, resultSeen = false;
-    const update = () => { bar.hidden = !(formSeen && !resultSeen); };
-    new IntersectionObserver(([e]) => { resultSeen = e.isIntersecting; update(); }).observe(result);
-    if (form) new IntersectionObserver(([e]) => { formSeen = e.isIntersecting; update(); }, { rootMargin: "0px 0px -30% 0px" }).observe(form);
+    // Show the bar while the full result is still below the screen (so the answer is visible in the first seconds);
+    // hide it once the result is on screen or scrolled past.
+    new IntersectionObserver(([e]) => {
+      bar.hidden = e.isIntersecting || e.boundingClientRect.top < 0;
+    }).observe(result);
   },
 };
