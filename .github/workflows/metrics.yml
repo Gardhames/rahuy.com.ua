@@ -25,6 +25,8 @@ jobs:
           GSC_SA_KEY: ${{ secrets.GSC_SA_KEY }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           CF_SITE_TOKEN: "4e161ef88b8a418581b6c8c56044ae80"
+          CF_SITE_TAG: "fed15360028f4837bd2135707ec894fe"
+          CF_ACCOUNT_ID: "338e6366c4008c9a19a9168fcddc7aba"
           TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: node scripts/fetch-metrics.mjs
       - name: Commit data

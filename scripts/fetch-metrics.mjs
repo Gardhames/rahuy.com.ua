@@ -55,8 +55,8 @@ async function cloudflare() {
   const accounts = await j("https://api.cloudflare.com/client/v4/accounts", { headers: H });
   const accountTag = process.env.CF_ACCOUNT_ID || accounts.result?.[0]?.id;
   // Map beacon token -> siteTag via the RUM site list; if the token lacks that permission, fall back to the token itself.
-  let site;
-  try {
+  let site = process.env.CF_SITE_TAG ? { host: "rahuy.com.ua", site_tag: process.env.CF_SITE_TAG } : null;
+  if (!site) try {
     const sites = await j(`https://api.cloudflare.com/client/v4/accounts/${accountTag}/rum/site_info/list`, { headers: H });
     site = (sites.result || []).find((s) => s.site_token === process.env.CF_SITE_TOKEN || s.host === "rahuy.com.ua") || sites.result?.[0];
   } catch (e) { console.log("rum site list unavailable:", String(e.message).slice(0, 120)); }
