@@ -18,6 +18,10 @@ content, SEO, promotion, paid ads — is Claude's job.
    (collected daily at ~08:07 Kyiv by .github/workflows/metrics.yml: Search Console queries/pages/daily,
    Cloudflare visits/pages/referrers/countries/devices, Telegram subscribers; history in metrics-history.jsonl).
    If a source shows "error", fix the collector or tell the owner what access is broken.
+   Access (all read-only, set up 2026-12-06): GSC via service account rahuy-metrics@starlit-verve-516919-u0
+   (secret GSC_SA_KEY, property sc-domain:rahuy.com.ua); Cloudflare token "rahuy metrics" (secret CF_API_TOKEN,
+   siteTag fed15360…, account 338e63…); Telegram via bot. Cloudflare raw counts include bots — US traffic early on
+   is mostly crawlers; judge real users by UA visits and referrers. GSC data lags ~2–3 days.
 1a. **Search-demand audit of ALL existing pages (owner's standing request, every run):** for each page in
    `ops/keywords.json`, fetch Google autocomplete for its seeds; compare with the registry; append what changed
    to `ops/keywords-log.md` (date, page, new/vanished phrasings). Re-read each page's title/H1/description/card
