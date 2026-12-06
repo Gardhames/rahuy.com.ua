@@ -11,8 +11,16 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rahuy.com.ua/kredyt-rozstrochka/">
 <meta property="og:locale" content="uk_UA">
-<meta name="theme-color" content="#0f766e">
+<meta property="og:site_name" content="Рахуй">
+<meta property="og:image" content="https://rahuy.com.ua/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#eef1f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f131a" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Кредит і розстрочка","url":"https://rahuy.com.ua/kredyt-rozstrochka/","description":"Порахуйте щомісячний платіж, переплату та реальну річну процентну ставку за кредитом або «розстрочкою 0%» з щомісячною комісією. Графік платежів, ануїтет і класична схема.","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"uk","offers":{"@type":"Offer","price":"0","priceCurrency":"UAH"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Що таке реальна річна процентна ставка?","acceptedAnswer":{"@type":"Answer","text":"Це ставка, яка враховує не лише відсотки, а й усі комісії, та показує повну вартість кредиту за рік. Саме за нею варто порівнювати пропозиції різних банків і магазинів."}},{"@type":"Question","name":"Чому «розстрочка 0%» може коштувати десятки відсотків річних?","acceptedAnswer":{"@type":"Answer","text":"Якщо замість відсотків береться щомісячна комісія від початкової суми, то вона нараховується на всю суму весь строк, хоча борг поступово зменшується. Через це реальна ставка виходить майже вдвічі вищою за просте «комісія × 12»."}},{"@type":"Question","name":"Що вигідніше: ануїтет чи класична (диференційована) схема?","acceptedAnswer":{"@type":"Answer","text":"За класичної схеми загальна переплата менша, бо борг гаситься рівними частинами і відсотки швидше зменшуються. Але перші платежі вищі. Ануїтет дає однаковий платіж щомісяця, що зручніше для бюджету, проте переплата більша."}},{"@type":"Question","name":"Чи враховує калькулятор страховку?","acceptedAnswer":{"@type":"Answer","text":"Якщо страховка сплачується один раз на початку, додайте її відсоток у поле «Одноразова комісія». Тоді вона врахується в реальній ставці."}}]}</script>
@@ -21,8 +29,8 @@
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="../"><span class="logo-mark">=</span> Рахуй</a>
-    <span class="tagline">калькулятори для життя в Україні</span>
+    <a class="logo" href="../"><span class="logo-key" aria-hidden="true">=</span>Рахуй</a>
+    <nav><a href="https://t.me/rahuy_calc" rel="noopener">Telegram</a></nav>
   </div>
 </header>
 <main class="wrap">
@@ -31,52 +39,59 @@
 <h1>Калькулятор кредиту та розстрочки</h1>
 <p class="lead">Покаже щомісячний платіж, скільки ви переплатите загалом і яка реальна річна ставка ховається за комісіями.</p>
 
-<form id="calc" class="card" onsubmit="return false">
-  <div class="field">
-    <label>Схема погашення</label>
-    <div class="seg">
-      <label><input type="radio" name="scheme" value="ann" checked><span>Рівні платежі (ануїтет)</span></label>
-      <label><input type="radio" name="scheme" value="diff"><span>Класична (тіло рівними частинами)</span></label>
+<div class="calc-layout">
+<form id="calc" class="panel" onsubmit="return false">
+  <div class="group">
+    <h3>Схема погашення</h3>
+    <div class="seg" role="radiogroup" aria-label="Схема погашення">
+      <label><input type="radio" name="scheme" value="ann" checked><span>Рівні платежі</span></label>
+      <label><input type="radio" name="scheme" value="diff"><span>Тіло рівними частинами</span></label>
     </div>
   </div>
-  <div class="grid" style="margin-top:14px">
-    <div class="field">
-      <label for="sum">Сума, грн</label>
-      <input id="sum" type="number" inputmode="decimal" min="0" value="30000">
-    </div>
-    <div class="field">
-      <label for="months">Строк, місяців</label>
-      <input id="months" type="number" inputmode="numeric" min="1" max="360" step="1" value="12">
-    </div>
-    <div class="field">
-      <label for="rate">Відсоткова ставка, % річних</label>
-      <input id="rate" type="number" inputmode="decimal" min="0" value="0">
-    </div>
-    <div class="field">
-      <label for="mfee">Щомісячна комісія, % від суми</label>
-      <input id="mfee" type="number" inputmode="decimal" min="0" step="0.01" value="2.5">
-    </div>
-    <div class="field">
-      <label for="ofee">Одноразова комісія, % від суми</label>
-      <input id="ofee" type="number" inputmode="decimal" min="0" step="0.01" value="0">
-      <div class="hint">За видачу, страховка тощо</div>
+  <div class="group">
+    <h3>Умови</h3>
+    <div class="grid">
+      <div class="field">
+        <label for="sum">Сума</label>
+        <div class="unit"><input id="sum" type="number" inputmode="decimal" min="0" value="30000"><span>грн</span></div>
+      </div>
+      <div class="field">
+        <label for="months">Строк</label>
+        <div class="unit"><input id="months" type="number" inputmode="numeric" min="1" max="360" step="1" value="12"><span>міс.</span></div>
+      </div>
+      <div class="field">
+        <label for="rate">Відсоткова ставка</label>
+        <div class="unit"><input id="rate" type="number" inputmode="decimal" min="0" value="0"><span>% річних</span></div>
+      </div>
+      <div class="field">
+        <label for="mfee">Щомісячна комісія</label>
+        <div class="unit"><input id="mfee" type="number" inputmode="decimal" min="0" step="0.01" value="2.5"><span>% суми</span></div>
+      </div>
+      <div class="field">
+        <label for="ofee">Одноразова комісія</label>
+        <div class="unit"><input id="ofee" type="number" inputmode="decimal" min="0" step="0.01" value="0"><span>% суми</span></div>
+        <div class="hint">За видачу, страховка тощо</div>
+      </div>
     </div>
   </div>
 </form>
 
-<div class="result" aria-live="polite">
-  <div class="sub" id="r-paylabel">Щомісячний платіж</div>
-  <div class="big" id="r-pay">—</div>
-  <dl>
-    <dt>Усього заплатите</dt><dd id="r-total">—</dd>
-    <dt>Переплата</dt><dd id="r-over">—</dd>
-    <dt>Реальна річна ставка</dt><dd id="r-apr">—</dd>
-  </dl>
-  <div class="note" id="r-note"></div>
+<aside>
+  <div class="result lcd" aria-live="polite">
+    <div class="label" id="r-paylabel">Щомісячний платіж</div>
+    <div class="big" id="r-pay">—</div>
+    <dl>
+      <dt>Усього заплатите</dt><dd id="r-total">—</dd>
+      <dt>Переплата</dt><dd id="r-over">—</dd>
+      <dt>Реальна річна ставка</dt><dd id="r-apr">—</dd>
+    </dl>
+  </div>
+  <div class="notes" id="r-note"></div>
+</aside>
 </div>
 
 <h2>Графік платежів</h2>
-<div class="card scroll"><table class="data" id="sched"></table></div>
+<div class="panel table-panel scroll"><table class="data" id="sched"></table></div>
 
 <h2>Як рахується реальна ставка</h2>
 <p>Ми складаємо всі грошові потоки: скільки ви отримали «на руки» (сума мінус одноразові комісії) і скільки повертаєте щомісяця (тіло, відсотки та комісії). Потім знаходимо місячну ставку <em>r</em>, за якої сьогоднішня вартість усіх платежів дорівнює отриманій сумі, і переводимо її в річну: <code>(1 + r)<sup>12</sup> − 1</code>.</p>
@@ -139,7 +154,7 @@
     if (rate === 0 && (mfee > 0 || ofee > 0) && apr > 0.5)
       notes.push(`Хоч відсотків і немає, через комісії реальна вартість — ${R.fmt(apr, 1)}% річних.`);
     if (mfee > 0) notes.push(`Щомісячна комісія ${R.fmt(mfee, 2)}% × 12 = ${R.fmt(mfee * 12, 1)}% на рік, але нараховується на початкову суму, тому реальна ставка вища.`);
-    document.getElementById("r-note").innerHTML = notes.map((x) => `<div>ℹ ${x}</div>`).join("");
+    document.getElementById("r-note").innerHTML = notes.map((x) => `<div class="note info">${x}</div>`).join("");
 
     const show = rows.length <= 60 ? rows : rows.slice(0, 24).concat([null], rows.slice(-12));
     document.getElementById("sched").innerHTML =
@@ -158,11 +173,20 @@
 <details><summary>Що вигідніше: ануїтет чи класична (диференційована) схема?</summary><p>За класичної схеми загальна переплата менша, бо борг гаситься рівними частинами і відсотки швидше зменшуються. Але перші платежі вищі. Ануїтет дає однаковий платіж щомісяця, що зручніше для бюджету, проте переплата більша.</p></details>
 <details><summary>Чи враховує калькулятор страховку?</summary><p>Якщо страховка сплачується один раз на початку, додайте її відсоток у поле «Одноразова комісія». Тоді вона врахується в реальній ставці.</p></details>
 </section>
+<section><h2>Інші калькулятори</h2>
+<ul class="calc-list">
+  <li><a href="../akumulyator-invertor/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="16.5" height="10" rx="2.2"/><path d="M21.5 10.5v3"/><path d="M11.6 8.8 9 12.2h3.6L10 15.6"/></svg></span><span><strong>Акумулятор + інвертор</strong><span class="t">Скільки годин протримається техніка під час відключення світла</span></span></a></li>
+</ul>
+</section>
 </main>
 <footer class="bottom">
   <div class="wrap">
-    <p>Розрахунки довідкові й не є фінансовою, юридичною чи податковою консультацією. Перевіряйте важливі цифри у першоджерелах.</p>
-    <p><a href="../">Усі калькулятори</a> · <a href="../pro-sait/">Про сайт</a> · <a href="https://t.me/rahuy_calc" rel="noopener">Telegram-канал</a></p>
+    <p>Розрахунки довідкові й не є фінансовою, юридичною чи податковою консультацією. Важливі цифри перевіряйте в першоджерелах.</p>
+    <ul>
+      <li><a href="../">Усі калькулятори</a></li>
+      <li><a href="../pro-sait/">Про сайт і контакти</a></li>
+      <li><a href="https://t.me/rahuy_calc" rel="noopener">Telegram-канал</a></li>
+    </ul>
   </div>
 </footer>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4e161ef88b8a418581b6c8c56044ae80"}'></script><!-- End Cloudflare Web Analytics -->

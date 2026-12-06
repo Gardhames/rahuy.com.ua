@@ -3,6 +3,7 @@
   "title": "Калькулятор кредиту та розстрочки — реальна переплата і річна ставка",
   "description": "Порахуйте щомісячний платіж, переплату та реальну річну процентну ставку за кредитом або «розстрочкою 0%» з щомісячною комісією. Графік платежів, ануїтет і класична схема.",
   "order": 2,
+  "icon": "credit",
   "updated": "2026-12-06",
   "scripts": ["calc.js"],
   "category": "FinanceApplication",
@@ -18,52 +19,59 @@
 <h1>Калькулятор кредиту та розстрочки</h1>
 <p class="lead">Покаже щомісячний платіж, скільки ви переплатите загалом і яка реальна річна ставка ховається за комісіями.</p>
 
-<form id="calc" class="card" onsubmit="return false">
-  <div class="field">
-    <label>Схема погашення</label>
-    <div class="seg">
-      <label><input type="radio" name="scheme" value="ann" checked><span>Рівні платежі (ануїтет)</span></label>
-      <label><input type="radio" name="scheme" value="diff"><span>Класична (тіло рівними частинами)</span></label>
+<div class="calc-layout">
+<form id="calc" class="panel" onsubmit="return false">
+  <div class="group">
+    <h3>Схема погашення</h3>
+    <div class="seg" role="radiogroup" aria-label="Схема погашення">
+      <label><input type="radio" name="scheme" value="ann" checked><span>Рівні платежі</span></label>
+      <label><input type="radio" name="scheme" value="diff"><span>Тіло рівними частинами</span></label>
     </div>
   </div>
-  <div class="grid" style="margin-top:14px">
-    <div class="field">
-      <label for="sum">Сума, грн</label>
-      <input id="sum" type="number" inputmode="decimal" min="0" value="30000">
-    </div>
-    <div class="field">
-      <label for="months">Строк, місяців</label>
-      <input id="months" type="number" inputmode="numeric" min="1" max="360" step="1" value="12">
-    </div>
-    <div class="field">
-      <label for="rate">Відсоткова ставка, % річних</label>
-      <input id="rate" type="number" inputmode="decimal" min="0" value="0">
-    </div>
-    <div class="field">
-      <label for="mfee">Щомісячна комісія, % від суми</label>
-      <input id="mfee" type="number" inputmode="decimal" min="0" step="0.01" value="2.5">
-    </div>
-    <div class="field">
-      <label for="ofee">Одноразова комісія, % від суми</label>
-      <input id="ofee" type="number" inputmode="decimal" min="0" step="0.01" value="0">
-      <div class="hint">За видачу, страховка тощо</div>
+  <div class="group">
+    <h3>Умови</h3>
+    <div class="grid">
+      <div class="field">
+        <label for="sum">Сума</label>
+        <div class="unit"><input id="sum" type="number" inputmode="decimal" min="0" value="30000"><span>грн</span></div>
+      </div>
+      <div class="field">
+        <label for="months">Строк</label>
+        <div class="unit"><input id="months" type="number" inputmode="numeric" min="1" max="360" step="1" value="12"><span>міс.</span></div>
+      </div>
+      <div class="field">
+        <label for="rate">Відсоткова ставка</label>
+        <div class="unit"><input id="rate" type="number" inputmode="decimal" min="0" value="0"><span>% річних</span></div>
+      </div>
+      <div class="field">
+        <label for="mfee">Щомісячна комісія</label>
+        <div class="unit"><input id="mfee" type="number" inputmode="decimal" min="0" step="0.01" value="2.5"><span>% суми</span></div>
+      </div>
+      <div class="field">
+        <label for="ofee">Одноразова комісія</label>
+        <div class="unit"><input id="ofee" type="number" inputmode="decimal" min="0" step="0.01" value="0"><span>% суми</span></div>
+        <div class="hint">За видачу, страховка тощо</div>
+      </div>
     </div>
   </div>
 </form>
 
-<div class="result" aria-live="polite">
-  <div class="sub" id="r-paylabel">Щомісячний платіж</div>
-  <div class="big" id="r-pay">—</div>
-  <dl>
-    <dt>Усього заплатите</dt><dd id="r-total">—</dd>
-    <dt>Переплата</dt><dd id="r-over">—</dd>
-    <dt>Реальна річна ставка</dt><dd id="r-apr">—</dd>
-  </dl>
-  <div class="note" id="r-note"></div>
+<aside>
+  <div class="result lcd" aria-live="polite">
+    <div class="label" id="r-paylabel">Щомісячний платіж</div>
+    <div class="big" id="r-pay">—</div>
+    <dl>
+      <dt>Усього заплатите</dt><dd id="r-total">—</dd>
+      <dt>Переплата</dt><dd id="r-over">—</dd>
+      <dt>Реальна річна ставка</dt><dd id="r-apr">—</dd>
+    </dl>
+  </div>
+  <div class="notes" id="r-note"></div>
+</aside>
 </div>
 
 <h2>Графік платежів</h2>
-<div class="card scroll"><table class="data" id="sched"></table></div>
+<div class="panel table-panel scroll"><table class="data" id="sched"></table></div>
 
 <h2>Як рахується реальна ставка</h2>
 <p>Ми складаємо всі грошові потоки: скільки ви отримали «на руки» (сума мінус одноразові комісії) і скільки повертаєте щомісяця (тіло, відсотки та комісії). Потім знаходимо місячну ставку <em>r</em>, за якої сьогоднішня вартість усіх платежів дорівнює отриманій сумі, і переводимо її в річну: <code>(1 + r)<sup>12</sup> − 1</code>.</p>
@@ -126,7 +134,7 @@
     if (rate === 0 && (mfee > 0 || ofee > 0) && apr > 0.5)
       notes.push(`Хоч відсотків і немає, через комісії реальна вартість — ${R.fmt(apr, 1)}% річних.`);
     if (mfee > 0) notes.push(`Щомісячна комісія ${R.fmt(mfee, 2)}% × 12 = ${R.fmt(mfee * 12, 1)}% на рік, але нараховується на початкову суму, тому реальна ставка вища.`);
-    document.getElementById("r-note").innerHTML = notes.map((x) => `<div>ℹ ${x}</div>`).join("");
+    document.getElementById("r-note").innerHTML = notes.map((x) => `<div class="note info">${x}</div>`).join("");
 
     const show = rows.length <= 60 ? rows : rows.slice(0, 24).concat([null], rows.slice(-12));
     document.getElementById("sched").innerHTML =

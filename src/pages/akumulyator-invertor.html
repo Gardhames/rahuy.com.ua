@@ -3,6 +3,7 @@
   "title": "Скільки пропрацює акумулятор з інвертором — калькулятор автономності",
   "description": "Порахуйте, на скільки годин вистачить акумулятора з інвертором під час відключення світла: свинцевий, AGM, гель чи LiFePO4, роутер, ноутбук, холодильник, котел.",
   "order": 1,
+  "icon": "battery",
   "updated": "2026-12-06",
   "scripts": ["calc.js"],
   "card": { "title": "Акумулятор + інвертор", "text": "Скільки годин протримається техніка під час відключення світла" },
@@ -17,70 +18,84 @@
 <h1>Скільки пропрацює акумулятор з інвертором</h1>
 <p class="lead">Введіть акумулятор і техніку, яку хочете живити під час відключення, — калькулятор врахує втрати інвертора, допустиму глибину розряду та тип батареї.</p>
 
-<form id="calc" class="card" onsubmit="return false">
-  <div class="field">
-    <label>Тип акумулятора</label>
-    <div class="seg">
-      <label><input type="radio" name="type" value="starter"><span>Стартерний (авто)</span></label>
-      <label><input type="radio" name="type" value="agm" checked><span>AGM / гель</span></label>
-      <label><input type="radio" name="type" value="lfp"><span>LiFePO4</span></label>
-    </div>
-  </div>
-  <div class="grid" style="margin-top:14px">
+<div class="calc-layout">
+<form id="calc" class="panel" onsubmit="return false">
+  <div class="group">
+    <h3>Акумулятор</h3>
     <div class="field">
-      <label for="ah">Ємність одного акумулятора, А·год</label>
-      <input id="ah" type="number" inputmode="decimal" min="1" value="100">
+      <div class="seg" role="radiogroup" aria-label="Тип акумулятора">
+        <label><input type="radio" name="type" value="starter"><span>Стартерний (авто)</span></label>
+        <label><input type="radio" name="type" value="agm" checked><span>AGM / гель</span></label>
+        <label><input type="radio" name="type" value="lfp"><span>LiFePO4</span></label>
+      </div>
     </div>
-    <div class="field">
-      <label for="count">Кількість акумуляторів (по 12 В)</label>
-      <input id="count" type="number" inputmode="numeric" min="1" step="1" value="1">
-    </div>
-    <div class="field">
-      <label for="dod">Допустимий розряд, %</label>
-      <input id="dod" type="number" inputmode="decimal" min="10" max="100" value="50">
-      <div class="hint">Свинцеві — до 50%, LiFePO4 — до 90%</div>
-    </div>
-    <div class="field">
-      <label for="eff">ККД інвертора, %</label>
-      <input id="eff" type="number" inputmode="decimal" min="50" max="100" value="88">
-    </div>
-    <div class="field">
-      <label for="idle">Власне споживання інвертора, Вт</label>
-      <input id="idle" type="number" inputmode="decimal" min="0" value="10">
-      <div class="hint">Холостий хід, зазвичай 5–20 Вт</div>
-    </div>
-    <div class="field">
-      <label for="inv">Потужність інвертора, Вт</label>
-      <input id="inv" type="number" inputmode="decimal" min="0" value="1000">
+    <div class="grid" style="margin-top:14px">
+      <div class="field">
+        <label for="ah">Ємність одного акумулятора</label>
+        <div class="unit"><input id="ah" type="number" inputmode="decimal" min="1" value="100"><span>А·год</span></div>
+      </div>
+      <div class="field">
+        <label for="count">Кількість акумуляторів по 12 В</label>
+        <div class="unit"><input id="count" type="number" inputmode="numeric" min="1" step="1" value="1"><span>шт</span></div>
+      </div>
+      <div class="field">
+        <label for="dod">Допустимий розряд</label>
+        <div class="unit"><input id="dod" type="number" inputmode="decimal" min="10" max="100" value="50"><span>%</span></div>
+        <div class="hint">Свинцеві — до 50%, LiFePO4 — до 90%</div>
+      </div>
+      <div class="field">
+        <label for="charge">Струм зарядного пристрою</label>
+        <div class="unit"><input id="charge" type="number" inputmode="decimal" min="0" value="10"><span>А</span></div>
+        <div class="hint">Щоб оцінити, скільки заряджатиметься</div>
+      </div>
     </div>
   </div>
 
-  <h3>Що будете живити</h3>
-  <div class="loads" id="loads">
-    <div class="load-row load-head"><span>Прилад</span><span>Вт</span><span>Шт</span></div>
+  <div class="group">
+    <h3>Інвертор</h3>
+    <div class="grid">
+      <div class="field">
+        <label for="inv">Потужність</label>
+        <div class="unit"><input id="inv" type="number" inputmode="decimal" min="0" value="1000"><span>Вт</span></div>
+      </div>
+      <div class="field">
+        <label for="eff">ККД</label>
+        <div class="unit"><input id="eff" type="number" inputmode="decimal" min="50" max="100" value="88"><span>%</span></div>
+      </div>
+      <div class="field">
+        <label for="idle">Власне споживання</label>
+        <div class="unit"><input id="idle" type="number" inputmode="decimal" min="0" value="10"><span>Вт</span></div>
+        <div class="hint">Холостий хід, зазвичай 5–20 Вт</div>
+      </div>
+    </div>
   </div>
-  <div class="field" style="margin-top:12px">
-    <label for="extra">Інше навантаження, Вт</label>
-    <input id="extra" type="number" inputmode="decimal" min="0" value="0">
-  </div>
-  <div class="field" style="margin-top:12px">
-    <label for="charge">Струм зарядного пристрою, А</label>
-    <input id="charge" type="number" inputmode="decimal" min="0" value="10">
-    <div class="hint">Для оцінки часу заряду, коли світло з'явиться</div>
+
+  <div class="group">
+    <h3>Що будете живити</h3>
+    <div class="loads" id="loads">
+      <div class="load-row load-head"><span>Прилад</span><span>Потужність</span><span>Кількість</span></div>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label for="extra">Інше навантаження</label>
+      <div class="unit"><input id="extra" type="number" inputmode="decimal" min="0" value="0"><span>Вт</span></div>
+    </div>
   </div>
 </form>
 
-<div class="result" aria-live="polite">
-  <div class="sub">Техніка пропрацює приблизно</div>
-  <div class="big" id="r-time">—</div>
-  <div class="sub" id="r-load"></div>
-  <dl>
-    <dt>Енергія в акумуляторах</dt><dd id="r-wh">—</dd>
-    <dt>Можна використати</dt><dd id="r-usable">—</dd>
-    <dt>Струм розряду</dt><dd id="r-amps">—</dd>
-    <dt>Час заряду назад</dt><dd id="r-charge">—</dd>
-  </dl>
-  <div class="note" id="r-note"></div>
+<aside>
+  <div class="result lcd" aria-live="polite">
+    <div class="label">Техніка пропрацює приблизно</div>
+    <div class="big" id="r-time">—</div>
+    <div class="sub" id="r-load"></div>
+    <dl>
+      <dt>Енергія в акумуляторах</dt><dd id="r-wh">—</dd>
+      <dt>Можна використати</dt><dd id="r-usable">—</dd>
+      <dt>Струм розряду</dt><dd id="r-amps">—</dd>
+      <dt>Заряджання назад</dt><dd id="r-charge">—</dd>
+    </dl>
+  </div>
+  <div class="notes" id="r-note"></div>
+</aside>
 </div>
 
 <h2>Як рахує калькулятор</h2>
@@ -93,7 +108,7 @@
 <p>Формула часу роботи: <code>t = H × (C / (I × H))<sup>k</sup> × розряд%</code>, де C — ємність, I — струм, H — номінальний час розряду (20 год для свинцю), k — коефіцієнт Пейкерта (1,1–1,25 для свинцю, ≈1,05 для LiFePO4).</p>
 
 <h2>Скільки споживає техніка</h2>
-<div class="scroll">
+<div class="panel table-panel scroll">
 <table class="data">
   <tr><th>Прилад</th><th>Типово, Вт</th></tr>
   <tr><td>Wi-Fi роутер</td><td>6–12</td></tr>
@@ -128,7 +143,7 @@
     const row = document.createElement("div");
     row.className = "load-row";
     row.innerHTML = `<span class="name">${name}</span>
-      <input type="number" inputmode="decimal" min="0" value="${w}" id="w${i}" aria-label="${name}, Вт">
+      <div class="unit"><input type="number" inputmode="decimal" min="0" value="${w}" id="w${i}" aria-label="${name}, Вт"><span>Вт</span></div>
       <input type="number" inputmode="numeric" min="0" step="1" value="${q}" id="q${i}" aria-label="${name}, кількість">`;
     box.appendChild(row);
   });
@@ -138,15 +153,15 @@
     agm:     { k: 1.15, H: 20, v: 12, dod: 50, chargeFactor: 1.2 },
     lfp:     { k: 1.05, H: 5,  v: 12.8, dod: 90, chargeFactor: 1.05 },
   };
-  let lastType = R.radio("type");
+  let lastType = null;
 
   function calc() {
     const type = R.radio("type");
     const T = TYPES[type];
-    if (type !== lastType) {           // switching type resets recommended depth of discharge
+    if (lastType !== null && type !== lastType) {   // switching type resets recommended depth of discharge
       document.getElementById("dod").value = T.dod;
-      lastType = type;
     }
+    lastType = type;
     const ah = R.num("ah");
     const n = Math.max(1, Math.round(R.num("count")));
     const dod = Math.min(100, Math.max(1, R.num("dod"))) / 100;
@@ -190,7 +205,7 @@
     if (fridge) notes.push("Холодильник на старті компресора споживає в 3–5 разів більше, ніж у середньому. Перевірте пікову потужність інвертора.");
     if (type === "starter") notes.push("Стартерний акумулятор погано переносить глибокі розряди — для регулярного використання краще не розряджати його більш ніж на 30–50%.");
     if (type !== "lfp" && iTotal > cTotal / 5) notes.push("Струм великий для такої ємності свинцевої батареї: реальна ємність помітно падає, а батарея гріється. Додайте ще один акумулятор або зменшіть навантаження.");
-    document.getElementById("r-note").innerHTML = notes.map((x) => `<div>⚠ ${x}</div>`).join("");
+    document.getElementById("r-note").innerHTML = notes.map((x) => `<div class="note">${x}</div>`).join("");
   }
   R.bind(document.getElementById("calc"), calc);
 })();

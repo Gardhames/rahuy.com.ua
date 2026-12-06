@@ -53,6 +53,16 @@ content, SEO, promotion, paid ads — is Claude's job.
   (also every 2 h by cron) and moves it to `telegram/sent/`. Token: repo secret TELEGRAM_BOT_TOKEN (owner set it).
 - Cadence: 3–5 posts/week, each useful on its own (a worked example, a tip) + link to a calculator. Ukrainian. No clickbait.
 
+## Design system (keep consistent)
+- Idea: pocket calculator. Paper #eef1f5, ink #172033, cobalt #2347d1 for actions, yellow "=" key #ffc83d
+  (brand mark only), answer on an LCD panel (.lcd, #d3dbc2). Fonts self-hosted: Unbounded (headings, big numbers),
+  Golos Text (body). Dark mode via prefers-color-scheme tokens in style.css.
+- Calculator page skeleton: `.calc-layout` > `form#calc.panel` (groups with h3) + `aside` > `.result.lcd`
+  (`.label`, `.big`, `.sub`, `dl`) + `.notes#r-note` (`.note` warning / `.note.info`). Inputs: `.unit` wrapper with suffix.
+- calc.js `R.bind(form, fn)` auto-adds: URL-hash state (shareable links), share button, mobile sticky answer bar.
+- meta.icon picks an icon from ICONS in build.mjs (add new icons there). Related calculators are appended automatically.
+- og.png (1200×630) is the shared social preview; regenerate only if the brand changes.
+
 ## Content rules
 - Site language: Ukrainian, natural and correct. Slugs: latin transliteration.
 - Each calculator: H1 with the search phrase, short lead, form, live result, "how it's calculated" section,

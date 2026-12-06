@@ -25,10 +25,24 @@ function readPages() {
   });
 }
 
-function calcList(pages) {
-  const items = pages.filter((p) => p.meta.card).sort((a, b) => (a.meta.order ?? 99) - (b.meta.order ?? 99));
+// Line icons, 24×24, stroke = currentColor. Add new ones here and reference via meta.icon.
+const ICONS = {
+  battery: '<rect x="2.5" y="7" width="16.5" height="10" rx="2.2"/><path d="M21.5 10.5v3"/><path d="M11.6 8.8 9 12.2h3.6L10 15.6"/>',
+  credit: '<rect x="2.5" y="5" width="19" height="14" rx="2.4"/><path d="M2.5 9.5h19"/><path d="M6.5 15h4"/><path d="M15 15.5l3-3"/><circle cx="15.2" cy="12.7" r=".6"/><circle cx="17.8" cy="15.3" r=".6"/>',
+  tax: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h5"/>',
+  home: '<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>',
+  car: '<path d="M4 16v-4l2-5h12l2 5v4"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="16" r="1.3"/><circle cx="16.5" cy="16" r="1.3"/>',
+  calc: '<rect x="5" y="3" width="14" height="18" rx="2.4"/><path d="M8 7h8M8.5 12h0M12 12h0M15.5 12h0M8.5 16h0M12 16h0M15.5 16h0"/>',
+};
+const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.calc}</svg>`;
+
+function cards(pages) {
+  return pages.filter((p) => p.meta.card).sort((a, b) => (a.meta.order ?? 99) - (b.meta.order ?? 99));
+}
+
+function calcList(items, root) {
   return `<ul class="calc-list">\n${items.map((p) =>
-    `  <li><a href="./${p.slug}/"><strong>${esc(p.meta.card.title)}</strong><span>${esc(p.meta.card.text)}</span></a></li>`
+    `  <li><a href="${root}${p.slug}/"><span class="icon-key">${icon(p.meta.icon)}</span><span><strong>${esc(p.meta.card.title)}</strong><span class="t">${esc(p.meta.card.text)}</span></span></a></li>`
   ).join("\n")}\n</ul>`;
 }
 
@@ -79,9 +93,13 @@ function build() {
     const root = p.slug ? "../" : "./";
     const url = site.baseUrl + "/" + (p.slug ? p.slug + "/" : "");
     urls.push({ url, updated: p.meta.updated });
-    let body = p.body.replace("{{calc_list}}", calcList(pages));
+    let body = p.body.replace("{{calc_list}}", () => calcList(cards(pages), root));
     if (p.meta.updated) body += `\n<p class="updated">Оновлено: ${esc(p.meta.updated)}</p>`;
     body += "\n" + faqHtml(p.meta.faq);
+    if (p.meta.card) {
+      const others = cards(pages).filter((x) => x.slug !== p.slug);
+      if (others.length) body += `\n<section><h2>Інші калькулятори</h2>\n${calcList(others, root)}\n</section>`;
+    }
     const crumbs = p.slug ? `<nav class="crumbs"><a href="../">Калькулятори</a> › ${esc(p.meta.card?.title || p.meta.title)}</nav>` : "";
     const scripts = (p.meta.scripts || []).map((s) => `<script src="${root}${s}"></script>`).join("\n");
     const html = layout
@@ -91,6 +109,7 @@ function build() {
       .replaceAll("{{jsonld}}", jsonld(p, url))
       .replaceAll("{{breadcrumbs}}", crumbs)
       .replaceAll("{{root}}", root)
+      .replaceAll("{{base}}", site.baseUrl)
       .replace("{{content}}", () => scripts + "\n" + body);
     const dest = path.join(OUT, p.slug, "index.html");
     fs.mkdirSync(path.dirname(dest), { recursive: true });

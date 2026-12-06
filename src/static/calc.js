@@ -26,9 +26,75 @@ window.R = {
     if (H === 0) return `${M} хв`;
     return M ? `${H} год ${M} хв` : `${H} год`;
   },
-  bind(root, fn) {
-    root.addEventListener("input", fn);
-    root.addEventListener("change", fn);
+
+  // Form state <-> URL hash, so a shared link reopens the same calculation.
+  fields(form) { return [...form.querySelectorAll("input, select")].filter((el) => el.id || (el.type === "radio" && el.name)); },
+  save(form) {
+    const p = new URLSearchParams();
+    for (const el of R.fields(form)) {
+      if (el.type === "radio") { if (el.checked) p.set(el.name, el.value); }
+      else p.set(el.id, el.value);
+    }
+    history.replaceState(null, "", "#" + p.toString());
+  },
+  restore(form) {
+    if (location.hash.length < 2) return;
+    const p = new URLSearchParams(location.hash.slice(1));
+    for (const el of R.fields(form)) {
+      if (el.type === "radio") { if (p.get(el.name) === el.value) el.checked = true; }
+      else if (p.has(el.id)) el.value = p.get(el.id);
+    }
+  },
+
+  bind(form, fn) {
+    R.restore(form);
+    const run = () => { fn(); R.save(form); };
+    form.addEventListener("input", run);
+    form.addEventListener("change", run);
     fn();
+    R.enhance();
+  },
+
+  // Share button + sticky answer bar on phones.
+  enhance() {
+    const result = document.querySelector(".result");
+    if (!result || result.dataset.enhanced) return;
+    result.dataset.enhanced = "1";
+    const big = result.querySelector(".big");
+    const label = result.querySelector(".label");
+
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "share"; btn.textContent = "Поділитися розрахунком";
+    btn.addEventListener("click", async () => {
+      const title = document.querySelector("h1")?.textContent.trim() || document.title;
+      const text = `${label ? label.textContent.trim() + ": " : ""}${big.textContent.trim()}`;
+      if (navigator.share) {
+        try { await navigator.share({ title, text, url: location.href }); } catch (e) { /* cancelled */ }
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(location.href);
+        btn.textContent = "Посилання скопійовано";
+        setTimeout(() => { btn.textContent = "Поділитися розрахунком"; }, 2200);
+      } catch (e) { prompt("Скопіюйте посилання:", location.href); }
+    });
+    result.after(btn);
+
+    const bar = document.createElement("div");
+    bar.className = "bar"; bar.hidden = true;
+    bar.innerHTML = `<div><small></small><b></b></div><button type="button">Деталі</button>`;
+    document.body.appendChild(bar);
+    const sync = () => {
+      bar.querySelector("b").textContent = big.textContent;
+      bar.querySelector("small").textContent = label ? label.textContent : "";
+    };
+    sync();
+    new MutationObserver(sync).observe(big, { childList: true, characterData: true, subtree: true });
+    bar.querySelector("button").addEventListener("click", () => result.scrollIntoView({ behavior: "smooth", block: "center" }));
+    const form = document.getElementById("calc");
+    let formSeen = false, resultSeen = false;
+    const update = () => { bar.hidden = !(formSeen && !resultSeen); };
+    new IntersectionObserver(([e]) => { resultSeen = e.isIntersecting; update(); }).observe(result);
+    if (form) new IntersectionObserver(([e]) => { formSeen = e.isIntersecting; update(); }, { rootMargin: "0px 0px -30% 0px" }).observe(form);
   },
 };

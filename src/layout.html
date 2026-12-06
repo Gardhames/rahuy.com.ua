@@ -11,16 +11,24 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{canonical}}">
 <meta property="og:locale" content="uk_UA">
-<meta name="theme-color" content="#0f766e">
+<meta property="og:site_name" content="Рахуй">
+<meta property="og:image" content="{{base}}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#eef1f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f131a" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{{root}}favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{{root}}unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{root}}golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{root}}style.css">
 {{jsonld}}
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="{{root}}"><span class="logo-mark">=</span> Рахуй</a>
-    <span class="tagline">калькулятори для життя в Україні</span>
+    <a class="logo" href="{{root}}"><span class="logo-key" aria-hidden="true">=</span>Рахуй</a>
+    <nav><a href="https://t.me/rahuy_calc" rel="noopener">Telegram</a></nav>
   </div>
 </header>
 <main class="wrap">
@@ -29,8 +37,12 @@
 </main>
 <footer class="bottom">
   <div class="wrap">
-    <p>Розрахунки довідкові й не є фінансовою, юридичною чи податковою консультацією. Перевіряйте важливі цифри у першоджерелах.</p>
-    <p><a href="{{root}}">Усі калькулятори</a> · <a href="{{root}}pro-sait/">Про сайт</a> · <a href="https://t.me/rahuy_calc" rel="noopener">Telegram-канал</a></p>
+    <p>Розрахунки довідкові й не є фінансовою, юридичною чи податковою консультацією. Важливі цифри перевіряйте в першоджерелах.</p>
+    <ul>
+      <li><a href="{{root}}">Усі калькулятори</a></li>
+      <li><a href="{{root}}pro-sait/">Про сайт і контакти</a></li>
+      <li><a href="https://t.me/rahuy_calc" rel="noopener">Telegram-канал</a></li>
+    </ul>
   </div>
 </footer>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4e161ef88b8a418581b6c8c56044ae80"}'></script><!-- End Cloudflare Web Analytics -->

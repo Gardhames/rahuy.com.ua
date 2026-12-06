@@ -6,8 +6,8 @@
 - [x] Calculator: battery + inverter runtime (`akumulyator-invertor`)
 - [x] Calculator: credit / installment with real APR (`kredyt-rozstrochka`)
 - [x] GitHub Pages enabled — live at gardhames.github.io/rahuy.com.ua (2026-12-06)
-- [ ] SEO fixes on existing pages: result visible near inputs on mobile (sticky summary), related-calculator links,
-      og:image, query research for current titles, contact on /pro-sait/
+- [x] Redesign + UX (2026-12-06): sticky result (desktop) / answer bar (mobile), related links, og:image, share links
+- [ ] Query research for current titles (akumulyator-invertor, kredyt-rozstrochka)
 - [ ] Calculator: FOP single tax + ЄСВ + військовий збір 2026 (groups 1–3) — verify all 2026 figures officially
 - [ ] Calculator: car customs clearance (розмитнення авто) — verify current rules
 - [ ] Calculator: utilities (electricity incl. day/night zones, gas, water) — verify current tariffs

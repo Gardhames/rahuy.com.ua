@@ -15,3 +15,4 @@
 - Sitemap https://rahuy.com.ua/sitemap.xml submitted in Search Console — status success.
 - Owner: requested indexing for both calculators, set channel avatar, created rahuy.com.ua@gmail.com (added to /pro-sait/).
 - Cloudflare Web Analytics added (owner's account, cookieless); privacy note on /pro-sait/.
+- Redesign per owner request: calculator/LCD visual identity, self-hosted fonts, share button with URL state, mobile answer bar, related calculators, og.png.
