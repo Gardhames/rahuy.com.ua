@@ -307,3 +307,9 @@ table.data a:hover { color: var(--cobalt); }
 .jump { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 30px 0 0; font-size: 15px; color: var(--muted); }
 .jump a { color: var(--cobalt); }
 h2[id] { scroll-margin-top: 16px; }
+.whatif.need { margin-top: 12px; }
+.whatif.need .whatif-title { display: block; }
+.need-row { max-width: 160px; margin: 4px 0 6px; }
+.need-row input { min-height: 42px; padding: 8px 46px 8px 10px; }
+.whatif.need ul li span:first-child { font-weight: 400; }
+.whatif.need ul li span:first-child { white-space: nowrap; }

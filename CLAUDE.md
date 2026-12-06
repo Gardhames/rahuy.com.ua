@@ -99,6 +99,12 @@ content, SEO, promotion, paid ads — is Claude's job.
   «не просто X, а Y», no triads by reflex, no buzzwords («ефективний», «зручний», «інноваційний»), no emoji bullets,
   no hedging filler. Concrete numbers and plain verbs. Read it aloud: would a person say it?
 - No AI-generated images or illustrations (strongest AI tell; owner confirmed 2026-12-06). Use hand-made SVG icons/diagrams or nothing.
+- Support both directions of use (NN/g: users work forward and backward): e.g. «скільки ємності треба на N год».
+  Users start with rough numbers, so presets + defaults matter more than precision fields.
+- Keep body text short and scannable (NN/g: people read ~20–28% of words): one idea per paragraph, tables for numbers.
+- Reference sites studied: Omni Calculator, Calculator.net, CalculatorSoup (worked examples + shareable answer links,
+  embeddable widget), Bankrate (jump menu, what-if, next steps), Wise (headline result line), Minfin power calc
+  (competitor: cluttered, efficiency not built in), EcoFlow runtime guide (duty cycle, idle drain, «wrong shortcut»).
 - Don't hide that AI helps (keep the honest note on /pro-sait/), just don't produce slop.
 
 ## Content rules

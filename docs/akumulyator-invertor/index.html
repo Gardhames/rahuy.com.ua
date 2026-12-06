@@ -21,7 +21,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=9e76a7e6">
+<link rel="stylesheet" href="../style.css?v=91059576">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Скільки пропрацює акумулятор","url":"https://rahuy.com.ua/akumulyator-invertor/","description":"На скільки вистачить акумулятора 60, 100 чи 200 А·год з інвертором: калькулятор часу роботи для роутера, котла, холодильника. AGM, гель, LiFePO4.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"uk","offers":{"@type":"Offer","price":"0","priceCurrency":"UAH"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"На скільки вистачить акумулятора 100 А·год з інвертором?","acceptedAnswer":{"@type":"Answer","text":"AGM або гелевий акумулятор на 100 А·год (у побуті кажуть «на 100 ампер») з інвертором тримає роутер з ONU близько 22 годин, ноутбук з роутером приблизно 6 годин, газовий котел близько 4 годин 20 хвилин. LiFePO4 такої ж ємності працює приблизно вдвічі довше, бо його можна розряджати на 90%, а не на 50%."}},{"@type":"Question","name":"Скільки працюватиме холодильник від акумулятора?","acceptedAnswer":{"@type":"Answer","text":"Холодильник у середньому споживає 40–80 Вт, бо компресор вмикається циклами. Від AGM-акумулятора на 100 А·год через інвертор він працюватиме приблизно 7 годин, від 200 А·год близько 15 годин. Інвертор потрібен із запасом потужності: під час запуску компресор тягне в 3–5 разів більше."}},{"@type":"Question","name":"На скільки вистачить акумулятора для котла?","acceptedAnswer":{"@type":"Answer","text":"Автоматика й насос газового котла споживають 60–150 Вт. Якщо котел бере 100 Вт, AGM на 100 А·год протримає його близько 4 годин 20 хвилин, на 200 А·год майже 10 годин. Для котла потрібен інвертор з чистою синусоїдою."}},{"@type":"Question","name":"Як розрахувати ємність акумулятора для інвертора?","acceptedAnswer":{"@type":"Answer","text":"Помножте потрібний час роботи на потужність техніки й поділіть на ККД інвертора (близько 0,88) та на напругу 12 В. Вийдуть потрібні ампер-години. Для свинцевої батареї результат помножте ще на 2, бо її не варто розряджати більше ніж наполовину. Або просто підберіть ємність у калькуляторі вище."}},{"@type":"Question","name":"Чи можна використовувати автомобільний стартерний акумулятор?","acceptedAnswer":{"@type":"Answer","text":"Як тимчасове рішення можна. Але стартерні батареї розраховані на короткі потужні струми, а не на глибокі розряди: якщо регулярно розряджати їх більш ніж на 30–50%, за кілька десятків циклів вони помітно втратять ємність. Для постійного використання краще AGM, гель або LiFePO4."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Калькулятори","item":"https://rahuy.com.ua/"},{"@type":"ListItem","position":2,"name":"Скільки пропрацює акумулятор","item":"https://rahuy.com.ua/akumulyator-invertor/"}]}</script>
@@ -121,6 +121,13 @@
       <dt>Струм розряду</dt><dd id="r-amps">—</dd>
       <dt>Заряджання назад</dt><dd id="r-charge">—</dd>
     </dl>
+  </div>
+  <div class="whatif need">
+    <label class="whatif-title" for="need">Скільки ємності треба, щоб протрималось</label>
+    <div class="need-row">
+      <div class="unit"><input id="need" type="number" inputmode="decimal" min="1" max="200" value="8"><span>год</span></div>
+    </div>
+    <ul id="r-need"></ul>
   </div>
   <div class="whatif" id="r-whatif" hidden>
     <p class="whatif-title">А якщо змінити одну річ</p>
@@ -306,6 +313,21 @@
     document.getElementById("r-amps").textContent = I > 0 ? R.fmt(I, 1) + " А (12 В)" : "—";
     document.getElementById("r-charge").textContent = charge > 0 ? "≈ " + R.hours(ah * n * dod / 100 * T.chargeFactor / charge) : "—";
 
+    // Backward mode: required capacity for a target runtime (bisection on the same model)
+    const need = Math.max(0, R.num("need"));
+    const reqAh = (ty, dodPct) => {
+      if (load <= 0 || need <= 0) return 0;
+      let lo = 1, hi = 20000;
+      for (let k = 0; k < 60; k++) { const mid = (lo + hi) / 2; if (runtime(ty, mid, 1, dodPct, eff, idle, load).t < need) lo = mid; else hi = mid; }
+      return hi;
+    };
+    const lead = type === "lfp" ? "agm" : type;
+    const a1 = reqAh(lead, TYPES[lead].dod), a2 = reqAh("lfp", 90);
+    const packs = (a) => { const k = Math.ceil(a / 100); return `${k} ${R.plural(k, "акумулятор", "акумулятори", "акумуляторів")} по 100 А·год`; };
+    document.getElementById("r-need").innerHTML = load > 0 && need > 0 ? [
+      `<li><span>${lead === "starter" ? "Стартерний" : "AGM / гель"}</span><span>≈ ${R.fmt(Math.ceil(a1 / 5) * 5)} А·год (${packs(a1)})</span></li>`,
+      `<li><span>LiFePO4</span><span>≈ ${R.fmt(Math.ceil(a2 / 5) * 5)} А·год (${packs(a2)})</span></li>`].join("") : "";
+
     // What-if: one change at a time, clickable to apply
     const wi = [];
     if (load > 0) {
@@ -342,7 +364,7 @@
 })();
 </script>
 
-<div class="page-meta"><p>Перевірено й оновлено 6 груд 2026.</p><details><summary>Що змінилося</summary><ul class="changes"><li><time datetime="2026-12-06">6 груд 2026</time><span>Додали підказки «а якщо»: другий акумулятор, LiFePO4, без найпотужнішого приладу. І розділ про типові помилки.</span></li><li><time datetime="2026-12-06">6 груд 2026</time><span>Додали готові сценарії (котел, холодильник, робота з дому) і таблицю для 60, 100 і 200 А·год.</span></li><li><time datetime="2026-12-06">6 груд 2026</time><span>Калькулятор опубліковано.</span></li></ul></details></div>
+<div class="page-meta"><p>Перевірено й оновлено 6 груд 2026.</p><details><summary>Що змінилося</summary><ul class="changes"><li><time datetime="2026-12-06">6 груд 2026</time><span>Можна рахувати й навпаки: вкажіть, скільки годин треба протриматися, і побачите потрібну ємність.</span></li><li><time datetime="2026-12-06">6 груд 2026</time><span>Додали підказки «а якщо»: другий акумулятор, LiFePO4, без найпотужнішого приладу. І розділ про типові помилки.</span></li><li><time datetime="2026-12-06">6 груд 2026</time><span>Додали готові сценарії (котел, холодильник, робота з дому) і таблицю для 60, 100 і 200 А·год.</span></li><li><time datetime="2026-12-06">6 груд 2026</time><span>Калькулятор опубліковано.</span></li></ul></details></div>
 <section class="faq"><h2>Часті питання</h2>
 <details><summary>На скільки вистачить акумулятора 100 А·год з інвертором?</summary><p>AGM або гелевий акумулятор на 100 А·год (у побуті кажуть «на 100 ампер») з інвертором тримає роутер з ONU близько 22 годин, ноутбук з роутером приблизно 6 годин, газовий котел близько 4 годин 20 хвилин. LiFePO4 такої ж ємності працює приблизно вдвічі довше, бо його можна розряджати на 90%, а не на 50%.</p></details>
 <details><summary>Скільки працюватиме холодильник від акумулятора?</summary><p>Холодильник у середньому споживає 40–80 Вт, бо компресор вмикається циклами. Від AGM-акумулятора на 100 А·год через інвертор він працюватиме приблизно 7 годин, від 200 А·год близько 15 годин. Інвертор потрібен із запасом потужності: під час запуску компресор тягне в 3–5 разів більше.</p></details>

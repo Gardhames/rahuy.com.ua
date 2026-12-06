@@ -25,3 +25,4 @@
 - Data access done: Search Console (service account, read-only), Cloudflare analytics token, Telegram — daily collector works. GSC still empty (new site).
 - Retention/UX redesign (owner request): research NN/g dwell time + calculator guidelines, Stanford credibility, AI-tell studies → live hero mini-calc, presets, steppers, advanced settings collapsed, context lines, reset/error-report, changelog + check dates, nav, de-AI copy. Rules added to CLAUDE.md. No AI images by decision.
 - Added what-if hints, jump links, static scenario buttons (visible without JS), 'three mistakes' section; studied Bankrate, Minfin power calc, EcoFlow runtime guide, Omni, Calculator.net.
+- Reverse mode on battery calc (required Ah for target hours); more reference sites studied (CalculatorSoup, Wise, Bankrate, NN/g reading & calculator expectations, Baymard forms).

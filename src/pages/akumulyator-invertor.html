@@ -37,6 +37,10 @@
   "changelog": [
     {
       "date": "2026-12-06",
+      "text": "Можна рахувати й навпаки: вкажіть, скільки годин треба протриматися, і побачите потрібну ємність."
+    },
+    {
+      "date": "2026-12-06",
       "text": "Додали підказки «а якщо»: другий акумулятор, LiFePO4, без найпотужнішого приладу. І розділ про типові помилки."
     },
     {
@@ -135,6 +139,13 @@
       <dt>Струм розряду</dt><dd id="r-amps">—</dd>
       <dt>Заряджання назад</dt><dd id="r-charge">—</dd>
     </dl>
+  </div>
+  <div class="whatif need">
+    <label class="whatif-title" for="need">Скільки ємності треба, щоб протрималось</label>
+    <div class="need-row">
+      <div class="unit"><input id="need" type="number" inputmode="decimal" min="1" max="200" value="8"><span>год</span></div>
+    </div>
+    <ul id="r-need"></ul>
   </div>
   <div class="whatif" id="r-whatif" hidden>
     <p class="whatif-title">А якщо змінити одну річ</p>
@@ -319,6 +330,21 @@
     document.getElementById("r-usable").textContent = R.fmt(wh * dod / 100) + " Вт·год";
     document.getElementById("r-amps").textContent = I > 0 ? R.fmt(I, 1) + " А (12 В)" : "—";
     document.getElementById("r-charge").textContent = charge > 0 ? "≈ " + R.hours(ah * n * dod / 100 * T.chargeFactor / charge) : "—";
+
+    // Backward mode: required capacity for a target runtime (bisection on the same model)
+    const need = Math.max(0, R.num("need"));
+    const reqAh = (ty, dodPct) => {
+      if (load <= 0 || need <= 0) return 0;
+      let lo = 1, hi = 20000;
+      for (let k = 0; k < 60; k++) { const mid = (lo + hi) / 2; if (runtime(ty, mid, 1, dodPct, eff, idle, load).t < need) lo = mid; else hi = mid; }
+      return hi;
+    };
+    const lead = type === "lfp" ? "agm" : type;
+    const a1 = reqAh(lead, TYPES[lead].dod), a2 = reqAh("lfp", 90);
+    const packs = (a) => { const k = Math.ceil(a / 100); return `${k} ${R.plural(k, "акумулятор", "акумулятори", "акумуляторів")} по 100 А·год`; };
+    document.getElementById("r-need").innerHTML = load > 0 && need > 0 ? [
+      `<li><span>${lead === "starter" ? "Стартерний" : "AGM / гель"}</span><span>≈ ${R.fmt(Math.ceil(a1 / 5) * 5)} А·год (${packs(a1)})</span></li>`,
+      `<li><span>LiFePO4</span><span>≈ ${R.fmt(Math.ceil(a2 / 5) * 5)} А·год (${packs(a2)})</span></li>`].join("") : "";
 
     // What-if: one change at a time, clickable to apply
     const wi = [];
