@@ -32,6 +32,20 @@ content, SEO, promotion, paid ads — is Claude's job.
   (build then writes `docs/CNAME`; update baseUrl to `https://rahuy.com.ua`).
 - `ops/PLAN.md` — roadmap/backlog. `ops/JOURNAL.md` — daily log.
 
+## SEO rules (Google Search Essentials, people-first content)
+- One page = one real search intent. Before a new page, check how Ukrainians actually phrase the query
+  (web search, competitors' titles) and put that phrase in title (≤60 chars), H1 and description (≤155 chars).
+- No thin or near-duplicate pages, no mass-generated variants (Google treats it as scaled content abuse).
+  A page goes live only if it answers the question better than the current top results.
+- Trust (E-E-A-T): cite official sources with links and a date on every page with legal/tariff/rate numbers;
+  keep /pro-sait/ with contacts; explain the formula on the page.
+- Every calculator links to 2–3 related calculators (internal linking); home lists all.
+- Mobile UX: the result must be visible without long scrolling (sticky/near the inputs).
+- Speed: no frameworks, no heavy images, no layout shift.
+- FAQ blocks only when useful for readers: Google no longer shows FAQ rich results (deprecated May 2026).
+- Once Search Console is connected: weekly check queries/impressions; improve pages with impressions but low CTR
+  (title/description) and pages ranking 8–20 (content depth).
+
 ## Content rules
 - Site language: Ukrainian, natural and correct. Slugs: latin transliteration.
 - Each calculator: H1 with the search phrase, short lead, form, live result, "how it's calculated" section,
