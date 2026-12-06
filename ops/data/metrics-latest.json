@@ -1,16 +1,93 @@
 {
- "generated_at": "2026-12-06T19:32:16.672Z",
+ "generated_at": "2026-12-06T19:35:48.202Z",
  "sources": {
   "gsc": {
    "skipped": "GSC_SA_KEY secret not set"
   },
   "cloudflare": {
    "site": "rahuy.com.ua",
-   "countries": [],
-   "daily": [],
-   "devices": [],
-   "pages": [],
-   "refs": []
+   "countries": [
+    {
+     "count": 20,
+     "dimensions": {
+      "countryName": "US"
+     },
+     "sum": {
+      "visits": 20
+     }
+    },
+    {
+     "count": 10,
+     "dimensions": {
+      "countryName": "UA"
+     },
+     "sum": {
+      "visits": 0
+     }
+    }
+   ],
+   "daily": [
+    {
+     "count": 30,
+     "dimensions": {
+      "date": "2026-12-06"
+     },
+     "sum": {
+      "visits": 20
+     }
+    }
+   ],
+   "devices": [
+    {
+     "count": 20,
+     "dimensions": {
+      "deviceType": "mobile"
+     },
+     "sum": {
+      "visits": 10
+     }
+    },
+    {
+     "count": 10,
+     "dimensions": {
+      "deviceType": "desktop"
+     },
+     "sum": {
+      "visits": 10
+     }
+    }
+   ],
+   "pages": [
+    {
+     "count": 30,
+     "dimensions": {
+      "requestPath": "/"
+     },
+     "sum": {
+      "visits": 20
+     }
+    }
+   ],
+   "refs": [
+    {
+     "count": 20,
+     "dimensions": {
+      "refererHost": ""
+     },
+     "sum": {
+      "visits": 20
+     }
+    },
+    {
+     "count": 10,
+     "dimensions": {
+      "refererHost": "rahuy.com.ua"
+     },
+     "sum": {
+      "visits": 0
+     }
+    }
+   ]
   },
   "telegram": {
    "subscribers": 4
