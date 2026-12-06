@@ -21,3 +21,4 @@
   «скільки працюватиме холодильник від акумулятора», «калькулятор часу роботи акумулятора»; added runtime table 60/100/200 А·год.
   credit: «кредитний калькулятор», «розрахунок кредиту онлайн», «калькулятор розстрочки», «оплата частинами»,
   «реальна річна процентна ставка формула/калькулятор» (+ link to NBU resolution №49), «ануїтетний платіж формула».
+- Owner standing request: daily search-demand audit of all pages (CLAUDE.md step 1a, ops/keywords.json, ops/keywords-log.md).

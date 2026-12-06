@@ -15,6 +15,14 @@ content, SEO, promotion, paid ads — is Claude's job.
 
 ## Daily run checklist
 1. Read `ops/PLAN.md` and the last ~5 entries of `ops/JOURNAL.md`.
+1a. **Search-demand audit of ALL existing pages (owner's standing request, every run):** for each page in
+   `ops/keywords.json`, fetch Google autocomplete for its seeds; compare with the registry; append what changed
+   to `ops/keywords-log.md` (date, page, new/vanished phrasings). Re-read each page's title/H1/description/card
+   title/h2s against current phrasing. Once Search Console data is available, use real queries/impressions/CTR too.
+   Change a title/H1 only with evidence (phrase vanished or a new phrasing showing up on ≥2 checks a week apart,
+   or SC data) and not within `cooldown_days` of the last change — frequent retitling resets Google's
+   understanding of the page. Smaller fixes (adding a phrasing to an h2/FAQ/lead) are fine any day.
+   Update `last_check` / `last_title_change` in the registry. Add every new page to the registry when published.
 2. Do the next most valuable item from the plan (usually: one new calculator OR improve an existing page).
 3. Facts that depend on law/tariffs/rates: verify with WebSearch against official sources
    (zakon.rada.gov.ua, tax.gov.ua, bank.gov.ua, nerc.gov.ua, customs.gov.ua), put the date in `meta.updated`
