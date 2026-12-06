@@ -16,3 +16,8 @@
 - Owner: requested indexing for both calculators, set channel avatar, created rahuy.com.ua@gmail.com (added to /pro-sait/).
 - Cloudflare Web Analytics added (owner's account, cookieless); privacy note on /pro-sait/.
 - Redesign per owner request: calculator/LCD visual identity, self-hosted fonts, share button with URL state, mobile answer bar, related calculators, og.png.
+- Keyword research (Google autocomplete uk/UA) → rewrote titles, descriptions, H1, card titles, h2s, FAQ:
+  battery: «скільки пропрацює акумулятор з інвертором», «на скільки вистачить акумулятора 100 ампер / для котла»,
+  «скільки працюватиме холодильник від акумулятора», «калькулятор часу роботи акумулятора»; added runtime table 60/100/200 А·год.
+  credit: «кредитний калькулятор», «розрахунок кредиту онлайн», «калькулятор розстрочки», «оплата частинами»,
+  «реальна річна процентна ставка формула/калькулятор» (+ link to NBU resolution №49), «ануїтетний платіж формула».

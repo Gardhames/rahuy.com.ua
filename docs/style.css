@@ -229,3 +229,5 @@ ol li, ul li { margin-bottom: 6px; }
 .note.info { background: var(--cobalt-soft); color: var(--ink); }
 
 @media (min-width: 900px) { .calc-layout .lcd .big { font-size: 36px; } }
+table.data td:not(:first-child), table.data th:not(:first-child) { white-space: nowrap; }
+table.data td:first-child { min-width: 150px; }

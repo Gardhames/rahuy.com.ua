@@ -36,6 +36,11 @@ content, SEO, promotion, paid ads — is Claude's job.
 ## SEO rules (Google Search Essentials, people-first content)
 - One page = one real search intent. Before a new page, check how Ukrainians actually phrase the query
   (web search, competitors' titles) and put that phrase in title (≤60 chars), H1 and description (≤155 chars).
+- Keyword research method: WebFetch Google autocomplete
+  `https://suggestqueries.google.com/complete/search?client=firefox&hl=uk&gl=ua&q=<seed>` for several seeds
+  (калькулятор X, скільки/на скільки X, розрахунок X), + WebSearch to see who ranks. Use the most frequent
+  phrasing in title/H1/description, card title (anchor text), h2s and FAQ questions. Colloquial forms count
+  (e.g. «акумулятор на 100 ампер»).
 - No thin or near-duplicate pages, no mass-generated variants (Google treats it as scaled content abuse).
   A page goes live only if it answers the question better than the current top results.
 - Trust (E-E-A-T): cite official sources with links and a date on every page with legal/tariff/rate numbers;
