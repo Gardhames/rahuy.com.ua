@@ -5,7 +5,7 @@
 - [x] Site skeleton, build, sitemap, JSON-LD
 - [x] Calculator: battery + inverter runtime (`akumulyator-invertor`)
 - [x] Calculator: credit / installment with real APR (`kredyt-rozstrochka`)
-- [ ] GitHub Pages enabled (owner: Settings → Pages → main /docs) — check site is live
+- [x] GitHub Pages enabled — live at gardhames.github.io/rahuy.com.ua (2026-12-06)
 - [ ] Calculator: FOP single tax + ЄСВ + військовий збір 2026 (groups 1–3) — verify all 2026 figures officially
 - [ ] Calculator: car customs clearance (розмитнення авто) — verify current rules
 - [ ] Calculator: utilities (electricity incl. day/night zones, gas, water) — verify current tariffs
@@ -26,5 +26,5 @@
 - [ ] Google Ads test on affiliate-heavy pages, cap 1000 UAH/month
 
 ## Pending owner actions
-- Enable GitHub Pages (main /docs)
+
 - Buy domain rahuy.com.ua (check availability first)
