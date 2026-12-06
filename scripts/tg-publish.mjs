@@ -1,0 +1,40 @@
+// Publishes at most one due post from telegram/queue to the Telegram channel, then moves it to telegram/sent.
+// Post file: <!--tg {"after": ISO date (optional), "requireUrl": url that must return 200 (optional)} --> + Telegram-HTML body.
+import fs from "node:fs";
+import path from "node:path";
+
+const TOKEN = process.env.TOKEN;
+const CHAT = process.env.CHAT || "@rahuy_calc";
+const QUEUE = "telegram/queue";
+const SENT = "telegram/sent";
+
+if (!TOKEN) { console.error("TELEGRAM_BOT_TOKEN secret is missing"); process.exit(1); }
+
+const files = fs.readdirSync(QUEUE).filter((f) => f.endsWith(".html")).sort();
+for (const f of files) {
+  const raw = fs.readFileSync(path.join(QUEUE, f), "utf8");
+  const m = raw.match(/^<!--tg\s*([\s\S]*?)-->\s*/);
+  const meta = m ? JSON.parse(m[1]) : {};
+  const text = (m ? raw.slice(m[0].length) : raw).trim();
+
+  if (meta.after && new Date(meta.after) > new Date()) { console.log(`${f}: not due yet`); continue; }
+  if (meta.requireUrl) {
+    try {
+      const r = await fetch(meta.requireUrl, { redirect: "follow" });
+      if (!r.ok) { console.log(`${f}: ${meta.requireUrl} returned ${r.status}, waiting`); continue; }
+    } catch (e) { console.log(`${f}: ${meta.requireUrl} unreachable (${e.cause?.code || e.message}), waiting`); continue; }
+  }
+
+  const res = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ chat_id: CHAT, text, parse_mode: "HTML", link_preview_options: { is_disabled: false } }),
+  });
+  const data = await res.json();
+  if (!data.ok) { console.error(`${f}: Telegram error ${data.error_code}: ${data.description}`); process.exit(1); }
+
+  fs.writeFileSync(path.join(SENT, f), `<!--sent ${JSON.stringify({ message_id: data.result.message_id, at: new Date().toISOString() })} -->\n${text}\n`);
+  fs.rmSync(path.join(QUEUE, f));
+  console.log(`${f}: published as message ${data.result.message_id}`);
+  break; // one post per run
+}

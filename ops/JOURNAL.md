@@ -8,3 +8,4 @@
 - Domain rahuy.com.ua bought by owner at NIC.ua (712.79 UAH/yr, 2026-12-06). DNS: 4×A → GitHub Pages, www CNAME → gardhames.github.io.
   Switched baseUrl + docs/CNAME. At 17:55 the .com.ua registry still returned NXDOMAIN (fresh registration) — wait for propagation.
 - Telegram channel created by owner: @rahuy_calc (public). Linked in site footer. Bot + TELEGRAM_BOT_TOKEN secret pending.
+- Telegram publishing pipeline: queue files + GitHub Action (scripts/tg-publish.mjs). Launch post queued; waits until rahuy.com.ua responds.

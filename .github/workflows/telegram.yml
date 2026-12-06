@@ -1,0 +1,40 @@
+name: Telegram publish
+
+on:
+  push:
+    branches: [main]
+    paths: ["telegram/queue/**", "scripts/tg-publish.mjs"]
+  schedule:
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Publish one due post
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: "@rahuy_calc"
+        run: node scripts/tg-publish.mjs
+      - name: Commit moved post
+        run: |
+          git config user.name "rahuy-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A telegram
+          if ! git diff --cached --quiet; then
+            git commit -m "Telegram: post published"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
