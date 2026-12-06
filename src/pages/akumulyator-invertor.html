@@ -37,6 +37,10 @@
   "changelog": [
     {
       "date": "2026-12-06",
+      "text": "Додали підказки «а якщо»: другий акумулятор, LiFePO4, без найпотужнішого приладу. І розділ про типові помилки."
+    },
+    {
+      "date": "2026-12-06",
       "text": "Додали готові сценарії (котел, холодильник, робота з дому) і таблицю для 60, 100 і 200 А·год."
     },
     {
@@ -53,7 +57,13 @@
 <form id="calc" class="panel" onsubmit="return false">
   <fieldset class="group">
     <legend>Що будете живити</legend>
-    <div class="chips" id="presets" aria-label="Готові сценарії"></div>
+    <div class="chips" id="presets" aria-label="Готові сценарії">
+      <button type="button" class="chip" data-p="0">Тільки інтернет</button>
+      <button type="button" class="chip" data-p="1">Робота з дому</button>
+      <button type="button" class="chip" data-p="2">Котел</button>
+      <button type="button" class="chip" data-p="3">Холодильник</button>
+      <button type="button" class="chip" data-p="4">Вечір удома</button>
+    </div>
     <div class="loads" id="loads">
       <div class="load-row load-head"><span>Прилад</span><span>Потужність</span><span>Скільки</span></div>
     </div>
@@ -126,11 +136,23 @@
       <dt>Заряджання назад</dt><dd id="r-charge">—</dd>
     </dl>
   </div>
+  <div class="whatif" id="r-whatif" hidden>
+    <p class="whatif-title">А якщо змінити одну річ</p>
+    <ul></ul>
+  </div>
   <div class="notes" id="r-note"></div>
 </aside>
 </div>
 
-<h2>На скільки вистачить акумулятора 60, 100 і 200 А·год</h2>
+<nav class="jump" aria-label="На цій сторінці">
+  <span>На цій сторінці:</span>
+  <a href="#tablytsia">таблиця для 60, 100 і 200 А·год</a>
+  <a href="#pomylky">типові помилки</a>
+  <a href="#yak-rakhuiemo">як рахуємо</a>
+  <a href="#spozhyvannia">скільки споживає техніка</a>
+</nav>
+
+<h2 id="tablytsia">На скільки вистачить акумулятора 60, 100 і 200 А·год</h2>
 <p>Орієнтовний час роботи через інвертор на 1 кВт з ККД 88%, який сам бере 10 Вт. Свинцеві AGM і гелеві батареї розряджаємо до 50%, LiFePO4 до 90%. Натисніть на рядок, щоб відкрити його в калькуляторі.</p>
 <div class="panel table-panel scroll">
 <table class="data" id="ref-table">
@@ -139,7 +161,14 @@
 </div>
 <p>У побуті ємність часто називають «амперами»: «акумулятор на 100 ампер» означає 100 А·год.</p>
 
-<h2>Як порахувати, скільки пропрацює акумулятор</h2>
+<h2 id="pomylky">Три помилки, через які акумулятор сідає раніше</h2>
+<ol>
+  <li><strong>Ділити ємність на потужність інвертора.</strong> Інвертор на 1000 Вт не означає, що техніка бере 1000 Вт. Рахувати треба від того, що реально підключено: роутер з ONU це 15 Вт, а не кіловат.</li>
+  <li><strong>Забути, що інвертор їсть сам.</strong> Навіть без навантаження він бере 5–20 Вт. Для роутера на 15 Вт це майже половина витрат, тому роутер вигідніше живити напряму від 12 В.</li>
+  <li><strong>Брати потужність холодильника з наклейки.</strong> Там вказано, скільки він бере, коли компресор працює. Але компресор вмикається циклами, тому в середньому виходить у 2–3 рази менше. Найточніше заміряти побутовим ватметром з розеткою.</li>
+</ol>
+
+<h2 id="yak-rakhuiemo">Як порахувати, скільки пропрацює акумулятор</h2>
 <p>Енергія батареї дорівнює напрузі, помноженій на ємність. Акумулятор 12 В на 100 А·год зберігає близько 1200 Вт·год, але віддати все це техніці не вийде. Ось що забирає частину:</p>
 <ol>
   <li><strong>Глибина розряду.</strong> Свинцеві батареї (стартерні, AGM, гель) живуть довше, якщо не розряджати їх більш ніж наполовину. LiFePO4 спокійно віддають 80–90%.</li>
@@ -148,7 +177,7 @@
 </ol>
 <p>Калькулятор рахує за формулою <code>t = H × (C / (I × H))<sup>k</sup> × розряд%</code>. Тут C це ємність, I струм розряду, H номінальний час розряду (20 год для свинцю), k коефіцієнт Пейкерта: 1,1–1,25 для свинцю і близько 1,05 для LiFePO4.</p>
 
-<h2>Скільки споживає техніка від інвертора</h2>
+<h2 id="spozhyvannia">Скільки споживає техніка від інвертора</h2>
 <p>Точну потужність шукайте на наклейці або в інструкції приладу. Якщо її немає під рукою, беріть типові значення:</p>
 <div class="panel table-panel scroll">
 <table class="data">
@@ -222,11 +251,6 @@
   });
 
   const chips = document.getElementById("presets");
-  presets.forEach(([label, set], pi) => {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "chip"; b.textContent = label; b.dataset.p = pi;
-    chips.appendChild(b);
-  });
   chips.addEventListener("click", (e) => {
     const b = e.target.closest(".chip");
     if (!b) return;
@@ -295,6 +319,30 @@
     document.getElementById("r-usable").textContent = R.fmt(wh * dod / 100) + " Вт·год";
     document.getElementById("r-amps").textContent = I > 0 ? R.fmt(I, 1) + " А (12 В)" : "—";
     document.getElementById("r-charge").textContent = charge > 0 ? "≈ " + R.hours(ah * n * dod / 100 * T.chargeFactor / charge) : "—";
+
+    // What-if: one change at a time, clickable to apply
+    const wi = [];
+    if (load > 0) {
+      wi.push(["Два таких акумулятори", runtime(type, ah, n + 1, dod, eff, idle, load).t, { count: n + 1 }]);
+      if (type !== "lfp") wi.push(["LiFePO4 такої ж ємності", runtime("lfp", ah, n, 90, eff, idle, load).t, { type: "lfp", dod: 90 }]);
+      const top = devices.map((d, i) => [i, R.num("w" + i) * q[i]]).filter((x) => x[1] > 0).sort((a, b) => b[1] - a[1])[0];
+      if (top && q.filter((v) => v > 0).length > 1)
+        wi.push([`Вимкнути: ${devices[top[0]][0]}`, runtime(type, ah, n, dod, eff, idle, load - top[1]).t, { ["q" + top[0]]: 0 }]);
+    }
+    const wbox = document.getElementById("r-whatif");
+    wbox.hidden = !wi.length;
+    wbox.querySelector("ul").innerHTML = wi.map(([label, tt, set], k) =>
+      `<li><button type="button" class="linkish" data-k="${k}">${label}</button><span>${R.hours(tt)}</span></li>`).join("");
+    wbox.onclick = (e) => {
+      const b = e.target.closest("button[data-k]");
+      if (!b) return;
+      const set = wi[b.dataset.k][2];
+      for (const k in set) {
+        if (k === "type") { form.querySelector(`input[name=type][value=${set[k]}]`).checked = true; lastType = set[k]; }
+        else document.getElementById(k).value = set[k];
+      }
+      form.dispatchEvent(new Event("input"));
+    };
 
     const notes = [];
     if (inv > 0 && load > inv) notes.push(`Техніка бере ${R.fmt(load)} Вт, а інвертор розрахований на ${R.fmt(inv)} Вт. Він вимкнеться або не запуститься.`);
