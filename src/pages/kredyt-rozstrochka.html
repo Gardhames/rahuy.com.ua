@@ -28,29 +28,37 @@
     },
     {
       "q": "Що вигідніше: ануїтет чи класична схема погашення?",
-      "a": "За класичної (диференційованої) схеми переплата менша, бо тіло кредиту гаситься рівними частинами і відсотки швидше зменшуються, але перші платежі вищі. Ануїтет дає однаковий платіж щомісяця — зручніше для бюджету, проте переплата більша."
+      "a": "За класичної (диференційованої) схеми переплата менша, бо тіло кредиту гаситься рівними частинами і відсотки швидше зменшуються, але перші платежі вищі. Ануїтет дає однаковий платіж щомісяця. Так зручніше планувати бюджет, але переплата більша."
     },
     {
       "q": "Чи враховує калькулятор страховку?",
       "a": "Якщо страховка сплачується один раз на початку, додайте її відсоток у поле «Одноразова комісія». Тоді вона врахується в реальній річній ставці."
     }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-06",
+      "text": "Додали готові приклади, формулу реальної річної ставки за правилами НБУ та формулу ануїтету."
+    },
+    {
+      "date": "2026-12-06",
+      "text": "Калькулятор опубліковано."
+    }
   ]
 }
 -->
 <h1>Кредитний калькулятор і розстрочка з реальною ставкою</h1>
-<p class="lead">Розрахунок кредиту онлайн: щомісячний платіж, переплата й реальна річна процентна ставка з усіма комісіями. Підходить для кредиту готівкою, розстрочки та оплати частинами.</p>
+<p class="lead">Розрахунок кредиту онлайн: скільки платити щомісяця, скільки переплатите і яка реальна річна ставка виходить з усіма комісіями. Підходить для кредиту готівкою, розстрочки та оплати частинами.</p>
 
 <div class="calc-layout">
 <form id="calc" class="panel" onsubmit="return false">
-  <div class="group">
-    <h3>Схема погашення</h3>
-    <div class="seg" role="radiogroup" aria-label="Схема погашення">
-      <label><input type="radio" name="scheme" value="ann" checked><span>Рівні платежі</span></label>
-      <label><input type="radio" name="scheme" value="diff"><span>Тіло рівними частинами</span></label>
+  <fieldset class="group">
+    <legend>Умови</legend>
+    <div class="chips" id="presets" aria-label="Приклади умов">
+      <button type="button" class="chip" data-set='{"rate":0,"mfee":2.5,"ofee":0}'>0% + комісія 2,5% на місяць</button>
+      <button type="button" class="chip" data-set='{"rate":30,"mfee":0,"ofee":0}'>30% річних без комісій</button>
+      <button type="button" class="chip" data-set='{"rate":0,"mfee":0,"ofee":0}'>Без відсотків і комісій</button>
     </div>
-  </div>
-  <div class="group">
-    <h3>Умови</h3>
     <div class="grid">
       <div class="field">
         <label for="sum">Сума</label>
@@ -67,20 +75,34 @@
       <div class="field">
         <label for="mfee">Щомісячна комісія</label>
         <div class="unit"><input id="mfee" type="number" inputmode="decimal" min="0" step="0.01" value="2.5"><span>% суми</span></div>
+        <div class="hint">Часто називається «комісія за обслуговування»</div>
       </div>
+    </div>
+  </fieldset>
+  <details class="group more">
+    <summary>Схема погашення та разові платежі</summary>
+    <div class="field" style="margin-top:14px">
+      <span class="flabel">Як гаситься борг</span>
+      <div class="seg" role="radiogroup" aria-label="Схема погашення">
+        <label><input type="radio" name="scheme" value="ann" checked><span>Рівні платежі</span></label>
+        <label><input type="radio" name="scheme" value="diff"><span>Тіло рівними частинами</span></label>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:14px">
       <div class="field">
         <label for="ofee">Одноразова комісія</label>
         <div class="unit"><input id="ofee" type="number" inputmode="decimal" min="0" step="0.01" value="0"><span>% суми</span></div>
         <div class="hint">За видачу, страховка тощо</div>
       </div>
     </div>
-  </div>
+  </details>
 </form>
 
 <aside>
   <div class="result lcd" aria-live="polite">
     <div class="label" id="r-paylabel">Щомісячний платіж</div>
     <div class="big" id="r-pay">—</div>
+    <div class="ctx" id="r-ctx"></div>
     <dl>
       <dt>Усього заплатите</dt><dd id="r-total">—</dd>
       <dt>Переплата</dt><dd id="r-over">—</dd>
@@ -96,14 +118,14 @@
 
 <h2>Реальна річна процентна ставка: формула</h2>
 <p>Реальна річна процентна ставка показує повну вартість кредиту з усіма комісіями. Банки рахують її за <a href="https://bank.gov.ua/admin_uploads/law/08062017_49.pdf" rel="noopener">Правилами НБУ (постанова № 49 від 08.06.2017)</a> як ефективну річну ставку.</p>
-<p>Калькулятор робить так само: складає суму «на руки» (сума кредиту мінус одноразові комісії) і всі щомісячні платежі (тіло, відсотки, комісії), знаходить місячну ставку <em>r</em>, за якої сьогоднішня вартість платежів дорівнює отриманій сумі, і переводить її в річну: <code>(1 + r)<sup>12</sup> − 1</code>.</p>
+<p>Калькулятор рахує так само. Береться сума, яку ви отримали на руки (кредит мінус разові комісії), і всі щомісячні платежі разом із тілом, відсотками й комісіями. Потім знаходиться місячна ставка <em>r</em>, за якої сьогоднішня вартість цих платежів дорівнює отриманій сумі. Річна ставка: <code>(1 + r)<sup>12</sup> − 1</code>.</p>
 <p>Результат можна порівнювати з реальною річною процентною ставкою в паспорті споживчого кредиту. Невеликі розбіжності можливі через округлення й точні дати платежів.</p>
 
 <h2>Ануїтетний платіж: формула</h2>
-<p>Ануїтет — однаковий платіж щомісяця. Його розраховують так: <code>A = S × r / (1 − (1 + r)<sup>−n</sup>)</code>, де S — сума кредиту, r — місячна ставка (річна ÷ 12 ÷ 100), n — кількість місяців. За класичної схеми тіло кредиту ділиться рівними частинами, а відсотки нараховуються на залишок боргу.</p>
+<p>Ануїтет означає однаковий платіж щомісяця. Його рахують за формулою <code>A = S × r / (1 − (1 + r)<sup>−n</sup>)</code>. Тут S це сума кредиту, r місячна ставка (річна ÷ 12 ÷ 100), n кількість місяців. За класичної схеми тіло кредиту ділиться рівними частинами, а відсотки нараховуються на залишок боргу, тому платежі щомісяця зменшуються.</p>
 
 <h2>Як порахувати розстрочку або оплату частинами</h2>
-<p>Розстрочку «0%» часто оформлюють з щомісячною комісією від суми покупки. Введіть суму, кількість платежів і комісію, а ставку залиште 0% — калькулятор покаже, скільки ви реально переплатите. Якщо комісії немає, реальна ставка буде 0%, і така розстрочка дійсно безкоштовна.</p>
+<p>Розстрочку «0%» часто оформлюють з щомісячною комісією від суми покупки. Введіть суму, кількість платежів і комісію, а ставку залиште 0%. Калькулятор покаже, скільки ви реально переплатите. Якщо комісії немає, реальна ставка буде 0%, і така розстрочка дійсно безкоштовна.</p>
 
 <script>
 (function () {
@@ -157,10 +179,16 @@
     document.getElementById("r-total").textContent = R.money(total);
     document.getElementById("r-over").textContent = R.money(total - sum) + ` (${R.fmt((total - sum) / sum * 100, 1)}%)`;
     document.getElementById("r-apr").textContent = R.fmt(apr, 1) + "%";
+    document.getElementById("r-ctx").textContent = total - sum > 0.5
+      ? `Кожна позичена 1 000 грн обійдеться в ${R.fmt(1000 * total / sum)} грн` : "Переплати немає";
+    document.querySelectorAll("#presets .chip").forEach((b) => {
+      const set = JSON.parse(b.dataset.set);
+      b.classList.toggle("on", rate === set.rate && mfee === set.mfee && ofee === set.ofee);
+    });
 
     const notes = [];
     if (rate === 0 && (mfee > 0 || ofee > 0) && apr > 0.5)
-      notes.push(`Хоч відсотків і немає, через комісії реальна вартість — ${R.fmt(apr, 1)}% річних.`);
+      notes.push(`Відсотків немає, але через комісії кредит коштує ${R.fmt(apr, 1)}% річних.`);
     if (mfee > 0) notes.push(`Щомісячна комісія ${R.fmt(mfee, 2)}% × 12 = ${R.fmt(mfee * 12, 1)}% на рік, але нараховується на початкову суму, тому реальна ставка вища.`);
     document.getElementById("r-note").innerHTML = notes.map((x) => `<div class="note info">${x}</div>`).join("");
 
@@ -170,6 +198,14 @@
       show.map((x) => x ? `<tr><td>${x.m}</td><td>${R.fmt(x.principal, 2)}</td><td>${R.fmt(x.interest, 2)}</td><td>${R.fmt(x.fee, 2)}</td><td>${R.fmt(x.pay, 2)}</td><td>${R.fmt(x.debt, 2)}</td></tr>`
         : `<tr><td colspan="6">…</td></tr>`).join("");
   }
-  R.bind(document.getElementById("calc"), calc);
+  const form = document.getElementById("calc");
+  document.getElementById("presets").addEventListener("click", (e) => {
+    const b = e.target.closest(".chip");
+    if (!b) return;
+    const set = JSON.parse(b.dataset.set);
+    for (const k in set) document.getElementById(k).value = set[k];
+    form.dispatchEvent(new Event("input"));
+  });
+  R.bind(form, calc);
 })();
 </script>

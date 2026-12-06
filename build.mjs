@@ -75,6 +75,21 @@ function jsonld(p, url) {
   return blocks.map((b) => `<script type="application/ld+json">${JSON.stringify(b)}</script>`).join("\n");
 }
 
+const fmtDate = (d) => { const [y, m, dd] = d.split("-"); return `${+dd} ${["січ", "лют", "бер", "квіт", "трав", "черв", "лип", "серп", "вер", "жовт", "лист", "груд"][+m - 1]} ${y}`; };
+
+function pageMeta(p) {
+  const log = p.meta.changelog || [];
+  const list = log.length ? `<details><summary>Що змінилося</summary><ul class="changes">${log.map((c) =>
+    `<li><time datetime="${c.date}">${fmtDate(c.date)}</time><span>${esc(c.text)}</span></li>`).join("")}</ul></details>` : "";
+  return `\n<div class="page-meta"><p>Перевірено й оновлено ${fmtDate(p.meta.updated)}.</p>${list}</div>`;
+}
+
+function changesHtml(pages, root) {
+  const all = pages.flatMap((p) => (p.meta.changelog || []).map((c) => ({ ...c, p })))
+    .sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
+  return `<ul class="changes">${all.map((c) => `<li><time datetime="${c.date}">${fmtDate(c.date)}</time><span><a href="${root}${c.p.slug}/">${esc(c.p.meta.card?.title || c.p.meta.title)}</a>: ${esc(c.text)}</span></li>`).join("")}</ul>`;
+}
+
 function faqHtml(faq) {
   if (!faq?.length) return "";
   return `<section class="faq"><h2>Часті питання</h2>\n${faq.map((x) =>
@@ -93,8 +108,9 @@ function build() {
     const root = p.slug ? "../" : "./";
     const url = site.baseUrl + "/" + (p.slug ? p.slug + "/" : "");
     urls.push({ url, updated: p.meta.updated });
-    let body = p.body.replace("{{calc_list}}", () => calcList(cards(pages), root));
-    if (p.meta.updated) body += `\n<p class="updated">Оновлено: ${esc(p.meta.updated)}</p>`;
+    let body = p.body.replace("{{calc_list}}", () => calcList(cards(pages), root))
+      .replace("{{changes}}", () => changesHtml(pages, root));
+    if (p.meta.updated && p.slug) body += pageMeta(p);
     body += "\n" + faqHtml(p.meta.faq);
     if (p.meta.card) {
       const others = cards(pages).filter((x) => x.slug !== p.slug);

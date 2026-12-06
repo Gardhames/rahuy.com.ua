@@ -80,6 +80,20 @@ window.R = {
     });
     result.after(btn);
 
+    const tools = document.createElement("div");
+    tools.className = "result-tools";
+    const subject = encodeURIComponent("Помилка в калькуляторі: " + (document.querySelector("h1")?.textContent.trim() || ""));
+    tools.innerHTML = `<button type="button" class="linkish">Почати заново</button>` +
+      `<a href="mailto:rahuy.com.ua@gmail.com?subject=${subject}">Бачите помилку? Напишіть нам</a>`;
+    tools.querySelector("button").addEventListener("click", () => {
+      history.replaceState(null, "", location.pathname);
+      location.reload();
+    });
+    btn.after(tools);
+    tools.querySelector("a").addEventListener("click", (e) => {
+      e.currentTarget.href = e.currentTarget.href.split("&body=")[0] + "&body=" + encodeURIComponent("Сторінка: " + location.href + "\n\n");
+    });
+
     const bar = document.createElement("div");
     bar.className = "bar"; bar.hidden = true;
     bar.innerHTML = `<div><small></small><b></b></div><button type="button">Деталі</button>`;

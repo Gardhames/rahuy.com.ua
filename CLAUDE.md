@@ -85,6 +85,22 @@ content, SEO, promotion, paid ads — is Claude's job.
 - meta.icon picks an icon from ICONS in build.mjs (add new icons there). Related calculators are appended automatically.
 - og.png (1200×630) is the shared social preview; regenerate only if the brand changes.
 
+## Human quality & retention rules (research 2026-12-06: NN/g, Stanford credibility, AI-tell studies)
+- First 10 seconds decide stay/leave: H1 + one-sentence lead + a working answer visible at once (prefilled defaults,
+  sticky answer bar on mobile). Home hero is a live mini-calculator.
+- Calculators: essential inputs first, advanced ones in `<details class="group more">`; preset chips (`.chip`) for
+  common scenarios; steppers for counts; result gets a plain-language context line (`.ctx`, e.g. «вистачить на 2
+  відключення по 4 години»); reset + «Бачите помилку?» mailto are auto-added by calc.js. Groups = fieldset/legend
+  (keep heading order H1→H2, no stray h3).
+- Reference tables are generated from the same formula and are clickable (open the case in the calculator).
+- Trust: «Перевірено й оновлено <date>» + «Що змінилося» from meta.changelog (add an entry on every real change);
+  sources with links; contacts on /pro-sait/. Home shows «Останні зміни на сайті».
+- Copy must not read as AI: em dash only for real asides (max ~1 per paragraph; prefer period/colon/comma); no
+  «не просто X, а Y», no triads by reflex, no buzzwords («ефективний», «зручний», «інноваційний»), no emoji bullets,
+  no hedging filler. Concrete numbers and plain verbs. Read it aloud: would a person say it?
+- No AI-generated images or illustrations (strongest AI tell). Use hand-made SVG icons/diagrams or nothing.
+- Don't hide that AI helps (keep the honest note on /pro-sait/), just don't produce slop.
+
 ## Content rules
 - Site language: Ukrainian, natural and correct. Slugs: latin transliteration.
 - Each calculator: H1 with the search phrase, short lead, form, live result, "how it's calculated" section,

@@ -6,19 +6,67 @@
 }
 -->
 <section class="hero">
-  <a class="lcd" href="./akumulyator-invertor/#type=agm&ah=100&count=1&w0=10&q0=1&w6=9&q6=2&w9=10&q9=1" style="text-decoration:none;display:block">
-    <div class="label">Акумулятор AGM 100 А·год, роутер, дві лампи й зарядка телефону</div>
-    <div class="big"><span class="eq-key" aria-hidden="true">=</span>11 год 17 хв</div>
-    <div class="sub">Порахуйте для своєї техніки</div>
-  </a>
-  <div>
+  <div class="hero-text">
     <h1>Онлайн-калькулятори для життя в Україні</h1>
-    <p class="lead">На скільки вистачить акумулятора під час відключень, скільки переплатите за кредитом, які податки платити. Вводите свої цифри — бачите відповідь і звідки вона взялася. Безкоштовно й без реєстрації.</p>
+    <p class="lead">Світло під час відключень, кредити й розстрочки, податки. Вводите свої цифри і бачите відповідь та звідки вона взялася. Безкоштовно, без реєстрації.</p>
+  </div>
+  <div class="lcd hero-calc" aria-live="polite">
+    <div class="label">Скільки протримається, якщо живити</div>
+    <div class="chips" id="h-load">
+      <button type="button" class="chip on" data-w="15" data-q="1">Роутер з оптикою</button>
+      <button type="button" class="chip" data-w="100" data-q="8">Газовий котел</button>
+      <button type="button" class="chip" data-w="60" data-q="7">Холодильник</button>
+      <button type="button" class="chip" data-w="75" data-q="1,2">Ноутбук і роутер</button>
+    </div>
+    <div class="label">від акумулятора AGM на</div>
+    <div class="chips" id="h-ah">
+      <button type="button" class="chip" data-ah="60">60 А·год</button>
+      <button type="button" class="chip on" data-ah="100">100 А·год</button>
+      <button type="button" class="chip" data-ah="200">200 А·год</button>
+    </div>
+    <div class="big"><span class="eq-key" aria-hidden="true">=</span><span id="h-res">22 год 10 хв</span></div>
+    <a class="hero-link" id="h-link" href="./akumulyator-invertor/">Порахувати для своєї техніки</a>
   </div>
 </section>
 
-<h2>Калькулятори</h2>
+<h2 id="kalkuliatory">Калькулятори</h2>
 {{calc_list}}
 
-<h2>Чому цим можна користуватися</h2>
-<p>Кожен калькулятор показує формулу та припущення, на яких він побудований. Якщо розрахунок залежить від законів, тарифів чи ставок, на сторінці вказано дату, на яку цифри актуальні. Введені числа нікуди не надсилаються — усе рахується у вашому браузері.</p>
+<h2>Останні зміни на сайті</h2>
+{{changes}}
+
+<h2>Звідки беруться цифри</h2>
+<p>На кожній сторінці під калькулятором є формула і пояснення, які припущення ми зробили. Якщо розрахунок залежить від законів, тарифів чи ставок, там же посилання на офіційне джерело і дата перевірки. Введені числа нікуди не надсилаються: усе рахується у вашому браузері.</p>
+
+<script>
+(function () {
+  // Same model as the battery calculator: AGM, k=1.15, 20 h rating, 50% depth, inverter 88% + 10 W idle.
+  function hours(ah, w) {
+    const I = (w / 0.88 + 10) / 12;
+    let full = 20 * Math.pow(ah / (I * 20), 1.15);
+    full = Math.min(full, ah / I);
+    return full * 0.5;
+  }
+  function fmt(h) {
+    const m = Math.round(h * 60 / 5) * 5, H = Math.floor(m / 60), M = m % 60;
+    return H ? `${H} год${M ? ` ${M} хв` : ""}` : `${M} хв`;
+  }
+  const loadBox = document.getElementById("h-load"), ahBox = document.getElementById("h-ah");
+  function update() {
+    const l = loadBox.querySelector(".on"), a = ahBox.querySelector(".on");
+    const ah = +a.dataset.ah, on = l.dataset.q.split(",");
+    document.getElementById("h-res").textContent = fmt(hours(ah, +l.dataset.w));
+    const qs = Array.from({ length: 10 }, (_, i) => `q${i}=${on.includes(String(i)) ? 1 : 0}`).join("&");
+    document.getElementById("h-link").href = `./akumulyator-invertor/#type=agm&ah=${ah}&count=1&dod=50&extra=0&${qs}`;
+  }
+  for (const box of [loadBox, ahBox]) {
+    box.addEventListener("click", (e) => {
+      const b = e.target.closest(".chip");
+      if (!b) return;
+      box.querySelectorAll(".chip").forEach((x) => x.classList.toggle("on", x === b));
+      update();
+    });
+  }
+  update();
+})();
+</script>
