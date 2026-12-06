@@ -1,0 +1,14 @@
+{
+ "generated_at": "2026-12-06T19:09:54.604Z",
+ "sources": {
+  "gsc": {
+   "skipped": "GSC_SA_KEY secret not set"
+  },
+  "cloudflare": {
+   "skipped": "CF_API_TOKEN secret not set"
+  },
+  "telegram": {
+   "subscribers": 2
+  }
+ }
+}
