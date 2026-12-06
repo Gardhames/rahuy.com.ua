@@ -57,5 +57,6 @@ content, SEO, promotion, paid ads — is Claude's job.
 - Site language: Ukrainian, natural and correct. Slugs: latin transliteration.
 - Each calculator: H1 with the search phrase, short lead, form, live result, "how it's calculated" section,
   reference table if useful, 3–5 FAQ items (become FAQPage JSON-LD).
-- Mobile first. No frameworks, no external JS, no trackers except future analytics/ads the owner approves.
+- Mobile first. No frameworks, no external JS, only approved tracker: Cloudflare Web Analytics (cookieless, owner's Cloudflare account,
+  token in layout). Other trackers/ads only with owner approval.
 - Talk to the owner in Russian, informally ("ты"), plain non-technical words.

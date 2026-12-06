@@ -14,3 +14,4 @@
 - Search Console: domain property rahuy.com.ua verified by owner (DNS TXT). Keep the TXT record.
 - Sitemap https://rahuy.com.ua/sitemap.xml submitted in Search Console — status success.
 - Owner: requested indexing for both calculators, set channel avatar, created rahuy.com.ua@gmail.com (added to /pro-sait/).
+- Cloudflare Web Analytics added (owner's account, cookieless); privacy note on /pro-sait/.
