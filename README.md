@@ -1,1 +1,1 @@
-# rahuy.com.ua
+# rahuy
