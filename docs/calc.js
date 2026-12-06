@@ -107,8 +107,12 @@ window.R = {
     bar.querySelector("button").addEventListener("click", () => result.scrollIntoView({ behavior: "smooth", block: "center" }));
     // Show the bar while the full result is still below the screen (so the answer is visible in the first seconds);
     // hide it once the result is on screen or scrolled past.
-    new IntersectionObserver(([e]) => {
-      bar.hidden = e.isIntersecting || e.boundingClientRect.top < 0;
-    }).observe(result);
+    const place = () => {
+      const r = result.getBoundingClientRect();
+      bar.hidden = !(r.top > window.innerHeight - 40);
+    };
+    place();
+    window.addEventListener("scroll", place, { passive: true });
+    window.addEventListener("resize", place);
   },
 };
