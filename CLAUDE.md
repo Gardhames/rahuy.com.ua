@@ -5,7 +5,7 @@ human verification, account creation, payments, domain purchase. Everything else
 content, SEO, promotion, paid ads — is Claude's job.
 
 ## Business
-- Product: free Ukrainian-language utility calculators ("калькулятори для життя в Україні") + Telegram channel.
+- Product: free Ukrainian-language utility calculators ("калькулятори для життя в Україні") + Telegram channel @rahuy_calc (https://t.me/rahuy_calc).
 - Revenue (planned): affiliate links (power banks, inverters, batteries, etc.), Google AdSense, later paid products.
 - Promotion: SEO first; Telegram channel; contextual ads (Google Ads) only from month 3 as a test.
 - Ad budget cap: **1000 UAH / month**, hard limit. Never exceed; also set the cap inside the ad account.
