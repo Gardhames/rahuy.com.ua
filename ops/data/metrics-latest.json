@@ -1,14 +1,19 @@
 {
- "generated_at": "2026-12-06T19:09:54.604Z",
+ "generated_at": "2026-12-06T19:32:16.672Z",
  "sources": {
   "gsc": {
    "skipped": "GSC_SA_KEY secret not set"
   },
   "cloudflare": {
-   "skipped": "CF_API_TOKEN secret not set"
+   "site": "rahuy.com.ua",
+   "countries": [],
+   "daily": [],
+   "devices": [],
+   "pages": [],
+   "refs": []
   },
   "telegram": {
-   "subscribers": 2
+   "subscribers": 4
   }
  }
 }
