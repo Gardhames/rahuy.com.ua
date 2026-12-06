@@ -23,3 +23,4 @@
   «реальна річна процентна ставка формула/калькулятор» (+ link to NBU resolution №49), «ануїтетний платіж формула».
 - Owner standing request: daily search-demand audit of all pages (CLAUDE.md step 1a, ops/keywords.json, ops/keywords-log.md).
 - Data access done: Search Console (service account, read-only), Cloudflare analytics token, Telegram — daily collector works. GSC still empty (new site).
+- Retention/UX redesign (owner request): research NN/g dwell time + calculator guidelines, Stanford credibility, AI-tell studies → live hero mini-calc, presets, steppers, advanced settings collapsed, context lines, reset/error-report, changelog + check dates, nav, de-AI copy. Rules added to CLAUDE.md. No AI images by decision.
