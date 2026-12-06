@@ -2,6 +2,21 @@
 // Post file: <!--tg {"after": ISO date (optional), "requireUrl": url that must return 200 (optional)} --> + Telegram-HTML body.
 import fs from "node:fs";
 import path from "node:path";
+import net from "node:net";
+
+// Node's happy-eyeballs gives each address only 250 ms; Telegram over IPv4 from runners can be slower.
+net.setDefaultAutoSelectFamilyAttemptTimeout?.(5000);
+
+async function fetchRetry(url, opts, tries = 4) {
+  for (let i = 1; ; i++) {
+    try { return await fetch(url, { ...opts, signal: AbortSignal.timeout(30000) }); }
+    catch (e) {
+      if (i >= tries) throw e;
+      console.log(`fetch failed (${e.cause?.code || e.message}), retry ${i}/${tries - 1}`);
+      await new Promise((r) => setTimeout(r, 5000 * i));
+    }
+  }
+}
 
 const TOKEN = process.env.TOKEN;
 const CHAT = process.env.CHAT || "@rahuy_calc";
@@ -25,7 +40,7 @@ for (const f of files) {
     } catch (e) { console.log(`${f}: ${meta.requireUrl} unreachable (${e.cause?.code || e.message}), waiting`); continue; }
   }
 
-  const res = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
+  const res = await fetchRetry(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ chat_id: CHAT, text, parse_mode: "HTML", link_preview_options: { is_disabled: false } }),
