@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gardhames.github.io/rahuy.com.ua/sitemap.xml

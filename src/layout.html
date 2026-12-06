@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:locale" content="uk_UA">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="{{root}}favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{root}}style.css">
+{{jsonld}}
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="{{root}}"><span class="logo-mark">=</span> Рахуй</a>
+    <span class="tagline">калькулятори для життя в Україні</span>
+  </div>
+</header>
+<main class="wrap">
+{{breadcrumbs}}
+{{content}}
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>Розрахунки довідкові й не є фінансовою, юридичною чи податковою консультацією. Перевіряйте важливі цифри у першоджерелах.</p>
+    <p><a href="{{root}}">Усі калькулятори</a> · <a href="{{root}}pro-sait/">Про сайт</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!--meta
+{
+  "title": "Скільки пропрацює акумулятор з інвертором — калькулятор автономності",
+  "description": "Порахуйте, на скільки годин вистачить акумулятора з інвертором під час відключення світла: свинцевий, AGM, гель чи LiFePO4, роутер, ноутбук, холодильник, котел.",
+  "order": 1,
+  "updated": "2026-12-06",
+  "scripts": ["calc.js"],
+  "card": { "title": "Акумулятор + інвертор", "text": "Скільки годин протримається техніка під час відключення світла" },
+  "faq": [
+    { "q": "Чому акумулятор на 100 А·год не віддає 1200 Вт·год?", "a": "Свинцеві акумулятори не варто розряджати більше ніж на 50%, бо вони швидко деградують. Крім того, частина енергії губиться в інверторі (зазвичай 10–15%), а при великому струмі розряду ємність свинцевої батареї помітно падає (ефект Пейкерта)." },
+    { "q": "Чи можна використовувати автомобільний стартерний акумулятор?", "a": "Можна як тимчасове рішення, але стартерні батареї розраховані на короткі потужні струми, а не на глибокі розряди. При регулярних розрядах більш ніж на 30–50% вони втрачають ємність за кілька десятків циклів. Для постійного використання краще AGM, гель або LiFePO4." },
+    { "q": "Скільки споживає холодильник від інвертора?", "a": "Середнє споживання сучасного холодильника — приблизно 40–80 Вт, бо компресор працює циклами. Але в момент запуску компресор може тягнути в 3–5 разів більше, тому інвертор потрібен з запасом потужності та бажано з чистою синусоїдою." },
+    { "q": "Що вигідніше живити напряму від 12 В, а не через інвертор?", "a": "Роутер і ONU-термінал часто працюють від 9–12 В. Живлення через DC-DC перетворювач або спеціальний UPS для роутера обходить втрати інвертора та його власне споживання, тож автономність може зрости в кілька разів." }
+  ]
+}
+-->
+<h1>Скільки пропрацює акумулятор з інвертором</h1>
+<p class="lead">Введіть акумулятор і техніку, яку хочете живити під час відключення, — калькулятор врахує втрати інвертора, допустиму глибину розряду та тип батареї.</p>
+
+<form id="calc" class="card" onsubmit="return false">
+  <div class="field">
+    <label>Тип акумулятора</label>
+    <div class="seg">
+      <label><input type="radio" name="type" value="starter"><span>Стартерний (авто)</span></label>
+      <label><input type="radio" name="type" value="agm" checked><span>AGM / гель</span></label>
+      <label><input type="radio" name="type" value="lfp"><span>LiFePO4</span></label>
+    </div>
+  </div>
+  <div class="grid" style="margin-top:14px">
+    <div class="field">
+      <label for="ah">Ємність одного акумулятора, А·год</label>
+      <input id="ah" type="number" inputmode="decimal" min="1" value="100">
+    </div>
+    <div class="field">
+      <label for="count">Кількість акумуляторів (по 12 В)</label>
+      <input id="count" type="number" inputmode="numeric" min="1" step="1" value="1">
+    </div>
+    <div class="field">
+      <label for="dod">Допустимий розряд, %</label>
+      <input id="dod" type="number" inputmode="decimal" min="10" max="100" value="50">
+      <div class="hint">Свинцеві — до 50%, LiFePO4 — до 90%</div>
+    </div>
+    <div class="field">
+      <label for="eff">ККД інвертора, %</label>
+      <input id="eff" type="number" inputmode="decimal" min="50" max="100" value="88">
+    </div>
+    <div class="field">
+      <label for="idle">Власне споживання інвертора, Вт</label>
+      <input id="idle" type="number" inputmode="decimal" min="0" value="10">
+      <div class="hint">Холостий хід, зазвичай 5–20 Вт</div>
+    </div>
+    <div class="field">
+      <label for="inv">Потужність інвертора, Вт</label>
+      <input id="inv" type="number" inputmode="decimal" min="0" value="1000">
+    </div>
+  </div>
+
+  <h3>Що будете живити</h3>
+  <div class="loads" id="loads">
+    <div class="load-row load-head"><span>Прилад</span><span>Вт</span><span>Шт</span></div>
+  </div>
+  <div class="field" style="margin-top:12px">
+    <label for="extra">Інше навантаження, Вт</label>
+    <input id="extra" type="number" inputmode="decimal" min="0" value="0">
+  </div>
+  <div class="field" style="margin-top:12px">
+    <label for="charge">Струм зарядного пристрою, А</label>
+    <input id="charge" type="number" inputmode="decimal" min="0" value="10">
+    <div class="hint">Для оцінки часу заряду, коли світло з'явиться</div>
+  </div>
+</form>
+
+<div class="result" aria-live="polite">
+  <div class="sub">Техніка пропрацює приблизно</div>
+  <div class="big" id="r-time">—</div>
+  <div class="sub" id="r-load"></div>
+  <dl>
+    <dt>Енергія в акумуляторах</dt><dd id="r-wh">—</dd>
+    <dt>Можна використати</dt><dd id="r-usable">—</dd>
+    <dt>Струм розряду</dt><dd id="r-amps">—</dd>
+    <dt>Час заряду назад</dt><dd id="r-charge">—</dd>
+  </dl>
+  <div class="note" id="r-note"></div>
+</div>
+
+<h2>Як рахує калькулятор</h2>
+<p>Енергія батареї дорівнює напрузі, помноженій на ємність: акумулятор 12 В × 100 А·год зберігає близько 1200 Вт·год. Далі враховуємо три поправки:</p>
+<ol>
+  <li><strong>Глибина розряду.</strong> Свинцеві батареї (стартерні, AGM, гель) живуть довше, якщо не розряджати їх більш ніж наполовину. LiFePO4 спокійно віддають 80–90%.</li>
+  <li><strong>Втрати інвертора.</strong> Перетворення 12 В на 230 В з'їдає 8–15% енергії, плюс інвертор сам споживає кілька ватів навіть без навантаження.</li>
+  <li><strong>Ефект Пейкерта.</strong> Що більший струм, то менше реальна ємність свинцевої батареї. Номінальну ємність вказують для розряду за 20 годин, а при розряді за 2–3 години вона може бути на 25–40% нижчою.</li>
+</ol>
+<p>Формула часу роботи: <code>t = H × (C / (I × H))<sup>k</sup> × розряд%</code>, де C — ємність, I — струм, H — номінальний час розряду (20 год для свинцю), k — коефіцієнт Пейкерта (1,1–1,25 для свинцю, ≈1,05 для LiFePO4).</p>
+
+<h2>Скільки споживає техніка</h2>
+<div class="scroll">
+<table class="data">
+  <tr><th>Прилад</th><th>Типово, Вт</th></tr>
+  <tr><td>Wi-Fi роутер</td><td>6–12</td></tr>
+  <tr><td>Роутер + ONU (оптика)</td><td>12–20</td></tr>
+  <tr><td>Ноутбук</td><td>30–90</td></tr>
+  <tr><td>Ігровий ПК під навантаженням</td><td>300–600</td></tr>
+  <tr><td>Монітор</td><td>20–40</td></tr>
+  <tr><td>Телевізор LED 43–55″</td><td>60–120</td></tr>
+  <tr><td>LED-лампа</td><td>7–12</td></tr>
+  <tr><td>Холодильник (в середньому)</td><td>40–80</td></tr>
+  <tr><td>Газовий котел (автоматика + насос)</td><td>60–150</td></tr>
+  <tr><td>Заряджання телефону</td><td>5–20</td></tr>
+</table>
+</div>
+
+<script>
+(function () {
+  const devices = [
+    ["Wi-Fi роутер", 10, 1],
+    ["Роутер + ONU (оптика)", 15, 0],
+    ["Ноутбук", 60, 0],
+    ["Стаціонарний ПК", 250, 0],
+    ["Монітор", 30, 0],
+    ["Телевізор", 80, 0],
+    ["LED-лампа", 9, 2],
+    ["Холодильник", 60, 0],
+    ["Газовий котел", 100, 0],
+    ["Заряджання телефону", 10, 1],
+  ];
+  const box = document.getElementById("loads");
+  devices.forEach(([name, w, q], i) => {
+    const row = document.createElement("div");
+    row.className = "load-row";
+    row.innerHTML = `<span class="name">${name}</span>
+      <input type="number" inputmode="decimal" min="0" value="${w}" id="w${i}" aria-label="${name}, Вт">
+      <input type="number" inputmode="numeric" min="0" step="1" value="${q}" id="q${i}" aria-label="${name}, кількість">`;
+    box.appendChild(row);
+  });
+
+  const TYPES = {
+    starter: { k: 1.25, H: 20, v: 12, dod: 50, chargeFactor: 1.2 },
+    agm:     { k: 1.15, H: 20, v: 12, dod: 50, chargeFactor: 1.2 },
+    lfp:     { k: 1.05, H: 5,  v: 12.8, dod: 90, chargeFactor: 1.05 },
+  };
+  let lastType = R.radio("type");
+
+  function calc() {
+    const type = R.radio("type");
+    const T = TYPES[type];
+    if (type !== lastType) {           // switching type resets recommended depth of discharge
+      document.getElementById("dod").value = T.dod;
+      lastType = type;
+    }
+    const ah = R.num("ah");
+    const n = Math.max(1, Math.round(R.num("count")));
+    const dod = Math.min(100, Math.max(1, R.num("dod"))) / 100;
+    const eff = Math.min(100, Math.max(1, R.num("eff"))) / 100;
+    const idle = R.num("idle");
+    const inv = R.num("inv");
+    const charge = R.num("charge");
+
+    let load = R.num("extra"), fridge = false;
+    devices.forEach((d, i) => {
+      const w = R.num("w" + i), q = R.num("q" + i);
+      load += w * q;
+      if (i === 7 && q > 0) fridge = true;
+    });
+
+    const wh = n * T.v * ah;
+    const usable = wh * dod;
+    const pdc = load > 0 ? load / eff + idle : 0;
+    const vbank = T.v;                       // amps computed per 12 V-equivalent bank
+    const iTotal = pdc / vbank;              // all batteries share current (energy-equivalent)
+    const cTotal = ah * n;                   // capacity of 12 V-equivalent bank
+    let tFull = 0;
+    if (iTotal > 0) {
+      tFull = T.H * Math.pow(cTotal / (iTotal * T.H), T.k);
+      tFull = Math.min(tFull, cTotal / iTotal);   // never promise more than nameplate capacity
+    }
+    const t = tFull * dod;
+
+    document.getElementById("r-time").textContent = load > 0 ? R.hours(t) : "додайте навантаження";
+    document.getElementById("r-load").textContent = load > 0
+      ? `при навантаженні ${R.fmt(load)} Вт (з батареї береться ≈${R.fmt(pdc)} Вт)` : "";
+    document.getElementById("r-wh").textContent = R.fmt(wh) + " Вт·год";
+    document.getElementById("r-usable").textContent = R.fmt(usable) + " Вт·год";
+    document.getElementById("r-amps").textContent = iTotal > 0 ? R.fmt(iTotal, 1) + " А (12 В)" : "—";
+    const usedAh = cTotal * dod;
+    document.getElementById("r-charge").textContent = charge > 0 ? "≈ " + R.hours(usedAh * T.chargeFactor / charge) : "—";
+
+    const notes = [];
+    if (inv > 0 && load > inv) notes.push(`Навантаження ${R.fmt(load)} Вт більше за потужність інвертора ${R.fmt(inv)} Вт — він вимкнеться або не запуститься.`);
+    else if (inv > 0 && load > inv * 0.8) notes.push("Інвертор працює майже на межі. Краще мати запас потужності 20–30%.");
+    if (fridge) notes.push("Холодильник на старті компресора споживає в 3–5 разів більше, ніж у середньому. Перевірте пікову потужність інвертора.");
+    if (type === "starter") notes.push("Стартерний акумулятор погано переносить глибокі розряди — для регулярного використання краще не розряджати його більш ніж на 30–50%.");
+    if (type !== "lfp" && iTotal > cTotal / 5) notes.push("Струм великий для такої ємності свинцевої батареї: реальна ємність помітно падає, а батарея гріється. Додайте ще один акумулятор або зменшіть навантаження.");
+    document.getElementById("r-note").innerHTML = notes.map((x) => `<div>⚠ ${x}</div>`).join("");
+  }
+  R.bind(document.getElementById("calc"), calc);
+})();
+</script>
