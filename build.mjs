@@ -2,6 +2,7 @@
 // Each page starts with <!--meta {json} --> . No dependencies.
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const SRC = path.join(ROOT, "src");
@@ -103,6 +104,9 @@ function build() {
     fs.copyFileSync(path.join(SRC, "static", f), path.join(OUT, f));
   }
   const pages = readPages();
+  // Cache-busting: append a content hash to CSS/JS URLs so returning visitors get fresh files.
+  const ver = (f) => crypto.createHash("md5").update(fs.readFileSync(path.join(SRC, "static", f))).digest("hex").slice(0, 8);
+  const V = { css: ver("style.css"), js: ver("calc.js") };
   const urls = [];
   for (const p of pages) {
     const root = p.slug ? "../" : "./";
@@ -117,7 +121,7 @@ function build() {
       if (others.length) body += `\n<section><h2>Інші калькулятори</h2>\n${calcList(others, root)}\n</section>`;
     }
     const crumbs = p.slug ? `<nav class="crumbs"><a href="../">Калькулятори</a> › ${esc(p.meta.card?.title || p.meta.title)}</nav>` : "";
-    const scripts = (p.meta.scripts || []).map((s) => `<script src="${root}${s}"></script>`).join("\n");
+    const scripts = (p.meta.scripts || []).map((s) => `<script src="${root}${s}?v=${V.js}"></script>`).join("\n");
     const html = layout
       .replaceAll("{{title}}", esc(p.meta.title))
       .replaceAll("{{description}}", esc(p.meta.description))
@@ -126,6 +130,7 @@ function build() {
       .replaceAll("{{breadcrumbs}}", crumbs)
       .replaceAll("{{root}}", root)
       .replaceAll("{{base}}", site.baseUrl)
+      .replace(`href="${root}style.css"`, `href="${root}style.css?v=${V.css}"`)
       .replace("{{content}}", () => scripts + "\n" + body);
     const dest = path.join(OUT, p.slug, "index.html");
     fs.mkdirSync(path.dirname(dest), { recursive: true });
