@@ -98,7 +98,7 @@ content, SEO, promotion, paid ads — is Claude's job.
 - Copy must not read as AI: em dash only for real asides (max ~1 per paragraph; prefer period/colon/comma); no
   «не просто X, а Y», no triads by reflex, no buzzwords («ефективний», «зручний», «інноваційний»), no emoji bullets,
   no hedging filler. Concrete numbers and plain verbs. Read it aloud: would a person say it?
-- No AI-generated images or illustrations (strongest AI tell). Use hand-made SVG icons/diagrams or nothing.
+- No AI-generated images or illustrations (strongest AI tell; owner confirmed 2026-12-06). Use hand-made SVG icons/diagrams or nothing.
 - Don't hide that AI helps (keep the honest note on /pro-sait/), just don't produce slop.
 
 ## Content rules
