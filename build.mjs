@@ -64,6 +64,11 @@ function jsonld(p, url) {
       mainEntity: p.meta.faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })),
     });
   }
+  if (!p.slug) {
+    blocks.push({ "@context": "https://schema.org", "@type": "WebSite", name: "Рахуй", alternateName: "rahuy.com.ua", url: site.baseUrl + "/", inLanguage: "uk" });
+    blocks.push({ "@context": "https://schema.org", "@type": "Organization", name: "Рахуй", url: site.baseUrl + "/",
+      logo: site.baseUrl + "/logo.png", email: "rahuy.com.ua@gmail.com", sameAs: ["https://t.me/rahuy_calc"] });
+  }
   if (p.slug) {
     blocks.push({
       "@context": "https://schema.org", "@type": "BreadcrumbList",
