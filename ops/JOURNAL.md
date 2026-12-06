@@ -12,3 +12,4 @@
 - 18:25 rahuy.com.ua live over HTTPS (Enforce HTTPS on). Launch post published to @rahuy_calc (message 3).
   Fixed tg-publish: Node happy-eyeballs 250 ms timeout → ETIMEDOUT to api.telegram.org; now 5 s + retries.
 - Search Console: domain property rahuy.com.ua verified by owner (DNS TXT). Keep the TXT record.
+- Sitemap https://rahuy.com.ua/sitemap.xml submitted in Search Console — status success.

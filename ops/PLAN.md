@@ -19,7 +19,7 @@
 ### Week 3
 - [ ] Internal linking between related calculators, page speed check
 - [ ] Affiliate programs for electronics stores (owner signs up)
-- [x] Google Search Console verified (domain property, 2026-12-06); [ ] sitemap submitted
+- [x] Google Search Console verified (domain property, 2026-12-06); [x] sitemap submitted (2026-12-06, status OK)
 - [ ] AdSense application once ≥10 solid pages
 ### Week 4
 - [ ] Review Search Console impressions, improve pages that get impressions; first report to owner
@@ -30,4 +30,4 @@
 ## Pending owner actions
 
 - Domain auto-renew is OFF at NIC.ua — remind owner in Nov 2027 (expires ~2027-12-06) unless he turns it on
-- Owner: submit sitemap.xml in Search Console (asked 2026-12-06); business Gmail for contacts → put on /pro-sait/
+- Owner: business Gmail for contacts → put on /pro-sait/
