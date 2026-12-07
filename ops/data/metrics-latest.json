@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T17:36:23.170Z",
+ "generated_at": "2026-12-07T19:03:40.131Z",
  "sources": {
   "gsc": {
    "range": {
@@ -27,7 +27,9 @@
      "lastCrawl": "2026-12-06T17:02:24Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/akumulyator-invertor/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/",
@@ -47,9 +49,7 @@
      "lastCrawl": "2026-12-06T17:02:47Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/kredyt-rozstrochka/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/pro-sait/",
@@ -77,12 +77,12 @@
    "site": "rahuy.com.ua",
    "countries": [
     {
-     "count": 40,
+     "count": 90,
      "dimensions": {
       "countryName": "UA"
      },
      "sum": {
-      "visits": 0
+      "visits": 10
      }
     },
     {
@@ -106,16 +106,25 @@
      }
     },
     {
-     "count": 20,
+     "count": 70,
      "dimensions": {
       "date": "2026-12-07"
      },
      "sum": {
-      "visits": 0
+      "visits": 10
      }
     }
    ],
    "devices": [
+    {
+     "count": 60,
+     "dimensions": {
+      "deviceType": "desktop"
+     },
+     "sum": {
+      "visits": 20
+     }
+    },
     {
      "count": 50,
      "dimensions": {
@@ -124,18 +133,18 @@
      "sum": {
       "visits": 10
      }
-    },
+    }
+   ],
+   "pages": [
     {
-     "count": 10,
+     "count": 50,
      "dimensions": {
-      "deviceType": "desktop"
+      "requestPath": "/kalkulyator-fop/"
      },
      "sum": {
       "visits": 10
      }
-    }
-   ],
-   "pages": [
+    },
     {
      "count": 50,
      "dimensions": {
@@ -157,7 +166,7 @@
    ],
    "refs": [
     {
-     "count": 40,
+     "count": 80,
      "dimensions": {
       "refererHost": "rahuy.com.ua"
      },
@@ -166,12 +175,12 @@
      }
     },
     {
-     "count": 20,
+     "count": 30,
      "dimensions": {
       "refererHost": ""
      },
      "sum": {
-      "visits": 20
+      "visits": 30
      }
     }
    ]
