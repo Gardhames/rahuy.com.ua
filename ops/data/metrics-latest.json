@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T08:57:03.641Z",
+ "generated_at": "2026-12-07T17:34:22.573Z",
  "sources": {
   "gsc": {
    "range": {
@@ -24,7 +24,7 @@
    "site": "rahuy.com.ua",
    "countries": [
     {
-     "count": 30,
+     "count": 40,
      "dimensions": {
       "countryName": "UA"
      },
@@ -53,7 +53,7 @@
      }
     },
     {
-     "count": 10,
+     "count": 20,
      "dimensions": {
       "date": "2026-12-07"
      },
@@ -64,7 +64,7 @@
    ],
    "devices": [
     {
-     "count": 40,
+     "count": 50,
      "dimensions": {
       "deviceType": "mobile"
      },
@@ -91,11 +91,20 @@
      "sum": {
       "visits": 20
      }
+    },
+    {
+     "count": 10,
+     "dimensions": {
+      "requestPath": "/zarplata-na-ruky/"
+     },
+     "sum": {
+      "visits": 0
+     }
     }
    ],
    "refs": [
     {
-     "count": 30,
+     "count": 40,
      "dimensions": {
       "refererHost": "rahuy.com.ua"
      },
