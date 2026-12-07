@@ -73,7 +73,7 @@ content, SEO, promotion, paid ads — is Claude's job.
 ## Telegram channel (@rahuy_calc)
 - To post: add `telegram/queue/YYYY-MM-DD-NN-slug.html` = `<!--tg {"after": ISO-date?, "requireUrl": url?} -->` + body
   in Telegram HTML (<b>, <i>, <a href>, plain newlines). Push to main → GitHub Action publishes ONE due post per run
-  (also every 2 h by cron) and moves it to `telegram/sent/`. Token: repo secret TELEGRAM_BOT_TOKEN (owner set it).
+  (also by cron at :07/:37 every hour; GitHub often skips scheduled runs, so a due post may be late; dispatch telegram.yml manually if needed) and moves it to `telegram/sent/`. Token: repo secret TELEGRAM_BOT_TOKEN (owner set it).
 - Cadence: 3–5 posts/week, each useful on its own (a worked example, a tip) + link to a calculator. Ukrainian. No clickbait.
 
 ## Design system (keep consistent)

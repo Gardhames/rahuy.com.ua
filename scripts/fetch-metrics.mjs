@@ -44,7 +44,24 @@ async function gsc() {
     q({ ...range, dimensions: ["date"], rowLimit: 100 }),
     q({ ...range, dimensions: ["page"], rowLimit: 500 }),
   ]);
-  return { range, queries: byQueryPage.rows || [], daily: byDate.rows || [], pages: byPage.rows || [] };
+  // URL Inspection: is each sitemap URL crawled / indexed? (quota 2000/day, we use ~10)
+  let index = [];
+  try {
+    const sm = await (await fetch("https://rahuy.com.ua/sitemap.xml", { signal: AbortSignal.timeout(30000) })).text();
+    const urls = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    for (const url of urls) {
+      try {
+        const r = await j("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect", {
+          method: "POST", headers: { authorization: `Bearer ${tok.access_token}`, "content-type": "application/json" },
+          body: JSON.stringify({ inspectionUrl: url, siteUrl: decodeURIComponent(site), languageCode: "uk" }),
+        });
+        const s = r.inspectionResult?.indexStatusResult || {};
+        index.push({ url, verdict: s.verdict, coverage: s.coverageState, lastCrawl: s.lastCrawlTime || null,
+          fetch: s.pageFetchState, canonical: s.googleCanonical || null, sitemaps: s.sitemap || [] });
+      } catch (e) { index.push({ url, error: String(e.message || e).slice(0, 200) }); }
+    }
+  } catch (e) { index = [{ error: String(e.message || e).slice(0, 200) }]; }
+  return { range, queries: byQueryPage.rows || [], daily: byDate.rows || [], pages: byPage.rows || [], index };
 }
 
 // ---------- Cloudflare Web Analytics (API token: Account Analytics Read) ----------
