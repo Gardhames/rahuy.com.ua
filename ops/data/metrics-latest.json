@@ -1,18 +1,37 @@
 {
- "generated_at": "2026-12-06T19:46:27.251Z",
+ "generated_at": "2026-12-07T08:44:08.122Z",
  "sources": {
   "gsc": {
    "range": {
-    "startDate": "2026-11-06",
-    "endDate": "2026-12-05"
+    "startDate": "2026-11-07",
+    "endDate": "2026-12-06"
    },
    "queries": [],
-   "daily": [],
+   "daily": [
+    {
+     "keys": [
+      "2026-12-05"
+     ],
+     "clicks": 0,
+     "impressions": 0,
+     "ctr": 0,
+     "position": 0
+    }
+   ],
    "pages": []
   },
   "cloudflare": {
    "site": "rahuy.com.ua",
    "countries": [
+    {
+     "count": 30,
+     "dimensions": {
+      "countryName": "UA"
+     },
+     "sum": {
+      "visits": 0
+     }
+    },
     {
      "count": 20,
      "dimensions": {
@@ -21,31 +40,31 @@
      "sum": {
       "visits": 20
      }
-    },
-    {
-     "count": 10,
-     "dimensions": {
-      "countryName": "UA"
-     },
-     "sum": {
-      "visits": 0
-     }
     }
    ],
    "daily": [
     {
-     "count": 30,
+     "count": 40,
      "dimensions": {
       "date": "2026-12-06"
      },
      "sum": {
       "visits": 20
      }
+    },
+    {
+     "count": 10,
+     "dimensions": {
+      "date": "2026-12-07"
+     },
+     "sum": {
+      "visits": 0
+     }
     }
    ],
    "devices": [
     {
-     "count": 20,
+     "count": 40,
      "dimensions": {
       "deviceType": "mobile"
      },
@@ -65,7 +84,7 @@
    ],
    "pages": [
     {
-     "count": 30,
+     "count": 50,
      "dimensions": {
       "requestPath": "/"
      },
@@ -76,21 +95,21 @@
    ],
    "refs": [
     {
+     "count": 30,
+     "dimensions": {
+      "refererHost": "rahuy.com.ua"
+     },
+     "sum": {
+      "visits": 0
+     }
+    },
+    {
      "count": 20,
      "dimensions": {
       "refererHost": ""
      },
      "sum": {
       "visits": 20
-     }
-    },
-    {
-     "count": 10,
-     "dimensions": {
-      "refererHost": "rahuy.com.ua"
-     },
-     "sum": {
-      "visits": 0
      }
     }
    ]
