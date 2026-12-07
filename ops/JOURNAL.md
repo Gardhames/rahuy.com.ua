@@ -47,3 +47,10 @@
   TG: GitHub cron skipped most */2h runs (2 of ~12 fired) → 18:30 post was late; dispatched manually (sent), cron now :07/:37 hourly.
   www.rahuy.com.ua: certificate still invalid → owner to re-save custom domain.
 - Owner: TG preview of post 4 showed the battery card (shared og.png). Added per-calculator preview cards with real calculator screenshots (scripts/og.mjs → src/og/), og:image per page with ?v=hash; edited post 4 (link ?utm_source=telegram) so Telegram refetched the card; queued posts use utm links too.
+- 20:20–22:00 Kyiv (owner /goal): built FOP tax calculator `kalkulyator-fop` (groups 1–3, month/quarter/year, income in UAH/USD/EUR
+  with NBU open API rate for the date of receipt (CORS ok), 5%/3% rate, ЄСВ min/own base/exempt, 15% over-limit, limit usage,
+  comparison with other groups incl. restrictions, upcoming deadlines, info tips (new shared R.tips() + .tip in calc.js/style.css)).
+  Figures verified 2026-12-07: ЄП 332,80/1 729,40/5%|3%, ВЗ 864,70 (1–2) / 1% (3) — tax.gov.ua news 984336, rv.tax.gov.ua;
+  limits 1 444 049 / 7 211 598 / 10 091 049 (dn.tax.gov.ua); ЄСВ 1 902,34, max base 20 МЗП; deadlines per ПКУ 295–296 & Law 2464.
+  Math checked (matches injobe/vchasno examples: 100k/quarter → 11 707,02; group 2 year 53 957,28). Playwright 390/1280, light/dark, no errors.
+  Draft mode added to build.mjs (meta.draft → noindex, excluded from lists/sitemap). TG post queued with requireIndexable gate.

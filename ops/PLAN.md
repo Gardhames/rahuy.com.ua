@@ -41,6 +41,13 @@
 ### Week 4
 - [ ] Review Search Console impressions, improve pages that get impressions; first report to owner
 
+## Release 2026-12-08: FOP calculator (owner asked to prepare it for release)
+- Page src/pages/kalkulyator-fop.html is built with `"draft": true` (noindex, not in sitemap/home/related). Preview: https://rahuy.com.ua/kalkulyator-fop/
+- Release steps (daily run 2026-12-08): re-check that figures still hold (2027 budget not yet in force), remove `"draft": true`
+  and `draft_until_release` in ops/keywords.json, `node build.mjs`, commit+push; ask owner to request indexing for the URL in Search Console.
+  TG post telegram/queue/2026-12-08-01-fop.html waits for the page to lose noindex (requireIndexable), after 18:30.
+- When the 2027 budget law is in force: update MZP/PM-based numbers on salary + FOP pages (MZP 9 546 per draft).
+
 ## Month 3
 - [ ] Google Ads test on affiliate-heavy pages, cap 1000 UAH/month
 

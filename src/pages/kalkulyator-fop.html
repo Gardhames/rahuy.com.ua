@@ -1,0 +1,516 @@
+<!--meta
+{
+  "title": "Калькулятор ФОП 2026: скільки платить 1, 2 і 3 група",
+  "description": "Скільки податків платить ФОП у 2026 році: єдиний податок, військовий збір і ЄСВ 1 902,34 грн. Дохід у доларах за курсом НБУ, порівняння груп.",
+  "order": 4,
+  "icon": "tax",
+  "draft": true,
+  "updated": "2026-12-08",
+  "scripts": [
+    "calc.js"
+  ],
+  "category": "FinanceApplication",
+  "card": {
+    "title": "Калькулятор ФОП 2026",
+    "text": "Єдиний податок, військовий збір і ЄСВ для 1, 2 і 3 групи. Дохід у доларах чи євро за курсом НБУ"
+  },
+  "faq": [
+    {
+      "q": "Скільки платить ФОП 3 групи у 2026 році?",
+      "a": "5% єдиного податку і 1% військового збору від усього доходу, плюс ЄСВ 1 902,34 грн на місяць (5 707,02 грн за квартал). Наприклад, з доходу 50 000 грн за місяць: 2 500 + 500 + 1 902,34 = 4 902,34 грн. Якщо ФОП платник ПДВ, ставка єдиного податку 3%, але окремо сплачується ПДВ."
+    },
+    {
+      "q": "Скільки платить ФОП 2 групи у 2026 році?",
+      "a": "За максимальною ставкою 4 496,44 грн на місяць: єдиний податок 1 729,40 грн (20% мінімальної зарплати), військовий збір 864,70 грн і ЄСВ 1 902,34 грн. Ставку єдиного податку встановлює місцева рада, вона може бути нижчою. Суми не залежать від доходу і сплачуються навіть без доходу."
+    },
+    {
+      "q": "Скільки платить ФОП 1 групи у 2026 році?",
+      "a": "За максимальною ставкою 3 099,84 грн на місяць: єдиний податок до 332,80 грн (10% прожиткового мінімуму), військовий збір 864,70 грн і ЄСВ 1 902,34 грн."
+    },
+    {
+      "q": "Що вигідніше: 2 чи 3 група?",
+      "a": "Якщо рахувати лише податки, 2 група дешевша, коли дохід більший за 43 235 грн на місяць. До цієї суми 6% від доходу на 3 групі менші за фіксовані 2 594,10 грн єдиного податку і військового збору на 2 групі. Але 2 група може працювати тільки з населенням і платниками єдиного податку і не може надавати послуги іноземним компаніям, тож для ІТ та роботи з юрособами зазвичай підходить лише 3 група."
+    },
+    {
+      "q": "За яким курсом рахувати дохід ФОП у доларах?",
+      "a": "За офіційним курсом НБУ на дату, коли валюта надійшла на ваш рахунок. Курс, за яким ви потім продали валюту, значення не має, і курсова різниця доходом не є. Калькулятор підтягує курс НБУ на вибрану дату автоматично."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-08",
+      "text": "Калькулятор опубліковано. Ставки, ліміти й строки звірені з Податковим кодексом, Законом про ЄСВ і Законом про держбюджет на 2026 рік."
+    }
+  ]
+}
+-->
+<h1>Калькулятор ФОП 2026: скільки платить ФОП 1, 2 і 3 групи</h1>
+<p class="lead">Оберіть групу і введіть дохід. Калькулятор покаже єдиний податок, військовий збір і ЄСВ, скільки лишиться вам і коли платити. Дохід у доларах чи євро перерахує за курсом НБУ.</p>
+
+<div class="calc-layout">
+<form id="calc" class="panel" onsubmit="return false">
+  <fieldset class="group">
+    <legend>Ваша група</legend>
+    <div class="seg" role="radiogroup" aria-label="Група єдиного податку">
+      <label><input type="radio" name="g" value="1"><span>1 група</span></label>
+      <label><input type="radio" name="g" value="2"><span>2 група</span></label>
+      <label><input type="radio" name="g" value="3" checked><span>3 група</span></label>
+    </div>
+    <div class="hint" id="g-hint"></div>
+  </fieldset>
+
+  <fieldset class="group">
+    <legend>Дохід</legend>
+    <div class="field">
+      <span class="flabel">За який період</span>
+      <div class="seg" role="radiogroup" aria-label="Період">
+        <label><input type="radio" name="per" value="1" checked><span>Місяць</span></label>
+        <label><input type="radio" name="per" value="3"><span>Квартал</span></label>
+        <label><input type="radio" name="per" value="12"><span>Рік</span></label>
+      </div>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label for="inc" id="inc-label">Дохід за місяць</label>
+      <div class="fop-inc">
+        <div class="unit"><input id="inc" type="number" inputmode="decimal" min="0" step="0.01" value="50000"><span id="inc-cur">грн</span></div>
+        <div class="seg seg-sm" role="radiogroup" aria-label="Валюта доходу">
+          <label><input type="radio" name="cur" value="UAH" checked><span>₴</span></label>
+          <label><input type="radio" name="cur" value="USD"><span>$</span></label>
+          <label><input type="radio" name="cur" value="EUR"><span>€</span></label>
+        </div>
+      </div>
+      <div class="hint" id="inc-hint">Усі гроші, що надійшли від клієнтів. Витрати не віднімаються.</div>
+    </div>
+    <div class="fx" id="fx" hidden>
+      <div class="field">
+        <label for="rate">Курс НБУ <button type="button" class="tip" aria-label="Що за курс" data-tip="Дохід у валюті переводять у гривні за офіційним курсом НБУ на день, коли гроші надійшли на ваш рахунок. Курс, за яким ви потім продали валюту, не важливий. Якщо надходжень було кілька, кожне рахують за курсом свого дня.">i</button></label>
+        <div class="unit"><input id="rate" type="number" inputmode="decimal" min="0" step="0.0001" value=""><span>грн</span></div>
+      </div>
+      <div class="field">
+        <label for="rdate">На дату надходження</label>
+        <input id="rdate" type="date" min="2020-01-01">
+      </div>
+      <div class="hint fx-status" id="fx-status"></div>
+    </div>
+    <div class="chips" id="presets" aria-label="Типові суми" style="margin:14px 0 0">
+      <button type="button" class="chip" data-v="20000" data-c="UAH">20 000 ₴</button>
+      <button type="button" class="chip" data-v="50000" data-c="UAH">50 000 ₴</button>
+      <button type="button" class="chip" data-v="100000" data-c="UAH">100 000 ₴</button>
+      <button type="button" class="chip" data-v="2000" data-c="USD">2 000 $</button>
+      <button type="button" class="chip" data-v="4000" data-c="USD">4 000 $</button>
+    </div>
+  </fieldset>
+
+  <fieldset class="group" id="rate3">
+    <legend>Ставка єдиного податку</legend>
+    <div class="seg" role="radiogroup" aria-label="Ставка 3 групи">
+      <label><input type="radio" name="vat" value="5" checked><span>5%, без ПДВ</span></label>
+      <label><input type="radio" name="vat" value="3"><span>3% + ПДВ</span></label>
+    </div>
+    <div class="hint">Більшість ФОП на 3 групі платять 5%. Ставку 3% обирають лише платники ПДВ.</div>
+  </fieldset>
+
+  <fieldset class="group" id="rate12" hidden>
+    <legend>Ставка єдиного податку</legend>
+    <div class="field">
+      <label for="ep" id="ep-label">Єдиний податок на місяць <button type="button" class="tip" id="ep-tip" aria-label="Хто встановлює ставку" data-tip="">i</button></label>
+      <div class="unit" style="max-width:240px"><input id="ep" type="number" inputmode="decimal" min="0" step="0.01" value=""><span>грн</span></div>
+      <div class="hint" id="ep-hint"></div>
+    </div>
+  </fieldset>
+
+  <details class="group more" id="esv-box">
+    <summary>ЄСВ: пільги або більший внесок</summary>
+    <div class="field" style="margin-top:14px">
+      <span class="flabel">ЄСВ за себе</span>
+      <div class="seg" role="radiogroup" aria-label="ЄСВ">
+        <label><input type="radio" name="esv" value="min" checked><span>Мінімальний</span></label>
+        <label><input type="radio" name="esv" value="own"><span>Більший</span></label>
+        <label><input type="radio" name="esv" value="none"><span>Не плачу, є пільга</span></label>
+      </div>
+      <div class="hint" id="esv-hint"></div>
+    </div>
+    <div class="field" id="esv-own" style="margin-top:14px" hidden>
+      <label for="esvb">З якої суми платити ЄСВ (на місяць) <button type="button" class="tip" aria-label="Навіщо платити більше" data-tip="Більший ЄСВ збільшує майбутню пенсію: вона залежить від суми, з якої сплачено внесок. Мінімальна база 8 647 грн, максимальна 172 940 грн (20 мінімальних зарплат). Стаж за місяць зараховується повністю вже з мінімального внеску.">i</button></label>
+      <div class="unit" style="max-width:240px"><input id="esvb" type="number" inputmode="decimal" min="8647" max="172940" step="1" value="20000"><span>грн</span></div>
+    </div>
+  </details>
+</form>
+
+<aside>
+  <div class="result lcd" aria-live="polite">
+    <div class="label" id="r-label">Податки за місяць</div>
+    <div class="big" id="r-big">—</div>
+    <div class="ctx" id="r-ctx"></div>
+    <dl>
+      <dt id="t-ep">Єдиний податок</dt><dd id="r-ep">—</dd>
+      <dt id="t-vz">Військовий збір</dt><dd id="r-vz">—</dd>
+      <dt id="t-esv">ЄСВ</dt><dd id="r-esv">—</dd>
+      <dt>Лишиться вам</dt><dd id="r-net">—</dd>
+      <dt id="t-lim">Річний ліміт</dt><dd id="r-lim">—</dd>
+    </dl>
+  </div>
+  <div class="whatif" id="r-whatif" hidden>
+    <p class="whatif-title">З цим доходом на інших групах</p>
+    <ul></ul>
+  </div>
+  <div class="whatif next" id="r-next" hidden>
+    <p class="whatif-title">Найближчі платежі</p>
+    <ul></ul>
+  </div>
+  <div class="notes" id="r-note"></div>
+</aside>
+</div>
+
+<nav class="jump" aria-label="На цій сторінці">
+  <span>На цій сторінці:</span>
+  <a href="#skilky">суми 2026</a>
+  <a href="#yaka-hrupa">2 чи 3 група</a>
+  <a href="#stroky">коли платити</a>
+  <a href="#valiuta">дохід у валюті</a>
+  <a href="#yesv">ЄСВ і пільги</a>
+  <a href="#yak-rakhuiemo">звідки цифри</a>
+</nav>
+
+<h2 id="skilky">Скільки платить ФОП 1, 2 і 3 групи у 2026 році</h2>
+<p>Усі суми прив'язані до мінімальної зарплати 8 647 грн і прожиткового мінімуму 3 328 грн на 1 січня 2026 року. ЄСВ платять усі групи однаково, навіть без доходу.</p>
+<div class="panel table-panel scroll">
+<table class="data">
+  <tr><th></th><th>1 група</th><th>2 група</th><th>3 група</th></tr>
+  <tr><th>Єдиний податок</th><td>до 332,80 грн/міс</td><td>до 1 729,40 грн/міс</td><td>5% доходу (або 3% + ПДВ)</td></tr>
+  <tr><th>Військовий збір</th><td>864,70 грн/міс</td><td>864,70 грн/міс</td><td>1% доходу</td></tr>
+  <tr><th>ЄСВ за себе</th><td>від 1 902,34 грн/міс</td><td>від 1 902,34 грн/міс</td><td>від 1 902,34 грн/міс</td></tr>
+  <tr><th>Разом за місяць</th><td><b>3 099,84 грн</b></td><td><b>4 496,44 грн</b></td><td>залежить від доходу</td></tr>
+  <tr><th>Ліміт доходу на рік</th><td>1 444 049 грн</td><td>7 211 598 грн</td><td>10 091 049 грн</td></tr>
+  <tr><th>Звітність</th><td>декларація раз на рік</td><td>декларація раз на рік</td><td>декларація щокварталу</td></tr>
+</table>
+</div>
+<p>Для 1 і 2 групи в таблиці максимальні ставки єдиного податку. Конкретну ставку встановлює рада вашої громади, вона може бути меншою. Її можна знайти в рішенні ради про місцеві податки або запитати в податковій.</p>
+
+<h2 id="yaka-hrupa">Що вигідніше: 2 чи 3 група</h2>
+<p>На 2 групі єдиний податок і військовий збір фіксовані: 2 594,10 грн на місяць. На 3 групі це 6% від доходу. Суми зрівнюються при доході <b>43 235 грн на місяць</b>. Менше заробляєте, то дешевша 3 група, більше — 2 група.</p>
+<div class="panel table-panel scroll">
+<table class="data" id="cmp-table">
+  <tr><th>Дохід за місяць</th><th>2 група</th><th>3 група, 5%</th><th>Різниця</th></tr>
+</table>
+</div>
+<p>ЄСВ (1 902,34 грн) у таблиці враховано для обох груп. Натисніть на суму, щоб відкрити її в калькуляторі.</p>
+<p>Але одних податків мало для вибору. 2 група може надавати послуги лише населенню і платникам єдиного податку, мати до 10 працівників і не може працювати з іноземними замовниками. Тому ІТ-фахівці, дизайнери, маркетологи, які працюють з компаніями чи з-за кордону, зазвичай можуть бути тільки на 3 групі. 1 група це роздрібна торгівля на ринку і побутові послуги населенню, без найманих працівників.</p>
+
+<h2 id="stroky">Коли платити податки ФОП</h2>
+<div class="panel table-panel scroll">
+<table class="data">
+  <tr><th>Платіж</th><th>1 і 2 група</th><th>3 група</th></tr>
+  <tr><th>Єдиний податок і військовий збір</th><td>щомісяця авансом, до 20 числа поточного місяця</td><td>раз на квартал, протягом 10 днів після строку подання декларації</td></tr>
+  <tr><th>ЄСВ</th><td colspan="2">раз на квартал, до 20 числа місяця після кварталу</td></tr>
+  <tr><th>Декларація</th><td>раз на рік, протягом 60 днів після кінця року</td><td>щокварталу, протягом 40 днів після кінця кварталу</td></tr>
+</table>
+</div>
+<p>Найближчі строки для 3 групи: ЄСВ за IV квартал 2026 року до 20 січня 2027, декларація до 9 лютого, єдиний податок і військовий збір до 19 лютого 2027. Для 1 і 2 групи річна декларація за 2026 рік до 1 березня 2027. Якщо строк сплати припадає на вихідний, краще заплатити в останній робочий день перед ним.</p>
+
+<h2 id="valiuta">Дохід ФОП у доларах чи євро</h2>
+<p>Валютний дохід переводять у гривні за офіційним курсом НБУ на день, коли гроші надійшли на ваш валютний рахунок. Не за курсом, за яким банк потім продав валюту. Різниця між цими курсами доходом не вважається, податок з неї не платять.</p>
+<p>Калькулятор бере курс прямо з <a href="https://bank.gov.ua/ua/open-data/api-dev" rel="noopener">відкритого API Національного банку</a>. Виберіть дату надходження, і курс оновиться. Якщо платежів за квартал було кілька, порахуйте кожен окремо або введіть середній курс вручну.</p>
+<p>Приклад: 2 000 $ надійшли, коли курс НБУ був 41,80 грн. Дохід для декларації 83 600 грн, єдиний податок 4 180 грн, військовий збір 836 грн. Навіть якщо банк продав валюту дешевше, дохід лишається 83 600 грн.</p>
+
+<h2 id="yesv">ЄСВ за себе і хто його не платить</h2>
+<p>Мінімальний ЄСВ у 2026 році 1 902,34 грн на місяць, це 22% від мінімальної зарплати. За квартал 5 707,02 грн. Платять його всі групи, навіть якщо доходу не було. Кожен оплачений місяць іде у ваш страховий стаж для пенсії. Можна платити більше, з бази до 172 940 грн на місяць: тоді й пенсія буде більшою.</p>
+<p>Пільга на період воєнного стану, коли ЄСВ можна було не платити, вже не діє. Не платять ЄСВ за себе:</p>
+<ul>
+  <li>пенсіонери за віком або за вислугу років;</li>
+  <li>особи з інвалідністю, які отримують пенсію або соціальну допомогу;</li>
+  <li>мобілізовані на час служби;</li>
+  <li>ФОП, які працюють за наймом, якщо роботодавець сплачує за них ЄСВ не менше мінімального.</li>
+</ul>
+<p>Пільга діє з наступного місяця після того, як людина отримала відповідний статус. Деталі є в <a href="https://zakon.rada.gov.ua/laws/show/2464-17" rel="noopener">статті 4 Закону про ЄСВ</a>.</p>
+
+<h2 id="yak-rakhuiemo">Як рахує калькулятор і звідки цифри</h2>
+<ul>
+  <li><b>3 група:</b> <code>податки = дохід × 5% + дохід × 1% + ЄСВ × місяці</code>. Зі ставкою 3% замість 5% підставляємо 3%, а ПДВ не рахуємо: він залежить від ваших витрат і вхідного ПДВ.</li>
+  <li><b>1 і 2 група:</b> <code>податки = (єдиний податок + 864,70 + ЄСВ) × місяці</code>. Від доходу не залежить.</li>
+  <li><b>Понад ліміт:</b> з суми, на яку річний дохід перевищив ліміт групи, сплачують 15% єдиного податку. З наступного кварталу треба перейти в іншу групу або на загальну систему.</li>
+</ul>
+<p>Ставки єдиного податку, ліміти й строки взяті зі статей 293–296 <a href="https://zakon.rada.gov.ua/laws/show/2755-17" rel="noopener">Податкового кодексу</a>, військовий збір з підрозділу 10 розділу XX ПКУ, ЄСВ із <a href="https://zakon.rada.gov.ua/laws/show/2464-17" rel="noopener">Закону № 2464-VI</a>. Мінімальна зарплата 8 647 грн і прожитковий мінімум 3 328 грн взяті із <a href="https://zakon.rada.gov.ua/laws/show/4695-20" rel="noopener">Закону про держбюджет на 2026 рік № 4695-IX</a>. Суми збігаються з роз'ясненнями <a href="https://tax.gov.ua/media-tsentr/novini/984336.html" rel="noopener">Податкової служби</a>. Перевірено 8 грудня 2026 року.</p>
+<p>З 1 січня 2027 року суми зміняться разом із мінімальною зарплатою. За проєктом бюджету вона буде 9 546 грн, але закон ще не ухвалено. Оновимо калькулятор, щойно він набере чинності.</p>
+
+<script>
+(function () {
+  // 2026 figures (Law 4695-IX): minimum wage and subsistence minimum on 1 January.
+  const MZP = 8647, PM = 3328;
+  const ESV_MIN = 1902.34;              // 22% × MZP
+  const ESV_MAX_BASE = 20 * MZP;        // 172 940
+  const VZ12 = 864.70;                  // 10% × MZP, groups 1–2, per month
+  const EP_MAX = { 1: 332.80, 2: 1729.40 }; // 10% PM, 20% MZP
+  const LIMIT = { 1: 167 * MZP, 2: 834 * MZP, 3: 1167 * MZP };
+  const r2 = (x) => Math.round((x + Number.EPSILON) * 100) / 100;
+
+  // Taxes for one period of `months` months. income in UAH for that period.
+  // opts: { ep: monthly single tax for groups 1–2, rate3: 0.05|0.03, esvMonth }
+  function taxes(group, months, income, opts) {
+    const esv = r2(opts.esvMonth * months);
+    let ep, vz, over = 0;
+    if (group === 3) {
+      const yearPace = income * 12 / months;
+      // 15% on the part above the yearly limit applies when we look at a whole year.
+      if (months === 12 && income > LIMIT[3]) over = income - LIMIT[3];
+      ep = r2((income - over) * opts.rate3 + over * 0.15);
+      vz = r2(income * 0.01);
+      return { ep, vz, esv, total: r2(ep + vz + esv), over, yearPace };
+    }
+    if (months === 12 && income > LIMIT[group]) over = income - LIMIT[group];
+    ep = r2(opts.ep * months + over * 0.15);
+    vz = r2(VZ12 * months);
+    return { ep, vz, esv, total: r2(ep + vz + esv), over, yearPace: income * 12 / months };
+  }
+  window.__fop = { taxes, LIMIT, ESV_MIN, VZ12, EP_MAX };
+
+  const form = document.getElementById("calc");
+  const $ = (id) => document.getElementById(id);
+  const PER_WORD = { 1: "місяць", 3: "квартал", 12: "рік" };
+
+  // ---- Exchange rate from the NBU open API (CORS allowed). Cached per currency+date.
+  const fxCache = {};
+  const today = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+  async function loadRate(force) {
+    const cur = R.radio("cur");
+    if (cur === "UAH") return;
+    if (!$("rdate").value) $("rdate").value = today();
+    if (!force && $("rate").value) return; // keep a rate restored from a shared link or typed by hand
+    const date = $("rdate").value;
+    const key = cur + date;
+    $("fx-status").textContent = "Завантажуємо курс НБУ…";
+    try {
+      if (!fxCache[key]) {
+        const url = `https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?valcode=${cur}&date=${date.replaceAll("-", "")}&json`;
+        const res = await fetch(url, { signal: AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined });
+        const data = await res.json();
+        if (!data[0] || !data[0].rate) throw new Error("no rate");
+        fxCache[key] = data[0];
+      }
+      if (R.radio("cur") !== cur || $("rdate").value !== date) return; // user changed something meanwhile
+      $("rate").value = fxCache[key].rate;
+      $("fx-status").textContent = `Офіційний курс НБУ на ${fxCache[key].exchangedate}: 1 ${cur} = ${R.fmt(fxCache[key].rate, 4)} грн.`;
+    } catch (e) {
+      $("fx-status").textContent = "Не вдалося завантажити курс НБУ. Введіть його вручну з сайту bank.gov.ua.";
+    }
+    form.dispatchEvent(new Event("input"));
+  }
+
+  // ---- Comparison table on the page (same formula).
+  const cmp = $("cmp-table");
+  [15000, 25000, 35000, 43235, 50000, 75000, 100000, 150000].forEach((m) => {
+    const o = { ep: EP_MAX[2], rate3: 0.05, esvMonth: ESV_MIN };
+    const a = taxes(2, 1, m, o), b = taxes(3, 1, m, o);
+    const d = r2(b.total - a.total);
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><a href="#g=3&per=1&inc=${m}&cur=UAH&vat=5&esv=min" data-load>${R.fmt(m)} грн</a></td>` +
+      `<td>${R.fmt(a.total, 2)}</td><td>${R.fmt(b.total, 2)}</td>` +
+      `<td>${Math.abs(d) < 0.01 ? "однаково" : d > 0 ? `2 група дешевша на ${R.fmt(d, 2)}` : `3 група дешевша на ${R.fmt(-d, 2)}`}</td>`;
+    cmp.appendChild(tr);
+  });
+  cmp.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-load]");
+    if (!a) return;
+    e.preventDefault();
+    history.replaceState(null, "", a.getAttribute("href"));
+    R.restore(form);
+    form.dispatchEvent(new Event("input"));
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  $("presets").addEventListener("click", (e) => {
+    const b = e.target.closest(".chip");
+    if (!b) return;
+    const prevCur = R.radio("cur");
+    $("inc").value = b.dataset.v;
+    document.querySelector(`input[name="cur"][value="${b.dataset.c}"]`).checked = true;
+    if (b.dataset.c !== prevCur) { $("rate").value = ""; loadRate(true); }
+    form.dispatchEvent(new Event("input"));
+  });
+  form.addEventListener("change", (e) => {
+    if (e.target.name === "cur") { $("rate").value = ""; loadRate(true); }
+    if (e.target.id === "rdate") loadRate(true);
+  });
+
+  // When the group changes, the 1–2 group single tax field gets that group's maximum.
+  let lastGroup = null;
+  const plusMonths = (y, m, add) => { const d = new Date(Date.UTC(y, m - 1 + add, 1)); return [d.getUTCFullYear(), d.getUTCMonth() + 1]; };
+  const MON = ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"];
+  const MON_NOM = ["січень", "лютий", "березень", "квітень", "травень", "червень", "липень", "серпень", "вересень", "жовтень", "листопад", "грудень"];
+  const dstr = (d) => `${d.getUTCDate()} ${MON[d.getUTCMonth()]}${d.getUTCFullYear() !== new Date().getFullYear() ? " " + d.getUTCFullYear() : ""}`;
+  const addDays = (y, m, day, n) => new Date(Date.UTC(y, m - 1, day + n));
+
+  // Upcoming deadlines from today: ЄСВ by the 20th after a quarter; group 3 tax 10 days after the
+  // declaration deadline (40 days after the quarter); groups 1–2 monthly by the 20th of the current month.
+  function upcoming(group, monthly) {
+    const now = new Date(), y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
+    const items = [];
+    const qEnd = (yy, q) => [yy, q * 3]; // last month of quarter
+    // ЄСВ: next quarterly deadline
+    for (let k = 0; k < 6 && items.filter((i) => i.k === "esv").length < 1; k++) {
+      const [yy, mm] = plusMonths(y, m, k);
+      if ([1, 4, 7, 10].includes(mm)) {
+        const due = new Date(Date.UTC(yy, mm - 1, 20));
+        if (due >= new Date(Date.UTC(y, m - 1, d))) {
+          const qq = (mm === 1 ? 4 : (mm - 1) / 3), qy = mm === 1 ? yy - 1 : yy;
+          items.push({ k: "esv", due, what: `ЄСВ за ${["I", "II", "III", "IV"][qq - 1]} квартал ${qy}`, sum: monthly.esv * 3, year: qy });
+        }
+      }
+    }
+    if (group === 3) {
+      for (let k = -3; k < 6; k++) {
+        const [yy, mm] = plusMonths(y, m, k);
+        if (mm % 3) continue;
+        const decl = addDays(yy, mm, new Date(Date.UTC(yy, mm, 0)).getUTCDate(), 40);
+        const pay = new Date(decl.getTime() + 10 * 864e5);
+        if (pay >= new Date(Date.UTC(y, m - 1, d))) {
+          const q = mm / 3;
+          const qn = ["I", "II", "III", "IV"][q - 1];
+          items.push({ k: "decl", due: decl, what: `Декларація за ${qn} квартал ${yy}`, sum: null, year: yy });
+          items.push({ k: "ep", due: pay, what: `Єдиний податок і військовий збір за ${qn} квартал ${yy}`, sum: null, year: yy });
+          break;
+        }
+      }
+    } else {
+      const due = d <= 20 ? new Date(Date.UTC(y, m - 1, 20)) : new Date(Date.UTC(...(() => { const [a, b] = plusMonths(y, m, 1); return [a, b - 1, 20]; })()));
+      const mm = due.getUTCMonth(), yy = due.getUTCFullYear();
+      items.push({ k: "ep", due, what: `Єдиний податок і військовий збір за ${MON_NOM[mm]}`, sum: monthly.ep + monthly.vz, year: yy });
+    }
+    return items.sort((a, b) => a.due - b.due);
+  }
+
+  function calc() {
+    const g = +R.radio("g");
+    const per = +R.radio("per");
+    const cur = R.radio("cur");
+    const esvMode = R.radio("esv");
+
+    $("rate3").hidden = g !== 3;
+    $("rate12").hidden = g === 3;
+    if (g !== 3 && (lastGroup !== null && lastGroup !== g || !$("ep").value)) $("ep").value = EP_MAX[g];
+    lastGroup = g;
+    $("ep-tip").dataset.tip = g === 1
+      ? "Ставку встановлює рада вашої громади: до 10% прожиткового мінімуму, тобто не більше 332,80 грн на місяць у 2026 році."
+      : "Ставку встановлює рада вашої громади: до 20% мінімальної зарплати, тобто не більше 1 729,40 грн на місяць у 2026 році.";
+    $("ep-hint").textContent = `Максимум у 2026 році ${R.fmt(EP_MAX[g] || 0, 2)} грн. Якщо ваша рада встановила меншу ставку, введіть її.`;
+    $("g-hint").textContent = g === 1 ? "Торгівля на ринку і побутові послуги населенню, без працівників. Ліміт 1 444 049 грн на рік."
+      : g === 2 ? "Послуги й товари для населення та інших ФОП на єдиному податку, до 10 працівників. Ліміт 7 211 598 грн на рік."
+      : "Будь-які клієнти, зокрема компанії та іноземці. Ліміт 10 091 049 грн на рік.";
+
+    $("fx").hidden = cur === "UAH";
+    $("inc-cur").textContent = cur === "UAH" ? "грн" : cur === "USD" ? "$" : "€";
+    $("inc-label").textContent = `Дохід за ${PER_WORD[per]}`;
+    $("inc-hint").textContent = g === 3
+      ? "Усі гроші, що надійшли від клієнтів. Витрати не віднімаються."
+      : "Потрібен, щоб показати, скільки лишиться вам, і перевірити ліміт. На податки 1 і 2 групи не впливає.";
+    $("esv-own").hidden = esvMode !== "own";
+    if (esvMode !== "min") $("esv-box").open = true;
+
+    const raw = Math.max(0, R.num("inc"));
+    const rate = cur === "UAH" ? 1 : R.num("rate");
+    const income = cur === "UAH" ? raw : r2(raw * rate);
+    const esvBase = Math.min(ESV_MAX_BASE, Math.max(MZP, R.num("esvb")));
+    const esvMonth = esvMode === "none" ? 0 : esvMode === "own" ? r2(esvBase * 0.22) : ESV_MIN;
+    $("esv-hint").textContent = esvMode === "none"
+      ? "Пенсіонери, особи з інвалідністю з пенсією чи допомогою, мобілізовані, а також ті, за кого ЄСВ платить роботодавець."
+      : esvMode === "own" ? `22% від вибраної бази: ${R.fmt(esvMonth, 2)} грн на місяць.` : "1 902,34 грн на місяць, 22% мінімальної зарплати. Платять навіть без доходу.";
+    const opts = { ep: Math.max(0, R.num("ep")), rate3: R.radio("vat") === "3" ? 0.03 : 0.05, esvMonth };
+
+    document.querySelectorAll("#presets .chip").forEach((b) => b.classList.toggle("on", cur === b.dataset.c && raw === +b.dataset.v));
+
+    if (cur !== "UAH" && !(rate > 0)) {
+      ["r-big", "r-ep", "r-vz", "r-esv", "r-net", "r-lim"].forEach((id) => { $(id).textContent = "—"; });
+      $("r-ctx").textContent = "Вкажіть курс, щоб перевести дохід у гривні.";
+      $("r-whatif").hidden = true; $("r-next").hidden = true; $("r-note").innerHTML = "";
+      return;
+    }
+
+    const x = taxes(g, per, income, opts);
+    $("r-label").innerHTML = `Податки за ${PER_WORD[per]}`;
+    $("r-big").textContent = R.money(x.total);
+    $("r-ep").textContent = R.money(x.ep);
+    $("r-vz").textContent = R.money(x.vz);
+    $("r-esv").textContent = R.money(x.esv);
+    $("r-net").textContent = income > 0 ? R.money(income - x.total) : "—";
+
+    const tip = (text) => `\u00a0<button type="button" class="tip" aria-label="Пояснення" data-tip="${text.replace(/"/g, "&quot;")}">i</button>`;
+    // Keep the last word and the "i" key on one line.
+    const lab = (text, t) => { const i = text.lastIndexOf(" "); return `${text.slice(0, i + 1)}<span class="nw">${text.slice(i + 1)}${tip(t)}</span>`; };
+    $("t-ep").innerHTML = lab(g === 3 ? `Єдиний податок ${opts.rate3 === 0.03 ? "3%" : "5%"}` : "Єдиний податок", g === 3
+      ? `${opts.rate3 === 0.03 ? "3%" : "5%"} від усього доходу за ${PER_WORD[per]}: ${R.fmt(income, 2)} × ${opts.rate3 === 0.03 ? "0,03" : "0,05"}. Витрати не зменшують базу. Сплачується раз на квартал, протягом 10 днів після строку подання декларації.`
+      : `${R.fmt(opts.ep, 2)} грн × ${per} ${R.plural(per, "місяць", "місяці", "місяців")}. Фіксована сума, не залежить від доходу. Платиться авансом до 20 числа кожного місяця.`)
+;
+    $("t-vz").innerHTML = lab("Військовий збір", g === 3
+      ? `1% від того ж доходу, що й єдиний податок. Платиться разом з ним раз на квартал.`
+      : `10% мінімальної зарплати: 864,70 грн щомісяця, навіть якщо доходу не було. До 20 числа поточного місяця.`);
+    $("t-esv").innerHTML = lab(" ЄСВ", esvMode === "none"
+      ? "Ви вказали, що маєте пільгу і не платите ЄСВ за себе."
+      : `${R.fmt(esvMonth, 2)} грн × ${per} ${R.plural(per, "місяць", "місяці", "місяців")}. Внесок на пенсію: кожен оплачений місяць іде у страховий стаж. Платиться раз на квартал, до 20 числа наступного місяця.`);
+    const used = x.yearPace / LIMIT[g] * 100;
+    $("t-lim").innerHTML = lab("Річний ліміт", `Ліміт ${g} групи у 2026 році ${R.fmt(LIMIT[g])} грн за календарний рік (${g === 1 ? 167 : g === 2 ? 834 : 1167} мінімальних зарплат). ${per === 12 ? "Ваш дохід за рік" : `Якщо заробляти так цілий рік, вийде ${R.fmt(x.yearPace)} грн`}, тобто ${R.fmt(used, used < 10 ? 1 : 0)}% ліміту.`);
+    $("r-lim").textContent = income > 0 ? `${R.fmt(used, used < 10 ? 1 : 0)}% використано` : `${R.fmt(LIMIT[g])} грн`;
+
+    if (income > 0) {
+      const share = x.total / income * 100;
+      $("r-ctx").textContent = `Це ${R.fmt(share, share < 10 ? 1 : 0)}% доходу. ` + (per !== 12 ? `За рік ${R.fmt(x.total * 12 / per)} грн податків.` : `У середньому ${R.fmt(x.total / 12)} грн на місяць.`);
+    } else {
+      $("r-ctx").textContent = g === 3 ? "Без доходу на 3 групі платите тільки ЄСВ." : "1 і 2 група платять ці суми навіть без доходу.";
+    }
+
+    // Other groups with the same income (max single tax rates).
+    const wi = [];
+    if (income > 0) {
+      for (const og of [1, 2, 3]) {
+        if (og === g) continue;
+        const o = { ep: EP_MAX[og], rate3: 0.05, esvMonth };
+        const y = taxes(og, per, income, o);
+        const fits = x.yearPace <= LIMIT[og];
+        const diff = y.total - x.total;
+        const label = `${og} група${og === 3 ? ", 5%" : ""}`;
+        const who = og === 1 ? "тільки ринок і побутові послуги" : og === 2 ? "тільки клієнти-фізособи та ФОП" : "будь-які клієнти";
+        let val;
+        if (!fits) val = "дохід більший за ліміт";
+        else if (og !== 3 && cur !== "UAH") val = "не можна з іноземними клієнтами";
+        else val = `${R.fmt(y.total, 2)} грн (${Math.abs(diff) < 0.5 ? "так само" : (diff > 0 ? "+" : "−") + R.fmt(Math.abs(diff))})`;
+        wi.push(`<li><span class="wl"><a href="#" data-g="${og}">${label}</a><small>${who}</small></span><span>${val}</span></li>`);
+      }
+    }
+    $("r-whatif").hidden = !wi.length;
+    $("r-whatif").querySelector("ul").innerHTML = wi.join("");
+
+    // Upcoming payments.
+    const monthly = taxes(g, 1, 0, opts);
+    const nx = upcoming(g, monthly).slice(0, 3);
+    const thisYear = new Date().getFullYear();
+    const rows = nx.map((i) => {
+      let s;
+      if (i.k === "decl") s = "";
+      else if (i.k === "ep" && g === 3) s = income > 0 ? (per === 3 ? "" : "≈ ") + R.money((x.ep + x.vz) * 3 / per) : "0 грн";
+      else if (i.year > 2026) s = "за ставками 2027";
+      else s = R.money(i.sum);
+      return `<li><span>до ${dstr(i.due)}: ${i.what}</span><span>${s}</span></li>`;
+    });
+    $("r-next").hidden = !rows.length;
+    $("r-next").querySelector("ul").innerHTML = rows.join("");
+
+    const notes = [];
+    if (x.over > 0) notes.push(`<div class="note">Дохід за рік більший за ліміт ${g} групи на ${R.fmt(x.over)} грн. З цієї суми береться 15% єдиного податку (${R.fmt(x.over * 0.15, 2)} грн, уже враховано), а з наступного кварталу треба перейти в іншу групу або на загальну систему.</div>`);
+    else if (income > 0 && x.yearPace > LIMIT[g]) notes.push(`<div class="note">З таким доходом ви перевищите річний ліміт ${g} групи (${R.fmt(LIMIT[g])} грн) приблизно ${(() => { const mon = Math.ceil(LIMIT[g] / (income / per)); return mon <= 12 ? `на ${mon}-му місяці` : ""; })()}. З суми понад ліміт сплачується 15%, а групу доведеться змінити.</div>`);
+    if (g === 3 && opts.rate3 === 0.03) notes.push(`<div class="note info">Зі ставкою 3% ви платник ПДВ: окремо сплачуєте ПДВ і щомісяця подаєте декларацію з ПДВ. Калькулятор його не рахує, бо сума залежить від вхідного ПДВ.</div>`);
+    if (g === 2 && cur !== "UAH") notes.push(`<div class="note">2 група не може надавати послуги нерезидентам. Якщо дохід від іноземного клієнта, вам потрібна 3 група.</div>`);
+    if (g !== 3 && opts.ep > EP_MAX[g]) notes.push(`<div class="note">Ставка більша за максимум ${R.fmt(EP_MAX[g], 2)} грн для ${g} групи. Перевірте число.</div>`);
+    $("r-note").innerHTML = notes.join("");
+  }
+
+  $("r-whatif").addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-g]");
+    if (!a) return;
+    e.preventDefault();
+    document.querySelector(`input[name="g"][value="${a.dataset.g}"]`).checked = true;
+    form.dispatchEvent(new Event("input"));
+  });
+
+  R.bind(form, calc);
+  if (R.radio("cur") !== "UAH") loadRate(false);
+})();
+</script>

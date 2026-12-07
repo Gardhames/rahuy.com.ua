@@ -46,6 +46,46 @@ window.R = {
     }
   },
 
+  // Info tips: <button type="button" class="tip" data-tip="text" aria-label="Що це">i</button>.
+  // Hover or keyboard focus shows the text; a tap toggles it (phones have no hover). One shared box, clamped to the screen.
+  tips() {
+    if (R._tips) return;
+    R._tips = true;
+    const box = document.createElement("div");
+    box.id = "tipbox"; box.setAttribute("role", "tooltip"); box.hidden = true;
+    document.body.appendChild(box);
+    let cur = null, pinned = false;
+    const show = (b) => {
+      if (cur && cur !== b) cur.setAttribute("aria-expanded", "false");
+      cur = b; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-describedby", "tipbox");
+      box.textContent = b.dataset.tip; box.hidden = false;
+      const r = b.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight;
+      let x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
+      let y = r.bottom + 8;
+      if (y + h > window.innerHeight - 8) y = Math.max(8, r.top - h - 8);
+      box.style.left = x + "px"; box.style.top = y + "px";
+    };
+    const hide = () => {
+      if (cur) { cur.setAttribute("aria-expanded", "false"); cur.removeAttribute("aria-describedby"); }
+      cur = null; pinned = false; box.hidden = true;
+    };
+    const tipOf = (e) => e.target.closest && e.target.closest(".tip[data-tip]");
+    const hover = matchMedia("(hover: hover)").matches;
+    if (hover) {
+      document.addEventListener("mouseover", (e) => { const b = tipOf(e); if (b && !pinned) show(b); });
+      document.addEventListener("mouseout", (e) => { const b = tipOf(e); if (b && b === cur && !pinned) hide(); });
+    }
+    document.addEventListener("focusin", (e) => { const b = tipOf(e); if (b) show(b); });
+    document.addEventListener("focusout", (e) => { if (tipOf(e) && !pinned) hide(); });
+    document.addEventListener("click", (e) => {
+      const b = tipOf(e);
+      if (b) { e.preventDefault(); if (cur === b && pinned) hide(); else { show(b); pinned = true; } return; }
+      if (!box.contains(e.target)) hide();
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+    window.addEventListener("scroll", () => { if (cur) hide(); }, { passive: true });
+  },
+
   bind(form, fn) {
     R.restore(form);
     const run = () => { fn(); R.save(form); };
@@ -53,6 +93,7 @@ window.R = {
     form.addEventListener("change", run);
     fn();
     R.enhance();
+    R.tips();
   },
 
   // Share button + sticky answer bar on phones.

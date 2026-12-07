@@ -39,7 +39,7 @@ const ICONS = {
 const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.calc}</svg>`;
 
 function cards(pages) {
-  return pages.filter((p) => p.meta.card).sort((a, b) => (a.meta.order ?? 99) - (b.meta.order ?? 99));
+  return pages.filter((p) => p.meta.card && !p.meta.draft).sort((a, b) => (a.meta.order ?? 99) - (b.meta.order ?? 99));
 }
 
 function calcList(items, root) {
@@ -92,7 +92,7 @@ function pageMeta(p) {
 }
 
 function changesHtml(pages, root) {
-  const all = pages.flatMap((p) => (p.meta.changelog || []).map((c) => ({ ...c, p })))
+  const all = pages.filter((p) => !p.meta.draft).flatMap((p) => (p.meta.changelog || []).map((c) => ({ ...c, p })))
     .sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
   return `<ul class="changes">${all.map((c) => `<li><time datetime="${c.date}">${fmtDate(c.date)}</time><span><a href="${root}${c.p.slug}/">${esc(c.p.meta.card?.title || c.p.meta.title)}</a>: ${esc(c.text)}</span></li>`).join("")}</ul>`;
 }
@@ -127,7 +127,8 @@ function build() {
   for (const p of pages) {
     const root = p.slug ? "../" : "./";
     const url = site.baseUrl + "/" + (p.slug ? p.slug + "/" : "");
-    urls.push({ url, updated: p.meta.updated });
+    // meta.draft: page is built (for preview by link) but noindex, not in sitemap, home list or related links.
+    if (!p.meta.draft) urls.push({ url, updated: p.meta.updated });
     let body = p.body.replace("{{calc_list}}", () => calcList(cards(pages), root))
       .replace("{{changes}}", () => changesHtml(pages, root));
     if (p.meta.updated && p.slug) body += pageMeta(p);
@@ -150,7 +151,9 @@ function build() {
       .replace("{{content}}", () => scripts + "\n" + body);
     const dest = path.join(OUT, p.slug, "index.html");
     fs.mkdirSync(path.dirname(dest), { recursive: true });
-    fs.writeFileSync(dest, html.replaceAll("{{og_image}}", ogImage(p, url, dest)));
+    let out = html.replaceAll("{{og_image}}", ogImage(p, url, dest));
+    if (p.meta.draft) out = out.replace("</head>", '<meta name="robots" content="noindex, nofollow">\n</head>');
+    fs.writeFileSync(dest, out);
   }
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) =>
     `  <url><loc>${u.url}</loc>${u.updated ? `<lastmod>${u.updated}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`;

@@ -62,6 +62,14 @@ for (const f of files) {
     } catch (e) { console.log(`${f}: ${meta.requireUrl} unreachable (${e.cause?.code || e.message}), waiting`); continue; }
   }
 
+  // requireIndexable: the linked page must be released (not a draft with noindex) before the post goes out.
+  if (meta.requireIndexable) {
+    try {
+      const html = await (await fetch(meta.requireIndexable, { redirect: "follow" })).text();
+      if (/<meta name="robots" content="noindex/.test(html)) { console.log(`${f}: ${meta.requireIndexable} is still a draft, waiting`); continue; }
+    } catch (e) { console.log(`${f}: ${meta.requireIndexable} unreachable, waiting`); continue; }
+  }
+
   const res = await fetchRetry(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
     method: "POST",
     headers: { "content-type": "application/json" },

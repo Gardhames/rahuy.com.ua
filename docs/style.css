@@ -144,7 +144,7 @@ p, li { max-width: 68ch; }
 
 .field label, .field .flabel { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
 .field .hint { font-size: 13px; color: var(--muted); margin-top: 5px; }
-input[type=number], select {
+input[type=number], input[type=date], select {
   width: 100%; font: 500 17px/1.2 var(--text); font-variant-numeric: tabular-nums;
   padding: 12px 13px; min-height: 48px; border-radius: 10px;
   border: 1px solid var(--line); background: var(--paper); color: var(--ink);
@@ -313,3 +313,38 @@ h2[id] { scroll-margin-top: 16px; }
 .need-row input { min-height: 42px; padding: 8px 46px 8px 10px; }
 .whatif.need ul li span:first-child { font-weight: 400; }
 .whatif.need ul li span:first-child { white-space: nowrap; }
+
+/* Info tips: a small "i" key next to a number; the explanation shows on hover, focus or tap (one floating box, kept on screen). */
+.tip { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 4px; padding: 0; vertical-align: -3px;
+  border: 1px solid currentColor; border-radius: 50%; background: transparent; color: inherit; opacity: .75;
+  font: 700 11px/1 var(--text); font-style: italic; cursor: help; }
+.tip::before { content: ""; position: absolute; width: 36px; height: 36px; } /* bigger tap target */
+.tip { position: relative; }
+.tip:hover, .tip:focus-visible, .tip[aria-expanded="true"] { opacity: 1; }
+.tip:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+#tipbox { position: fixed; z-index: 50; max-width: min(320px, calc(100vw - 24px)); padding: 10px 12px; border-radius: 10px;
+  background: var(--ink); color: var(--paper); font: 400 14px/1.45 var(--text); box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+#tipbox[hidden] { display: none; }
+.lcd dt .tip { color: var(--lcd-muted); }
+.lcd .label .tip { color: var(--lcd-muted); }
+
+/* FOP calculator: income + currency keys in one row, exchange-rate block */
+.fop-inc { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.seg-sm { flex-wrap: nowrap; gap: 6px; }
+.seg-sm span { min-width: 44px; min-height: 48px; padding: 12px 0; text-align: center; font-size: 17px; }
+.fx { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; padding: 14px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); }
+.fx[hidden] { display: none; }
+.fx input { background: var(--surface); }
+.fx .fx-status { grid-column: 1 / -1; margin: 0; font-size: 13px; color: var(--muted); }
+.fx-status:empty { display: none; }
+@media (max-width: 400px) { .fx { grid-template-columns: 1fr; } }
+.group > .hint { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.whatif a { color: inherit; }
+.whatif.next li span:first-child { font-weight: 400; text-align: left; }
+.whatif.next li span:last-child { white-space: nowrap; }
+/* A floated legend sits inside the fieldset, so the divider line above a group doesn't cut through it. */
+fieldset.group > legend { float: left; width: 100%; }
+fieldset.group > legend + * { clear: both; }
+.whatif .wl { display: grid; font-weight: 400 !important; text-align: left !important; }
+.whatif .wl small { font-size: 13px; color: var(--muted); }
+.nw { white-space: nowrap; }
