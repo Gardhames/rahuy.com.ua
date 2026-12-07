@@ -26,3 +26,18 @@
 - Retention/UX redesign (owner request): research NN/g dwell time + calculator guidelines, Stanford credibility, AI-tell studies → live hero mini-calc, presets, steppers, advanced settings collapsed, context lines, reset/error-report, changelog + check dates, nav, de-AI copy. Rules added to CLAUDE.md. No AI images by decision.
 - Added what-if hints, jump links, static scenario buttons (visible without JS), 'three mistakes' section; studied Bankrate, Minfin power calc, EcoFlow runtime guide, Omni, Calculator.net.
 - Reverse mode on battery calc (required Ah for target hours); more reference sites studied (CalculatorSoup, Wise, Bankrate, NN/g reading & calculator expectations, Baymard forms).
+
+## 2026-12-07
+- Metrics: scheduled metrics run did not fire this morning → dispatched manually; added backup cron 07:37 UTC + note in CLAUDE.md.
+  GSC: 0 impressions / 0 clicks (data to 12-05/06, site is 1 day old). Cloudflare: 50 pageviews, all on "/"; US 20 visits (crawlers),
+  UA 30 pageviews with referrer rahuy.com.ua and 0 visits (owner/testing) → real visitors ≈ 0. Telegram: 4 subscribers (=).
+- www.rahuy.com.ua still serves *.github.io cert (ERR_CERT_COMMON_NAME_INVALID) → asked owner to re-save custom domain in Pages settings.
+- Search-demand audit (all pages) → ops/keywords-log.md. No title changes (cooldown). Strong demand seen: «калькулятор зарплати 2026»,
+  «скільки на руки з мінімальної зарплати 2026», «калькулятор фоп 3 група 2026», bank-specific installment calcs.
+- NEW: salary calculator `zarplata-na-ruky` (gross→net and net→gross, ПСП incl. 2+ kids, ЄСВ employer, clickable table 8 647–100 000).
+  Figures verified: МЗП 8 647 / 52 грн/год and ПМ працездатних 3 328 (Law 4695-IX art. 7–8, iplex text, no mid-year change incl. June
+  amendments 4908-IX); ПДФО 18%, ВЗ 5%, ЄСВ 22%, max base 20 МЗП, ПСП 1 664 / limit 4 660 (×N kids) — matches dtkt examples.
+  Math checked with node (8 647 → 6 658,19; dtkt example 4 100 + ПСП → 3 456,52; reverse round-trip on 9k values, 0 failures).
+  Playwright 390px: no console errors (except Cloudflare beacon CORS on localhost), no horizontal scroll, answer bar visible.
+- Telegram queue: today 18:30 розстрочка (queued earlier), 12-09 salary post, 12-11 boiler/battery post.
+- Next: FOP calculator (groups 1–3, 2026) with full official verification; prepare 2027 update for salary page before Jan 1.

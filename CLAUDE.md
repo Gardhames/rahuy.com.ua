@@ -17,7 +17,8 @@ content, SEO, promotion, paid ads — is Claude's job.
 1. Read `ops/PLAN.md`, the last ~5 entries of `ops/JOURNAL.md`, and `ops/data/metrics-latest.json`
    (collected daily at ~08:07 Kyiv by .github/workflows/metrics.yml: Search Console queries/pages/daily,
    Cloudflare visits/pages/referrers/countries/devices, Telegram subscribers; history in metrics-history.jsonl).
-   If a source shows "error", fix the collector or tell the owner what access is broken.
+   If a source shows "error", fix the collector or tell the owner what access is broken. If metrics-latest.json is not from today,
+   dispatch it (`gh api -X POST repos/Gardhames/rahuy.com.ua/actions/workflows/metrics.yml/dispatches -f ref=main`), wait ~1 min, pull.
    Access (all read-only, set up 2026-12-06): GSC via service account rahuy-metrics@starlit-verve-516919-u0
    (secret GSC_SA_KEY, property sc-domain:rahuy.com.ua); Cloudflare token "rahuy metrics" (secret CF_API_TOKEN,
    siteTag fed15360…, account 338e63…); Telegram via bot. Cloudflare raw counts include bots — US traffic early on

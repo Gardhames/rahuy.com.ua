@@ -8,6 +8,11 @@
 - [x] GitHub Pages enabled — live at gardhames.github.io/rahuy.com.ua (2026-12-06)
 - [x] Redesign + UX (2026-12-06): sticky result (desktop) / answer bar (mobile), related links, og:image, share links
 - [x] Query research + rewrite titles/descriptions/H1/sections for both calculators and home (2026-12-06)
+- [x] Calculator: salary net/gross 2026 (`zarplata-na-ruky`), ПДФО 18% + ВЗ 5%, ПСП incl. 2+ kids, ЄСВ 22% employer (2026-12-07)
+- [ ] **Before 2027-01-01:** salary page → 2027 figures once the 2027 budget law is signed (planned МЗП 9 546, check прожитковий
+      мінімум → ПСП/limit, ЄСВ max base; check ВЗ rate unchanged). Keep 2026 table as «2026» or switch title to 2027 — decide with SC data.
+      Same for FOP calc. Re-verify on zakon.rada.gov.ua.
+- [ ] Salary page ideas: підвищена ПСП 150%/200% (verify per-child rules first), hourly (52 грн/год 2026), vacation pay («калькулятор відпусток» in suggest)
 - [ ] Calculator: FOP single tax + ЄСВ + військовий збір 2026 (groups 1–3) — verify all 2026 figures officially
 - [ ] Calculator: car customs clearance (розмитнення авто) — verify current rules
 - [ ] Calculator: utilities (electricity incl. day/night zones, gas, water) — verify current tariffs

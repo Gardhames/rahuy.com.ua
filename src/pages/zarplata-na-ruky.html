@@ -1,0 +1,310 @@
+<!--meta
+{
+  "title": "Калькулятор зарплати на руки 2026: ПДФО і військовий збір",
+  "description": "Скільки на руки із зарплати у 2026 році після ПДФО 18% і військового збору 5%. Зворотний розрахунок з чистої суми, мінімалка 8 647 грн, пільга на дітей.",
+  "order": 3,
+  "icon": "salary",
+  "updated": "2026-12-07",
+  "scripts": [
+    "calc.js"
+  ],
+  "category": "FinanceApplication",
+  "card": {
+    "title": "Калькулятор зарплати на руки",
+    "text": "Скільки залишиться після ПДФО і військового збору. Або навпаки: скільки нарахувати, щоб отримати потрібну суму"
+  },
+  "faq": [
+    {
+      "q": "Скільки на руки з мінімальної зарплати у 2026 році?",
+      "a": "6 658,19 грн. Мінімальна зарплата у 2026 році 8 647 грн. З неї утримують ПДФО 18% (1 556,46 грн) і військовий збір 5% (432,35 грн). Роботодавець окремо сплачує ЄСВ 22%, це 1 902,34 грн, і з вашої зарплати він не утримується."
+    },
+    {
+      "q": "Брудна і чиста зарплата: у чому різниця?",
+      "a": "Брудна (нарахована) зарплата це сума в трудовому договорі чи наказі до утримання податків. Чиста це те, що приходить на картку. У 2026 році з нарахованої суми утримують 23%: ПДФО 18% і військовий збір 5%. Тож на руки залишається 77%, якщо немає податкової пільги."
+    },
+    {
+      "q": "Як порахувати брудну зарплату з чистої?",
+      "a": "Поділіть суму на руки на 0,77. Наприклад, щоб отримати 20 000 грн, треба нарахувати 20 000 ÷ 0,77 = 25 974,03 грн. Якщо застосовується податкова соціальна пільга, формула інша; оберіть у калькуляторі режим «Знаю суму на руки», і він порахує з пільгою."
+    },
+    {
+      "q": "Чи утримують ЄСВ із зарплати працівника?",
+      "a": "Ні. ЄСВ 22% сплачує роботодавець зверху, за свій рахунок. На суму на руки він не впливає, але зарплата обходиться роботодавцю дорожче: при 20 000 грн нарахованих ЄСВ становить 4 400 грн."
+    },
+    {
+      "q": "Чи зменшує податкова соціальна пільга військовий збір?",
+      "a": "Ні. Пільга зменшує тільки базу для ПДФО. Військовий збір 5% рахують з усієї нарахованої суми."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-07",
+      "text": "Калькулятор опубліковано. Ставки та мінімальна зарплата звірені із Податковим кодексом і Законом про держбюджет на 2026 рік."
+    }
+  ]
+}
+-->
+<h1>Калькулятор зарплати на руки 2026</h1>
+<p class="lead">Введіть нараховану зарплату і побачите, скільки прийде на картку після ПДФО та військового збору. Або навпаки: скільки треба нарахувати, щоб на руки вийшла потрібна сума.</p>
+
+<div class="calc-layout">
+<form id="calc" class="panel" onsubmit="return false">
+  <fieldset class="group">
+    <legend>Зарплата</legend>
+    <div class="seg" role="radiogroup" aria-label="Що ви знаєте">
+      <label><input type="radio" name="dir" value="gross" checked><span>Знаю нараховану</span></label>
+      <label><input type="radio" name="dir" value="net"><span>Знаю суму на руки</span></label>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label for="amount" id="amount-label">Нарахована зарплата за місяць</label>
+      <div class="unit"><input id="amount" type="number" inputmode="decimal" min="0" step="0.01" value="20000"><span>грн</span></div>
+      <div class="hint" id="amount-hint">Сума з договору чи наказу, до утримання податків</div>
+    </div>
+    <div class="chips" id="presets" aria-label="Типові суми" style="margin:14px 0 0">
+      <button type="button" class="chip" data-v="8647">Мінімалка 8 647</button>
+      <button type="button" class="chip" data-v="15000">15 000</button>
+      <button type="button" class="chip" data-v="25000">25 000</button>
+      <button type="button" class="chip" data-v="40000">40 000</button>
+    </div>
+  </fieldset>
+
+  <details class="group more" id="psp-box">
+    <summary>Податкова соціальна пільга</summary>
+    <div class="field" style="margin-top:14px">
+      <span class="flabel">Чи є у вас пільга</span>
+      <div class="seg" role="radiogroup" aria-label="Податкова соціальна пільга">
+        <label><input type="radio" name="psp" value="none" checked><span>Немає</span></label>
+        <label><input type="radio" name="psp" value="base"><span>Звичайна</span></label>
+        <label><input type="radio" name="psp" value="kids"><span>Двоє і більше дітей</span></label>
+      </div>
+      <div class="hint">Пільга діє, тільки якщо зарплата не більша за граничну суму: 4 660 грн, а для батьків 4 660 грн на кожну дитину до 18 років.</div>
+    </div>
+    <div class="field" id="kids-field" style="margin-top:14px" hidden>
+      <label for="kids">Скільки дітей до 18 років</label>
+      <div class="stepper" style="max-width:160px"><button type="button" data-step="-1" aria-label="Менше">−</button><input id="kids" type="number" inputmode="numeric" min="2" max="12" step="1" value="2"><button type="button" data-step="1" aria-label="Більше">+</button></div>
+    </div>
+  </details>
+</form>
+
+<aside>
+  <div class="result lcd" aria-live="polite">
+    <div class="label" id="r-label">На руки</div>
+    <div class="big" id="r-big">—</div>
+    <div class="ctx" id="r-ctx"></div>
+    <dl>
+      <dt>Нараховано</dt><dd id="r-gross">—</dd>
+      <dt>ПДФО 18%</dt><dd id="r-pdfo">—</dd>
+      <dt>Військовий збір 5%</dt><dd id="r-vz">—</dd>
+      <dt>На руки</dt><dd id="r-net">—</dd>
+      <dt>Роботодавець платить ЄСВ</dt><dd id="r-esv">—</dd>
+      <dt>Зарплата коштує роботодавцю</dt><dd id="r-cost">—</dd>
+    </dl>
+  </div>
+  <div class="whatif" id="r-whatif" hidden>
+    <p class="whatif-title">Для порівняння</p>
+    <ul></ul>
+  </div>
+  <div class="notes" id="r-note"></div>
+</aside>
+</div>
+
+<nav class="jump" aria-label="На цій сторінці">
+  <span>На цій сторінці:</span>
+  <a href="#minimalka">мінімалка на руки</a>
+  <a href="#tablytsia">таблиця</a>
+  <a href="#yak-rakhuiemo">як рахуються податки</a>
+  <a href="#pilha">податкова пільга</a>
+  <a href="#yesv">ЄСВ роботодавця</a>
+</nav>
+
+<h2 id="minimalka">Скільки на руки з мінімальної зарплати у 2026 році</h2>
+<p>Мінімальна зарплата з 1 січня 2026 року становить 8 647 грн на місяць і 52 грн за годину. Протягом року вона не змінювалась.</p>
+<div class="panel table-panel scroll">
+<table class="data">
+  <tr><th>Мінімальна зарплата</th><td>8 647,00 грн</td></tr>
+  <tr><th>ПДФО 18%</th><td>−1 556,46 грн</td></tr>
+  <tr><th>Військовий збір 5%</th><td>−432,35 грн</td></tr>
+  <tr><th>На руки</th><td><b>6 658,19 грн</b></td></tr>
+  <tr><th>ЄСВ 22% (платить роботодавець)</th><td>1 902,34 грн</td></tr>
+</table>
+</div>
+<p>Податкова пільга до мінімальної зарплати за повний місяць не застосовується: 8 647 грн більше за граничні 4 660 грн. Виняток: батьки двох і більше дітей, бо для них граничний дохід множиться на кількість дітей.</p>
+
+<h2 id="tablytsia">Зарплата до і після податків: таблиця 2026</h2>
+<p>Без податкової пільги. Натисніть на суму, щоб відкрити розрахунок у калькуляторі.</p>
+<div class="panel table-panel scroll">
+<table class="data" id="ref-table">
+  <tr><th>Нараховано</th><th>ПДФО 18%</th><th>Військовий збір 5%</th><th>На руки</th></tr>
+</table>
+</div>
+
+<h2 id="yak-rakhuiemo">Як рахуються податки із зарплати у 2026 році</h2>
+<p>З нарахованої зарплати роботодавець утримує два податки і перераховує їх до бюджету сам. Працівнику нічого платити не треба.</p>
+<ul>
+  <li><b>ПДФО 18%</b>, податок на доходи фізичних осіб (<a href="https://zakon.rada.gov.ua/laws/show/2755-17" rel="noopener">ст. 167 Податкового кодексу</a>).</li>
+  <li><b>Військовий збір 5%</b> з усієї нарахованої суми (<a href="https://zakon.rada.gov.ua/laws/show/2755-17" rel="noopener">п. 16¹ підрозділу 10 розділу XX ПКУ</a>, ставка 5% діє з 1 грудня 2024 року).</li>
+</ul>
+<p>Формула без пільги: <code>на руки = нараховано × (1 − 0,18 − 0,05) = нараховано × 0,77</code>. Зворотна: <code>нараховано = на руки ÷ 0,77</code>.</p>
+<p>З пільгою ПДФО рахують із меншої суми: <code>ПДФО = (нараховано − пільга) × 18%</code>. Військовий збір пільга не зменшує. Кожен податок округлюємо до копійки, як у розрахунковому листі.</p>
+<p>Мінімальна зарплата 8 647 грн і прожитковий мінімум 3 328 грн взяті зі статей 7 і 8 <a href="https://zakon.rada.gov.ua/laws/show/4695-20" rel="noopener">Закону «Про Державний бюджет України на 2026 рік» № 4695-IX</a>. Перевірено 7 грудня 2026 року.</p>
+
+<h2 id="pilha">Податкова соціальна пільга у 2026 році</h2>
+<p>Пільга зменшує суму, з якої рахують ПДФО. Вона діє лише на одній роботі і тільки після вашої заяви роботодавцю (<a href="https://zakon.rada.gov.ua/laws/show/2755-17" rel="noopener">ст. 169 ПКУ</a>).</p>
+<div class="panel table-panel scroll">
+<table class="data">
+  <tr><th>Хто</th><th>Розмір пільги</th><th>Якщо зарплата не більша за</th></tr>
+  <tr><td>Будь-який працівник</td><td>1 664 грн</td><td>4 660 грн</td></tr>
+  <tr><td>Батьки двох і більше дітей до 18 років</td><td>1 664 грн на кожну дитину</td><td>4 660 грн × кількість дітей</td></tr>
+  <tr><td>Двоє дітей</td><td>3 328 грн</td><td>9 320 грн</td></tr>
+  <tr><td>Троє дітей</td><td>4 992 грн</td><td>13 980 грн</td></tr>
+</table>
+</div>
+<p>1 664 грн це половина прожиткового мінімуму для працездатних осіб на 1 січня (3 328 грн). Граничний дохід дорівнює прожитковому мінімуму × 1,4, округленому до 10 грн. Є також підвищені пільги 150% і 200% (одинокі батьки, батьки дитини з інвалідністю, деякі інші категорії). Калькулятор їх поки не рахує.</p>
+
+<h2 id="yesv">ЄСВ: скільки ще платить роботодавець</h2>
+<p>Крім зарплати роботодавець сплачує єдиний соціальний внесок 22% від нарахованої суми (<a href="https://zakon.rada.gov.ua/laws/show/2464-17" rel="noopener">Закон про ЄСВ № 2464-VI</a>). Цей внесок іде на вашу пенсію і страховий стаж. Із зарплати він не утримується.</p>
+<p>Мінімальний ЄСВ за повний місяць 1 902,34 грн (22% від 8 647 грн). Максимальна база 20 мінімальних зарплат, тобто 172 940 грн: з більшої зарплати ЄСВ рахують тільки до цієї суми.</p>
+
+<script>
+(function () {
+  const MIN_WAGE = 8647, PSP = 1664, PSP_LIMIT = 4660, ESV_MAX = 20 * MIN_WAGE;
+  const r2 = (x) => Math.round((x + Number.EPSILON) * 100) / 100;
+
+  // Forward: gross -> taxes and net. psp = benefit amount if it applies.
+  function fromGross(gross, pspType, kids) {
+    let psp = 0;
+    if (pspType === "base" && gross <= PSP_LIMIT) psp = PSP;
+    if (pspType === "kids" && gross <= PSP_LIMIT * kids) psp = PSP * kids;
+    const pdfo = r2(Math.max(0, gross - psp) * 0.18);
+    const vz = r2(gross * 0.05);
+    const net = r2(gross - pdfo - vz);
+    const esvBase = Math.min(Math.max(gross, MIN_WAGE), ESV_MAX);
+    const esv = gross > 0 ? r2(esvBase * 0.22) : 0;
+    return { gross, psp, pdfo, vz, net, esv };
+  }
+
+  // Reverse: net -> gross. Try each formula branch, keep the ones that reproduce the net amount,
+  // and pick the smallest gross (with the benefit, a lower gross can give the same net).
+  function fromNet(net, pspType, kids) {
+    const pspMax = pspType === "base" ? PSP : pspType === "kids" ? PSP * kids : 0;
+    const cands = [net / 0.77, (net - 0.18 * pspMax) / 0.77, net / 0.95];
+    let best = null;
+    for (const c of cands) {
+      for (const g of [r2(c), r2(c - 0.01), r2(c + 0.01)]) {
+        if (g <= 0) continue;
+        const res = fromGross(g, pspType, kids);
+        if (Math.abs(res.net - net) < 0.005) {
+          if (!best || res.gross < best.gross - 0.05) best = res;
+          break;
+        }
+      }
+    }
+    if (!best) { // no exact kopeck match: take the closest gross that gives at least the net
+      for (const c of cands) {
+        const g = Math.ceil(c * 100) / 100;
+        const res = fromGross(g, pspType, kids);
+        if (res.net >= net && (!best || res.gross < best.gross)) best = res;
+      }
+    }
+    return best;
+  }
+  window.__salary = { fromGross, fromNet };
+
+  const form = document.getElementById("calc");
+  const $ = (id) => document.getElementById(id);
+
+  // Reference table from the same formula.
+  const tbl = $("ref-table");
+  [8647, 10000, 12000, 15000, 20000, 25000, 30000, 40000, 50000, 75000, 100000].forEach((g) => {
+    const x = fromGross(g, "none", 2);
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><a href="#dir=gross&amount=${g}&psp=none&kids=2" data-load>${R.fmt(g)} грн</a></td><td>${R.fmt(x.pdfo, 2)}</td><td>${R.fmt(x.vz, 2)}</td><td><b>${R.fmt(x.net, 2)}</b></td>`;
+    tbl.appendChild(tr);
+  });
+  tbl.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-load]");
+    if (!a) return;
+    e.preventDefault();
+    history.replaceState(null, "", a.getAttribute("href"));
+    R.restore(form);
+    lastDir = R.radio("dir");
+    form.dispatchEvent(new Event("input"));
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  $("presets").addEventListener("click", (e) => {
+    const b = e.target.closest(".chip");
+    if (!b) return;
+    document.querySelector('input[name="dir"][value="gross"]').checked = true;
+    $("amount").value = b.dataset.v;
+    lastDir = "gross";
+    form.dispatchEvent(new Event("input"));
+  });
+  document.querySelector("#kids-field .stepper").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-step]");
+    if (!b) return;
+    $("kids").value = Math.min(12, Math.max(2, (parseInt($("kids").value, 10) || 2) + +b.dataset.step));
+    form.dispatchEvent(new Event("input"));
+  });
+
+  let lastDir = null;
+  function calc() {
+    const dir = R.radio("dir");
+    const pspType = R.radio("psp");
+    const kids = Math.min(12, Math.max(2, Math.round(R.num("kids")) || 2));
+    $("kids-field").hidden = pspType !== "kids";
+    if (pspType !== "none") $("psp-box").open = true;
+
+    // When switching direction, carry the current answer over so the numbers stay consistent.
+    if (lastDir && dir !== lastDir) {
+      const prev = R.num("amount");
+      const conv = lastDir === "gross" ? fromGross(prev, pspType, kids).net : (fromNet(prev, pspType, kids) || { gross: prev }).gross;
+      $("amount").value = conv;
+    }
+    lastDir = dir;
+
+    $("amount-label").textContent = dir === "gross" ? "Нарахована зарплата за місяць" : "Скільки хочете отримати на руки";
+    $("amount-hint").textContent = dir === "gross" ? "Сума з договору чи наказу, до утримання податків" : "Сума, яка має прийти на картку";
+    const amount = Math.max(0, R.num("amount"));
+    const x = dir === "gross" ? fromGross(amount, pspType, kids) : fromNet(amount, pspType, kids);
+    if (!x || amount <= 0) {
+      ["r-big", "r-gross", "r-pdfo", "r-vz", "r-net", "r-esv", "r-cost"].forEach((id) => { $(id).textContent = "—"; });
+      $("r-ctx").textContent = ""; $("r-note").innerHTML = ""; $("r-whatif").hidden = true;
+      return;
+    }
+
+    $("r-label").textContent = dir === "gross" ? "На руки" : "Треба нарахувати";
+    $("r-big").textContent = R.money(dir === "gross" ? x.net : x.gross);
+    $("r-gross").textContent = R.money(x.gross);
+    $("r-pdfo").textContent = "−" + R.money(x.pdfo);
+    $("r-vz").textContent = "−" + R.money(x.vz);
+    $("r-net").textContent = R.money(x.net);
+    $("r-esv").textContent = R.money(x.esv);
+    $("r-cost").textContent = R.money(x.gross + x.esv);
+    const share = (x.pdfo + x.vz) / x.gross * 100;
+    $("r-ctx").textContent = `Податки забирають ${R.fmt(share, 1)}% нарахованої суми. За рік на руки ${R.fmt(x.net * 12)} грн.`;
+
+    document.querySelectorAll("#presets .chip").forEach((b) => b.classList.toggle("on", dir === "gross" && amount === +b.dataset.v));
+
+    const wi = [];
+    if (dir === "gross") {
+      wi.push([`+1 000 грн до нарахованої`, `+${R.fmt(fromGross(amount + 1000, pspType, kids).net - x.net, 2)} грн на руки`]);
+      const want = Math.ceil(x.net / 1000) * 1000 + (x.net % 1000 === 0 ? 1000 : 0);
+      const g = fromNet(want, pspType, kids);
+      if (g) wi.push([`Щоб на руки було ${R.fmt(want)}`, `нарахувати ${R.fmt(g.gross, 2)}`]);
+    } else {
+      wi.push([`Мінімальна зарплата 8 647`, `на руки ${R.fmt(fromGross(MIN_WAGE, pspType, kids).net, 2)}`]);
+    }
+    $("r-whatif").hidden = !wi.length;
+    $("r-whatif").querySelector("ul").innerHTML = wi.map(([a, b]) => `<li>${a}<span>${b}</span></li>`).join("");
+
+    const notes = [];
+    if (x.psp > 0) notes.push(`<div class="note info">Пільга ${R.fmt(x.psp)} грн зменшила ПДФО на ${R.fmt(x.psp * 0.18, 2)} грн. Вона діє на одній роботі і тільки після заяви роботодавцю.</div>`);
+    else if (pspType === "base") notes.push(`<div class="note">Пільга не діє: зарплата більша за ${R.fmt(PSP_LIMIT)} грн.</div>`);
+    else if (pspType === "kids") notes.push(`<div class="note">Пільга не діє: на ${kids} ${R.plural(kids, "дитину", "дітей", "дітей")} зарплата має бути не більша за ${R.fmt(PSP_LIMIT * kids)} грн.</div>`);
+    if (x.gross < MIN_WAGE) notes.push(`<div class="note">Це менше за мінімальну зарплату 8 647 грн. Так може бути лише при неповному робочому часі. ЄСВ у такому разі зазвичай рахують з мінімальної зарплати, але для деяких категорій працівників з фактичної.</div>`);
+    if (x.gross > ESV_MAX) notes.push(`<div class="note info">ЄСВ рахується з максимальної бази ${R.fmt(ESV_MAX)} грн, а не з усієї зарплати.</div>`);
+    $("r-note").innerHTML = notes.join("");
+  }
+  R.bind(form, calc);
+})();
+</script>

@@ -3,6 +3,7 @@ name: Daily metrics
 on:
   schedule:
     - cron: "7 6 * * *"   # 08:07 Kyiv (winter), before Claude's 10:43 shift
+    - cron: "37 7 * * *"  # backup: GitHub sometimes drops scheduled runs (missed on 2026-12-07)
   workflow_dispatch:
 
 permissions:
