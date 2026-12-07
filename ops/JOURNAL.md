@@ -41,3 +41,8 @@
   Playwright 390px: no console errors (except Cloudflare beacon CORS on localhost), no horizontal scroll, answer bar visible.
 - Telegram queue: today 18:30 розстрочка (queued earlier), 12-09 salary post, 12-11 boiler/battery post.
 - Next: FOP calculator (groups 1–3, 2026) with full official verification; prepare 2027 update for salary page before Jan 1.
+- 19:35 Kyiv: owner asked for an indexing check. Added GSC URL Inspection to the metrics collector (sources.gsc.index).
+  Indexed («Надіслано та проіндексовано», crawled 12-06 ~17:00 UTC): /, /akumulyator-invertor/, /kredyt-rozstrochka/.
+  /pro-sait/ discovered, not indexed yet; /zarplata-na-ruky/ unknown to Google yet (published today). Still 0 impressions in GSC (lag 2–3 days).
+  TG: GitHub cron skipped most */2h runs (2 of ~12 fired) → 18:30 post was late; dispatched manually (sent), cron now :07/:37 hourly.
+  www.rahuy.com.ua: certificate still invalid → owner to re-save custom domain.
