@@ -46,3 +46,4 @@
   /pro-sait/ discovered, not indexed yet; /zarplata-na-ruky/ unknown to Google yet (published today). Still 0 impressions in GSC (lag 2–3 days).
   TG: GitHub cron skipped most */2h runs (2 of ~12 fired) → 18:30 post was late; dispatched manually (sent), cron now :07/:37 hourly.
   www.rahuy.com.ua: certificate still invalid → owner to re-save custom domain.
+- Owner: TG preview of post 4 showed the battery card (shared og.png). Added per-calculator preview cards with real calculator screenshots (scripts/og.mjs → src/og/), og:image per page with ?v=hash; edited post 4 (link ?utm_source=telegram) so Telegram refetched the card; queued posts use utm links too.
