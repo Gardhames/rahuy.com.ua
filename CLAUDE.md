@@ -84,7 +84,11 @@ content, SEO, promotion, paid ads — is Claude's job.
   (`.label`, `.big`, `.sub`, `dl`) + `.notes#r-note` (`.note` warning / `.note.info`). Inputs: `.unit` wrapper with suffix.
 - calc.js `R.bind(form, fn)` auto-adds: URL-hash state (shareable links), share button, mobile sticky answer bar.
 - meta.icon picks an icon from ICONS in build.mjs (add new icons there). Related calculators are appended automatically.
-- og.png (1200×630) is the shared social preview; regenerate only if the brand changes.
+- Social previews: each calculator has its own card = title + real screenshot of the calculator (`node scripts/og.mjs <slug>` after
+  `node build.mjs`, writes src/og/<slug>.png, then build again). Run it for every new calculator and when defaults/look change;
+  set the page defaults (or meta.og.hash) to the case the Telegram post talks about. og.png = shared card for home/other pages.
+- Telegram caches a link preview per URL: links in posts use `?utm_source=telegram`. To fix an already sent post, put the full new
+  body in `telegram/edit/<name>.html` with `<!--edit {"message_id": N} -->` (ids are in telegram/sent) — push only after Pages deployed.
 
 ## Human quality & retention rules (research 2026-12-06: NN/g, Stanford credibility, AI-tell studies)
 - First 10 seconds decide stay/leave: H1 + one-sentence lead + a working answer visible at once (prefilled defaults,

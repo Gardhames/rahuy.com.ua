@@ -103,6 +103,16 @@ function faqHtml(faq) {
     `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join("\n")}\n</section>`;
 }
 
+// Social preview: per-page screenshot card from src/og/<slug>.png (made by scripts/og.mjs), else the shared og.png.
+// The ?v= hash makes Telegram/Facebook fetch a fresh image when the card changes.
+function ogImage(p, url, dest) {
+  const src = path.join(SRC, "og", (p.slug || "index") + ".png");
+  if (!p.slug || !fs.existsSync(src)) return site.baseUrl + "/og.png";
+  fs.copyFileSync(src, path.join(path.dirname(dest), "og.png"));
+  const v = crypto.createHash("md5").update(fs.readFileSync(src)).digest("hex").slice(0, 8);
+  return url + "og.png?v=" + v;
+}
+
 function build() {
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
@@ -140,7 +150,7 @@ function build() {
       .replace("{{content}}", () => scripts + "\n" + body);
     const dest = path.join(OUT, p.slug, "index.html");
     fs.mkdirSync(path.dirname(dest), { recursive: true });
-    fs.writeFileSync(dest, html);
+    fs.writeFileSync(dest, html.replaceAll("{{og_image}}", ogImage(p, url, dest)));
   }
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) =>
     `  <url><loc>${u.url}</loc>${u.updated ? `<lastmod>${u.updated}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`;

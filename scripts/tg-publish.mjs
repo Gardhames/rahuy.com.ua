@@ -25,6 +25,27 @@ const SENT = "telegram/sent";
 
 if (!TOKEN) { console.error("TELEGRAM_BOT_TOKEN secret is missing"); process.exit(1); }
 
+// Edits of already published posts: telegram/edit/<name>.html = <!--edit {"message_id": N} --> + full new body.
+// Used e.g. to refresh a link preview (change the link URL so Telegram fetches a fresh card). Done → file removed.
+const EDIT = "telegram/edit";
+if (fs.existsSync(EDIT)) {
+  for (const f of fs.readdirSync(EDIT).filter((f) => f.endsWith(".html"))) {
+    const raw = fs.readFileSync(path.join(EDIT, f), "utf8");
+    const m = raw.match(/^<!--edit\s*([\s\S]*?)-->\s*/);
+    if (!m) { console.log(`${f}: no <!--edit--> header, skipped`); continue; }
+    const meta = JSON.parse(m[1]);
+    const res = await fetchRetry(`https://api.telegram.org/bot${TOKEN}/editMessageText`, {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ chat_id: CHAT, message_id: meta.message_id, text: raw.slice(m[0].length).trim(),
+        parse_mode: "HTML", link_preview_options: { is_disabled: false } }),
+    });
+    const data = await res.json();
+    if (!data.ok) console.error(`${f}: edit failed ${data.error_code}: ${data.description}`);
+    else console.log(`${f}: message ${meta.message_id} edited`);
+    fs.rmSync(path.join(EDIT, f));
+  }
+}
+
 if (!fs.existsSync(QUEUE)) { console.log("queue empty"); process.exit(0); }
 const files = fs.readdirSync(QUEUE).filter((f) => f.endsWith(".html")).sort();
 for (const f of files) {

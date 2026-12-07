@@ -3,7 +3,7 @@ name: Telegram publish
 on:
   push:
     branches: [main]
-    paths: ["telegram/queue/**", "scripts/tg-publish.mjs"]
+    paths: ["telegram/queue/**", "telegram/edit/**", "scripts/tg-publish.mjs"]
   schedule:
     - cron: "7,37 * * * *"
   workflow_dispatch:
