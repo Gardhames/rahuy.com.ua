@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T08:44:14.655Z",
+ "generated_at": "2026-12-08T17:41:35.344Z",
  "sources": {
   "gsc": {
    "range": {
@@ -36,7 +36,9 @@
      "lastCrawl": "2026-12-06T17:02:24Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/akumulyator-invertor/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/",
@@ -45,6 +47,17 @@
      "lastCrawl": "2026-12-06T16:48:12Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/",
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
+    },
+    {
+     "url": "https://rahuy.com.ua/kalkulyator-fop/",
+     "verdict": "NEUTRAL",
+     "coverage": "Виявлено – наразі не проіндексовано",
+     "lastCrawl": null,
+     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+     "canonical": null,
      "sitemaps": [
       "https://rahuy.com.ua/sitemap.xml"
      ]
@@ -63,20 +76,24 @@
     {
      "url": "https://rahuy.com.ua/pro-sait/",
      "verdict": "NEUTRAL",
-     "coverage": "Невідома Google URL-адреса",
+     "coverage": "Виявлено – наразі не проіндексовано",
      "lastCrawl": null,
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "canonical": null,
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/zarplata-na-ruky/",
      "verdict": "NEUTRAL",
-     "coverage": "Невідома Google URL-адреса",
+     "coverage": "Виявлено – наразі не проіндексовано",
      "lastCrawl": null,
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "canonical": null,
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     }
    ]
   },
@@ -84,7 +101,7 @@
    "site": "rahuy.com.ua",
    "countries": [
     {
-     "count": 90,
+     "count": 160,
      "dimensions": {
       "countryName": "UA"
      },
@@ -120,9 +137,27 @@
      "sum": {
       "visits": 10
      }
+    },
+    {
+     "count": 70,
+     "dimensions": {
+      "date": "2026-12-08"
+     },
+     "sum": {
+      "visits": 0
+     }
     }
    ],
    "devices": [
+    {
+     "count": 120,
+     "dimensions": {
+      "deviceType": "mobile"
+     },
+     "sum": {
+      "visits": 10
+     }
+    },
     {
      "count": 60,
      "dimensions": {
@@ -131,18 +166,18 @@
      "sum": {
       "visits": 20
      }
-    },
-    {
-     "count": 50,
-     "dimensions": {
-      "deviceType": "mobile"
-     },
-     "sum": {
-      "visits": 10
-     }
     }
    ],
    "pages": [
+    {
+     "count": 80,
+     "dimensions": {
+      "requestPath": "/zarplata-na-ruky/"
+     },
+     "sum": {
+      "visits": 0
+     }
+    },
     {
      "count": 50,
      "dimensions": {
@@ -160,20 +195,11 @@
      "sum": {
       "visits": 20
      }
-    },
-    {
-     "count": 10,
-     "dimensions": {
-      "requestPath": "/zarplata-na-ruky/"
-     },
-     "sum": {
-      "visits": 0
-     }
     }
    ],
    "refs": [
     {
-     "count": 80,
+     "count": 150,
      "dimensions": {
       "refererHost": "rahuy.com.ua"
      },
