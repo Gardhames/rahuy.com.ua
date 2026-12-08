@@ -51,10 +51,12 @@ async function gsc() {
     const urls = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     for (const url of urls) {
       try {
-        const r = await j("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect", {
+        const call = () => j("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect", {
           method: "POST", headers: { authorization: `Bearer ${tok.access_token}`, "content-type": "application/json" },
           body: JSON.stringify({ inspectionUrl: url, siteUrl: decodeURIComponent(site), languageCode: "uk" }),
         });
+        // Google sometimes answers 500 INTERNAL for a single URL; one retry after a pause usually works.
+        const r = await call().catch(async (e) => { if (!/^5\d\d/.test(String(e.message))) throw e; await new Promise((ok) => setTimeout(ok, 5000)); return call(); });
         const s = r.inspectionResult?.indexStatusResult || {};
         index.push({ url, verdict: s.verdict, coverage: s.coverageState, lastCrawl: s.lastCrawlTime || null,
           fetch: s.pageFetchState, canonical: s.googleCanonical || null, sitemaps: s.sitemap || [] });
