@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T17:41:35.344Z",
+ "generated_at": "2026-12-08T18:06:36.484Z",
  "sources": {
   "gsc": {
    "range": {
@@ -47,20 +47,16 @@
      "lastCrawl": "2026-12-06T16:48:12Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/kalkulyator-fop/",
      "verdict": "NEUTRAL",
-     "coverage": "Виявлено – наразі не проіндексовано",
+     "coverage": "Невідома Google URL-адреса",
      "lastCrawl": null,
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "canonical": null,
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/kredyt-rozstrochka/",
