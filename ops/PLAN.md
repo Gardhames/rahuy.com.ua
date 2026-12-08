@@ -13,7 +13,7 @@
       мінімум → ПСП/limit, ЄСВ max base; check ВЗ rate unchanged). Keep 2026 table as «2026» or switch title to 2027 — decide with SC data.
       Same for FOP calc. Re-verify on zakon.rada.gov.ua.
 - [ ] Salary page ideas: підвищена ПСП 150%/200% (verify per-child rules first), hourly (52 грн/год 2026), vacation pay («калькулятор відпусток» in suggest)
-- [ ] Calculator: FOP single tax + ЄСВ + військовий збір 2026 (groups 1–3) — verify all 2026 figures officially
+- [x] Calculator: FOP single tax + ЄСВ + військовий збір 2026 (groups 1–3) — `kalkulyator-fop`, released 2026-12-08
 - [ ] Calculator: car customs clearance (розмитнення авто) — verify current rules
 - [ ] Calculator: utilities (electricity incl. day/night zones, gas, water) — verify current tariffs
 - [x] Contact email on /pro-sait/ (rahuy.com.ua@gmail.com)
@@ -41,12 +41,15 @@
 ### Week 4
 - [ ] Review Search Console impressions, improve pages that get impressions; first report to owner
 
-## Release 2026-12-08: FOP calculator (owner asked to prepare it for release)
+## Release 2026-12-08: FOP calculator — DONE 2026-12-08 (draft removed, in sitemap/home/related; TG post today 18:30 + 12-13)
 - Page src/pages/kalkulyator-fop.html is built with `"draft": true` (noindex, not in sitemap/home/related). Preview: https://rahuy.com.ua/kalkulyator-fop/
 - Release steps (daily run 2026-12-08): re-check that figures still hold (2027 budget not yet in force), remove `"draft": true`
   and `draft_until_release` in ops/keywords.json, `node build.mjs`, commit+push; ask owner to request indexing for the URL in Search Console.
   TG post telegram/queue/2026-12-08-01-fop.html waits for the page to lose noindex (requireIndexable), after 18:30.
 - When the 2027 budget law is in force: update MZP/PM-based numbers on salary + FOP pages (MZP 9 546 per draft).
+  Status 2026-12-08: bill 16000 passed 1st reading 28.10.2026; govt approved 2nd-reading version; not adopted as a whole yet.
+  Draft 2027 numbers (7eminar 21355, unverified until law): МЗП 9 546 (57,5/год), ПМ працездатних 3 691, ЄСВ min 2 100,12,
+  ЄП 1 гр 369,10 / 2 гр 1 909,20, ВЗ 1–2 гр 954,60, limits 1 594 182 / 7 961 364 / 11 140 182. Demand «податки фоп 3 група 2027» already in suggest.
 
 ## Month 3
 - [ ] Google Ads test on affiliate-heavy pages, cap 1000 UAH/month

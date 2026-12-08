@@ -54,3 +54,19 @@
   limits 1 444 049 / 7 211 598 / 10 091 049 (dn.tax.gov.ua); ЄСВ 1 902,34, max base 20 МЗП; deadlines per ПКУ 295–296 & Law 2464.
   Math checked (matches injobe/vchasno examples: 100k/quarter → 11 707,02; group 2 year 53 957,28). Playwright 390/1280, light/dark, no errors.
   Draft mode added to build.mjs (meta.draft → noindex, excluded from lists/sitemap). TG post queued with requireIndexable gate.
+
+## 2026-12-08
+- Metrics (08:44 UTC run, re-dispatched to get URL inspection after the 5xx retry fix): GSC 0 impressions / 0 clicks (data to 12-06).
+  Indexed: /, /akumulyator-invertor/, /kredyt-rozstrochka/. Unknown to Google: /pro-sait/, /zarplata-na-ruky/.
+  Cloudflare 12-07: 70 pageviews / 10 visits, UA 10 visits, referrers = rahuy.com.ua (self) + direct; 50 views of the FOP draft = testing
+  → real visitors ≈ 0. Telegram 4 (=).
+- Search-demand audit of all 5 pages + home: no title changes (cooldown, no SC data). Saved raw suggest snapshot
+  ops/data/suggest/2026-12-08.json for real diffs. New signal: «податки фоп 3 група 2027».
+- RELEASED FOP calculator `kalkulyator-fop`: removed draft (now indexable, in sitemap, home, related links). 2026 figures still valid:
+  2027 budget (bill 16000) passed only 1st reading (28.10), not adopted as a whole → 2026 numbers apply through December.
+  Re-checked arithmetic (ЄСВ 1 902,34; group 2 total 4 496,44; break-even 2 vs 3 = 43 235). Playwright 390px all 6 pages: no errors, no h-scroll.
+- Telegram: FOP post goes today after 18:30 (gate requireIndexable will pass after Pages deploy). Added 12-13 post «ФОП 2 чи 3 група».
+  Queue: 12-08 FOP, 12-09 salary, 12-11 boiler, 12-13 FOP 2 vs 3.
+- www.rahuy.com.ua still has the wrong certificate (owner asked 12-07, not done yet).
+- Next: owner requests indexing for /kalkulyator-fop/ and /zarplata-na-ruky/; next calculator candidates: power bank/router runtime
+  («скільки працюватиме роутер від павербанку») or inverter sizing; prepare 2027 update for salary+FOP once budget law is adopted.

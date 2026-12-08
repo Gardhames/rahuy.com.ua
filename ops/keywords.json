@@ -20,7 +20,7 @@
     "скільки працюватиме"
    ],
    "last_title_change": "2026-12-06",
-   "last_check": "2026-12-07"
+   "last_check": "2026-12-08"
   },
   "kredyt-rozstrochka": {
    "primary": "кредитний калькулятор",
@@ -41,7 +41,7 @@
     "розрахунок кредиту"
    ],
    "last_title_change": "2026-12-06",
-   "last_check": "2026-12-07"
+   "last_check": "2026-12-08"
   },
   "": {
    "primary": "онлайн калькулятори",
@@ -51,7 +51,7 @@
     "калькулятори онлайн україна"
    ],
    "last_title_change": "2026-12-06",
-   "last_check": "2026-12-07"
+   "last_check": "2026-12-08"
   },
   "zarplata-na-ruky": {
    "primary": "калькулятор зарплати на руки 2026",
@@ -70,7 +70,7 @@
     "калькулятор податків з зарплати"
    ],
    "last_title_change": "2026-12-07",
-   "last_check": "2026-12-07"
+   "last_check": "2026-12-08"
   },
   "kalkulyator-fop": {
    "primary": "калькулятор фоп 3 група 2026",
@@ -92,8 +92,7 @@
     "єсв фоп 2026"
    ],
    "last_title_change": "2026-12-08",
-   "last_check": "2026-12-07",
-   "draft_until_release": true
+   "last_check": "2026-12-08"
   }
  }
 }
