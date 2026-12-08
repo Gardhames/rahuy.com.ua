@@ -92,7 +92,22 @@ async function cloudflare() {
     body: JSON.stringify({ query, variables: { a: accountTag, t: site.site_tag, s: day(-30), e: day(0) } }),
   });
   if (g.errors?.length) return { error: g.errors.map((e) => e.message).join("; ") };
-  return { site: site.host, ...g.data.viewer.accounts[0] };
+  // Detail of the last 2 days: who exactly (hour, page, browser/OS, country, referrer) + sampling interval,
+  // so we can tell the owner's own visits, our tests and crawlers apart from real users. Separate call: may fail alone.
+  let recent;
+  try {
+    const rq = `query($a:String!,$t:String!,$s:Date!,$e:Date!){viewer{accounts(filter:{accountTag:$a}){
+      rows: rumPageloadEventsAdaptiveGroups(limit:200,filter:{siteTag:$t,date_geq:$s,date_leq:$e},orderBy:[datetimeHour_ASC]){
+        count sum{visits} avg{sampleInterval}
+        dimensions{datetimeHour requestPath countryName deviceType userAgentBrowser userAgentOS refererHost}}
+    }}}`;
+    const r = await j("https://api.cloudflare.com/client/v4/graphql", {
+      method: "POST", headers: H,
+      body: JSON.stringify({ query: rq, variables: { a: accountTag, t: site.site_tag, s: day(-1), e: day(0) } }),
+    });
+    recent = r.errors?.length ? { error: r.errors.map((e) => e.message).join("; ") } : r.data.viewer.accounts[0].rows;
+  } catch (e) { recent = { error: String(e.message).slice(0, 200) }; }
+  return { site: site.host, ...g.data.viewer.accounts[0], recent };
 }
 
 // ---------- Telegram channel ----------
