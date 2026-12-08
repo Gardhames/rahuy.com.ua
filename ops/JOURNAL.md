@@ -70,3 +70,9 @@
 - www.rahuy.com.ua still has the wrong certificate (owner asked 12-07, not done yet).
 - Next: owner requests indexing for /kalkulyator-fop/ and /zarplata-na-ruky/; next calculator candidates: power bank/router runtime
   («скільки працюватиме роутер від павербанку») or inverter sizing; prepare 2027 update for salary+FOP once budget law is adopted.
+- 20:25 Kyiv (owner: "I visited once today", but CF showed 70 views): added a 2-day Cloudflare detail to the collector
+  (sources.cloudflare.recent: hour/page/browser/OS/country/referrer). Found the cause: calc.js writes inputs to the URL via
+  history.replaceState, and the CF beacon counted each change as a pageview (SPA tracking on by default) → 51 "views" of
+  /zarplata-na-ruky/ from one iPhone at 14:00 Kyiv (owner), 27 FOP views yesterday (testing). Fixed: data-cf-beacon "spa": false.
+  Pageview counts before 2026-12-08 evening are inflated; judge by visits and the detail rows. After the 19:43 TG FOP post:
+  1 new visitor (UA, Windows Chrome, no referrer) opened /kalkulyator-fop/ → home → credit, plausibly from Telegram Desktop.
