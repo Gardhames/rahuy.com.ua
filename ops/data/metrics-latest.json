@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T20:38:42.448Z",
+ "generated_at": "2026-12-09T22:44:29.094Z",
  "sources": {
   "gsc": {
    "range": {
@@ -108,7 +108,9 @@
      "lastCrawl": "2026-12-06T17:02:47Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/kredyt-rozstrochka/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/pro-sait/",
