@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T08:44:01.870Z",
+ "generated_at": "2026-12-09T20:38:42.448Z",
  "sources": {
   "gsc": {
    "range": {
@@ -108,9 +108,7 @@
      "lastCrawl": "2026-12-06T17:02:47Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/kredyt-rozstrochka/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/pro-sait/",
@@ -124,12 +122,23 @@
      ]
     },
     {
+     "url": "https://rahuy.com.ua/router-vid-poverbanka/",
+     "verdict": "PASS",
+     "coverage": "Надіслано та проіндексовано",
+     "lastCrawl": "2026-12-09T15:43:33Z",
+     "fetch": "SUCCESSFUL",
+     "canonical": "https://rahuy.com.ua/router-vid-poverbanka/",
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
+    },
+    {
      "url": "https://rahuy.com.ua/zarplata-na-ruky/",
-     "verdict": "NEUTRAL",
-     "coverage": "Виявлено – наразі не проіндексовано",
-     "lastCrawl": null,
-     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
-     "canonical": null,
+     "verdict": "PASS",
+     "coverage": "Надіслано та проіндексовано",
+     "lastCrawl": "2026-12-09T16:10:21Z",
+     "fetch": "SUCCESSFUL",
+     "canonical": "https://rahuy.com.ua/zarplata-na-ruky/",
      "sitemaps": [
       "https://rahuy.com.ua/sitemap.xml"
      ]
@@ -467,6 +476,114 @@
       "refererHost": "",
       "requestPath": "/",
       "userAgentBrowser": "Chrome",
+      "userAgentOS": "Windows"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-09T12:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/",
+      "userAgentBrowser": "Chrome",
+      "userAgentOS": "Windows"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-09T15:00:00Z",
+      "deviceType": "mobile",
+      "refererHost": "",
+      "requestPath": "/",
+      "userAgentBrowser": "MobileSafari",
+      "userAgentOS": "iOS"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-09T15:00:00Z",
+      "deviceType": "mobile",
+      "refererHost": "rahuy.com.ua",
+      "requestPath": "/router-vid-poverbanka/",
+      "userAgentBrowser": "MobileSafari",
+      "userAgentOS": "iOS"
+     },
+     "sum": {
+      "visits": 0
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-09T15:00:00Z",
+      "deviceType": "mobile",
+      "refererHost": "rahuy.com.ua",
+      "requestPath": "/",
+      "userAgentBrowser": "MobileSafari",
+      "userAgentOS": "iOS"
+     },
+     "sum": {
+      "visits": 0
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-09T17:00:00Z",
+      "deviceType": "mobile",
+      "refererHost": "rahuy.com.ua",
+      "requestPath": "/router-vid-poverbanka/",
+      "userAgentBrowser": "MobileSafari",
+      "userAgentOS": "iOS"
+     },
+     "sum": {
+      "visits": 0
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-09T19:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/",
+      "userAgentBrowser": "Firefox",
       "userAgentOS": "Windows"
      },
      "sum": {
