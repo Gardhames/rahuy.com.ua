@@ -76,3 +76,19 @@
   /zarplata-na-ruky/ from one iPhone at 14:00 Kyiv (owner), 27 FOP views yesterday (testing). Fixed: data-cf-beacon "spa": false.
   Pageview counts before 2026-12-08 evening are inflated; judge by visits and the detail rows. After the 19:43 TG FOP post:
   1 new visitor (UA, Windows Chrome, no referrer) opened /kalkulyator-fop/ → home → credit, plausibly from Telegram Desktop.
+
+## 2026-12-09
+- Metrics (08:44 UTC run): GSC first impressions — 4 on 12-07 (/kredyt-rozstrochka/ avg pos 17.5, query «калькулятор розстрочки» pos 43;
+  home 1 impr pos 1), 0 clicks. Indexed now: /, /akumulyator-invertor/, /kredyt-rozstrochka/, /kalkulyator-fop/ (crawled 12-08 22:42 UTC).
+  Discovered, not indexed: /zarplata-na-ruky/, /pro-sait/. Cloudflare 12-08: 0 real visits besides owner/testing + 1 UA desktop visitor after the
+  FOP TG post (19:43); US/GB/CA rows = crawlers. Telegram 4 (=).
+- Search-demand audit: today's autocomplete identical to 12-08 for all seeds → no changes. Snapshot ops/data/suggest/2026-12-09.json.
+- NEW calculator `router-vid-poverbanka` («Скільки працює роутер від повербанка»): devices router 6 W / ONU 4 W / mesh 8 W / DSL-cable 10 W
+  with presets, capacity chips 10–60k mAh, connection (PD/DC 12 V 85%, 5→12 V boost cable 75%, 5 V USB 85%), reverse mode (mAh for N hours),
+  what-if, notes (two ports → 5 V, 12 V current limit), clickable table 10–40k mAh. Sources: Xiaomi PB 20000 specs (74 Wh; rated 13 000 mAh @5 V
+  = 88%, 12 V 5.6 Ah = 91%; multiple ports → 5 V 3 A), Prysmian whitepaper measurements (ONT ≈3.5 W, DSL 9–11, cable 11–13, router 3–4 W),
+  visnyk-nanu (AX53 6–7 W, C64 5–8 W). Cross-check: tsn «21000 mAh → 6–10 h» consistent. Math checked in node; Playwright 390/1280,
+  light/dark: no errors, no h-scroll. OG card generated (router + ONT case). Link added from battery page.
+- Telegram: 12-09 salary (18:30), NEW 12-10 router post, 12-11 boiler, 12-13 FOP 2 vs 3.
+- www.rahuy.com.ua: certificate still invalid (owner not done yet).
+- Next: inverter sizing («калькулятор потужності інвертора») or utilities; 2027 budget figures for salary/FOP once law adopted.

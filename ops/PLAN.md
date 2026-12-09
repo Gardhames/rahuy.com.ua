@@ -18,7 +18,7 @@
 - [ ] Calculator: utilities (electricity incl. day/night zones, gas, water) — verify current tariffs
 - [x] Contact email on /pro-sait/ (rahuy.com.ua@gmail.com)
 ### Ideas from query research (2026-12-06)
-- [ ] Power bank: "скільки працюватиме роутер від павербанку" (strong suggest)
+- [x] Power bank: «скільки працює роутер від повербанка» — `router-vid-poverbanka`, released 2026-12-09 (router/ONT/mesh/DSL, 5 V / PD 12 V / boost cable, reverse mode)
 - [ ] Inverter sizing: "калькулятор потужності інвертора", "калькулятор інвертора 12 220"
 - [ ] Battery capacity for inverter: "розрахунок ємності акумулятора для інвертора" (maybe a mode of the battery calc)
 ### Week 2
