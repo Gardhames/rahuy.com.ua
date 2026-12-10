@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T22:26:51.405Z",
+ "generated_at": "2026-12-10T22:49:05.471Z",
  "sources": {
   "gsc": {
    "range": {
@@ -104,7 +104,9 @@
      "lastCrawl": "2026-12-06T16:48:12Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/kalkulyator-fop/",
@@ -113,9 +115,7 @@
      "lastCrawl": "2026-12-08T22:42:52Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/kalkulyator-fop/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/kalkulyator-komunalnykh-posluh/",
@@ -135,9 +135,7 @@
      "lastCrawl": "2026-12-06T17:02:47Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/kredyt-rozstrochka/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/potuzhnist-invertora/",
@@ -168,9 +166,7 @@
      "lastCrawl": "2026-12-09T15:43:33Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/router-vid-poverbanka/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/taryfy-komunalni-posluhy/",
@@ -190,7 +186,9 @@
      "lastCrawl": "2026-12-09T16:10:21Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/zarplata-na-ruky/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     }
    ]
   },
@@ -694,7 +692,7 @@
       "datetimeHour": "2026-12-10T14:00:00Z",
       "deviceType": "desktop",
       "refererHost": "",
-      "requestPath": "/akumulyator-invertor/",
+      "requestPath": "/pro-sait/",
       "userAgentBrowser": "ChromeHeadless",
       "userAgentOS": "Linux"
      },
@@ -712,7 +710,7 @@
       "datetimeHour": "2026-12-10T14:00:00Z",
       "deviceType": "desktop",
       "refererHost": "",
-      "requestPath": "/pro-sait/",
+      "requestPath": "/akumulyator-invertor/",
       "userAgentBrowser": "ChromeHeadless",
       "userAgentOS": "Linux"
      },
@@ -928,7 +926,7 @@
       "datetimeHour": "2026-12-10T16:00:00Z",
       "deviceType": "desktop",
       "refererHost": "",
-      "requestPath": "/pro-sait/",
+      "requestPath": "/kalkulyator-fop/",
       "userAgentBrowser": "ChromeHeadless",
       "userAgentOS": "Linux"
      },
@@ -946,7 +944,7 @@
       "datetimeHour": "2026-12-10T16:00:00Z",
       "deviceType": "desktop",
       "refererHost": "",
-      "requestPath": "/kalkulyator-fop/",
+      "requestPath": "/pro-sait/",
       "userAgentBrowser": "ChromeHeadless",
       "userAgentOS": "Linux"
      },
@@ -982,7 +980,7 @@
       "datetimeHour": "2026-12-10T16:00:00Z",
       "deviceType": "desktop",
       "refererHost": "",
-      "requestPath": "/zarplata-na-ruky/",
+      "requestPath": "/kredyt-rozstrochka/",
       "userAgentBrowser": "ChromeHeadless",
       "userAgentOS": "Linux"
      },
@@ -1000,7 +998,7 @@
       "datetimeHour": "2026-12-10T16:00:00Z",
       "deviceType": "desktop",
       "refererHost": "",
-      "requestPath": "/kredyt-rozstrochka/",
+      "requestPath": "/zarplata-na-ruky/",
       "userAgentBrowser": "ChromeHeadless",
       "userAgentOS": "Linux"
      },
