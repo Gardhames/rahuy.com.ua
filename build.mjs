@@ -251,7 +251,10 @@ function build() {
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) =>
     `  <url><loc>${u.url}</loc>${u.updated ? `<lastmod>${u.updated}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`;
   fs.writeFileSync(path.join(OUT, "sitemap.xml"), sitemap);
-  fs.writeFileSync(path.join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${site.baseUrl}/sitemap.xml\n`);
+  // Design prototypes (src/redesign → docs/redesign): copied as is, kept out of search.
+  const RD = path.join(SRC, "redesign");
+  if (fs.existsSync(RD)) fs.cpSync(RD, path.join(OUT, "redesign"), { recursive: true });
+  fs.writeFileSync(path.join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /redesign/\nSitemap: ${site.baseUrl}/sitemap.xml\n`);
   fs.writeFileSync(path.join(OUT, ".nojekyll"), "");
   if (site.domain) fs.writeFileSync(path.join(OUT, "CNAME"), site.domain + "\n");
   console.log(`Built ${pages.length} pages -> docs/`);
