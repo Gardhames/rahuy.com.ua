@@ -70,3 +70,8 @@
     }
   }
 })();
+
+// Offline: the service worker saves the outage calculators after the first visit (see src/sw.js).
+if ("serviceWorker" in navigator && window.isSecureContext) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+}

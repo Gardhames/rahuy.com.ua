@@ -62,7 +62,7 @@ const norm = (s) => s.replace(/[\s  ]+/g, " ").trim();
 const fails = [];
 const { server, base } = await serveDocs();
 const browser = await playwright().chromium.launch();
-const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
 // Outside requests (the analytics beacon) get an empty answer: the tests stay offline and quiet.
 await ctx.route((u) => !u.href.startsWith(base), (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: "" }));
 const page = await ctx.newPage();
@@ -127,10 +127,34 @@ for (const p of pages) {
   if (shown < 1) fails.push("menu: filter «інвертор» shows nothing");
 }
 
+// 5. Offline: after one visit the outage calculators open and count without internet; other pages → offline page
+{
+  const off = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await off.route((u) => !u.href.startsWith(base), (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: "" }));
+  const pg = await off.newPage();
+  const oerr = [];
+  pg.on("pageerror", (e) => oerr.push(e.message));
+  await pg.goto(base + "/pro-sait/", { waitUntil: "load" });
+  await pg.evaluate(() => Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no(new Error("service worker did not start")), 10000))]))
+    .catch((e) => fails.push("offline: " + e.message));
+  await pg.waitForFunction(async () => (await caches.keys()).some((k) => k.startsWith("rahuy-")) &&
+    (await (await caches.open((await caches.keys()).find((k) => k.startsWith("rahuy-")))).keys()).length >= 8, null, { timeout: 15000 });
+  await off.setOffline(true);
+  await pg.goto(base + "/akumulyator-invertor/#ah=200&dod=80", { waitUntil: "load" });
+  await pg.waitForTimeout(300);
+  const t = await pg.textContent("#r-time").catch(() => "∅");
+  if (norm(t) !== "36 год 6 хв") fails.push(`offline: battery calculator shows "${norm(t)}", expected "36 год 6 хв"`);
+  await pg.goto(base + "/kalkulyator-fop/", { waitUntil: "load" }).catch(() => {});
+  const h = await pg.textContent("h1").catch(() => "∅");
+  if (!/Немає інтернету/.test(h)) fails.push(`offline: a page never opened shows "${norm(h)}", expected the offline page`);
+  if (oerr.length) fails.push(`offline: JS errors: ${oerr.join(" | ")}`);
+  await off.close();
+}
+
 await browser.close();
 server.close();
 if (fails.length) {
   console.log(`FAIL (${fails.length}):\n- ` + fails.join("\n- "));
   process.exit(1);
 }
-console.log(`OK: ${CASES.length} known answers, ${pages.length} pages + 404 + menu`);
+console.log(`OK: ${CASES.length} known answers, ${pages.length} pages + 404 + menu + offline`);

@@ -60,7 +60,7 @@ const browser = await playwright().chromium.launch();
 const pages = readPages().filter((p) => !p.meta.draft);
 const now = {};
 for (const [view, vp] of Object.entries(VIEWS)) {
-  const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, colorScheme: "light" });
+  const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, colorScheme: "light", serviceWorkers: "block" });
   const page = await ctx.newPage();
   for (const p of pages) {
     await page.goto(`${base}/${p.slug ? p.slug + "/" : ""}`, { waitUntil: "load" });

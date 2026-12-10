@@ -371,6 +371,27 @@ ${situationsHtml(pages, "/", {})}
     .replace(`src="/site.js"`, `src="/site.js?v=${V.site}"`)
     .replace("</head>", '<meta name="robots" content="noindex">\n</head>')
     .replace("{{content}}", () => notFound));
+  // Offline page: shown by the service worker when there is no internet and the page asked for was never opened here.
+  const light = pages.filter((p) => p.meta.task === "light" && !p.meta.draft && p.meta.card)
+    .sort((a, b) => JOURNEYS.light.steps.indexOf(a.slug) - JOURNEYS.light.steps.indexOf(b.slug));
+  const offline = `<h1>Немає інтернету</h1>
+<p class="lead">Цю сторінку ще не відкривали на цьому пристрої, тому вона не збережена. Калькулятори для відключень світла працюють і без інтернету:</p>
+<ol class="tiles journey">${light.map((p, i) => `<li><a class="tile" href="/${p.slug}/"><span class="n">${i + 1}</span><b>${esc(toolName(p))}</b><span class="tx">${esc(p.meta.card.text)}</span></a></li>`).join("")}</ol>`;
+  fs.writeFileSync(path.join(OUT, "offline.html"), layout
+    .replace(/<link rel="canonical"[^>]*>\n/, "").replace(/<meta property="og:url"[^>]*>\n/, "")
+    .replaceAll("{{title}}", "Немає інтернету · Рахуй").replaceAll("{{description}}", "Без інтернету працюють калькулятори для відключень світла.")
+    .replaceAll("{{jsonld}}", "").replaceAll("{{breadcrumbs}}", "").replace("{{menu}}", () => menuHtml(pages, "/"))
+    .replaceAll("{{tool}}", "").replaceAll("{{root}}", "/").replaceAll("{{base}}", site.baseUrl).replaceAll("{{og_image}}", site.baseUrl + "/og.png")
+    .replace(`href="/style.css"`, `href="/style.css?v=${V.css}"`).replace(`src="/site.js"`, `src="/site.js?v=${V.site}"`)
+    .replace("</head>", '<meta name="robots" content="noindex">\n</head>')
+    .replace("{{content}}", () => offline));
+  // Service worker (src/sw.js template): precaches the outage calculators and the files they need, so they open
+  // without internet after the first visit to any page. The cache name changes only when those files change.
+  const pre = ["/", ...light.map((p) => `/${p.slug}/`), "/offline.html", `/style.css?v=${V.css}`, `/calc.js?v=${V.js}`, `/site.js?v=${V.site}`,
+    "/favicon.svg", ...fs.readdirSync(path.join(SRC, "static")).filter((f) => f.endsWith(".woff2")).map((f) => "/" + f)];
+  const swSrc = fs.readFileSync(path.join(SRC, "sw.js"), "utf8");
+  const swVer = crypto.createHash("md5").update(swSrc + JSON.stringify(pre)).digest("hex").slice(0, 10);
+  fs.writeFileSync(path.join(OUT, "sw.js"), swSrc.replace("__VERSION__", swVer).replace("__PRECACHE__", JSON.stringify(pre)));
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) =>
     `  <url><loc>${u.url}</loc>${u.updated ? `<lastmod>${u.updated}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`;
   fs.writeFileSync(path.join(OUT, "sitemap.xml"), sitemap);
