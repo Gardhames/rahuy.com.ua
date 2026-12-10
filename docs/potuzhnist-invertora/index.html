@@ -21,9 +21,9 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="preload" href="../unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=ef307756">
+<link rel="preload" href="../unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../golos-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=1ac9e0f2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Потужність інвертора","url":"https://rahuy.com.ua/potuzhnist-invertora/","description":"Яка потужність інвертора потрібна для квартири, котла чи холодильника. Калькулятор враховує пускові струми, різницю ВА і Вт та напругу 12, 24 чи 48 В.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"uk","offers":{"@type":"Offer","price":"0","priceCurrency":"UAH"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Яка потужність інвертора потрібна для газового котла?","acceptedAnswer":{"@type":"Answer","text":"300 Вт (або 500 ВА), якщо разом з котлом працюють роутер і дві лампи. Якщо працюватиме ще й холодильник, беріть 800 Вт. Автоматика й насос котла беруть близько 120 Вт, а на старті насоса до 360 Вт. Котлу потрібна чиста синусоїда."}},{"@type":"Question","name":"Який інвертор потрібен для холодильника?","acceptedAnswer":{"@type":"Answer","text":"Щонайменше 600 Вт з чистою синусоїдою для холодильника з роутером і світлом. Компресор працює на 100–200 Вт, але на старті бере в кілька разів більше: у замірах ITC.ua холодильник із наклейкою 120 Вт тягнув 740–750 Вт."}},{"@type":"Question","name":"Яка потужність інвертора потрібна для квартири?","acceptedAnswer":{"@type":"Answer","text":"800 Вт вистачить для холодильника, котла, телевізора, роутера й світла. З мікрохвильовкою потрібно вже 2,5 кВт, з електрочайником чи пральною машиною з нагрівом води 2,5–3 кВт. Важить лише те, що працює одночасно: порахуйте свій набір у калькуляторі вище."}},{"@type":"Question","name":"Чим відрізняються ВА і Вт на інверторі?","acceptedAnswer":{"@type":"Answer","text":"У інверторів Вт зазвичай близько 80% від ВА: Victron на 1600 ВА видає 1300 Вт. ВА (вольт-ампери) це повна потужність, а Вт та, яку реально може взяти техніка. У ДБЖ для комп'ютерів різниця більша: APC Back-UPS на 1000 ВА розрахований лише на 600 Вт. Порівнюйте навантаження саме з ватами."}},{"@type":"Question","name":"Який інвертор брати: 12, 24 чи 48 В?","acceptedAnswer":{"@type":"Answer","text":"12 В для інверторів до 3000 ВА, 24 В до 5000 ВА і 48 В для потужніших, так радить Victron. Що більша потужність, то вища має бути напруга, інакше струм і кабелі стають завеликими. Уже при 1,5 кВт на 12 В струм сягає близько 140 А, тому для таких систем зручніше 24 В."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Калькулятори","item":"https://rahuy.com.ua/"},{"@type":"ListItem","position":2,"name":"Потужність інвертора","item":"https://rahuy.com.ua/potuzhnist-invertora/"}]}</script>
@@ -39,9 +39,10 @@
 </div></details><a class="tg-link" href="https://t.me/rahuy_calc" rel="noopener">Telegram</a></nav>
   </div>
 </header>
+<div class="bar" hidden role="region" aria-label="Коротка відповідь"><div><small></small><b></b></div><button type="button">Деталі</button></div>
 <main class="wrap">
 <nav class="crumbs" aria-label="Ви тут"><a href="../">Калькулятори</a> › <a href="../#svitlo">Коли вимикають світло</a> <span class="step">крок 1 з 3</span></nav>
-<script src="../calc.js?v=66f0d24f"></script>
+<script src="../calc.js?v=709b6cd6"></script>
 <h1>Яка потужність інвертора потрібна: калькулятор</h1>
 <p class="byline">Перевірено й оновлено <time datetime="2026-12-10">10 грудня 2026</time> · <a href="#yak-rakhuiemo">як рахуємо і джерела</a></p>
 <p class="lead">Позначте техніку, яка працюватиме одночасно. Калькулятор додасть пусковий струм і запас 25% та підкаже, що шукати на коробці.</p>
@@ -121,7 +122,7 @@
 <details class="sec"><summary><h2 id="pryklady">Яка потужність інвертора потрібна для котла, холодильника і квартири</h2></summary>
 <div class="sec-body">
 <p>Запас 25%, на старті інвертор витримує півтора номіналу. Натисніть на рядок, щоб відкрити його в калькуляторі.</p>
-<div class="panel table-panel scroll">
+<div class="panel table-panel scroll" tabindex="0" role="region" aria-label="Таблиця: Яка потужність інвертора потрібна для котла, холодильника і квартири">
 <table class="data" id="ref-table">
   <tr><th>Що працює одночасно</th><th>Разом</th><th>Пік</th><th>Інвертор</th></tr>
 </table>
@@ -132,7 +133,7 @@
 <details class="sec"><summary><h2 id="puskova">Пускова потужність холодильника, насоса й котла</h2></summary>
 <div class="sec-body">
 <p>Мотори й компресори в момент запуску беруть у кілька разів більше, ніж під час роботи. Це триває менше секунди, але якщо інвертор не витримає піку, він вимкнеться від перевантаження. Калькулятор бере такі значення:</p>
-<div class="panel table-panel scroll">
+<div class="panel table-panel scroll" tabindex="0" role="region" aria-label="Таблиця: Пускова потужність холодильника, насоса й котла">
 <table class="data" id="start-table">
   <tr><th>Прилад</th><th>Працює, Вт</th><th>На старті, Вт</th><th>Синусоїда</th></tr>
 </table>
@@ -154,7 +155,7 @@
 <details class="sec"><summary><h2 id="napruga">Акумулятор на 12, 24 чи 48 В</h2></summary>
 <div class="sec-body">
 <p>Інвертор бере з акумулятора струм, що дорівнює потужності, поділеній на напругу. Кіловат на 12 В це вже понад 90 А, і для такого струму потрібні товсті короткі кабелі. Victron у <a href="https://www.victronenergy.com/media/pg/The_Wiring_Unlimited_book/en/dc-wiring.html" rel="noopener">посібнику з підключення</a> радить такі межі:</p>
-<div class="panel table-panel scroll">
+<div class="panel table-panel scroll" tabindex="0" role="region" aria-label="Таблиця: Акумулятор на 12, 24 чи 48 В">
 <table class="data">
   <tr><th>Напруга акумуляторів</th><th>Інвертор</th></tr>
   <tr><td>12 В</td><td>до 3000 ВА</td></tr>
@@ -230,6 +231,7 @@
       <div class="stepper"><button type="button" data-step="-1" data-i="${i}" aria-label="Менше">−</button><input type="text" autocomplete="off" inputmode="numeric" max="50" min="0" step="1" value="${presets[2][1][i] || 0}" id="q${i}" aria-label="${name}, кількість"><button type="button" data-step="1" data-i="${i}" aria-label="Більше">+</button></div>`;
     box.appendChild(row);
   });
+  const devRows = R.devices(box, devices.map((d) => d[0]));
   box.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-step]");
     if (!b) return;
@@ -246,6 +248,7 @@
     devices.forEach((d, i) => { document.getElementById("q" + i).value = set[i] || 0; });
     document.getElementById("extra").value = 0;
     form.dispatchEvent(new Event("input"));
+    devRows.collapse();
   });
 
   // Start-power table and example table come from the same numbers and formula.
@@ -275,12 +278,14 @@
     history.replaceState(null, "", a.getAttribute("href"));
     R.restore(form);
     form.dispatchEvent(new Event("input"));
+    devRows.collapse();
     form.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
   function calc() {
     const watts = devices.map((d, i) => Math.max(0, R.num("w" + i)));
     const qty = devices.map((d, i) => Math.max(0, Math.round(R.num("q" + i))));
+    devRows.show();
     const extra = Math.max(0, R.num("extra"));
     const margin = Math.min(100, Math.max(0, R.num("margin")));
     const surge = Math.min(4, Math.max(1, R.num("surge") || 1));
@@ -370,6 +375,7 @@
     document.getElementById("r-note").innerHTML = notes.map((x) => x.startsWith("<div") ? x : `<div class="note">${x}</div>`).join("");
   }
   R.bind(form, calc);
+  devRows.collapse();
 })();
 </script>
 

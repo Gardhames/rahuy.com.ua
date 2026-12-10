@@ -244,6 +244,7 @@
       <div class="stepper"><button type="button" data-step="-1" data-i="${i}" aria-label="Менше">−</button><input type="text" autocomplete="off" inputmode="numeric" max="50" min="0" step="1" value="${presets[2][1][i] || 0}" id="q${i}" aria-label="${name}, кількість"><button type="button" data-step="1" data-i="${i}" aria-label="Більше">+</button></div>`;
     box.appendChild(row);
   });
+  const devRows = R.devices(box, devices.map((d) => d[0]));
   box.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-step]");
     if (!b) return;
@@ -260,6 +261,7 @@
     devices.forEach((d, i) => { document.getElementById("q" + i).value = set[i] || 0; });
     document.getElementById("extra").value = 0;
     form.dispatchEvent(new Event("input"));
+    devRows.collapse();
   });
 
   // Start-power table and example table come from the same numbers and formula.
@@ -289,12 +291,14 @@
     history.replaceState(null, "", a.getAttribute("href"));
     R.restore(form);
     form.dispatchEvent(new Event("input"));
+    devRows.collapse();
     form.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
   function calc() {
     const watts = devices.map((d, i) => Math.max(0, R.num("w" + i)));
     const qty = devices.map((d, i) => Math.max(0, Math.round(R.num("q" + i))));
+    devRows.show();
     const extra = Math.max(0, R.num("extra"));
     const margin = Math.min(100, Math.max(0, R.num("margin")));
     const surge = Math.min(4, Math.max(1, R.num("surge") || 1));
@@ -384,5 +388,6 @@
     document.getElementById("r-note").innerHTML = notes.map((x) => x.startsWith("<div") ? x : `<div class="note">${x}</div>`).join("");
   }
   R.bind(form, calc);
+  devRows.collapse();
 })();
 </script>

@@ -187,3 +187,23 @@
   battery: inverter idle is 1/3–1/2 of a 15 W router's draw (was «майже половина»); home: tariffs are not all daily
   (was «оновлюються щодня»); FOP 2027 note updated (budget adopted 12-10). New scripts/copy-audit.mjs: number diff
   before/after — only intended changes. Phone first screens: 3–12 fewer words, answer 28–163 px higher, +1–6 «i» taps.
+
+## 2026-12-10 (late) — audit, knowledge base, lighter and simpler site (owner's /goal)
+- Audit (ops/AUDIT-2026-12-10.md): Lighthouse mobile + axe on all pages, phone screenshots, GSC index status, SEO checks.
+- Knowledge base for future runs: ops/KNOWLEDGE.md (demand map from 25 autocomplete topics → suggested order of new
+  calculators: ПДВ, генератор, споживання приладів, аліменти, відпускні, депозит/ОВДП, лікарняні/декретні,
+  розмитнення; 2027 calendar; competitors; data sources; TG ideas). Raw data ops/data/demand-2026-12-10.json.
+- Fonts: 4 files 142 KB → 2 subset files 87 KB (fonts/subset.py, OFL texts in fonts/), both preloaded → page weight
+  164–188 KB → 108–135 KB, CLS from late digits gone.
+- Answer strip is in the HTML of calculator pages from the start (build.mjs) → no jump when calc.js runs late
+  (CLS 0.06 → 0 on every page, 3 Lighthouse runs).
+- Accessibility 96 → 100: LCD secondary text #4f5d44 (4.9:1), no faded small text in results, scrollable tables get
+  tabindex + role=region + name (build tableRegions), answer strip is a named region and leaves the tab order when
+  hidden, FOP table corner cell labelled. axe: 0 violations in light and dark.
+- Simpler: battery/inverter show only the devices in use + «Ще техніка: …» (R.devices) → −27 tap targets, answer
+  ~250–270 px higher on a phone; home «Останні зміни» = 4 short lines, same change on many pages = one line
+  (−441 px); tariffs per-city water decisions folded (−1 245 px). Router description 159 → 150 chars.
+- New checks in scripts/test.mjs: device rows (default/preset/all/shared link), tables reachable from the keyboard,
+  folded per-city sources. All tests OK; ui-audit: no first screen heavier, reference saved.
+- Next: the 2027 switch when law 16000 is signed; then the calculator queue from KNOWLEDGE.md (ПДВ first).
+

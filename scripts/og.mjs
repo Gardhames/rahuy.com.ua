@@ -53,14 +53,12 @@ for (const p of pages) {
 
   const card = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
   await card.setContent(`<!doctype html><html><head><style>
-    @font-face{font-family:U;src:${font("unbounded-cyrillic-wght-normal.woff2")};font-weight:100 900}
-    @font-face{font-family:U;src:${font("unbounded-latin-wght-normal.woff2")};font-weight:100 900;unicode-range:U+0000-00FF}
-    @font-face{font-family:G;src:${font("golos-text-cyrillic-wght-normal.woff2")};font-weight:400 900}
-    @font-face{font-family:G;src:${font("golos-text-latin-wght-normal.woff2")};font-weight:400 900;unicode-range:U+0000-00FF}
+    @font-face{font-family:U;src:${font("unbounded.woff2")};font-weight:500 700}
+    @font-face{font-family:G;src:${font("golos-text.woff2")};font-weight:400 700}
     *{margin:0;box-sizing:border-box}
     body{width:1200px;height:630px;overflow:hidden;background:#dfe4ec;color:#172033;font-family:G,sans-serif;position:relative}
     header{position:absolute;left:52px;top:40px;right:52px;display:flex;align-items:center;gap:16px}
-    .key{width:44px;height:44px;border-radius:10px;background:#ffc83d;display:grid;place-items:center;font:800 30px/1 U;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
+    .key{width:44px;height:44px;border-radius:10px;background:#ffc83d;display:grid;place-items:center;font:700 30px/1 U;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
     .brand{font:700 26px/1 U}
     .site{margin-left:auto;font-size:22px;color:#4a5570}
     h1{position:absolute;left:52px;right:52px;top:106px;font:700 40px/1.15 U;letter-spacing:-.01em}

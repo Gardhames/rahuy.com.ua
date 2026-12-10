@@ -4,18 +4,18 @@
   "akumulyator-invertor": {
    "phone": {
     "first": 32,
-    "total": 133,
-    "firstWords": 71,
-    "words": 1423,
-    "answerY": 1817,
+    "total": 106,
+    "firstWords": 69,
+    "words": 1404,
+    "answerY": 1543,
     "answerSeen": true,
-    "height": 4787
+    "height": 4513
    },
    "laptop": {
-    "first": 50,
-    "total": 133,
-    "firstWords": 140,
-    "words": 1423,
+    "first": 40,
+    "total": 106,
+    "firstWords": 143,
+    "words": 1404,
     "answerY": 372,
     "answerSeen": true,
     "height": 2686
@@ -24,21 +24,21 @@
   "/": {
    "phone": {
     "first": 18,
-    "total": 40,
+    "total": 36,
     "firstWords": 80,
-    "words": 560,
+    "words": 484,
     "answerY": null,
     "answerSeen": null,
-    "height": 4917
+    "height": 4476
    },
    "laptop": {
     "first": 21,
-    "total": 41,
+    "total": 37,
     "firstWords": 130,
-    "words": 560,
+    "words": 484,
     "answerY": null,
     "answerSeen": null,
-    "height": 2901
+    "height": 2739
    }
   },
   "kalkulyator-fop": {
@@ -46,16 +46,16 @@
     "first": 27,
     "total": 85,
     "firstWords": 75,
-    "words": 1631,
+    "words": 1632,
     "answerY": 1244,
     "answerSeen": true,
-    "height": 4480
+    "height": 4457
    },
    "laptop": {
     "first": 35,
     "total": 85,
     "firstWords": 138,
-    "words": 1631,
+    "words": 1632,
     "answerY": 448,
     "answerSeen": true,
     "height": 3048
@@ -104,21 +104,21 @@
   "potuzhnist-invertora": {
    "phone": {
     "first": 28,
-    "total": 119,
+    "total": 92,
     "firstWords": 71,
-    "words": 1366,
-    "answerY": 1807,
+    "words": 1347,
+    "answerY": 1562,
     "answerSeen": true,
-    "height": 4452
+    "height": 4208
    },
    "laptop": {
-    "first": 46,
-    "total": 119,
-    "firstWords": 151,
-    "words": 1366,
+    "first": 43,
+    "total": 92,
+    "firstWords": 162,
+    "words": 1347,
     "answerY": 372,
     "answerSeen": true,
-    "height": 2619
+    "height": 2417
    }
   },
   "pro-sait": {
@@ -164,21 +164,21 @@
   "taryfy-komunalni-posluhy": {
    "phone": {
     "first": 20,
-    "total": 83,
+    "total": 84,
     "firstWords": 107,
-    "words": 1410,
+    "words": 1411,
     "answerY": null,
     "answerSeen": null,
-    "height": 7033
+    "height": 5788
    },
    "laptop": {
     "first": 21,
-    "total": 84,
+    "total": 85,
     "firstWords": 133,
-    "words": 1410,
+    "words": 1411,
     "answerY": null,
     "answerSeen": null,
-    "height": 4892
+    "height": 4168
    }
   },
   "zarplata-na-ruky": {

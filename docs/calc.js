@@ -115,6 +115,36 @@ window.R = {
     }
   },
 
+  // Long device lists (battery, inverter): only the devices in use are shown, the rest wait behind one button that
+  // names them (audit 2026-12-10: 10–12 rows = 30–36 tap targets before the answer on a phone). A row never vanishes
+  // while the person edits it: rows are hidden only by collapse() (page load, a preset, a table case) or by the
+  // button. Every row stays in the form, so shared links, the PDF report and the hand-off keep working.
+  // rows = R.devices(box, names); call rows.show() inside calc() and rows.collapse() after R.bind / presets.
+  devices(box, names) {
+    const rows = [...box.querySelectorAll(".load-row:not(.load-head)")];
+    const on = (i) => R.num("q" + i) > 0;
+    const low = (n) => (/[A-ZА-ЯІЇЄҐ]/.test(n.split(" ")[0].slice(1)) ? n : n[0].toLowerCase() + n.slice(1));
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "rows-more"; btn.setAttribute("aria-controls", box.id);
+    box.after(btn);
+    let open = false;
+    const paint = () => {
+      const off = names.filter((n, i) => rows[i].hidden);
+      btn.hidden = !open && !off.length;
+      btn.textContent = open ? "Сховати техніку, якої немає" : `Ще техніка: ${off.map(low).join(", ")}`;
+      btn.setAttribute("aria-expanded", String(open));
+    };
+    btn.addEventListener("click", () => {
+      open = !open;
+      rows.forEach((r, i) => { r.hidden = !open && !on(i); });
+      paint();
+    });
+    return {
+      show() { rows.forEach((r, i) => { if (on(i)) r.hidden = false; }); paint(); },
+      collapse() { if (!open) rows.forEach((r, i) => { r.hidden = !on(i); }); paint(); },
+    };
+  },
+
   // Info tips: <button type="button" class="tip" data-tip="text" aria-label="Що це">i</button>.
   // Hover or keyboard focus shows the text; a tap toggles it (phones have no hover). One shared box, clamped to the screen.
   tips() {
@@ -371,13 +401,19 @@ window.R = {
       e.currentTarget.href = e.currentTarget.href.split("&body=")[0] + "&body=" + encodeURIComponent("Сторінка: " + location.href + "\n\n");
     });
 
-    const bar = document.createElement("div");
-    bar.className = "bar"; bar.hidden = true;
-    bar.innerHTML = `<div><small></small><b></b></div><button type="button">Деталі</button>`;
     // In the page flow right under the header and sticky: at the top of the page it sits below the logo and menu
-    // (never covering them), and when scrolling it stays pinned to the top edge.
-    const header = document.querySelector("header.top");
-    if (header) header.after(bar); else document.body.prepend(bar);
+    // (never covering them), and when scrolling it stays pinned to the top edge. build.mjs already puts an empty
+    // strip into the HTML of calculator pages, so its place is held from the first paint (no layout shift when this
+    // script runs late on a slow connection); the fallback creates it.
+    let bar = document.querySelector("body > .bar");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.className = "bar"; bar.hidden = true;
+      bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Коротка відповідь");
+      bar.innerHTML = `<div><small></small><b></b></div><button type="button">Деталі</button>`;
+      const header = document.querySelector("header.top");
+      if (header) header.after(bar); else document.body.prepend(bar);
+    }
     const sync = () => {
       bar.querySelector("b").textContent = big.textContent;
       bar.querySelector("small").textContent = label ? label.textContent : "";

@@ -2,18 +2,12 @@
    Idea: a pocket calculator. Quiet cool-grey "plastic" UI, cobalt ink for actions,
    one yellow "=" key as the brand mark, and the answer shown on an LCD screen. */
 
-@font-face { font-family: "Unbounded"; font-style: normal; font-weight: 200 900; font-display: swap;
-  src: url(unbounded-cyrillic-wght-normal.woff2) format("woff2");
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
-@font-face { font-family: "Unbounded"; font-style: normal; font-weight: 200 900; font-display: swap;
-  src: url(unbounded-latin-wght-normal.woff2) format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Golos Text"; font-style: normal; font-weight: 400 900; font-display: swap;
-  src: url(golos-text-cyrillic-wght-normal.woff2) format("woff2");
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
-@font-face { font-family: "Golos Text"; font-style: normal; font-weight: 400 900; font-display: swap;
-  src: url(golos-text-latin-wght-normal.woff2) format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* Fonts: one subset file per family (fonts/subset.py): Latin digits/punctuation + Cyrillic in the same file, weights
+   limited to what this stylesheet uses. Both are preloaded in layout.html, so numbers do not re-render late. */
+@font-face { font-family: "Unbounded"; font-style: normal; font-weight: 500 700; font-display: swap;
+  src: url(unbounded.woff2) format("woff2"); }
+@font-face { font-family: "Golos Text"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url(golos-text.woff2) format("woff2"); }
 
 :root {
   --paper: #eef1f5;
@@ -27,7 +21,7 @@
   --key: #ffc83d;
   --lcd: #d3dbc2;
   --lcd-ink: #1d2616;
-  --lcd-muted: #56644a;
+  --lcd-muted: #4f5d44;
   --lcd-line: #b5c0a1;
   --warn: #8f3510;
   --warn-bg: #fff0e3;
@@ -178,6 +172,13 @@ input:focus { outline: 2px solid var(--cobalt); outline-offset: 0; border-color:
 .load-row .unit input { padding-right: 34px; }
 .load-row .unit > span { right: 10px; font-size: 13px; }
 .load-head { font-size: 13px; color: var(--muted); }
+.load-row[hidden] { display: none; }
+/* «Ще техніка: …» under a device list (R.devices): names what else can be added; one tap shows every row. */
+.rows-more { display: block; width: 100%; margin: 6px 0 0; padding: 10px 0; min-height: 44px; border: 0; background: none;
+  text-align: left; color: var(--cobalt); font: 600 15px/1.4 var(--text); cursor: pointer; }
+.rows-more::before { content: "+"; display: inline-block; width: 1.1em; font-weight: 700; }
+.rows-more[aria-expanded="true"]::before { content: "−"; }
+.rows-more[hidden] { display: none; }
 
 /* Notes & share */
 .notes { display: grid; gap: 8px; margin-top: 12px; }
@@ -205,9 +206,10 @@ input[aria-invalid="true"] { border-color: var(--warn) !important; box-shadow: 0
   display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px;
   background: var(--lcd); color: var(--lcd-ink); padding: 7px 12px 7px 16px;
   box-shadow: 0 6px 16px rgba(15,25,40,.14), inset 0 -1px 0 rgba(0,0,0,.08);
-  transition: opacity .2s ease;
+  transition: opacity .2s ease, visibility .2s;
 }
-.bar[hidden] { display: flex; opacity: 0; pointer-events: none; box-shadow: none; }
+/* Hidden = invisible but still holding its place; visibility also takes its button out of the tab order. */
+.bar[hidden] { display: flex; opacity: 0; visibility: hidden; pointer-events: none; box-shadow: none; }
 .bar > div { min-width: 0; }
 .bar b { display: block; font: 600 19px/1.15 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bar small { display: block; font-size: 12px; color: var(--lcd-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -428,11 +430,15 @@ form.is-rd .reads { display: grid; }
 input[readonly] { background: var(--surface); color: var(--muted); }
 .water-tariff { font-size: 14px; color: var(--muted); margin: 10px 0 6px; }
 details.more-inline summary { cursor: pointer; color: var(--cobalt); font-size: 15px; font-weight: 600; }
-.lcd dt small { display: block; font-size: 12px; margin-top: 2px; opacity: .85; }
+.lcd dt small { display: block; font-size: 12px; margin-top: 2px; }
 .whatif small.gain { color: #1f7a3a; font-weight: 600; }
 .whatif small.loss { color: var(--warn); font-weight: 600; }
 @media (prefers-color-scheme: dark) { .whatif small.gain { color: #7fd69a; } }
 ul.sources { font-size: 14px; color: var(--muted); }
+details.sources-more { margin: 4px 0 16px; }
+details.sources-more > summary { padding: 8px 0; }
+details.sources-more[open] > summary { margin-bottom: 4px; }
+.table-panel:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
 table.data small { color: var(--muted); font-size: 12px; white-space: normal; }
 /* Every table keeps its labels in view: the first column stays put when scrolling sideways, the header row stays
    put when scrolling down. Tall tables scroll inside their panel (max 75% of the screen) so the header can stick. */
@@ -589,7 +595,7 @@ details.menu[open] > summary::after { transform: rotate(-135deg); vertical-align
 @media print {
   :root {
     --paper: #fff; --surface: #fff; --ink: #172033; --muted: #5b6577; --line: #c9d0db; --cobalt: #2347d1;
-    --cobalt-soft: #e7ecfd; --on-cobalt: #fff; --lcd: #eef2e4; --lcd-ink: #1d2616; --lcd-muted: #56644a;
+    --cobalt-soft: #e7ecfd; --on-cobalt: #fff; --lcd: #eef2e4; --lcd-ink: #1d2616; --lcd-muted: #4f5d44;
     --lcd-line: #b5c0a1; --warn: #8f3510; --warn-bg: #fff0e3;
   }
   /* no page margins = no browser date/URL lines; the report keeps its own margins */

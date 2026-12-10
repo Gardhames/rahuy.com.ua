@@ -138,6 +138,32 @@ for (const p of pages) {
   if (!closed || !r.open || r.hash !== "#ah=200" || r.chain < 4) fails.push(`folded sections: closed at start ${closed}, opened by link ${r.open}, address ${r.hash}, diagram rows ${r.chain}`);
 }
 
+// 2d. Device lists show only the devices in use (R.devices): default battery case = Wi-Fi router, 2 lamps, phone
+//     charging; a preset or a shared link brings its devices; «Ще техніка» shows all rows; hidden rows still count.
+{
+  const rows = () => page.evaluate(() => [...document.querySelectorAll("#loads .load-row:not(.load-head)")].filter((r) => !r.hidden).length);
+  await open("/akumulyator-invertor/");
+  const a = await rows();
+  await page.click('#presets .chip[data-p="2"]'); await page.waitForTimeout(150);   // «Котел»: router + ONU, boiler
+  const b = await rows();
+  await page.click(".rows-more"); await page.waitForTimeout(100);
+  const c = await rows();
+  await open("/akumulyator-invertor/#q3=1&q0=0&q6=0&q9=0");                        // a shared link with a PC only
+  const d = await rows(), t = norm(await page.textContent("#r-load"));
+  if (a !== 3 || b !== 2 || c !== 10 || d !== 1 || !t.includes("250 Вт")) fails.push(`device rows: default ${a} (3), preset ${b} (2), all ${c} (10), link ${d} (1), load «${t}»`);
+}
+
+// 2e. Accessibility basics: tables that scroll are reachable from the keyboard and named; the per-city sources fold
+{
+  for (const url of ["/kalkulyator-fop/", "/taryfy-komunalni-posluhy/"]) {
+    await open(url);
+    const bad = await page.evaluate(() => [...document.querySelectorAll(".table-panel")].filter((t) => t.tabIndex !== 0 || !/^Таблиця: ./.test(t.getAttribute("aria-label") || "")).length);
+    if (bad) fails.push(`${url}: ${bad} table panel(s) without tabindex/aria-label`);
+  }
+  const folded = await page.evaluate(() => { const d = document.querySelector("details.sources-more"); return d && !d.open && d.querySelectorAll("li").length; });
+  if (!folded) fails.push("tariffs: per-city sources are not folded");
+}
+
 // 3. 404 page: status, finder filters the tiles
 {
   const r = await open("/takoi-storinky-nemaie/");

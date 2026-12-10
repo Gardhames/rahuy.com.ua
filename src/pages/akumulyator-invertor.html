@@ -276,6 +276,7 @@
       <div class="stepper"><button type="button" data-step="-1" data-i="${i}" aria-label="Менше">−</button><input type="text" autocomplete="off" inputmode="numeric" max="50" min="0" step="1" value="${q}" id="q${i}" aria-label="${name}, кількість"><button type="button" data-step="1" data-i="${i}" aria-label="Більше">+</button></div>`;
     box.appendChild(row);
   });
+  const devRows = R.devices(box, devices.map((d) => d[0]));
   box.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-step]");
     if (!b) return;
@@ -292,6 +293,7 @@
     devices.forEach((d, i) => { document.getElementById("q" + i).value = set[i] || 0; });
     document.getElementById("extra").value = 0;
     form.dispatchEvent(new Event("input"));
+    devRows.collapse();
   });
 
   // Reference table rows are generated from the same formula and open in the calculator.
@@ -316,6 +318,7 @@
     R.restore(form);
     lastType = R.radio("type");
     form.dispatchEvent(new Event("input"));
+    devRows.collapse();
     form.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
@@ -333,6 +336,7 @@
 
     let load = R.num("extra"), fridge = false;
     const q = devices.map((d, i) => R.num("q" + i));
+    devRows.show();
     devices.forEach((d, i) => { load += R.num("w" + i) * q[i]; if (i === 7 && q[i] > 0) fridge = true; });
     chips.querySelectorAll(".chip").forEach((b) => {
       const set = presets[b.dataset.p][1];
@@ -459,5 +463,6 @@
     if (["off", "on"].some((k) => h.has(k) && h.get(k) !== "4")) document.getElementById("cycle").open = true;
   }
   R.bind(form, calc);
+  devRows.collapse();
 })();
 </script>

@@ -176,10 +176,36 @@ function pageMeta(p) {
   return `\n<div class="page-meta" id="perevirka"><p>Перевірено й оновлено ${fmtDate(p.meta.updated)}.</p>${list}</div>`;
 }
 
+// Home «Останні зміни на сайті»: a short sign that the site is looked after, not a log (audit 2026-12-10: 6 long
+// entries took ~1 000 px on a phone, several saying the same thing). The same change made on several pages on one
+// day is one line («6 калькуляторів» / «Усі калькулятори»); only the first sentence is shown; at most 4 lines. The
+// full history stays in «Що змінилося» on each page.
 function changesHtml(pages, root) {
-  const all = pages.filter((p) => !p.meta.draft).flatMap((p) => (p.meta.changelog || []).map((c) => ({ ...c, p })))
-    .sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
-  return `<ul class="changes">${all.map((c) => `<li><time datetime="${c.date}">${fmtDate(c.date)}</time><span><a href="${root}${c.p.slug}/">${esc(c.p.meta.card?.title || c.p.meta.crumb || c.p.meta.title)}</a>: ${esc(c.text)}</span></li>`).join("")}</ul>`;
+  const first = (t) => (t.match(/^[\s\S]*?[.!?](?=\s|$)/) || [t])[0];
+  const withLog = pages.filter((p) => !p.meta.draft && p.meta.changelog?.length);
+  const groups = new Map();
+  for (const p of withLog) for (const c of p.meta.changelog) {
+    const key = c.date + "|" + first(c.text);
+    if (!groups.has(key)) groups.set(key, { date: c.date, text: first(c.text), pages: [] });
+    groups.get(key).pages.push(p);
+  }
+  const plural = (n) => (n % 10 === 1 && n % 100 !== 11 ? "калькулятор" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "калькулятори" : "калькуляторів");
+  const name = (p) => `<a href="${root}${p.slug}/">${esc(p.meta.card?.title || p.meta.crumb || p.meta.title)}</a>`;
+  const list = [...groups.values()].sort((a, b) => b.date.localeCompare(a.date) || b.pages.length - a.pages.length).slice(0, 4);
+  return `<ul class="changes">${list.map((g) => {
+    const who = g.pages.length === withLog.length ? "Усі калькулятори" : g.pages.length > 2 ? `${g.pages.length} ${plural(g.pages.length)}` : g.pages.map(name).join(", ");
+    return `<li><time datetime="${g.date}">${fmtDate(g.date)}</time><span>${who}: ${esc(g.text)}</span></li>`;
+  }).join("")}</ul>`;
+}
+
+// Tables that scroll inside their panel must be reachable from the keyboard (WCAG 2.1.1; axe
+// «scrollable-region-focusable»): tabindex=0 + role=region named after the nearest heading above the table.
+function tableRegions(html) {
+  const heads = [...html.matchAll(/<(h2|h3|summary)\b[^>]*>([\s\S]*?)<\/\1>/g)].map((m) => ({ at: m.index, text: m[2].replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ").trim() }));
+  return html.replace(/<div class="([^"]*\btable-panel\b[^"]*)"(?![^>]*tabindex)([^>]*)>/g, (all, cls, rest, at) => {
+    const h = heads.filter((x) => x.at < at && x.text).pop();
+    return `<div class="${cls}"${rest} tabindex="0" role="region" aria-label="Таблиця: ${esc(h ? h.text : "дані")}">`;
+  });
 }
 
 // Calculator pages: the reading part under the calculator folds into sections like the FAQ (owner 2026-12-10: people
@@ -336,7 +362,8 @@ ${rows.join("\n")}
 </table></div>`;
   }
   if (key === "water-sources") {
-    return `<ul class="sources">${T.water.cities.map((c) => { const t = waterAt(c, today); return `<li>${esc(c.name)}: <a href="${esc(t.actUrl || c.url)}" rel="noopener">${esc(t.act || c.act)}</a>${c.live ? " (відкриті дані КМДА на data.gov.ua, оновлюються автоматично)" : ""}${t.next ? `; з ${fmtDate(t.next.from)}: ${t.next.url ? `<a href="${esc(t.next.url)}" rel="noopener">${esc(t.next.act)}</a>` : esc(t.next.act)}` : ""}</li>`; }).join("")}</ul>`;
+    // Folded: 20+ city decisions were ~1 400 px of links on a phone (audit 2026-12-10). Still in the HTML for Google.
+    return `<details class="more-inline sources-more"><summary>Вода: рішення по кожному місту (${T.water.cities.length})</summary><ul class="sources">${T.water.cities.map((c) => { const t = waterAt(c, today); return `<li>${esc(c.name)}: <a href="${esc(t.actUrl || c.url)}" rel="noopener">${esc(t.act || c.act)}</a>${c.live ? " (відкриті дані КМДА на data.gov.ua, оновлюються автоматично)" : ""}${t.next ? `; з ${fmtDate(t.next.from)}: ${t.next.url ? `<a href="${esc(t.next.url)}" rel="noopener">${esc(t.next.act)}</a>` : esc(t.next.act)}` : ""}</li>`; }).join("")}</ul></details>`;
   }
   if (key === "dam") {
     const d = T.power.dam;
@@ -415,7 +442,10 @@ function build() {
       .replace("{{content}}", () => scripts + "\n" + body);
     const dest = path.join(OUT, p.slug, "index.html");
     fs.mkdirSync(path.dirname(dest), { recursive: true });
-    let out = html.replaceAll("{{og_image}}", ogImage(p, url, dest));
+    let out = tableRegions(html.replaceAll("{{og_image}}", ogImage(p, url, dest)));
+    // Calculator pages: the phone answer strip (filled by calc.js) is in the HTML from the start, so the page does
+    // not jump down when the script runs after the first paint (Lighthouse CLS 0.06 on a slow connection).
+    if (body.includes('class="calc-layout"')) out = out.replace("</header>", `</header>\n<div class="bar" hidden role="region" aria-label="Коротка відповідь"><div><small></small><b></b></div><button type="button">Деталі</button></div>`);
     if (p.meta.draft) out = out.replace("</head>", '<meta name="robots" content="noindex, nofollow">\n</head>');
     fs.writeFileSync(dest, out);
   }
