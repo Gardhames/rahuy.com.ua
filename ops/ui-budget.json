@@ -6,19 +6,19 @@
     "first": 28,
     "total": 130,
     "firstWords": 76,
-    "words": 1552,
+    "words": 1477,
     "answerY": 1896,
     "answerSeen": true,
-    "height": 9632
+    "height": 4866
    },
    "laptop": {
     "first": 50,
     "total": 130,
     "firstWords": 149,
-    "words": 1552,
+    "words": 1477,
     "answerY": 399,
     "answerSeen": true,
-    "height": 5828
+    "height": 2714
    }
   },
   "/": {
@@ -26,19 +26,19 @@
     "first": 18,
     "total": 40,
     "firstWords": 79,
-    "words": 516,
+    "words": 548,
     "answerY": null,
     "answerSeen": null,
-    "height": 4801
+    "height": 4894
    },
    "laptop": {
     "first": 21,
     "total": 41,
     "firstWords": 129,
-    "words": 516,
+    "words": 548,
     "answerY": null,
     "answerSeen": null,
-    "height": 2878
+    "height": 2901
    }
   },
   "kalkulyator-fop": {
@@ -46,39 +46,39 @@
     "first": 21,
     "total": 82,
     "firstWords": 83,
-    "words": 1697,
+    "words": 1630,
     "answerY": 1407,
     "answerSeen": true,
-    "height": 9795
+    "height": 4643
    },
    "laptop": {
     "first": 28,
     "total": 82,
     "firstWords": 147,
-    "words": 1697,
+    "words": 1630,
     "answerY": 448,
     "answerSeen": true,
-    "height": 6474
+    "height": 3048
    }
   },
   "kalkulyator-komunalnykh-posluh": {
    "phone": {
     "first": 22,
-    "total": 105,
+    "total": 106,
     "firstWords": 72,
-    "words": 1635,
+    "words": 1573,
     "answerY": 2384,
     "answerSeen": true,
-    "height": 11581
+    "height": 5342
    },
    "laptop": {
     "first": 25,
-    "total": 105,
+    "total": 106,
     "firstWords": 136,
-    "words": 1635,
+    "words": 1573,
     "answerY": 426,
     "answerSeen": true,
-    "height": 6793
+    "height": 2820
    }
   },
   "kredyt-rozstrochka": {
@@ -86,19 +86,19 @@
     "first": 19,
     "total": 55,
     "firstWords": 66,
-    "words": 939,
+    "words": 870,
     "answerY": 1285,
     "answerSeen": true,
-    "height": 6443
+    "height": 4153
    },
    "laptop": {
     "first": 26,
     "total": 55,
     "firstWords": 116,
-    "words": 939,
+    "words": 870,
     "answerY": 448,
     "answerSeen": true,
-    "height": 4445
+    "height": 2691
    }
   },
   "potuzhnist-invertora": {
@@ -106,19 +106,19 @@
     "first": 24,
     "total": 116,
     "firstWords": 74,
-    "words": 1494,
+    "words": 1413,
     "answerY": 1929,
     "answerSeen": true,
-    "height": 9961
+    "height": 4575
    },
    "laptop": {
     "first": 46,
     "total": 116,
     "firstWords": 158,
-    "words": 1494,
+    "words": 1413,
     "answerY": 399,
     "answerSeen": true,
-    "height": 6001
+    "height": 2694
    }
   },
   "pro-sait": {
@@ -144,21 +144,21 @@
   "router-vid-poverbanka": {
    "phone": {
     "first": 27,
-    "total": 98,
+    "total": 99,
     "firstWords": 78,
-    "words": 1376,
+    "words": 1302,
     "answerY": 1839,
     "answerSeen": true,
-    "height": 9129
+    "height": 4607
    },
    "laptop": {
     "first": 41,
-    "total": 98,
+    "total": 99,
     "firstWords": 146,
-    "words": 1376,
+    "words": 1302,
     "answerY": 399,
     "answerSeen": true,
-    "height": 5373
+    "height": 2564
    }
   },
   "taryfy-komunalni-posluhy": {
@@ -169,7 +169,7 @@
     "words": 1399,
     "answerY": null,
     "answerSeen": null,
-    "height": 9351
+    "height": 7033
    },
    "laptop": {
     "first": 21,
@@ -178,7 +178,7 @@
     "words": 1399,
     "answerY": null,
     "answerSeen": null,
-    "height": 6709
+    "height": 4892
    }
   },
   "zarplata-na-ruky": {
@@ -186,19 +186,19 @@
     "first": 22,
     "total": 69,
     "firstWords": 75,
-    "words": 1197,
+    "words": 1130,
     "answerY": 1020,
     "answerSeen": true,
-    "height": 8147
+    "height": 3886
    },
    "laptop": {
     "first": 29,
     "total": 69,
     "firstWords": 168,
-    "words": 1197,
+    "words": 1130,
     "answerY": 399,
     "answerSeen": true,
-    "height": 5738
+    "height": 2644
    }
   }
  }

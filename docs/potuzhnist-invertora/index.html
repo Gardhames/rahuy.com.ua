@@ -23,7 +23,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="preload" href="../unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=c6fe1e78">
+<link rel="stylesheet" href="../style.css?v=1da87589">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Потужність інвертора","url":"https://rahuy.com.ua/potuzhnist-invertora/","description":"Яка потужність інвертора потрібна для квартири, котла чи холодильника. Калькулятор враховує пускові струми, різницю ВА і Вт та напругу 12, 24 чи 48 В.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"uk","offers":{"@type":"Offer","price":"0","priceCurrency":"UAH"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Яка потужність інвертора потрібна для газового котла?","acceptedAnswer":{"@type":"Answer","text":"Автоматика й насос газового котла беруть близько 120 Вт, а на старті насоса до 360 Вт. Для котла з роутером і двома лампами вистачить інвертора на 300 Вт (або 500 ВА). Якщо разом з котлом працюватиме холодильник, беріть 800 Вт. Для котла потрібна чиста синусоїда."}},{"@type":"Question","name":"Який інвертор потрібен для холодильника?","acceptedAnswer":{"@type":"Answer","text":"Компресор холодильника працює на 100–200 Вт, але в момент запуску бере в кілька разів більше: у замірах ITC.ua холодильник із наклейкою 120 Вт на старті тягнув 740–750 Вт. Тому для холодильника з роутером і світлом потрібен інвертор щонайменше на 600 Вт з чистою синусоїдою."}},{"@type":"Question","name":"Яка потужність інвертора потрібна для квартири?","acceptedAnswer":{"@type":"Answer","text":"Для холодильника, котла, телевізора, роутера й світла вистачить 800 Вт. Якщо хочете вмикати мікрохвильовку, потрібно вже 2,5 кВт, а для електрочайника чи пральної машини з нагрівом води 2,5–3 кВт. Порахуйте свій набір техніки в калькуляторі вище: важливо лише те, що працює одночасно."}},{"@type":"Question","name":"Чим відрізняються ВА і Вт на інверторі?","acceptedAnswer":{"@type":"Answer","text":"ВА (вольт-ампери) це повна потужність, а Вт це та, яку реально може взяти техніка. У інверторів Вт зазвичай близько 80% від ВА: Victron на 1600 ВА видає 1300 Вт. У ДБЖ для комп'ютерів різниця більша: APC Back-UPS на 1000 ВА розрахований лише на 600 Вт. Порівнюйте навантаження саме з ватами."}},{"@type":"Question","name":"Який інвертор брати: 12, 24 чи 48 В?","acceptedAnswer":{"@type":"Answer","text":"Що більша потужність, то вища має бути напруга акумуляторів, інакше струм і кабелі стають завеликими. Victron радить 12 В для інверторів до 3000 ВА, 24 В до 5000 ВА і 48 В для потужніших. На практиці вже при 1,5 кВт на 12 В струм сягає близько 140 А, тому для таких систем зручніше 24 В."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Калькулятори","item":"https://rahuy.com.ua/"},{"@type":"ListItem","position":2,"name":"Потужність інвертора","item":"https://rahuy.com.ua/potuzhnist-invertora/"}]}</script>
@@ -120,16 +120,9 @@
 </aside>
 </div>
 
-<nav class="jump" aria-label="На цій сторінці">
-  <span>На цій сторінці:</span>
-  <a href="#pryklady">приклади для котла, холодильника, квартири</a>
-  <a href="#puskova">пускова потужність техніки</a>
-  <a href="#va-vt">ВА і Вт</a>
-  <a href="#napruga">12, 24 чи 48 В</a>
-  <a href="#yak-rakhuiemo">як рахуємо</a>
-</nav>
-
-<h2 id="pryklady">Яка потужність інвертора потрібна для котла, холодильника і квартири</h2>
+<div class="secs">
+<details class="sec"><summary><h2 id="pryklady">Яка потужність інвертора потрібна для котла, холодильника і квартири</h2></summary>
+<div class="sec-body">
 <p>Розрахунок із запасом 25% і з тим, що інвертор витримує на старті півтора свого номіналу. Натисніть на рядок, щоб відкрити його в калькуляторі й змінити під себе.</p>
 <div class="panel table-panel scroll">
 <table class="data" id="ref-table">
@@ -138,7 +131,9 @@
 </div>
 <p>Різниця між рядками показує головне правило: розмір інвертора задає не кількість техніки, а найпотужніший прилад і найбільший пусковий струм. Холодильник на 150 Вт вимагає інвертора більшого, ніж ноутбук, роутер і світло разом.</p>
 
-<h2 id="puskova">Пускова потужність холодильника, насоса й котла</h2>
+</div></details>
+<details class="sec"><summary><h2 id="puskova">Пускова потужність холодильника, насоса й котла</h2></summary>
+<div class="sec-body">
 <p>Мотори й компресори в момент запуску беруть у кілька разів більше, ніж під час роботи. Це триває менше секунди, але якщо інвертор не витримає піку, він вимкнеться із захистом від перевантаження. Калькулятор бере такі значення:</p>
 <div class="panel table-panel scroll">
 <table class="data" id="start-table">
@@ -148,7 +143,9 @@
 <p>Холодильник у таблиці взято з робочим компресором, а не в середньому за добу: для розміру інвертора важить саме ця цифра. У <a href="https://itc.ua/ua/articles/yak-rozrahuvaty-potuzhnist-pobutovyh-pryladiv-pered-kupivleyu-generatora/" rel="noopener">замірах ITC.ua</a> холодильник із наклейкою 120 Вт на старті брав 740–750 Вт, а мікрохвильовка з написом 700 Вт понад 1100 Вт. У мікрохвильовки на коробці пишуть потужність мікрохвиль, а з розетки вона бере більше: Beko MGF20210X з мікрохвилями 800 Вт має <a href="https://www.beko.com/ua-uk/produkcia/nastilni-mikrohvilovi-peci/mikrohvilova-pic-z-grilem-20-l-800-vt-mgf20210x" rel="noopener">загальну потужність 1270 Вт</a>.</p>
 <p>Котлу, холодильнику й насосам потрібна чиста синусоїда. Інвертор з «модифікованою» синусоїдою підходить для ламп, зарядок і ноутбука, але мотори від нього гріються й гудуть, а автоматика котла може видавати помилку.</p>
 
-<h2 id="va-vt">ВА і Вт: що дивитися на коробці</h2>
+</div></details>
+<details class="sec"><summary><h2 id="va-vt">ВА і Вт: що дивитися на коробці</h2></summary>
+<div class="sec-body">
 <p>Часто на інверторі великими цифрами пишуть вольт-ампери (ВА, VA), а техніка споживає вати (Вт, W). Вати завжди менші:</p>
 <ul>
   <li><strong>Інвертори:</strong> Вт приблизно 80% від ВА. Наприклад, <a href="https://www.victronenergy.com/upload/documents/Datasheet-Inverter-Smart-1600VA-5000VA-EN-.pdf" rel="noopener">Victron Inverter Smart</a> на 1600 ВА видає 1300 Вт, на 3000 ВА видає 2400 Вт.</li>
@@ -156,7 +153,9 @@
 </ul>
 <p>Якщо в характеристиках є і ВА, і Вт, порівнюйте навантаження з ватами. Якщо є лише ВА, калькулятор показує, скільки ВА шукати для обох випадків.</p>
 
-<h2 id="napruga">Акумулятор на 12, 24 чи 48 В</h2>
+</div></details>
+<details class="sec"><summary><h2 id="napruga">Акумулятор на 12, 24 чи 48 В</h2></summary>
+<div class="sec-body">
 <p>Інвертор бере з акумулятора струм, що дорівнює потужності, поділеній на напругу. Кіловат на 12 В це вже понад 90 А, і для такого струму потрібні товсті короткі кабелі. Victron у <a href="https://www.victronenergy.com/media/pg/The_Wiring_Unlimited_book/en/dc-wiring.html" rel="noopener">посібнику з підключення</a> радить такі межі:</p>
 <div class="panel table-panel scroll">
 <table class="data">
@@ -168,7 +167,9 @@
 </div>
 <p>Там же правило для кабелю довжиною до 5 метрів: переріз у мм² приблизно дорівнює струму, поділеному на 3. Для 200 А виходить близько 66 мм². Тому для навантаження від 1,5 кВт зручніше брати систему на 24 В: струм удвічі менший, кабелі тонші. Скільки протримає така система, порахуйте в калькуляторі <a href="../akumulyator-invertor/">скільки пропрацює акумулятор з інвертором</a>.</p>
 
-<h2 id="yak-rakhuiemo">Як рахує калькулятор</h2>
+</div></details>
+<details class="sec"><summary><h2 id="yak-rakhuiemo">Як рахує калькулятор</h2></summary>
+<div class="sec-body">
 <ol>
   <li><strong>Робоча потужність:</strong> сума всього, що працює одночасно. Приклад: роутер 15 Вт, котел 120 Вт, холодильник 150 Вт, телевізор 80 Вт і 3 лампи по 9 Вт дають 392 Вт.</li>
   <li><strong>Пік на старті:</strong> до робочої потужності додаємо найбільший пусковий стрибок одного приладу. Мотори рідко запускаються в ту саму мить, тому рахуємо один. У прикладі це холодильник: 150 × 5 − 150 = 600 Вт, разом 992 Вт.</li>
@@ -176,7 +177,8 @@
   <li><strong>ВА:</strong> ділимо вати на 0,8 для інвертора і на 0,6 для ДБЖ, теж з округленням до типових моделей.</li>
   <li><strong>Струм з акумулятора:</strong> робоча потужність ÷ (напруга × 0,9), де 0,9 це ККД інвертора.</li>
 </ol>
-<p>Запас 20–25% над сумою навантаження радять виробники, наприклад <a href="https://energy.ecoflow.com/us/blog/what-size-inverter-do-i-need-simple-guide" rel="noopener">EcoFlow</a>. Він потрібен, бо інвертор у спеку або при довгій роботі на межі віддає менше: той самий Victron на 1300 Вт при 40 °C тримає лише 1200 Вт. Дані виробників перевірено 10 грудня 2026 року.</p>
+<p>Запас 20–25% над сумою навантаження радять виробники, наприклад <a href="https://energy.ecoflow.com/us/blog/what-size-inverter-do-i-need-simple-guide" rel="noopener">EcoFlow</a>. Він потрібен, бо інвертор у спеку або при довгій роботі на межі віддає менше: той самий Victron на 1300 Вт при 40 °C тримає лише 1200 Вт. Дані виробників перевірено 10 грудня 2026 року.</p></div></details>
+</div>
 
 <script>
 (function () {
@@ -382,18 +384,14 @@
 <details><summary>Чим відрізняються ВА і Вт на інверторі?</summary><p>ВА (вольт-ампери) це повна потужність, а Вт це та, яку реально може взяти техніка. У інверторів Вт зазвичай близько 80% від ВА: Victron на 1600 ВА видає 1300 Вт. У ДБЖ для комп'ютерів різниця більша: APC Back-UPS на 1000 ВА розрахований лише на 600 Вт. Порівнюйте навантаження саме з ватами.</p></details>
 <details><summary>Який інвертор брати: 12, 24 чи 48 В?</summary><p>Що більша потужність, то вища має бути напруга акумуляторів, інакше струм і кабелі стають завеликими. Victron радить 12 В для інверторів до 3000 ВА, 24 В до 5000 ВА і 48 В для потужніших. На практиці вже при 1,5 кВт на 12 В струм сягає близько 140 А, тому для таких систем зручніше 24 В.</p></details>
 </section>
-<section><h2>Ще в розділі «Коли вимикають світло»</h2>
-<ul class="calc-list">
-  <li><a href="../akumulyator-invertor/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="16.5" height="10" rx="2.2"/><path d="M21.5 10.5v3"/><path d="M11.6 8.8 9 12.2h3.6L10 15.6"/></svg></span><span><strong>Скільки пропрацює акумулятор</strong><span class="t">На скільки вистачить акумулятора з інвертором під час відключення світла</span></span></a></li>
-  <li><a href="../router-vid-poverbanka/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M6.5 13V9M17.5 13V9"/><path d="M7 16.5h.01M10 16.5h.01"/><path d="M9.8 7.2a3.2 3.2 0 0 1 4.4 0"/><path d="M8 5a6 6 0 0 1 8 0"/></svg></span><span><strong>Роутер від повербанка</strong><span class="t">На скільки вистачить повербанка для роутера й оптики</span></span></a></li>
-</ul>
-</section>
-<section><h2>Інші калькулятори</h2>
-<ul class="calc-list">
-  <li><a href="../kalkulyator-komunalnykh-posluh/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span><span><strong>Калькулятор комунальних послуг</strong><span class="t">Світло день/ніч, газ і вода за місяць за тарифами вашого міста</span></span></a></li>
-  <li><a href="../kredyt-rozstrochka/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.4"/><path d="M2.5 9.5h19"/><path d="M6.5 15h4"/><path d="M15 15.5l3-3"/><circle cx="15.2" cy="12.7" r=".6"/><circle cx="17.8" cy="15.3" r=".6"/></svg></span><span><strong>Кредитний калькулятор і розстрочка</strong><span class="t">Платіж, переплата й реальна річна ставка з комісіями, навіть якщо пишуть «0%»</span></span></a></li>
-  <li><a href="../zarplata-na-ruky/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h14.5a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H5.5A2.5 2.5 0 0 1 3 17.5V6.5A2.5 2.5 0 0 1 5.5 4H16v3.5"/><path d="M20.5 11.5h-4a1.75 1.75 0 0 0 0 3.5h4"/></svg></span><span><strong>Калькулятор зарплати на руки</strong><span class="t">Скільки залишиться після ПДФО і військового збору. Або навпаки: скільки нарахувати, щоб отримати потрібну суму</span></span></a></li>
-  <li><a href="../kalkulyator-fop/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h5"/></svg></span><span><strong>Калькулятор ФОП 2026</strong><span class="t">Єдиний податок, військовий збір і ЄСВ для 1, 2 і 3 групи. Дохід у доларах чи євро за курсом НБУ</span></span></a></li>
+<section class="more-calcs"><h2>Інші калькулятори</h2>
+<ul class="mini-list">
+  <li><a href="../akumulyator-invertor/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="16.5" height="10" rx="2.2"/><path d="M21.5 10.5v3"/><path d="M11.6 8.8 9 12.2h3.6L10 15.6"/></svg></span><span>Скільки пропрацює акумулятор</span></a></li>
+  <li><a href="../router-vid-poverbanka/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M6.5 13V9M17.5 13V9"/><path d="M7 16.5h.01M10 16.5h.01"/><path d="M9.8 7.2a3.2 3.2 0 0 1 4.4 0"/><path d="M8 5a6 6 0 0 1 8 0"/></svg></span><span>Роутер від повербанка</span></a></li>
+  <li><a href="../kalkulyator-komunalnykh-posluh/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span><span>Калькулятор комунальних послуг</span></a></li>
+  <li><a href="../kredyt-rozstrochka/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.4"/><path d="M2.5 9.5h19"/><path d="M6.5 15h4"/><path d="M15 15.5l3-3"/><circle cx="15.2" cy="12.7" r=".6"/><circle cx="17.8" cy="15.3" r=".6"/></svg></span><span>Кредитний калькулятор і розстрочка</span></a></li>
+  <li><a href="../zarplata-na-ruky/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h14.5a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H5.5A2.5 2.5 0 0 1 3 17.5V6.5A2.5 2.5 0 0 1 5.5 4H16v3.5"/><path d="M20.5 11.5h-4a1.75 1.75 0 0 0 0 3.5h4"/></svg></span><span>Калькулятор зарплати на руки</span></a></li>
+  <li><a href="../kalkulyator-fop/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h5"/></svg></span><span>Калькулятор ФОП 2026</span></a></li>
 </ul>
 </section>
 </main>
@@ -408,7 +406,7 @@
     </ul>
   </div>
 </footer>
-<script src="../site.js?v=3872a013" defer></script>
+<script src="../site.js?v=b6c238b5" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4e161ef88b8a418581b6c8c56044ae80", "spa": false}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

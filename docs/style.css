@@ -321,6 +321,31 @@ table.data a:hover { color: var(--cobalt); }
 .jump { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 30px 0 0; font-size: 15px; color: var(--muted); }
 .jump a { color: var(--cobalt); }
 h2[id] { scroll-margin-top: 16px; }
+/* Folded reading sections under a calculator (build.mjs foldSections) */
+.secs { margin-top: 36px; border-top: 1px solid var(--line); }
+details.sec { border-bottom: 1px solid var(--line); }
+details.sec > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 0; }
+details.sec > summary::-webkit-details-marker { display: none; }
+details.sec > summary h2 { margin: 0; font-size: 19px; }
+details.sec > summary::after { content: "+"; flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  font: 500 22px/1 var(--text); color: var(--cobalt); background: var(--cobalt-soft); }
+details.sec[open] > summary::after { content: "−"; }
+details.sec > summary:hover h2 { color: var(--cobalt); }
+.sec-body { padding: 0 0 22px; }
+.sec-body > :first-child { margin-top: 0; }
+/* FAQ in the same folded style */
+.faq details { padding: 0; }
+.faq details > summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 13px 0; }
+.faq details > summary::-webkit-details-marker { display: none; }
+.faq details > summary::after { content: "+"; flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  font: 500 19px/1 var(--text); color: var(--cobalt); background: var(--cobalt-soft); }
+.faq details[open] > summary::after { content: "−"; }
+.faq details p { margin: 0 0 14px; }
+/* Other calculators: names only */
+.mini-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 20px; }
+.mini-list a { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 16px; }
+.mini-list a:hover { color: var(--cobalt); }
+.mini-list .icon-key { flex: none; width: 36px; height: 36px; }
 .whatif.need { margin-top: 12px; }
 details.cycle > summary { cursor: pointer; list-style: none; font-size: 15px; font-weight: 600; color: var(--cobalt); }
 details.cycle > summary::-webkit-details-marker { display: none; }

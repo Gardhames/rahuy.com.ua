@@ -88,13 +88,13 @@ function nextHtml(p, pages, root) {
 
 // Bottom of a calculator page: the rest of its situation first, then the other situations.
 function relatedHtml(p, pages, root) {
+  // One compact list (names only, same situation first): the descriptions made the page end 1 000 px long on a phone.
   const all = cards(pages).filter((x) => x.slug !== p.slug);
   const same = all.filter((x) => x.meta.task && x.meta.task === p.meta.task);
-  const other = all.filter((x) => !same.includes(x));
-  let h = "";
-  if (same.length) h += `\n<section><h2>Ще в розділі «${esc(TASKS[p.meta.task].name)}»</h2>\n${calcList(same, root)}\n</section>`;
-  if (other.length) h += `\n<section><h2>${same.length ? "Інші калькулятори" : "Інші калькулятори"}</h2>\n${calcList(other, root)}\n</section>`;
-  return h;
+  const items = [...same, ...all.filter((x) => !same.includes(x))];
+  if (!items.length) return "";
+  return `\n<section class="more-calcs"><h2>Інші калькулятори</h2>\n<ul class="mini-list">\n${items.map((x) =>
+    `  <li><a href="${root}${x.slug}/"><span class="icon-key">${icon(x.meta.icon)}</span><span>${esc(x.meta.card.title)}</span></a></li>`).join("\n")}\n</ul>\n</section>`;
 }
 
 // Home: one section per situation. Tools as key tiles with a real example result (meta.teaser),
@@ -180,6 +180,26 @@ function changesHtml(pages, root) {
   const all = pages.filter((p) => !p.meta.draft).flatMap((p) => (p.meta.changelog || []).map((c) => ({ ...c, p })))
     .sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
   return `<ul class="changes">${all.map((c) => `<li><time datetime="${c.date}">${fmtDate(c.date)}</time><span><a href="${root}${c.p.slug}/">${esc(c.p.meta.card?.title || c.p.meta.crumb || c.p.meta.title)}</a>: ${esc(c.text)}</span></li>`).join("")}</ul>`;
+}
+
+// Calculator pages: the reading part under the calculator folds into sections like the FAQ (owner 2026-12-10: people
+// don't scroll through all of it). Each <h2> section → <details class="sec"> with the H2 as its summary; the H2 keeps
+// its id (site.js opens the section when a link points there). The jump menu goes: the folded headings are the index.
+// Inline scripts at the end stay outside. Google indexes folded content as usual.
+function foldSections(body) {
+  const at = body.indexOf('class="calc-layout"');
+  if (at < 0) return body;
+  body = body.replace(/<nav class="jump"[\s\S]*?<\/nav>\s*/, "");
+  const first = body.indexOf("<h2", body.indexOf("</aside>", at));
+  if (first < 0) return body;
+  let head = body.slice(0, first), rest = body.slice(first), tail = "";
+  const sm = rest.match(/(\s*<script[\s\S]*?<\/script>\s*)+$/);
+  if (sm) { tail = sm[0]; rest = rest.slice(0, rest.length - tail.length); }
+  const secs = rest.split(/(?=<h2[\s>])/).filter((x) => x.trim());
+  return head + `<div class="secs">\n` + secs.map((x) => {
+    const m = x.match(/^(<h2[\s\S]*?<\/h2>)([\s\S]*)$/);
+    return m ? `<details class="sec"><summary>${m[1]}</summary>\n<div class="sec-body">${m[2]}</div></details>\n` : x;
+  }).join("") + `</div>` + tail;
 }
 
 function faqHtml(faq) {
@@ -361,6 +381,7 @@ function build() {
       .replace("{{changes}}", () => changesHtml(pages, root))
       .replace(/\{\{tariffs:([\w-]+)\}\}/g, (m, k) => tariffHtml(T, k, root))
       .replace(/\{\{rates:(\w+)\}\}/g, (m, k) => ratesHtml(RATES, k));
+    body = foldSections(body);
     if (p.meta.updated && p.slug) body += pageMeta(p);
     body += "\n" + faqHtml(p.meta.faq);
     if (p.meta.card) body += relatedHtml(p, pages, root);

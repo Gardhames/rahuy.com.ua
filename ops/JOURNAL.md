@@ -171,3 +171,6 @@
   test.mjs checks absurd input, comma and spaced numbers.
 - ~21:05 (owner screenshots: table labels scroll away). All tables: first column stays when scrolling sideways, header row
   stays when scrolling down (tall tables scroll inside their panel, max 75% of the screen). CSS only, every table.data.
+- ~21:10 (owner: too much text to scroll on calculator pages). Reading part under every calculator folds into sections
+  (H2 = title, «+»), FAQ same style, related lists merged into one names-only «Інші калькулятори», jump menu removed.
+  Phone page height: battery 9 632 → 4 866 px, FOP 9 795 → 4 643, utilities 11 581 → 5 342, salary 8 147 → 3 886.

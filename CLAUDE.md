@@ -157,6 +157,10 @@ content, SEO, promotion, paid ads — is Claude's job.
 - Support both directions of use (NN/g: users work forward and backward): e.g. «скільки ємності треба на N год».
   Users start with rough numbers, so presets + defaults matter more than precision fields.
 - Keep body text short and scannable (NN/g: people read ~20–28% of words): one idea per paragraph, tables for numbers.
+- On calculator pages everything under the calculator folds (build.mjs foldSections, owner 2026-12-10: «никто не листает
+  всю простыню»): each H2 section becomes a closed `details.sec` with the H2 as its title, so the H2 must say what is
+  inside (a question or a clear topic). FAQ uses the same «+». «Інші калькулятори» is one names-only list. Links to a
+  section id open it (site.js) without touching the calculator's address.
 - Reference sites studied: Omni Calculator, Calculator.net, CalculatorSoup (worked examples + shareable answer links,
   embeddable widget), Bankrate (jump menu, what-if, next steps), Wise (headline result line), Minfin power calc
   (competitor: cluttered, efficiency not built in), EcoFlow runtime guide (duty cycle, idle drain, «wrong shortcut»).

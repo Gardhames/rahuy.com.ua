@@ -23,7 +23,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="preload" href="../unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=c6fe1e78">
+<link rel="stylesheet" href="../style.css?v=1da87589">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Роутер від повербанка","url":"https://rahuy.com.ua/router-vid-poverbanka/","description":"На скільки вистачить повербанка 10000, 20000 чи 30000 мА·год для роутера й оптичного терміналу. Який кабель потрібен на 9 або 12 В і чому роутер не вмикається.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"uk","offers":{"@type":"Offer","price":"0","priceCurrency":"UAH"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"На скільки вистачить повербанка 20000 мА·год для роутера?","acceptedAnswer":{"@type":"Answer","text":"Звичайний Wi-Fi роутер бере близько 6 Вт, і повербанк на 20000 мА·год протримає його приблизно 10,5 години. Якщо разом з роутером живити оптичний термінал (ONU), навантаження зростає до 10 Вт, і виходить трохи більше 6 годин. Розрахунок для повербанка, який сам видає 12 В."}},{"@type":"Question","name":"Скільки працює роутер від повербанка 10000 мА·год?","acceptedAnswer":{"@type":"Answer","text":"Роутер на 6 Вт працюватиме близько 5 годин, роутер з оптичним терміналом приблизно 3 години. Через підвищувальний кабель 5→12 В час скорочується ще приблизно на 12%, бо частина енергії йде на друге перетворення."}},{"@type":"Question","name":"Скільки споживає роутер?","acceptedAnswer":{"@type":"Answer","text":"Більшість домашніх Wi-Fi роутерів беруть 5–8 Вт, потужні дводіапазонні й Wi-Fi 6 моделі до 10–12 Вт. Оптичний термінал (ONU) додає ще 3–5 Вт. Напис на блоці живлення (наприклад, 12 В 1 А, тобто 12 Вт) показує максимум, а реальне споживання зазвичай помітно менше."}},{"@type":"Question","name":"Чому роутер не працює від повербанка, хоча кабель правильний?","acceptedAnswer":{"@type":"Answer","text":"Найчастіше повербанк не видає потрібні 9 або 12 В: звичайний USB дає лише 5 В. Друга причина: коли до повербанка підключено два пристрої, багато моделей перемикають усі виходи на 5 В, і роутер на 12 В вимикається. Тоді живіть роутер і термінал від двох окремих повербанків або візьміть модель з окремим DC-виходом."}},{"@type":"Question","name":"Який повербанк краще для роутера?","acceptedAnswer":{"@type":"Answer","text":"Дивіться на три речі: ємність від 20000 мА·год, щоб пережити відключення на 4 години з запасом; вихід 9 або 12 В (через Power Delivery з тригер-кабелем або окремий DC-роз'єм); струм на цій напрузі не менший, ніж написано на блоці живлення роутера. Порахувати потрібну ємність під свій час можна в калькуляторі вище."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Калькулятори","item":"https://rahuy.com.ua/"},{"@type":"ListItem","position":2,"name":"Роутер від повербанка","item":"https://rahuy.com.ua/router-vid-poverbanka/"}]}</script>
@@ -145,15 +145,9 @@
 </aside>
 </div>
 
-<nav class="jump" aria-label="На цій сторінці">
-  <span>На цій сторінці:</span>
-  <a href="#tablytsia">таблиця 10000–40000 мА·год</a>
-  <a href="#spozhyvannia">скільки споживає роутер</a>
-  <a href="#pidkliuchennia">як підключити</a>
-  <a href="#ne-pratsiuie">чому не працює</a>
-</nav>
-
-<h2 id="tablytsia">На скільки вистачить повербанка для роутера</h2>
+<div class="secs">
+<details class="sec"><summary><h2 id="tablytsia">На скільки вистачить повербанка для роутера</h2></summary>
+<div class="sec-body">
 <p>Повербанк сам видає 9 або 12 В, до техніки доходить 85% енергії. Натисніть на число, щоб відкрити цей випадок у калькуляторі.</p>
 <div class="panel table-panel scroll">
 <table class="data" id="ref-table">
@@ -162,7 +156,9 @@
 </div>
 <p>Через підвищувальний кабель 5→12 В час буде приблизно на 12% меншим. Для відключень по 4 години на роутер з оптикою потрібен повербанк щонайменше на 20000 мА·год.</p>
 
-<h2 id="spozhyvannia">Скільки споживає роутер і оптичний термінал</h2>
+</div></details>
+<details class="sec"><summary><h2 id="spozhyvannia">Скільки споживає роутер і оптичний термінал</h2></summary>
+<div class="sec-body">
 <p>На блоці живлення роутера пишуть максимум, наприклад «12 V 1 A», тобто 12 Вт. Насправді роутер бере помітно менше, і саме реальне споживання визначає, на скільки вистачить повербанка.</p>
 <div class="panel table-panel scroll">
 <table class="data">
@@ -176,7 +172,9 @@
 </div>
 <p>Цифри взяті із замірів у <a href="https://www.prysmian.com/staticres/energy-consumption-whitepaper/18/" rel="noopener">звіті Prysmian про енергоспоживання мереж доступу</a>: простий роутер 3–4 Вт, DSL-роутер 9–11 Вт, кабельний модем 11–13 Вт, <a href="https://www.prysmian.com/staticres/energy-consumption-whitepaper/26/" rel="noopener">оптичний термінал близько 3,5 Вт</a>. Найточніше можна заміряти свій роутер побутовим ватметром з розеткою.</p>
 
-<h2 id="pidkliuchennia">Як підключити роутер до повербанка</h2>
+</div></details>
+<details class="sec"><summary><h2 id="pidkliuchennia">Як підключити роутер до повербанка</h2></summary>
+<div class="sec-body">
 <ol>
   <li><strong>Подивіться напругу на блоці живлення роутера.</strong> Зазвичай там 9 або 12 В, рідше 5 В. Подавати треба рівно стільки: менше роутер не запуститься, більше може його пошкодити.</li>
   <li><strong>Виберіть кабель під свій повербанк.</strong> Якщо повербанк підтримує швидку зарядку USB-C Power Delivery на 9 і 12 В, потрібен тригер-кабель USB-C → штекер 5,5 мм на потрібну напругу. Якщо повербанк дає тільки 5 В, підійде підвищувальний кабель USB → 9 або 12 В. Деякі повербанки мають окремий круглий DC-вихід, тоді вистачить звичайного кабелю.</li>
@@ -185,7 +183,9 @@
 </ol>
 <p>Якщо світло вимикають надовго, повербанка може не вистачити. Тоді дивіться, <a href="../akumulyator-invertor/">скільки пропрацює акумулятор з інвертором</a>: від 12-вольтової батареї роутер можна живити напряму, без втрат на інверторі.</p>
 
-<h2 id="ne-pratsiuie">Чому роутер не працює від повербанка</h2>
+</div></details>
+<details class="sec"><summary><h2 id="ne-pratsiuie">Чому роутер не працює від повербанка</h2></summary>
+<div class="sec-body">
 <ul>
   <li><strong>Повербанк дає 5 В, а роутеру треба 9 або 12.</strong> Звичайний USB-A видає лише 5 В. Потрібен тригер-кабель і повербанк з Power Delivery, або підвищувальний кабель.</li>
   <li><strong>Підключено два пристрої.</strong> Багато повербанків з швидкою зарядкою переходять на 5 В на всіх виходах, щойно використовуються два порти. Наприклад, у Xiaomi Power Bank 20000 при кількох підключених пристроях лишається тільки 5 В, 3 А (<a href="https://www.mi.com/global/product/xiaomi-power-bank-20000/specs/" rel="noopener">характеристики виробника</a>). Роутер на 12 В тоді вимикається.</li>
@@ -193,11 +193,14 @@
   <li><strong>Повербанк сам вимикається.</strong> Деякі моделі вважають малий струм завершеною зарядкою і через кілька хвилин гаснуть. У характеристиках шукайте режим «малого струму» або «для дрібних пристроїв».</li>
 </ul>
 
-<h2 id="yak-rakhuiemo">Як рахує калькулятор</h2>
+</div></details>
+<details class="sec"><summary><h2 id="yak-rakhuiemo">Як рахує калькулятор</h2></summary>
+<div class="sec-body">
 <p>На корпусі повербанка вказують ємність елементів у мА·год при їхній напрузі, зазвичай 3,7 В. Енергія дорівнює ємності, помноженій на напругу: 20000 мА·год × 3,7 В = 74 Вт·год. Цю ж цифру пише й виробник, наприклад Xiaomi для моделі на 20000 мА·год.</p>
 <p>Частина енергії йде на перетворення 3,7 В у 5, 9 чи 12 В. Xiaomi для тієї ж моделі вказує, що на виході 5 В можна отримати 13000 мА·год, тобто 65 Вт·год, або 88% від 74. Калькулятор бере 85%, бо в реальних умовах додаються втрати в кабелі й знос елементів. Підвищувальний кабель 5→12 В робить ще одне перетворення, тому для нього 75%.</p>
 <p>Формула: <code>час = мА·год × напруга елементів ÷ 1000 × частка, що доходить ÷ потужність техніки</code>. Для 20000 мА·год і роутера з терміналом на 10 Вт: 74 × 0,85 ÷ 10 ≈ 6,3 години.</p>
-<p>Характеристики Xiaomi Power Bank 20000 перевірено на <a href="https://www.mi.com/global/product/xiaomi-power-bank-20000/specs/" rel="noopener">сайті виробника</a> 9 грудня 2026 року.</p>
+<p>Характеристики Xiaomi Power Bank 20000 перевірено на <a href="https://www.mi.com/global/product/xiaomi-power-bank-20000/specs/" rel="noopener">сайті виробника</a> 9 грудня 2026 року.</p></div></details>
+</div>
 
 <script>
 (function () {
@@ -372,18 +375,14 @@
 <details><summary>Чому роутер не працює від повербанка, хоча кабель правильний?</summary><p>Найчастіше повербанк не видає потрібні 9 або 12 В: звичайний USB дає лише 5 В. Друга причина: коли до повербанка підключено два пристрої, багато моделей перемикають усі виходи на 5 В, і роутер на 12 В вимикається. Тоді живіть роутер і термінал від двох окремих повербанків або візьміть модель з окремим DC-виходом.</p></details>
 <details><summary>Який повербанк краще для роутера?</summary><p>Дивіться на три речі: ємність від 20000 мА·год, щоб пережити відключення на 4 години з запасом; вихід 9 або 12 В (через Power Delivery з тригер-кабелем або окремий DC-роз'єм); струм на цій напрузі не менший, ніж написано на блоці живлення роутера. Порахувати потрібну ємність під свій час можна в калькуляторі вище.</p></details>
 </section>
-<section><h2>Ще в розділі «Коли вимикають світло»</h2>
-<ul class="calc-list">
-  <li><a href="../akumulyator-invertor/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="16.5" height="10" rx="2.2"/><path d="M21.5 10.5v3"/><path d="M11.6 8.8 9 12.2h3.6L10 15.6"/></svg></span><span><strong>Скільки пропрацює акумулятор</strong><span class="t">На скільки вистачить акумулятора з інвертором під час відключення світла</span></span></a></li>
-  <li><a href="../potuzhnist-invertora/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.4"/><path d="M6.5 12c1-2.6 2.2-2.6 3.2 0s2.2 2.6 3.2 0"/><path d="M15.8 9.8h2.4M15.8 14.2h2.4"/></svg></span><span><strong>Потужність інвертора</strong><span class="t">Який інвертор потрібен для котла, холодильника чи квартири</span></span></a></li>
-</ul>
-</section>
-<section><h2>Інші калькулятори</h2>
-<ul class="calc-list">
-  <li><a href="../kalkulyator-komunalnykh-posluh/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span><span><strong>Калькулятор комунальних послуг</strong><span class="t">Світло день/ніч, газ і вода за місяць за тарифами вашого міста</span></span></a></li>
-  <li><a href="../kredyt-rozstrochka/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.4"/><path d="M2.5 9.5h19"/><path d="M6.5 15h4"/><path d="M15 15.5l3-3"/><circle cx="15.2" cy="12.7" r=".6"/><circle cx="17.8" cy="15.3" r=".6"/></svg></span><span><strong>Кредитний калькулятор і розстрочка</strong><span class="t">Платіж, переплата й реальна річна ставка з комісіями, навіть якщо пишуть «0%»</span></span></a></li>
-  <li><a href="../zarplata-na-ruky/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h14.5a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H5.5A2.5 2.5 0 0 1 3 17.5V6.5A2.5 2.5 0 0 1 5.5 4H16v3.5"/><path d="M20.5 11.5h-4a1.75 1.75 0 0 0 0 3.5h4"/></svg></span><span><strong>Калькулятор зарплати на руки</strong><span class="t">Скільки залишиться після ПДФО і військового збору. Або навпаки: скільки нарахувати, щоб отримати потрібну суму</span></span></a></li>
-  <li><a href="../kalkulyator-fop/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h5"/></svg></span><span><strong>Калькулятор ФОП 2026</strong><span class="t">Єдиний податок, військовий збір і ЄСВ для 1, 2 і 3 групи. Дохід у доларах чи євро за курсом НБУ</span></span></a></li>
+<section class="more-calcs"><h2>Інші калькулятори</h2>
+<ul class="mini-list">
+  <li><a href="../akumulyator-invertor/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="16.5" height="10" rx="2.2"/><path d="M21.5 10.5v3"/><path d="M11.6 8.8 9 12.2h3.6L10 15.6"/></svg></span><span>Скільки пропрацює акумулятор</span></a></li>
+  <li><a href="../potuzhnist-invertora/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.4"/><path d="M6.5 12c1-2.6 2.2-2.6 3.2 0s2.2 2.6 3.2 0"/><path d="M15.8 9.8h2.4M15.8 14.2h2.4"/></svg></span><span>Потужність інвертора</span></a></li>
+  <li><a href="../kalkulyator-komunalnykh-posluh/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span><span>Калькулятор комунальних послуг</span></a></li>
+  <li><a href="../kredyt-rozstrochka/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.4"/><path d="M2.5 9.5h19"/><path d="M6.5 15h4"/><path d="M15 15.5l3-3"/><circle cx="15.2" cy="12.7" r=".6"/><circle cx="17.8" cy="15.3" r=".6"/></svg></span><span>Кредитний калькулятор і розстрочка</span></a></li>
+  <li><a href="../zarplata-na-ruky/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h14.5a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H5.5A2.5 2.5 0 0 1 3 17.5V6.5A2.5 2.5 0 0 1 5.5 4H16v3.5"/><path d="M20.5 11.5h-4a1.75 1.75 0 0 0 0 3.5h4"/></svg></span><span>Калькулятор зарплати на руки</span></a></li>
+  <li><a href="../kalkulyator-fop/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h5"/></svg></span><span>Калькулятор ФОП 2026</span></a></li>
 </ul>
 </section>
 </main>
@@ -398,7 +397,7 @@
     </ul>
   </div>
 </footer>
-<script src="../site.js?v=3872a013" defer></script>
+<script src="../site.js?v=b6c238b5" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4e161ef88b8a418581b6c8c56044ae80", "spa": false}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

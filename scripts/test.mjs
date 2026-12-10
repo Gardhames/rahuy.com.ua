@@ -127,6 +127,17 @@ for (const p of pages) {
   if (u !== "75 Вт·год" || !l.includes("1 028 Вт")) fails.push(`validation: "12,5" / "1 000" read as ${u} / ${l}`);   // 12 × 12,5 × 50%; 1000 + 2×9 + 10
 }
 
+// 2c. Folded sections: the byline link «як рахуємо і джерела» opens its section and keeps the calculator's address
+{
+  await open("/akumulyator-invertor/#ah=200");
+  const closed = await page.evaluate(() => [...document.querySelectorAll("details.sec")].every((d) => !d.open));
+  await page.click(".byline a");
+  await page.waitForTimeout(200);
+  const r = await page.evaluate(() => ({ open: !!document.getElementById("yak-rakhuiemo")?.closest("details")?.open, hash: location.hash,
+    chain: document.querySelectorAll("#r-chain li").length }));
+  if (!closed || !r.open || r.hash !== "#ah=200" || r.chain < 4) fails.push(`folded sections: closed at start ${closed}, opened by link ${r.open}, address ${r.hash}, diagram rows ${r.chain}`);
+}
+
 // 3. 404 page: status, finder filters the tiles
 {
   const r = await open("/takoi-storinky-nemaie/");

@@ -75,3 +75,25 @@
 if ("serviceWorker" in navigator && window.isSecureContext) {
   window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
 }
+
+// Folded sections (details.sec, FAQ): a link to something inside opens it. The calculator keeps its own state in
+// the address (#amount=…), so section links scroll without touching the address.
+{
+  const openTo = (id) => {
+    const t = id && document.getElementById(id);
+    for (let d = t && t.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
+    return t;
+  };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = decodeURIComponent(a.getAttribute("href").slice(1));
+    if (!id || /[=&]/.test(id)) return;
+    const t = openTo(id);
+    if (!t || !t.closest("details")) return;
+    e.preventDefault();
+    t.scrollIntoView({ block: "start" });
+  });
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h && !/[=&]/.test(h)) openTo(h)?.scrollIntoView({ block: "start" });
+}
