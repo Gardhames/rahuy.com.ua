@@ -105,6 +105,8 @@ content, SEO, promotion, paid ads — is Claude's job.
   or #dzherela) — keep those ids on the "how we calculate"/sources sections.
 - Mobile: ONE sticky element — the compact answer strip under the header (calc.js), never a bottom bar (keyboard covers it).
 - Info tips (.tip) only for supplemental explanations of jargon; never hide something needed to use the calculator.
+- Money results show a breakdown bar R.split(id, [{l, v}]) (where the money goes; legend in words). Use it on any
+  new money calculator: place <div class="split" id="r-split" hidden></div> after .ctx.
 - money/home calculators get the Telegram "напишемо, коли варто перерахувати" line automatically; FOP has .ics reminders.
 - Prototypes of the three explored directions + the research summary for the owner: /redesign/ (noindex, robots Disallow).
 

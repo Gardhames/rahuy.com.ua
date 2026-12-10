@@ -103,6 +103,7 @@
     <div class="label" id="r-label">На руки</div>
     <div class="big" id="r-big">—</div>
     <div class="ctx" id="r-ctx"></div>
+    <div class="split" id="r-split" hidden></div>
     <dl>
       <dt>Нараховано</dt><dd id="r-gross">—</dd>
       <dt>ПДФО <span class="nw">18% <button type="button" class="tip" aria-label="Пояснення" data-tip="Податок на доходи фізичних осіб. Роботодавець утримує його з нарахованої зарплати і сплачує за вас.">i</button></span></dt><dd id="r-pdfo">—</dd>
@@ -281,7 +282,7 @@
     const x = dir === "gross" ? fromGross(amount, pspType, kids) : fromNet(amount, pspType, kids);
     if (!x || amount <= 0) {
       ["r-big", "r-gross", "r-pdfo", "r-vz", "r-net", "r-esv", "r-cost"].forEach((id) => { $(id).textContent = "—"; });
-      $("r-ctx").textContent = ""; $("r-note").innerHTML = ""; $("r-whatif").hidden = true;
+      $("r-ctx").textContent = ""; $("r-note").innerHTML = ""; $("r-whatif").hidden = true; $("r-split").hidden = true;
       return;
     }
 
@@ -295,6 +296,7 @@
     $("r-cost").textContent = R.money(x.gross + x.esv);
     const share = (x.pdfo + x.vz) / x.gross * 100;
     $("r-ctx").textContent = `Податки забирають ${R.fmt(share, 1)}% нарахованої суми. За рік на руки ${R.fmt(x.net * 12)} грн.`;
+    R.split("r-split", [{ l: "На руки", v: x.net }, { l: "ПДФО", v: x.pdfo }, { l: "Військовий збір", v: x.vz }]);
 
     document.querySelectorAll("#presets .chip").forEach((b) => b.classList.toggle("on", dir === "gross" && amount === +b.dataset.v));
 

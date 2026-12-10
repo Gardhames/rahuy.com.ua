@@ -144,3 +144,7 @@
   strip moved to the top (sticky, in flow), jargon tips on 5 calculators, FOP .ics reminders, Telegram alert line on
   money/home calcs, new home (finder, recent, situation tiles with teasers, journey, quick battery estimate, Telegram box).
   Checked with Playwright 390/1280, light/dark, all 10 pages live with no JS errors. /redesign/ overview updated (RU).
+- ~18:30 (Stop hook: competitor review incomplete) — reviewed competitors directly in a real browser from the workspace
+  (owner had approved site visits in chat): NerdWallet, brutto-netto-rechner, Wise, MoneySavingExpert, Minfin power,
+  finance.ua (i.factor.ua: security check, bankchart: Cloudflare block — not bypassed). Findings in RESEARCH.md round 3.
+  Shipped NerdWallet-style breakdown bar (R.split) on salary, FOP, credit, utilities; overview page updated.

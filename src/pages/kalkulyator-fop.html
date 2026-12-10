@@ -154,6 +154,7 @@
     <div class="label" id="r-label">Податки за місяць</div>
     <div class="big" id="r-big">—</div>
     <div class="ctx" id="r-ctx"></div>
+    <div class="split" id="r-split" hidden></div>
     <dl>
       <dt id="t-ep">Єдиний податок</dt><dd id="r-ep">—</dd>
       <dt id="t-vz">Військовий збір</dt><dd id="r-vz">—</dd>
@@ -434,7 +435,7 @@
     if (cur !== "UAH" && !(rate > 0)) {
       ["r-big", "r-ep", "r-vz", "r-esv", "r-net", "r-lim"].forEach((id) => { $(id).textContent = "—"; });
       $("r-ctx").textContent = "Вкажіть курс, щоб перевести дохід у гривні.";
-      $("r-whatif").hidden = true; $("r-next").hidden = true; $("r-note").innerHTML = "";
+      $("r-whatif").hidden = true; $("r-next").hidden = true; $("r-note").innerHTML = ""; $("r-split").hidden = true;
       return;
     }
 
@@ -463,6 +464,8 @@
     $("t-lim").innerHTML = lab("Річний ліміт", `Ліміт ${g} групи у 2026 році ${R.fmt(LIMIT[g])} грн за календарний рік (${g === 1 ? 167 : g === 2 ? 834 : 1167} мінімальних зарплат). ${per === 12 ? "Ваш дохід за рік" : `Якщо заробляти так цілий рік, вийде ${R.fmt(x.yearPace)} грн`}, тобто ${R.fmt(used, used < 10 ? 1 : 0)}% ліміту.`);
     $("r-lim").textContent = income > 0 ? `${R.fmt(used, used < 10 ? 1 : 0)}% використано` : `${R.fmt(LIMIT[g])} грн`;
 
+    if (income > x.total) R.split("r-split", [{ l: "Лишиться вам", v: income - x.total }, { l: "Єдиний податок", v: x.ep }, { l: "Військовий збір", v: x.vz }, { l: "ЄСВ", v: x.esv }]);
+    else $("r-split").hidden = true;
     if (income > 0) {
       const share = x.total / income * 100;
       $("r-ctx").textContent = `Це ${R.fmt(share, share < 10 ? 1 : 0)}% доходу. ` + (per !== 12 ? `За рік ${R.fmt(x.total * 12 / per)} грн податків.` : `У середньому ${R.fmt(x.total / 12)} грн на місяць.`);

@@ -106,6 +106,21 @@ window.R = {
     if (location.hash.length > 1) R.remember();
   },
 
+  // Breakdown bar: where the money goes (as on NerdWallet), with a text legend so it never relies on colour alone.
+  // parts = [{ l: "label", v: number }]; shares are of their sum. Hidden when there is nothing sensible to show.
+  split(id, parts) {
+    const box = document.getElementById(id);
+    if (!box) return;
+    const items = parts.filter((p) => p.v > 0.004);
+    const total = items.reduce((sum, p) => sum + p.v, 0);
+    if (items.length < 2 || !(total > 0)) { box.hidden = true; return; }
+    const pct = (v) => v / total * 100;
+    const f = (v) => { const x = pct(v); return R.fmt(x, x < 10 ? 1 : 0) + "%"; };
+    box.hidden = false;
+    box.innerHTML = `<div class="split-bar" role="img" aria-label="${items.map((p) => `${p.l} ${f(p.v)}`).join(", ")}">${items.map((p, i) => `<span class="s${i}" style="width:${pct(p.v)}%"></span>`).join("")}</div>` +
+      `<ul class="split-legend">${items.map((p, i) => `<li><i class="s${i}" aria-hidden="true"></i>${p.l} <b>${f(p.v)}</b></li>`).join("")}</ul>`;
+  },
+
   remember() {
     const result = document.querySelector(".result"), big = result?.querySelector(".big");
     const tool = document.body.dataset.tool;

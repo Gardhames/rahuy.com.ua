@@ -21,7 +21,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=8faf0bc5">
+<link rel="stylesheet" href="../style.css?v=fa61f518">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Калькулятор ФОП 2026","url":"https://rahuy.com.ua/kalkulyator-fop/","description":"Скільки податків платить ФОП у 2026 році: єдиний податок, військовий збір і ЄСВ 1 902,34 грн. Дохід у доларах за курсом НБУ, порівняння груп.","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"uk","offers":{"@type":"Offer","price":"0","priceCurrency":"UAH"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Скільки платить ФОП 3 групи у 2026 році?","acceptedAnswer":{"@type":"Answer","text":"5% єдиного податку і 1% військового збору від усього доходу, плюс ЄСВ 1 902,34 грн на місяць (5 707,02 грн за квартал). Наприклад, з доходу 50 000 грн за місяць: 2 500 + 500 + 1 902,34 = 4 902,34 грн. Якщо ФОП платник ПДВ, ставка єдиного податку 3%, але окремо сплачується ПДВ."}},{"@type":"Question","name":"Скільки платить ФОП 2 групи у 2026 році?","acceptedAnswer":{"@type":"Answer","text":"За максимальною ставкою 4 496,44 грн на місяць: єдиний податок 1 729,40 грн (20% мінімальної зарплати), військовий збір 864,70 грн і ЄСВ 1 902,34 грн. Ставку єдиного податку встановлює місцева рада, вона може бути нижчою. Суми не залежать від доходу і сплачуються навіть без доходу."}},{"@type":"Question","name":"Скільки платить ФОП 1 групи у 2026 році?","acceptedAnswer":{"@type":"Answer","text":"За максимальною ставкою 3 099,84 грн на місяць: єдиний податок до 332,80 грн (10% прожиткового мінімуму), військовий збір 864,70 грн і ЄСВ 1 902,34 грн."}},{"@type":"Question","name":"Що вигідніше: 2 чи 3 група?","acceptedAnswer":{"@type":"Answer","text":"Якщо рахувати лише податки, 2 група дешевша, коли дохід більший за 43 235 грн на місяць. До цієї суми 6% від доходу на 3 групі менші за фіксовані 2 594,10 грн єдиного податку і військового збору на 2 групі. Але 2 група може працювати тільки з населенням і платниками єдиного податку і не може надавати послуги іноземним компаніям, тож для ІТ та роботи з юрособами зазвичай підходить лише 3 група."}},{"@type":"Question","name":"За яким курсом рахувати дохід ФОП у доларах?","acceptedAnswer":{"@type":"Answer","text":"За офіційним курсом НБУ на дату, коли валюта надійшла на ваш рахунок. Курс, за яким ви потім продали валюту, значення не має, і курсова різниця доходом не є. Калькулятор підтягує курс НБУ на вибрану дату автоматично."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Калькулятори","item":"https://rahuy.com.ua/"},{"@type":"ListItem","position":2,"name":"Калькулятор ФОП 2026","item":"https://rahuy.com.ua/kalkulyator-fop/"}]}</script>
@@ -39,7 +39,7 @@
 </header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Ви тут"><a href="../">Калькулятори</a> › <a href="../#hroshi">Гроші й податки</a></nav>
-<script src="../calc.js?v=b97e2e2d"></script>
+<script src="../calc.js?v=7f9fefc7"></script>
 <h1>Калькулятор ФОП 2026: скільки платить ФОП 1, 2 і 3 групи</h1>
 <p class="byline">Перевірено й оновлено <time datetime="2026-12-08">8 грудня 2026</time> · <a href="#yak-rakhuiemo">як рахуємо і джерела</a></p>
 <p class="lead">Оберіть групу і введіть дохід. Калькулятор покаже єдиний податок, військовий збір і ЄСВ, скільки лишиться вам і коли платити. Дохід у доларах чи євро перерахує за курсом НБУ.</p>
@@ -139,6 +139,7 @@
     <div class="label" id="r-label">Податки за місяць</div>
     <div class="big" id="r-big">—</div>
     <div class="ctx" id="r-ctx"></div>
+    <div class="split" id="r-split" hidden></div>
     <dl>
       <dt id="t-ep">Єдиний податок</dt><dd id="r-ep">—</dd>
       <dt id="t-vz">Військовий збір</dt><dd id="r-vz">—</dd>
@@ -420,7 +421,7 @@
     if (cur !== "UAH" && !(rate > 0)) {
       ["r-big", "r-ep", "r-vz", "r-esv", "r-net", "r-lim"].forEach((id) => { $(id).textContent = "—"; });
       $("r-ctx").textContent = "Вкажіть курс, щоб перевести дохід у гривні.";
-      $("r-whatif").hidden = true; $("r-next").hidden = true; $("r-note").innerHTML = "";
+      $("r-whatif").hidden = true; $("r-next").hidden = true; $("r-note").innerHTML = ""; $("r-split").hidden = true;
       return;
     }
 
@@ -449,6 +450,8 @@
     $("t-lim").innerHTML = lab("Річний ліміт", `Ліміт ${g} групи у 2026 році ${R.fmt(LIMIT[g])} грн за календарний рік (${g === 1 ? 167 : g === 2 ? 834 : 1167} мінімальних зарплат). ${per === 12 ? "Ваш дохід за рік" : `Якщо заробляти так цілий рік, вийде ${R.fmt(x.yearPace)} грн`}, тобто ${R.fmt(used, used < 10 ? 1 : 0)}% ліміту.`);
     $("r-lim").textContent = income > 0 ? `${R.fmt(used, used < 10 ? 1 : 0)}% використано` : `${R.fmt(LIMIT[g])} грн`;
 
+    if (income > x.total) R.split("r-split", [{ l: "Лишиться вам", v: income - x.total }, { l: "Єдиний податок", v: x.ep }, { l: "Військовий збір", v: x.vz }, { l: "ЄСВ", v: x.esv }]);
+    else $("r-split").hidden = true;
     if (income > 0) {
       const share = x.total / income * 100;
       $("r-ctx").textContent = `Це ${R.fmt(share, share < 10 ? 1 : 0)}% доходу. ` + (per !== 12 ? `За рік ${R.fmt(x.total * 12 / per)} грн податків.` : `У середньому ${R.fmt(x.total / 12)} грн на місяць.`);
