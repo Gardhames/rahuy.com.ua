@@ -146,6 +146,8 @@ content, SEO, promotion, paid ads — is Claude's job.
   відключення по 4 години»); reset + «Бачите помилку?» mailto are auto-added by calc.js. Groups = fieldset/legend
   (keep heading order H1→H2, no stray h3).
 - Reference tables are generated from the same formula and are clickable (open the case in the calculator).
+  Every table: `<div class="panel table-panel scroll"><table class="data">`, first row = `<th>` headers. CSS keeps the
+  first column (labels) and the header row in view while scrolling; keep row labels short (≈2 lines on a phone).
 - Trust: «Перевірено й оновлено <date>» + «Що змінилося» from meta.changelog (add an entry on every real change);
   sources with links; contacts on /pro-sait/. Home shows «Останні зміни на сайті».
 - Copy must not read as AI: em dash only for real asides (max ~1 per paragraph; prefer period/colon/comma); no

@@ -169,3 +169,5 @@
   parses comma/«20 000» and keeps values in range; inline messages under the field (too big at once; too small / whole
   number / empty on leaving); meter readings «менше за попередні» inline; long numbers wrap instead of widening the page;
   test.mjs checks absurd input, comma and spaced numbers.
+- ~21:05 (owner screenshots: table labels scroll away). All tables: first column stays when scrolling sideways, header row
+  stays when scrolling down (tall tables scroll inside their panel, max 75% of the screen). CSS only, every table.data.
