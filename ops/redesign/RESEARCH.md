@@ -49,3 +49,19 @@ Saved as I go so a cut-off session doesn't lose it.
 - Google/SOASTA: bounce probability +32% from 1 s to 3 s load; more page elements => lower conversion.
 - Stanford web credibility (Fogg 2002): easy to verify (citations), real organization, contact, useful + easy, updated
   recently (show review date), restraint with promo, avoid errors of all types.
+### Competitors (round 2, via search; direct fetches paused — owner away, app needs per-site approval)
+- NerdWallet calculator hub: "built and reviewed by writers and editors", "Always up to date: rates, limits and formulas
+  reviewed regularly"; calculators embedded in relevant pages (NN/g cites its debt-consolidation calculator).
+- MoneySavingExpert (UK's biggest consumer site): success "powered by" the weekly Money Tips email (9M+ active recipients);
+  tools (Income Tax Calculator, Budget Planner) + deep guides; avg session ~6 min (Semrush). => our Telegram = weekly digest.
+- Wise / Xe: free rate alerts by email/push — the converter becomes a reason to come back. => "notify me when tariffs/
+  rates change" (Telegram channel now; personal alerts later need a backend).
+- German salary calculators (finanz.de, fuer-gruender.de, test.de): live update as you type; monthly + yearly columns;
+  2026 vs 2027 side by side in December; worked scenarios ("switch health insurer", "plan a bonus"); list of common amounts.
+- UA: Minfin power calc — device library by category (communications, computers, kitchen, appliances, lighting, heating,
+  media, tools), outputs Wh, running W, surge W; page topped by app-install + credit ad banners (clutter). Minfin deposit
+  calc = gateway to offers ("21 deposits fit"), shows update date and ratings. finance.ua salary calc: forward+reverse,
+  but snippet shows military levy 1.5% (stale; 5% since 12/2024) => our dated, sourced numbers are an edge.
+  bankchart: utility calculators + tariff pages per city (A–Я index). dom.ria: utility calculators incl. subsidy.
+  mon.gov.ua teacher salary calc uses "i" info icons on every input. Outage-power calculators in UA media recommend
+  concrete station models (EcoFlow) — recommendation-type output; future affiliate fit.
