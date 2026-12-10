@@ -142,8 +142,12 @@ window.R = {
     const big = result.querySelector(".big");
     const label = result.querySelector(".label");
 
-    const btn = document.createElement("button");
-    btn.type = "button"; btn.className = "share"; btn.textContent = "Поділитися розрахунком";
+    // Two equal actions under the answer, one row: share the link, or save/print it (the browser's print dialog
+    // has "Save as PDF" on phones and computers). Printing keeps only the form, the answer and a note with the link.
+    const acts = document.createElement("div");
+    acts.className = "result-actions";
+    acts.innerHTML = `<button type="button" class="share">Поділитися</button><button type="button" class="share">Зберегти PDF</button>`;
+    const [btn, pdf] = acts.querySelectorAll("button");
     btn.addEventListener("click", async () => {
       const title = document.querySelector("h1")?.textContent.trim() || document.title;
       const text = `${label ? label.textContent.trim() + ": " : ""}${big.textContent.trim()}`;
@@ -153,11 +157,22 @@ window.R = {
       }
       try {
         await navigator.clipboard.writeText(location.href);
-        btn.textContent = "Посилання скопійовано";
-        setTimeout(() => { btn.textContent = "Поділитися розрахунком"; }, 2200);
+        btn.textContent = "Скопійовано";
+        setTimeout(() => { btn.textContent = "Поділитися"; }, 2200);
       } catch (e) { prompt("Скопіюйте посилання:", location.href); }
     });
-    result.after(btn);
+    const h1 = document.querySelector("h1");
+    const note = document.createElement("p");
+    note.className = "print-note";
+    (h1?.nextElementSibling?.classList.contains("byline") ? h1.nextElementSibling : h1 || result).after(note);
+    const fillNote = () => {
+      const checked = document.querySelector(".byline time")?.textContent;
+      note.textContent = `Розрахунок на rahuy.com.ua, ${new Date().toLocaleDateString("uk-UA")}` +
+        (checked ? ` (ставки й формули перевірено ${checked})` : "") + `. Відкрити й змінити: ${location.href}`;
+    };
+    window.addEventListener("beforeprint", fillNote);
+    pdf.addEventListener("click", () => { fillNote(); window.print(); });
+    result.after(acts);
 
     const tools = document.createElement("div");
     tools.className = "result-tools";
@@ -168,7 +183,7 @@ window.R = {
       history.replaceState(null, "", location.pathname);
       location.reload();
     });
-    btn.after(tools);
+    acts.after(tools);
     tools.querySelector("a").addEventListener("click", (e) => {
       e.currentTarget.href = e.currentTarget.href.split("&body=")[0] + "&body=" + encodeURIComponent("Сторінка: " + location.href + "\n\n");
     });
