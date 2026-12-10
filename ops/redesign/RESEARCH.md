@@ -65,3 +65,33 @@ Saved as I go so a cut-off session doesn't lose it.
   bankchart: utility calculators + tariff pages per city (A–Я index). dom.ria: utility calculators incl. subsidy.
   mon.gov.ua teacher salary calc uses "i" info icons on every input. Outage-power calculators in UA media recommend
   concrete station models (EcoFlow) — recommendation-type output; future affiliate fit.
+### More literature (round 2)
+- NN/g information scent: users pick links by label + accompanying text + context; vague labels ("Більше") have low scent.
+- NN/g "Optimize for return visits, not bounce rate": a short successful one-page visit is fine; track returning users.
+- Baymard: numeric keyboards (inputmode) cut typos; touch keyboard takes ~50% of a portrait screen; labels above fields,
+  never inline-only placeholders; inline validation without premature errors.
+- NN/g sticky headers: increase discoverability but must stay small; Smashing: with forms on mobile the keyboard takes up
+  to 60% — keep at most one small sticky element. => ONE compact sticky answer strip at the TOP on mobile, header scrolls away.
+- NN/g tooltips: never for info vital to the task; brief and helpful; keyboard-accessible; tap on touch.
+- GOV.UK step-by-step navigation (multi-step journeys shown as numbered steps) — fits outage prep (inverter → battery → router).
+
+## Decisions: what goes into the live redesign ("Рахуй 2", 2026-12-10)
+Structure (restructuring):
+1. Three situations as the site's spine, used on home, in the menu and breadcrumbs: «Коли вимикають світло», «Гроші й
+   податки», «Дім і комуналка» (labels in users' words = information scent). meta.task on every page.
+2. Menu sheet "Усі калькулятори" in the header on every page: grouped by situation, each tool with one-line scent text,
+   type-to-filter. Header itself not sticky.
+3. Journeys (GOV.UK step-by-step): outage = 1 інвертор → 2 акумулятор → 3 роутер, strip near the top of those pages.
+4. "Далі" next steps right under the result (NN/g: high placement, say why), from meta.next [{slug, why}];
+   bottom "Інші калькулятори" stays as the full fallback list.
+5. Return hooks: «Ви рахували» recent calculations (localStorage, this device only) on home + in the menu;
+   FOP deadlines → calendar file (.ics) with a link back; Telegram CTA framed as alerts ("змінились ставки/тарифи — напишемо").
+Page template:
+6. Trust byline under H1: «Перевірено <дата> · джерела» (Stanford: show recent review, easy to verify).
+7. Mobile: compact answer strip pinned at the TOP while the result card is off screen (replaces bottom bar: keyboard).
+8. Info tips only for supplemental explanations of jargon (ПДФО, ЄСВ, ККД, глибина розряду, реальна ставка).
+Home:
+9. Hero = "= що рахуємо?" filter + situation chips; «Ви рахували»; situation sections with live example values;
+   journey for outages; Telegram as weekly digest/alerts; «Останні зміни»; «Звідки цифри».
+Skip (for now): feedback yes/no (no backend — would be fake), personal alerts (needs backend), hub pages (thin with
+2–3 tools each), 2027 numbers (law not adopted), social-proof counters (no honest data).
