@@ -6,6 +6,7 @@
   "icon": "salary",
   "updated": "2026-12-07",
   "scripts": [
+    "rates.js",
     "calc.js"
   ],
   "category": "FinanceApplication",
@@ -96,6 +97,7 @@
       <div class="stepper" style="max-width:160px"><button type="button" data-step="-1" aria-label="Менше">−</button><input id="kids" type="number" inputmode="numeric" min="2" max="12" step="1" value="2"><button type="button" data-step="1" aria-label="Більше">+</button></div>
     </div>
   </details>
+  <input type="hidden" id="year" value="">
 </form>
 
 <aside>
@@ -158,6 +160,7 @@
   <li><b>Військовий збір 5%</b> з усієї нарахованої суми (<a href="https://zakon.rada.gov.ua/laws/show/2755-17" rel="noopener">п. 16¹ підрозділу 10 розділу XX ПКУ</a>, ставка 5% діє з 1 грудня 2024 року).</li>
 </ul>
 <p>Формула без пільги: <code>на руки = нараховано × (1 − 0,18 − 0,05) = нараховано × 0,77</code>. Зворотна: <code>нараховано = на руки ÷ 0,77</code>.</p>
+<figure class="chain-fig"><figcaption>Шлях грошей у вашому розрахунку</figcaption><div id="r-chain"></div></figure>
 <p>З пільгою ПДФО рахують із меншої суми: <code>ПДФО = (нараховано − пільга) × 18%</code>. Військовий збір пільга не зменшує. Кожен податок округлюємо до копійки, як у розрахунковому листі.</p>
 <p>Мінімальна зарплата 8 647 грн і прожитковий мінімум 3 328 грн взяті зі статей 7 і 8 <a href="https://zakon.rada.gov.ua/laws/show/4695-20" rel="noopener">Закону «Про Державний бюджет України на 2026 рік» № 4695-IX</a>. Перевірено 7 грудня 2026 року.</p>
 
@@ -180,7 +183,10 @@
 
 <script>
 (function () {
-  const MIN_WAGE = 8647, PSP = 1664, PSP_LIMIT = 4660, ESV_MAX = 20 * MIN_WAGE;
+  // Rates of the year being calculated (src/data/rates.json → rates.js); the reference table uses the default year.
+  let MIN_WAGE, PSP, PSP_LIMIT, ESV_MAX, YR;
+  const useYear = (r) => { YR = r; MIN_WAGE = r.mzp; PSP = r.psp; PSP_LIMIT = r.pspLimit; ESV_MAX = r.esvMaxBase; };
+  useYear(R.rates());
   const r2 = (x) => Math.round((x + Number.EPSILON) * 100) / 100;
 
   // Forward: gross -> taxes and net. psp = benefit amount if it applies.
@@ -228,7 +234,7 @@
 
   // Reference table from the same formula.
   const tbl = $("ref-table");
-  [8647, 10000, 12000, 15000, 20000, 25000, 30000, 40000, 50000, 75000, 100000].forEach((g) => {
+  [MIN_WAGE, 10000, 12000, 15000, 20000, 25000, 30000, 40000, 50000, 75000, 100000].forEach((g) => {
     const x = fromGross(g, "none", 2);
     const tr = document.createElement("tr");
     tr.innerHTML = `<td><a href="#dir=gross&amount=${g}&psp=none&kids=2" data-load>${R.fmt(g)} грн</a></td><td>${R.fmt(x.pdfo, 2)}</td><td>${R.fmt(x.vz, 2)}</td><td><b>${R.fmt(x.net, 2)}</b></td>`;
@@ -278,15 +284,18 @@
 
     $("amount-label").textContent = dir === "gross" ? "Нарахована зарплата за місяць" : "Скільки хочете отримати на руки";
     $("amount-hint").textContent = dir === "gross" ? "Сума з договору чи наказу, до утримання податків" : "Сума, яка має прийти на картку";
+    useYear(R.rates("year"));
     const amount = Math.max(0, R.num("amount"));
     const x = dir === "gross" ? fromGross(amount, pspType, kids) : fromNet(amount, pspType, kids);
     if (!x || amount <= 0) {
       ["r-big", "r-gross", "r-pdfo", "r-vz", "r-net", "r-esv", "r-cost"].forEach((id) => { $(id).textContent = "—"; });
       $("r-ctx").textContent = ""; $("r-note").innerHTML = ""; $("r-whatif").hidden = true; $("r-split").hidden = true;
+      $("r-chain").innerHTML = "";
       return;
     }
 
-    $("r-label").textContent = dir === "gross" ? "На руки" : "Треба нарахувати";
+    const def = R.rates();
+    $("r-label").textContent = (dir === "gross" ? "На руки" : "Треба нарахувати") + (YR.year !== def.year ? ` у ${YR.year} році` : "");
     $("r-big").textContent = R.money(dir === "gross" ? x.net : x.gross);
     $("r-gross").textContent = R.money(x.gross);
     $("r-pdfo").textContent = "−" + R.money(x.pdfo);
@@ -297,6 +306,15 @@
     const share = (x.pdfo + x.vz) / x.gross * 100;
     $("r-ctx").textContent = `Податки забирають ${R.fmt(share, 1)}% нарахованої суми. За рік на руки ${R.fmt(x.net * 12)} грн.`;
     R.split("r-split", [{ l: "На руки", v: x.net }, { l: "ПДФО", v: x.pdfo }, { l: "Військовий збір", v: x.vz }]);
+    const cost = x.gross + x.esv;
+    R.chain("r-chain", [
+      { l: "Роботодавець витрачає", v: cost, t: R.money(cost) },
+      { l: "ЄСВ 22% (платить роботодавець зверху)", v: x.esv, x: x.gross, t: "−" + R.money(x.esv), k: "loss" },
+      { l: "Нараховано", v: x.gross, t: R.money(x.gross) },
+      { l: "ПДФО 18%", v: x.pdfo, x: x.gross - x.pdfo, t: "−" + R.money(x.pdfo), k: "loss" },
+      { l: "Військовий збір 5%", v: x.vz, x: x.net, t: "−" + R.money(x.vz), k: "loss" },
+      { l: "На руки", v: x.net, t: R.money(x.net), k: "left" },
+    ], `З кожних 100 грн, які витрачає роботодавець, працівнику дістається <b>${R.fmt(x.net / cost * 100)} грн</b>.`);
 
     document.querySelectorAll("#presets .chip").forEach((b) => b.classList.toggle("on", dir === "gross" && amount === +b.dataset.v));
 
@@ -307,16 +325,31 @@
       const g = fromNet(want, pspType, kids);
       if (g) wi.push([`Щоб на руки було ${R.fmt(want)}`, `нарахувати ${R.fmt(g.gross, 2)}`]);
     } else {
-      wi.push([`Мінімальна зарплата 8 647`, `на руки ${R.fmt(fromGross(MIN_WAGE, pspType, kids).net, 2)}`]);
+      wi.push([`Мінімальна зарплата ${R.fmt(MIN_WAGE)}`, `на руки ${R.fmt(fromGross(MIN_WAGE, pspType, kids).net, 2)}`]);
+    }
+    // Same amount under the other year's rates (back to the current year, or the next one once its law is in force).
+    const oy = R.otherYear(YR);
+    if (oy) {
+      const keep = YR; useYear(oy);
+      const o = dir === "gross" ? fromGross(amount, pspType, kids) : fromNet(amount, pspType, kids);
+      useYear(keep);
+      if (o) wi.push([`<button type="button" class="linkish" data-year="${oy.year}">У ${oy.year} році</button>`, dir === "gross" ? `на руки ${R.fmt(o.net, 2)}` : `нарахувати ${R.fmt(o.gross, 2)}`]);
     }
     $("r-whatif").hidden = !wi.length;
     $("r-whatif").querySelector("ul").innerHTML = wi.map(([a, b]) => `<li>${a}<span>${b}</span></li>`).join("");
+    $("r-whatif").onclick = (e) => {
+      const b = e.target.closest("[data-year]");
+      if (!b) return;
+      $("year").value = b.dataset.year === String(R.rates().year) ? "" : b.dataset.year;
+      form.dispatchEvent(new Event("input"));
+    };
 
     const notes = [];
     if (x.psp > 0) notes.push(`<div class="note info">Пільга ${R.fmt(x.psp)} грн зменшила ПДФО на ${R.fmt(x.psp * 0.18, 2)} грн. Вона діє на одній роботі і тільки після заяви роботодавцю.</div>`);
     else if (pspType === "base") notes.push(`<div class="note">Пільга не діє: зарплата більша за ${R.fmt(PSP_LIMIT)} грн.</div>`);
     else if (pspType === "kids") notes.push(`<div class="note">Пільга не діє: на ${kids} ${R.plural(kids, "дитину", "дітей", "дітей")} зарплата має бути не більша за ${R.fmt(PSP_LIMIT * kids)} грн.</div>`);
-    if (x.gross < MIN_WAGE) notes.push(`<div class="note">Це менше за мінімальну зарплату 8 647 грн. Так може бути лише при неповному робочому часі. ЄСВ у такому разі зазвичай рахують з мінімальної зарплати, але для деяких категорій працівників з фактичної.</div>`);
+    if (!YR.inForce) notes.push(`<div class="note info">${YR.note || ""} Цифри ще можуть змінитися.</div>`);
+    if (x.gross < MIN_WAGE) notes.push(`<div class="note">Це менше за мінімальну зарплату ${R.fmt(MIN_WAGE)} грн. Так може бути лише при неповному робочому часі. ЄСВ у такому разі зазвичай рахують з мінімальної зарплати, але для деяких категорій працівників з фактичної.</div>`);
     if (x.gross > ESV_MAX) notes.push(`<div class="note info">ЄСВ рахується з максимальної бази ${R.fmt(ESV_MAX)} грн, а не з усієї зарплати.</div>`);
     $("r-note").innerHTML = notes.join("");
   }

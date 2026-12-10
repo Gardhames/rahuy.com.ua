@@ -528,6 +528,19 @@ details.menu[open] > summary::after { transform: rotate(-135deg); vertical-align
 .split-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--lcd-ink); }
 .split-legend b { font-weight: 600; font-variant-numeric: tabular-nums; }
 
+/* Waterfall diagram in "how we calculate" (R.chain): the whole → losses → what is left */
+.chain-fig { margin: 18px 0 22px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); }
+.chain-fig figcaption { font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+.chain { list-style: none; margin: 0; padding: 0; }
+.chain li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 7px 0; max-width: none; font-size: 15px; }
+.chain li b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chain li i { grid-column: 1 / -1; display: block; height: 10px; border-radius: 5px; background: var(--paper); overflow: hidden; }
+.chain li s { display: block; height: 100%; border-radius: 5px; background: var(--muted); opacity: .55; text-decoration: none; }
+.chain li.loss { color: var(--warn); }
+.chain li.loss s { background: var(--warn); opacity: .75; }
+.chain li.left s { background: var(--cobalt); opacity: 1; }
+.chain-note { margin: 8px 0 0; font-size: 15px; }
+
 /* Print / "Save as PDF": the form with its values, the answer, warnings and payment dates, plus a note with the date
    and the link to reopen the calculation. Navigation, explanations, FAQ and buttons stay on screen only. */
 @media print {

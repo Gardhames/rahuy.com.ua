@@ -4,8 +4,9 @@
   "description": "Скільки податків платить ФОП у 2026 році: єдиний податок, військовий збір і ЄСВ 1 902,34 грн. Дохід у доларах за курсом НБУ, порівняння груп.",
   "order": 4,
   "icon": "tax",
-  "updated": "2026-12-08",
+  "updated": "2026-12-10",
   "scripts": [
+    "rates.js",
     "calc.js"
   ],
   "category": "FinanceApplication",
@@ -36,6 +37,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-10",
+      "text": "Платежі за періоди 2027 року (наприклад, єдиний податок за січень) рахуються за ставками бюджету-2027, з позначкою «≈», поки закон не підписано."
+    },
     {
       "date": "2026-12-08",
       "text": "Калькулятор опубліковано. Ставки, ліміти й строки звірені з Податковим кодексом, Законом про ЄСВ і Законом про держбюджет на 2026 рік."
@@ -147,6 +152,7 @@
       <div class="unit" style="max-width:240px"><input id="esvb" type="number" inputmode="decimal" min="8647" max="172940" step="1" value="20000"><span>грн</span></div>
     </div>
   </details>
+  <input type="hidden" id="year" value="">
 </form>
 
 <aside>
@@ -250,12 +256,12 @@
 <script>
 (function () {
   // 2026 figures (Law 4695-IX): minimum wage and subsistence minimum on 1 January.
-  const MZP = 8647, PM = 3328;
-  const ESV_MIN = 1902.34;              // 22% × MZP
-  const ESV_MAX_BASE = 20 * MZP;        // 172 940
-  const VZ12 = 864.70;                  // 10% × MZP, groups 1–2, per month
-  const EP_MAX = { 1: 332.80, 2: 1729.40 }; // 10% PM, 20% MZP
-  const LIMIT = { 1: 167 * MZP, 2: 834 * MZP, 3: 1167 * MZP };
+  // Rates of the year being calculated (src/data/rates.json → rates.js): MZP and PM on 1 January; ЄСВ min = 22% MZP,
+  // base up to 20 MZP; ВЗ for groups 1–2 = 10% MZP a month; single tax max 10% PM (group 1), 20% MZP (group 2);
+  // yearly limits 167 / 834 / 1167 MZP.
+  let MZP, PM, ESV_MIN, ESV_MAX_BASE, VZ12, EP_MAX, LIMIT, YR;
+  const useYear = (r) => { YR = r; MZP = r.mzp; PM = r.pm; ESV_MIN = r.esvMin; ESV_MAX_BASE = r.esvMaxBase; VZ12 = r.vz12; EP_MAX = r.ep; LIMIT = r.limit; };
+  useYear(R.rates());
   const r2 = (x) => Math.round((x + Number.EPSILON) * 100) / 100;
 
   // Taxes for one period of `months` months. income in UAH for that period.
@@ -393,7 +399,10 @@
     return items.sort((a, b) => a.due - b.due);
   }
 
+  let lastYear = null;
   function calc() {
+    const prevMax = EP_MAX;
+    useYear(R.rates("year"));
     const g = +R.radio("g");
     const per = +R.radio("per");
     const cur = R.radio("cur");
@@ -402,14 +411,17 @@
     $("rate3").hidden = g !== 3;
     $("rate12").hidden = g === 3;
     if (g !== 3 && (lastGroup !== null && lastGroup !== g || !$("ep").value)) $("ep").value = EP_MAX[g];
-    lastGroup = g;
+    // Another year: a single tax that was at the old maximum moves to the new maximum.
+    if (g !== 3 && lastYear !== null && lastYear !== YR.year && Math.abs(R.num("ep") - (prevMax[g] || 0)) < 0.005) $("ep").value = EP_MAX[g];
+    lastGroup = g; lastYear = YR.year;
+    $("esvb").min = MZP; $("esvb").max = ESV_MAX_BASE;
     $("ep-tip").dataset.tip = g === 1
-      ? "Ставку встановлює рада вашої громади: до 10% прожиткового мінімуму, тобто не більше 332,80 грн на місяць у 2026 році."
-      : "Ставку встановлює рада вашої громади: до 20% мінімальної зарплати, тобто не більше 1 729,40 грн на місяць у 2026 році.";
-    $("ep-hint").textContent = `Максимум у 2026 році ${R.fmt(EP_MAX[g] || 0, 2)} грн. Якщо ваша рада встановила меншу ставку, введіть її.`;
-    $("g-hint").textContent = g === 1 ? "Торгівля на ринку і побутові послуги населенню, без працівників. Ліміт 1 444 049 грн на рік."
-      : g === 2 ? "Послуги й товари для населення та інших ФОП на єдиному податку, до 10 працівників. Ліміт 7 211 598 грн на рік."
-      : "Будь-які клієнти, зокрема компанії та іноземці. Ліміт 10 091 049 грн на рік.";
+      ? `Ставку встановлює рада вашої громади: до 10% прожиткового мінімуму, тобто не більше ${R.fmt(EP_MAX[1], 2)} грн на місяць у ${YR.year} році.`
+      : `Ставку встановлює рада вашої громади: до 20% мінімальної зарплати, тобто не більше ${R.fmt(EP_MAX[2], 2)} грн на місяць у ${YR.year} році.`;
+    $("ep-hint").textContent = `Максимум у ${YR.year} році ${R.fmt(EP_MAX[g] || 0, 2)} грн. Якщо ваша рада встановила меншу ставку, введіть її.`;
+    $("g-hint").textContent = g === 1 ? `Торгівля на ринку і побутові послуги населенню, без працівників. Ліміт ${R.fmt(LIMIT[1])} грн на рік.`
+      : g === 2 ? `Послуги й товари для населення та інших ФОП на єдиному податку, до 10 працівників. Ліміт ${R.fmt(LIMIT[2])} грн на рік.`
+      : `Будь-які клієнти, зокрема компанії та іноземці. Ліміт ${R.fmt(LIMIT[3])} грн на рік.`;
 
     $("fx").hidden = cur === "UAH";
     $("inc-cur").textContent = cur === "UAH" ? "грн" : cur === "USD" ? "$" : "€";
@@ -427,7 +439,7 @@
     const esvMonth = esvMode === "none" ? 0 : esvMode === "own" ? r2(esvBase * 0.22) : ESV_MIN;
     $("esv-hint").textContent = esvMode === "none"
       ? "Пенсіонери, особи з інвалідністю з пенсією чи допомогою, мобілізовані, а також ті, за кого ЄСВ платить роботодавець."
-      : esvMode === "own" ? `22% від вибраної бази: ${R.fmt(esvMonth, 2)} грн на місяць.` : "1 902,34 грн на місяць, 22% мінімальної зарплати. Платять навіть без доходу.";
+      : esvMode === "own" ? `22% від вибраної бази: ${R.fmt(esvMonth, 2)} грн на місяць.` : `${R.fmt(ESV_MIN, 2)} грн на місяць, 22% мінімальної зарплати. Платять навіть без доходу.`;
     const opts = { ep: Math.max(0, R.num("ep")), rate3: R.radio("vat") === "3" ? 0.03 : 0.05, esvMonth };
 
     document.querySelectorAll("#presets .chip").forEach((b) => b.classList.toggle("on", cur === b.dataset.c && raw === +b.dataset.v));
@@ -440,7 +452,7 @@
     }
 
     const x = taxes(g, per, income, opts);
-    $("r-label").innerHTML = `Податки за ${PER_WORD[per]}`;
+    $("r-label").innerHTML = `Податки за ${PER_WORD[per]}` + (YR.year !== R.rates().year ? ` у ${YR.year} році` : "");
     $("r-big").textContent = R.money(x.total);
     $("r-ep").textContent = R.money(x.ep);
     $("r-vz").textContent = R.money(x.vz);
@@ -456,12 +468,12 @@
 ;
     $("t-vz").innerHTML = lab("Військовий збір", g === 3
       ? `1% від того ж доходу, що й єдиний податок. Платиться разом з ним раз на квартал.`
-      : `10% мінімальної зарплати: 864,70 грн щомісяця, навіть якщо доходу не було. До 20 числа поточного місяця.`);
+      : `10% мінімальної зарплати: ${R.fmt(VZ12, 2)} грн щомісяця, навіть якщо доходу не було. До 20 числа поточного місяця.`);
     $("t-esv").innerHTML = lab(" ЄСВ", esvMode === "none"
       ? "Ви вказали, що маєте пільгу і не платите ЄСВ за себе."
       : `${R.fmt(esvMonth, 2)} грн × ${per} ${R.plural(per, "місяць", "місяці", "місяців")}. Внесок на пенсію: кожен оплачений місяць іде у страховий стаж. Платиться раз на квартал, до 20 числа наступного місяця.`);
     const used = x.yearPace / LIMIT[g] * 100;
-    $("t-lim").innerHTML = lab("Річний ліміт", `Ліміт ${g} групи у 2026 році ${R.fmt(LIMIT[g])} грн за календарний рік (${g === 1 ? 167 : g === 2 ? 834 : 1167} мінімальних зарплат). ${per === 12 ? "Ваш дохід за рік" : `Якщо заробляти так цілий рік, вийде ${R.fmt(x.yearPace)} грн`}, тобто ${R.fmt(used, used < 10 ? 1 : 0)}% ліміту.`);
+    $("t-lim").innerHTML = lab("Річний ліміт", `Ліміт ${g} групи у ${YR.year} році ${R.fmt(LIMIT[g])} грн за календарний рік (${g === 1 ? 167 : g === 2 ? 834 : 1167} мінімальних зарплат). ${per === 12 ? "Ваш дохід за рік" : `Якщо заробляти так цілий рік, вийде ${R.fmt(x.yearPace)} грн`}, тобто ${R.fmt(used, used < 10 ? 1 : 0)}% ліміту.`);
     $("r-lim").textContent = income > 0 ? `${R.fmt(used, used < 10 ? 1 : 0)}% використано` : `${R.fmt(LIMIT[g])} грн`;
 
     if (income > x.total) R.split("r-split", [{ l: "Лишиться вам", v: income - x.total }, { l: "Єдиний податок", v: x.ep }, { l: "Військовий збір", v: x.vz }, { l: "ЄСВ", v: x.esv }]);
@@ -491,6 +503,17 @@
         wi.push(`<li><span class="wl"><a href="#" data-g="${og}">${label}</a><small>${who}</small></span><span>${val}</span></li>`);
       }
     }
+    // The same terms in the other year (back to the current one, or the next one once its budget law is in force).
+    const oy = R.otherYear(YR);
+    if (oy) {
+      const keep = YR, epNow = opts.ep, atMax = g !== 3 && Math.abs(epNow - EP_MAX[g]) < 0.005;
+      useYear(oy);
+      const em = esvMode === "none" ? 0 : esvMode === "own" ? r2(Math.min(ESV_MAX_BASE, Math.max(MZP, R.num("esvb"))) * 0.22) : ESV_MIN;
+      const y = taxes(g, per, income, { ep: atMax ? EP_MAX[g] : epNow, rate3: opts.rate3, esvMonth: em });
+      useYear(keep);
+      const diff = y.total - x.total;
+      wi.push(`<li><span class="wl"><button type="button" class="linkish" data-year="${oy.year}">У ${oy.year} році</button><small>за тих самих умов</small></span><span>${R.fmt(y.total, 2)} грн (${Math.abs(diff) < 0.5 ? "так само" : (diff > 0 ? "+" : "−") + R.fmt(Math.abs(diff))})</span></li>`);
+    }
     $("r-whatif").hidden = !wi.length;
     $("r-whatif").querySelector("ul").innerHTML = wi.join("");
 
@@ -498,11 +521,21 @@
     const monthly = taxes(g, 1, 0, opts);
     const nx = upcoming(g, monthly).slice(0, 3);
     const thisYear = new Date().getFullYear();
+    // A payment for a period of another year (e.g. January's single tax in December) uses that year's rates;
+    // "≈" while that year's budget law is not in force yet.
+    let provisional = null;
+    const otherSum = (i) => {
+      const ry = window.RATES?.[i.year];
+      if (!ry) return null;
+      if (!ry.inForce) provisional = ry;
+      if (i.k === "esv") return 3 * (esvMode === "none" ? 0 : esvMode === "own" ? r2(Math.min(ry.esvMaxBase, Math.max(ry.mzp, R.num("esvb"))) * 0.22) : ry.esvMin);
+      return (Math.abs(opts.ep - EP_MAX[g]) < 0.005 ? ry.ep[g] : opts.ep) + ry.vz12;
+    };
     const rows = nx.map((i) => {
       let s;
       if (i.k === "decl") s = "";
       else if (i.k === "ep" && g === 3) s = income > 0 ? (per === 3 ? "" : "≈ ") + R.money((x.ep + x.vz) * 3 / per) : "0 грн";
-      else if (i.year > 2026) s = "за ставками 2027";
+      else if (i.year !== YR.year) { const v = otherSum(i); s = v == null ? `за ставками ${i.year}` : (window.RATES[i.year].inForce ? "" : "≈ ") + R.money(v); }
       else s = R.money(i.sum);
       return `<li><span>до ${dstr(i.due)}: ${i.what}</span><span>${s}</span></li>`;
     });
@@ -511,6 +544,8 @@
     plan = nx.map((i, n) => ({ due: i.due, what: i.what, sum: rows[n].match(/<span>([^<]*)<\/span><\/li>$/)?.[1] || "" }));
 
     const notes = [];
+    const pv = !YR.inForce ? YR : provisional;
+    if (pv) notes.push(`<div class="note info">${pv.note || ""} ${YR.inForce ? `Тому суми за ${pv.year} рік позначені «≈».` : "Цифри ще можуть змінитися."}</div>`);
     if (x.over > 0) notes.push(`<div class="note">Дохід за рік більший за ліміт ${g} групи на ${R.fmt(x.over)} грн. З цієї суми береться 15% єдиного податку (${R.fmt(x.over * 0.15, 2)} грн, уже враховано), а з наступного кварталу треба перейти в іншу групу або на загальну систему.</div>`);
     else if (income > 0 && x.yearPace > LIMIT[g]) notes.push(`<div class="note">З таким доходом ви перевищите річний ліміт ${g} групи (${R.fmt(LIMIT[g])} грн) приблизно ${(() => { const mon = Math.ceil(LIMIT[g] / (income / per)); return mon <= 12 ? `на ${mon}-му місяці` : ""; })()}. З суми понад ліміт сплачується 15%, а групу доведеться змінити.</div>`);
     if (g === 3 && opts.rate3 === 0.03) notes.push(`<div class="note info">Зі ставкою 3% ви платник ПДВ: окремо сплачуєте ПДВ і щомісяця подаєте декларацію з ПДВ. Калькулятор його не рахує, бо сума залежить від вхідного ПДВ.</div>`);
@@ -520,6 +555,12 @@
   }
 
   $("r-whatif").addEventListener("click", (e) => {
+    const yb = e.target.closest("[data-year]");
+    if (yb) {
+      $("year").value = yb.dataset.year === String(R.rates().year) ? "" : yb.dataset.year;
+      form.dispatchEvent(new Event("input"));
+      return;
+    }
     const a = e.target.closest("a[data-g]");
     if (!a) return;
     e.preventDefault();

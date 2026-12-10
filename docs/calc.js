@@ -118,6 +118,25 @@ window.R = {
     if (location.hash.length > 1) R.remember();
   },
 
+  // Year rates (window.RATES, built from src/data/rates.json): the year asked for in the hidden field #id (a shared
+  // link or the "in 2027" switch), otherwise the current year once its budget law is in force, otherwise the latest
+  // year in force. Without id: the default year.
+  rates(id) {
+    const all = window.RATES || {};
+    const asked = id ? +(document.getElementById(id)?.value || 0) : 0;
+    if (all[asked]) return all[asked];
+    const now = new Date().getFullYear();
+    return Object.values(all).filter((r) => r.inForce && r.year <= now).sort((a, b) => b.year - a.year)[0] || Object.values(all)[0];
+  },
+  // The other year worth offering next to the shown one: back to the default year; from the default year, the next
+  // one once its law is in force, otherwise the previous one (e.g. 2026 figures for declarations in early 2027).
+  otherYear(shown) {
+    const all = window.RATES || {}, def = R.rates();
+    if (shown.year !== def.year) return def;
+    const next = all[def.year + 1];
+    return next && next.inForce ? next : all[def.year - 1] || null;
+  },
+
   // Outage journey hand-off (inverter ⇄ battery): the step links under the result carry this page's equipment in
   // the hash, so the other calculator opens with the same devices instead of its own defaults. hash "" = plain link.
   handoff(slug, hash) {
@@ -128,6 +147,19 @@ window.R = {
   // What a hand-off link brought (its hash has from=…); null when the page was opened directly. Pages show a short
   // note about the carried devices until the person changes something (R.touched).
   arrival: (() => { const p = new URLSearchParams(location.hash.slice(1)); return p.get("from") ? p : null; })(),
+
+  // Waterfall diagram for "how it's calculated": from the whole down to what is left. Bars are scaled to the largest
+  // row; a loss row starts where it is cut from (x), so the eye follows what disappears at each step.
+  // rows = [{ l: label, v: value, x: start (default 0), t: value as text, k: "all" | "loss" | "left" }]
+  chain(id, rows, note) {
+    const box = document.getElementById(id);
+    if (!box) return;
+    const max = Math.max(1e-9, ...rows.map((r) => (r.x || 0) + r.v));
+    const pc = (v) => Math.max(0, Math.min(100, v / max * 100)).toFixed(2) + "%";
+    box.innerHTML = `<ol class="chain">${rows.map((r) => `<li class="${r.k || "all"}"><span>${r.l}</span><b>${r.t}</b>` +
+      `<i aria-hidden="true"><s style="margin-left:${pc(r.x || 0)};width:${pc(Math.max(r.v, max / 400))}"></s></i></li>`).join("")}</ol>` +
+      (note ? `<p class="chain-note">${note}</p>` : "");
+  },
 
   // Breakdown bar: where the money goes (as on NerdWallet), with a text legend so it never relies on colour alone.
   // parts = [{ l: "label", v: number }]; shares are of their sum. Hidden when there is nothing sensible to show.

@@ -23,7 +23,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="preload" href="../unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=8ab641e6">
+<link rel="stylesheet" href="../style.css?v=146c6e19">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Калькулятор зарплати на руки","url":"https://rahuy.com.ua/zarplata-na-ruky/","description":"Скільки на руки із зарплати у 2026 році після ПДФО 18% і військового збору 5%. Зворотний розрахунок з чистої суми, мінімалка 8 647 грн, пільга на дітей.","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"uk","offers":{"@type":"Offer","price":"0","priceCurrency":"UAH"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Скільки на руки з мінімальної зарплати у 2026 році?","acceptedAnswer":{"@type":"Answer","text":"6 658,19 грн. Мінімальна зарплата у 2026 році 8 647 грн. З неї утримують ПДФО 18% (1 556,46 грн) і військовий збір 5% (432,35 грн). Роботодавець окремо сплачує ЄСВ 22%, це 1 902,34 грн, і з вашої зарплати він не утримується."}},{"@type":"Question","name":"Брудна і чиста зарплата: у чому різниця?","acceptedAnswer":{"@type":"Answer","text":"Брудна (нарахована) зарплата це сума в трудовому договорі чи наказі до утримання податків. Чиста це те, що приходить на картку. У 2026 році з нарахованої суми утримують 23%: ПДФО 18% і військовий збір 5%. Тож на руки залишається 77%, якщо немає податкової пільги."}},{"@type":"Question","name":"Як порахувати брудну зарплату з чистої?","acceptedAnswer":{"@type":"Answer","text":"Поділіть суму на руки на 0,77. Наприклад, щоб отримати 20 000 грн, треба нарахувати 20 000 ÷ 0,77 = 25 974,03 грн. Якщо застосовується податкова соціальна пільга, формула інша; оберіть у калькуляторі режим «Знаю суму на руки», і він порахує з пільгою."}},{"@type":"Question","name":"Чи утримують ЄСВ із зарплати працівника?","acceptedAnswer":{"@type":"Answer","text":"Ні. ЄСВ 22% сплачує роботодавець зверху, за свій рахунок. На суму на руки він не впливає, але зарплата обходиться роботодавцю дорожче: при 20 000 грн нарахованих ЄСВ становить 4 400 грн."}},{"@type":"Question","name":"Чи зменшує податкова соціальна пільга військовий збір?","acceptedAnswer":{"@type":"Answer","text":"Ні. Пільга зменшує тільки базу для ПДФО. Військовий збір 5% рахують з усієї нарахованої суми."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Калькулятори","item":"https://rahuy.com.ua/"},{"@type":"ListItem","position":2,"name":"Калькулятор зарплати на руки","item":"https://rahuy.com.ua/zarplata-na-ruky/"}]}</script>
@@ -41,7 +41,8 @@
 </header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Ви тут"><a href="../">Калькулятори</a> › <a href="../#hroshi">Гроші й податки</a></nav>
-<script src="../calc.js?v=b26c7a2d"></script>
+<script src="../rates.js?v=ab386949"></script>
+<script src="../calc.js?v=5809ab0e"></script>
 <h1>Калькулятор зарплати на руки 2026</h1>
 <p class="byline">Перевірено й оновлено <time datetime="2026-12-07">7 грудня 2026</time> · <a href="#yak-rakhuiemo">як рахуємо і джерела</a></p>
 <p class="lead">Введіть нараховану зарплату і побачите, скільки прийде на картку після ПДФО та військового збору. Або навпаки: скільки треба нарахувати, щоб на руки вийшла потрібна сума.</p>
@@ -83,6 +84,7 @@
       <div class="stepper" style="max-width:160px"><button type="button" data-step="-1" aria-label="Менше">−</button><input id="kids" type="number" inputmode="numeric" min="2" max="12" step="1" value="2"><button type="button" data-step="1" aria-label="Більше">+</button></div>
     </div>
   </details>
+  <input type="hidden" id="year" value="">
 </form>
 
 <aside>
@@ -146,6 +148,7 @@
   <li><b>Військовий збір 5%</b> з усієї нарахованої суми (<a href="https://zakon.rada.gov.ua/laws/show/2755-17" rel="noopener">п. 16¹ підрозділу 10 розділу XX ПКУ</a>, ставка 5% діє з 1 грудня 2024 року).</li>
 </ul>
 <p>Формула без пільги: <code>на руки = нараховано × (1 − 0,18 − 0,05) = нараховано × 0,77</code>. Зворотна: <code>нараховано = на руки ÷ 0,77</code>.</p>
+<figure class="chain-fig"><figcaption>Шлях грошей у вашому розрахунку</figcaption><div id="r-chain"></div></figure>
 <p>З пільгою ПДФО рахують із меншої суми: <code>ПДФО = (нараховано − пільга) × 18%</code>. Військовий збір пільга не зменшує. Кожен податок округлюємо до копійки, як у розрахунковому листі.</p>
 <p>Мінімальна зарплата 8 647 грн і прожитковий мінімум 3 328 грн взяті зі статей 7 і 8 <a href="https://zakon.rada.gov.ua/laws/show/4695-20" rel="noopener">Закону «Про Державний бюджет України на 2026 рік» № 4695-IX</a>. Перевірено 7 грудня 2026 року.</p>
 
@@ -168,7 +171,10 @@
 
 <script>
 (function () {
-  const MIN_WAGE = 8647, PSP = 1664, PSP_LIMIT = 4660, ESV_MAX = 20 * MIN_WAGE;
+  // Rates of the year being calculated (src/data/rates.json → rates.js); the reference table uses the default year.
+  let MIN_WAGE, PSP, PSP_LIMIT, ESV_MAX, YR;
+  const useYear = (r) => { YR = r; MIN_WAGE = r.mzp; PSP = r.psp; PSP_LIMIT = r.pspLimit; ESV_MAX = r.esvMaxBase; };
+  useYear(R.rates());
   const r2 = (x) => Math.round((x + Number.EPSILON) * 100) / 100;
 
   // Forward: gross -> taxes and net. psp = benefit amount if it applies.
@@ -216,7 +222,7 @@
 
   // Reference table from the same formula.
   const tbl = $("ref-table");
-  [8647, 10000, 12000, 15000, 20000, 25000, 30000, 40000, 50000, 75000, 100000].forEach((g) => {
+  [MIN_WAGE, 10000, 12000, 15000, 20000, 25000, 30000, 40000, 50000, 75000, 100000].forEach((g) => {
     const x = fromGross(g, "none", 2);
     const tr = document.createElement("tr");
     tr.innerHTML = `<td><a href="#dir=gross&amount=${g}&psp=none&kids=2" data-load>${R.fmt(g)} грн</a></td><td>${R.fmt(x.pdfo, 2)}</td><td>${R.fmt(x.vz, 2)}</td><td><b>${R.fmt(x.net, 2)}</b></td>`;
@@ -266,15 +272,18 @@
 
     $("amount-label").textContent = dir === "gross" ? "Нарахована зарплата за місяць" : "Скільки хочете отримати на руки";
     $("amount-hint").textContent = dir === "gross" ? "Сума з договору чи наказу, до утримання податків" : "Сума, яка має прийти на картку";
+    useYear(R.rates("year"));
     const amount = Math.max(0, R.num("amount"));
     const x = dir === "gross" ? fromGross(amount, pspType, kids) : fromNet(amount, pspType, kids);
     if (!x || amount <= 0) {
       ["r-big", "r-gross", "r-pdfo", "r-vz", "r-net", "r-esv", "r-cost"].forEach((id) => { $(id).textContent = "—"; });
       $("r-ctx").textContent = ""; $("r-note").innerHTML = ""; $("r-whatif").hidden = true; $("r-split").hidden = true;
+      $("r-chain").innerHTML = "";
       return;
     }
 
-    $("r-label").textContent = dir === "gross" ? "На руки" : "Треба нарахувати";
+    const def = R.rates();
+    $("r-label").textContent = (dir === "gross" ? "На руки" : "Треба нарахувати") + (YR.year !== def.year ? ` у ${YR.year} році` : "");
     $("r-big").textContent = R.money(dir === "gross" ? x.net : x.gross);
     $("r-gross").textContent = R.money(x.gross);
     $("r-pdfo").textContent = "−" + R.money(x.pdfo);
@@ -285,6 +294,15 @@
     const share = (x.pdfo + x.vz) / x.gross * 100;
     $("r-ctx").textContent = `Податки забирають ${R.fmt(share, 1)}% нарахованої суми. За рік на руки ${R.fmt(x.net * 12)} грн.`;
     R.split("r-split", [{ l: "На руки", v: x.net }, { l: "ПДФО", v: x.pdfo }, { l: "Військовий збір", v: x.vz }]);
+    const cost = x.gross + x.esv;
+    R.chain("r-chain", [
+      { l: "Роботодавець витрачає", v: cost, t: R.money(cost) },
+      { l: "ЄСВ 22% (платить роботодавець зверху)", v: x.esv, x: x.gross, t: "−" + R.money(x.esv), k: "loss" },
+      { l: "Нараховано", v: x.gross, t: R.money(x.gross) },
+      { l: "ПДФО 18%", v: x.pdfo, x: x.gross - x.pdfo, t: "−" + R.money(x.pdfo), k: "loss" },
+      { l: "Військовий збір 5%", v: x.vz, x: x.net, t: "−" + R.money(x.vz), k: "loss" },
+      { l: "На руки", v: x.net, t: R.money(x.net), k: "left" },
+    ], `З кожних 100 грн, які витрачає роботодавець, працівнику дістається <b>${R.fmt(x.net / cost * 100)} грн</b>.`);
 
     document.querySelectorAll("#presets .chip").forEach((b) => b.classList.toggle("on", dir === "gross" && amount === +b.dataset.v));
 
@@ -295,16 +313,31 @@
       const g = fromNet(want, pspType, kids);
       if (g) wi.push([`Щоб на руки було ${R.fmt(want)}`, `нарахувати ${R.fmt(g.gross, 2)}`]);
     } else {
-      wi.push([`Мінімальна зарплата 8 647`, `на руки ${R.fmt(fromGross(MIN_WAGE, pspType, kids).net, 2)}`]);
+      wi.push([`Мінімальна зарплата ${R.fmt(MIN_WAGE)}`, `на руки ${R.fmt(fromGross(MIN_WAGE, pspType, kids).net, 2)}`]);
+    }
+    // Same amount under the other year's rates (back to the current year, or the next one once its law is in force).
+    const oy = R.otherYear(YR);
+    if (oy) {
+      const keep = YR; useYear(oy);
+      const o = dir === "gross" ? fromGross(amount, pspType, kids) : fromNet(amount, pspType, kids);
+      useYear(keep);
+      if (o) wi.push([`<button type="button" class="linkish" data-year="${oy.year}">У ${oy.year} році</button>`, dir === "gross" ? `на руки ${R.fmt(o.net, 2)}` : `нарахувати ${R.fmt(o.gross, 2)}`]);
     }
     $("r-whatif").hidden = !wi.length;
     $("r-whatif").querySelector("ul").innerHTML = wi.map(([a, b]) => `<li>${a}<span>${b}</span></li>`).join("");
+    $("r-whatif").onclick = (e) => {
+      const b = e.target.closest("[data-year]");
+      if (!b) return;
+      $("year").value = b.dataset.year === String(R.rates().year) ? "" : b.dataset.year;
+      form.dispatchEvent(new Event("input"));
+    };
 
     const notes = [];
     if (x.psp > 0) notes.push(`<div class="note info">Пільга ${R.fmt(x.psp)} грн зменшила ПДФО на ${R.fmt(x.psp * 0.18, 2)} грн. Вона діє на одній роботі і тільки після заяви роботодавцю.</div>`);
     else if (pspType === "base") notes.push(`<div class="note">Пільга не діє: зарплата більша за ${R.fmt(PSP_LIMIT)} грн.</div>`);
     else if (pspType === "kids") notes.push(`<div class="note">Пільга не діє: на ${kids} ${R.plural(kids, "дитину", "дітей", "дітей")} зарплата має бути не більша за ${R.fmt(PSP_LIMIT * kids)} грн.</div>`);
-    if (x.gross < MIN_WAGE) notes.push(`<div class="note">Це менше за мінімальну зарплату 8 647 грн. Так може бути лише при неповному робочому часі. ЄСВ у такому разі зазвичай рахують з мінімальної зарплати, але для деяких категорій працівників з фактичної.</div>`);
+    if (!YR.inForce) notes.push(`<div class="note info">${YR.note || ""} Цифри ще можуть змінитися.</div>`);
+    if (x.gross < MIN_WAGE) notes.push(`<div class="note">Це менше за мінімальну зарплату ${R.fmt(MIN_WAGE)} грн. Так може бути лише при неповному робочому часі. ЄСВ у такому разі зазвичай рахують з мінімальної зарплати, але для деяких категорій працівників з фактичної.</div>`);
     if (x.gross > ESV_MAX) notes.push(`<div class="note info">ЄСВ рахується з максимальної бази ${R.fmt(ESV_MAX)} грн, а не з усієї зарплати.</div>`);
     $("r-note").innerHTML = notes.join("");
   }

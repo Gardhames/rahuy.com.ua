@@ -24,12 +24,18 @@ const CASES = [
   ["zarplata-na-ruky", "year=2026&psp=base&amount=4000", { "r-big": "3 379,52 грн", "r-pdfo": "−420,48 грн" }],   // (4000−1664)×18%
   ["zarplata-na-ruky", "year=2026&psp=kids&kids=2&amount=9000", { "r-big": "7 529,04 грн" }],                     // (9000−3328)×18%, ВЗ 450
   ["zarplata-na-ruky", "year=2026&psp=kids&kids=2&amount=10000", { "r-big": "7 700,00 грн" }],                    // above 9 320: no ПСП
+  // 2027 (bill 16000 adopted 10.12.2026): МЗП 9 546 → ЄСВ min 2 100,12; ПМ 3 691 → ПСП 1 845,50 up to 5 170.
+  ["zarplata-na-ruky", "year=2027&amount=8000", { "r-big": "6 160,00 грн", "r-esv": "2 100,12 грн" }],
+  ["zarplata-na-ruky", "year=2027&psp=base&amount=5000", { "r-big": "4 182,19 грн" }],                           // 5000 − (5000−1845,5)×18% − 250
   // FOP 2026: group 1 ЄП 10% of ПМ = 332,80; group 2 20% of МЗП = 1 729,40; group 3 5% (or 3% with VAT);
   // ВЗ groups 1–2 10% of МЗП = 864,70, group 3 1% of income; ЄСВ min 22% of МЗП = 1 902,34.
   ["kalkulyator-fop", "year=2026", { "r-big": "4 902,34 грн", "r-ep": "2 500,00 грн", "r-vz": "500,00 грн", "r-esv": "1 902,34 грн" }],
   ["kalkulyator-fop", "year=2026&g=3&vat=3&inc=50000", { "r-big": "3 902,34 грн" }],
   ["kalkulyator-fop", "year=2026&g=2&inc=100000", { "r-big": "4 496,44 грн", "r-ep": "1 729,40 грн", "r-vz": "864,70 грн" }],
   ["kalkulyator-fop", "year=2026&g=1&inc=20000", { "r-big": "3 099,84 грн", "r-ep": "332,80 грн" }],
+  // 2027: group 2 1 909,20 + 954,60 + 2 100,12; group 1 369,10 + 954,60 + 2 100,12.
+  ["kalkulyator-fop", "year=2027&g=2&inc=100000", { "r-big": "4 963,92 грн", "r-ep": "1 909,20 грн", "r-vz": "954,60 грн" }],
+  ["kalkulyator-fop", "year=2027&g=1&inc=20000", { "r-big": "3 423,82 грн" }],
   // Credit: 30 000 for 12 months. Fee 2,5%/month → 2 500 + 750; real rate = effective annual IRR (65,48%).
   // 24% a year with no fees: annuity 30 000 × 0,02 ÷ (1 − 1,02^−12) = 2 836,79; 1,02^12 − 1 = 26,8%.
   ["kredyt-rozstrochka", "", { "r-pay": "3 250,00 грн", "r-total": "39 000,00 грн", "r-apr": "65,5%" }],

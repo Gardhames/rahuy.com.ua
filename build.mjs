@@ -222,6 +222,50 @@ function loadTariffs() {
   T.live = live.checked || null;
   return T;
 }
+// Year rates for the salary and FOP calculators: src/data/rates.json (minimum wage and subsistence minimum on 1 January,
+// checked by hand) → docs/rates.js (window.RATES) with every derived figure computed here, in one place.
+function loadRates() {
+  const f = path.join(SRC, "data", "rates.json");
+  if (!fs.existsSync(f)) return null;
+  const raw = JSON.parse(fs.readFileSync(f, "utf8"));
+  const r2 = (x) => Math.round((x + Number.EPSILON) * 100) / 100;
+  const out = {};
+  for (const [y, v] of Object.entries(raw)) {
+    if (!/^\d{4}$/.test(y)) continue;
+    out[y] = { ...v, year: +y, esvMin: r2(v.mzp * 0.22), esvMaxBase: 20 * v.mzp, vz12: r2(v.mzp * 0.1),
+      ep: { 1: r2(v.pm * 0.1), 2: r2(v.mzp * 0.2) }, limit: { 1: 167 * v.mzp, 2: 834 * v.mzp, 3: 1167 * v.mzp },
+      psp: r2(v.pm * 0.5), pspLimit: Math.round(v.pm * 1.4 / 10) * 10 };
+  }
+  return out;
+}
+// {{rates:compare}}: the year-on-year table; {{rates:status}}: whether the newest year's budget law is in force.
+function ratesHtml(RATES, key) {
+  const ys = Object.keys(RATES || {}).sort();
+  if (ys.length < 2) return "";
+  const a = RATES[ys[ys.length - 2]], b = RATES[ys[ys.length - 1]];
+  const f = (v, d = 0) => new Intl.NumberFormat("uk-UA", { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+  if (key === "status") return b.inForce
+    ? `<p class="note info">${esc(b.law)} набув чинності${b.url ? `: <a href="${b.url}" rel="noopener">текст закону</a>` : ""}.</p>`
+    : `<p class="note info">${esc(b.note || "")} Сторінку оновимо, щойно закон опублікують.</p>`;
+  const rows = [
+    ["Мінімальна зарплата", (r) => r.mzp, 0],
+    ["Прожитковий мінімум для працездатних", (r) => r.pm, 0],
+    ["ЄСВ мінімальний, на місяць", (r) => r.esvMin, 2],
+    ["Найбільша база для ЄСВ", (r) => r.esvMaxBase, 0],
+    ["Єдиний податок 1 групи, максимум на місяць", (r) => r.ep[1], 2],
+    ["Єдиний податок 2 групи, максимум на місяць", (r) => r.ep[2], 2],
+    ["Військовий збір 1 і 2 групи, на місяць", (r) => r.vz12, 2],
+    ["Ліміт доходу 1 групи", (r) => r.limit[1], 0],
+    ["Ліміт доходу 2 групи", (r) => r.limit[2], 0],
+    ["Ліміт доходу 3 групи", (r) => r.limit[3], 0],
+    ["Податкова соціальна пільга", (r) => r.psp, 2],
+    ["Зарплата, до якої діє пільга", (r) => r.pspLimit, 0],
+    ["На руки з мінімальної зарплати", (r) => Math.round(r.mzp * 0.77 * 100) / 100, 2],
+  ];
+  return `<div class="panel table-panel scroll"><table class="data">\n<tr><th>Показник, грн</th><th>${a.year}</th><th>${b.year}</th><th>Різниця</th></tr>\n` +
+    rows.map(([l, g, d]) => { const x = g(a), y = g(b); return `<tr><td>${l}</td><td>${f(x, d)}</td><td><b>${f(y, d)}</b></td><td>+${f(y - x, d)} (+${f((y - x) / x * 100, 1)}%)</td></tr>`; }).join("\n") +
+    `\n</table></div>`;
+}
 function kyivDate(d = new Date()) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Kyiv" }).format(d);
 }
@@ -298,6 +342,12 @@ function build() {
     fs.writeFileSync(path.join(OUT, "tariffs.js"), js);
     V.tar = crypto.createHash("md5").update(js).digest("hex").slice(0, 8);
   }
+  const RATES = loadRates();
+  if (RATES) {
+    const js = "window.RATES=" + JSON.stringify(RATES) + ";\n";
+    fs.writeFileSync(path.join(OUT, "rates.js"), js);
+    V.rates = crypto.createHash("md5").update(js).digest("hex").slice(0, 8);
+  }
   const urls = [];
   for (const p of pages) {
     const root = p.slug ? "../" : "./";
@@ -309,7 +359,8 @@ function build() {
     let body = pbody.replace("{{calc_list}}", () => calcList(cards(pages), root))
       .replace("{{situations}}", () => situationsHtml(pages, root, extras))
       .replace("{{changes}}", () => changesHtml(pages, root))
-      .replace(/\{\{tariffs:([\w-]+)\}\}/g, (m, k) => tariffHtml(T, k, root));
+      .replace(/\{\{tariffs:([\w-]+)\}\}/g, (m, k) => tariffHtml(T, k, root))
+      .replace(/\{\{rates:(\w+)\}\}/g, (m, k) => ratesHtml(RATES, k));
     if (p.meta.updated && p.slug) body += pageMeta(p);
     body += "\n" + faqHtml(p.meta.faq);
     if (p.meta.card) body += relatedHtml(p, pages, root);
@@ -327,7 +378,7 @@ function build() {
     const j = task && JOURNEYS[p.meta.task];
     const step = j ? j.steps.indexOf(p.slug) : -1;
     const crumbs = p.slug ? `<nav class="crumbs" aria-label="Ви тут"><a href="../">Калькулятори</a> › ${task ? `<a href="../#${task.id}">${esc(task.name)}</a>${step >= 0 ? ` <span class="step">крок ${step + 1} з ${j.steps.length}</span>` : ""}` : esc(toolName(p))}</nav>` : "";
-    const scripts = (p.meta.scripts || []).map((s) => `<script src="${root}${s}?v=${s === "tariffs.js" ? V.tar : V.js}"></script>`).join("\n");
+    const scripts = (p.meta.scripts || []).map((s) => `<script src="${root}${s}?v=${s === "tariffs.js" ? V.tar : s === "rates.js" ? V.rates : V.js}"></script>`).join("\n");
     const html = layout
       .replaceAll("{{title}}", esc(p.meta.title))
       .replaceAll("{{description}}", esc(p.meta.description))

@@ -59,6 +59,41 @@
   Draft 2027 numbers (7eminar 21355, unverified until law): МЗП 9 546 (57,5/год), ПМ працездатних 3 691, ЄСВ min 2 100,12,
   ЄП 1 гр 369,10 / 2 гр 1 909,20, ВЗ 1–2 гр 954,60, limits 1 594 182 / 7 961 364 / 11 140 182. Demand «податки фоп 3 група 2027» already in suggest.
 
+## 2027 switch (budget law 16000 adopted by the Rada 2026-12-10, waiting for the President's signature)
+Everything is prepared; one data change turns it on. EVERY daily run until done:
+1. Check whether the law «Про Державний бюджет України на 2027 рік» is signed and published (zakon.rada.gov.ua; search news).
+   Re-check МЗП 9 546 and ПМ для працездатних 3 691 in the published text.
+2. When published: in src/data/rates.json set "2027".inForce = true, "url" = the zakon.rada.gov.ua link, "law" = the law's
+   name and number. Effects: FOP + salary calculators offer «У 2027 році» in «Для порівняння» (what-if) until 31.12, and from
+   1 January 2027 calculate with 2027 rates by default (2026 stays one tap away for declarations); payment amounts for 2027
+   periods lose the «≈». No other code change needed (calc.js R.rates / R.otherYear).
+3. Release src/pages/shcho-zminytsia-2027.html (remove "draft": true; table + status line are generated from rates.json),
+   add it to ops/keywords.json (seeds: мінімальна зарплата 2027, єсв 2027, податки фоп 2027, ліміти фоп 2027,
+   прожитковий мінімум 2027), ask the owner to request indexing. TG post telegram/queue/2026-12-14-01-zminy-2027.html is
+   gated by requireIndexable and goes out by itself after the release.
+   BEFORE releasing: check other 2027 tax changes for FOP (e.g. any adopted bill on VAT for single-tax FOP, IMF benchmark);
+   if adopted, add a section with sources, otherwise keep the page's scope sentence (only changes from МЗП/ПМ).
+4. January (content, after the switch): salary + FOP pages still say «2026» in titles, H1, tables, FAQ and text
+   (FOP table rows 1 902,34 / 864,70 / limits; salary «Мінімалка 8 647» chip and table). Rewrite them for 2027, keep a short
+   «як було у 2026» line. Mind the title cooldown in ops/keywords.json; teasers (meta.teaser) must match the new defaults
+   (scripts/test.mjs checks it).
+
+## Owner's list 2026-12-10 («делаем все кроме клаудфлейр»)
+Done 2026-12-10: 404 page; automatic checks (scripts/test.mjs, also in the tariffs workflow); interface budget
+(scripts/ui-audit.mjs + ops/ui-budget.json); save/print PDF; devices carried inverter ⇄ battery; «Чи встигне зарядитись між
+відключеннями»; credit offers comparison; offline (service worker + manifest + offline page); waterfall diagrams (battery
+energy, salary money path); 2027 preparation (above).
+Next, one per daily run, each only after an autocomplete demand check and with sources (CLAUDE.md SEO rules):
+- [ ] відпускні (калькулятор відпускних 2026: середня зарплата за 12 міс., календарні дні)
+- [ ] лікарняні / декретні (стаж → %, ліміт бази, перші 5 днів роботодавець)
+- [ ] ПДВ: виділити / нарахувати 20% (і 7%, 14%)
+- [ ] депозит з податками (ПДФО 18% + ВЗ 5% на відсотки, капіталізація)
+- [ ] розмитнення авто (НБУ EUR API; мито, акциз за об'єм і вік, ПДВ; електромобілі) — verify on customs.gov.ua
+- [ ] аліменти (мінімум 50% ПМ дитини за віком; частка від доходу)
+- [ ] витрата пального генератора (л/год від навантаження, скільки каністр на відключення) — fits the light journey?
+Owner decisions pending: name/contacts on /pro-sait/ (asked 2026-12-10); affiliate block «що підійде під ваш розрахунок»
+waits for the move to Cloudflare Pages (GitHub Pages ToS) and the owner's affiliate sign-ups.
+
 ## Month 3
 - [ ] Google Ads test on affiliate-heavy pages, cap 1000 UAH/month
 

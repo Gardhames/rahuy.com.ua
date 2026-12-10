@@ -201,6 +201,7 @@
   <li><strong>Втрати інвертора.</strong> Перетворення 12 В на 230 В з'їдає 8–15% енергії. Плюс інвертор сам споживає кілька ватів, навіть коли нічого не підключено.</li>
   <li><strong>Ефект Пейкерта.</strong> Що більший струм, то менша реальна ємність свинцевої батареї. Номінальну ємність вказують для розряду за 20 годин, а якщо розрядити батарею за 2–3 години, вона віддасть на 25–40% менше.</li>
 </ol>
+<figure class="chain-fig"><figcaption>Куди дівається енергія у вашому розрахунку</figcaption><div id="r-chain"></div></figure>
 <p>Калькулятор рахує за формулою <code>t = H × (C / (I × H))<sup>k</sup> × розряд%</code>. Тут C це ємність, I струм розряду, H номінальний час розряду (20 год для свинцю), k коефіцієнт Пейкерта: 1,1–1,25 для свинцю і близько 1,05 для LiFePO4.</p>
 <p><strong>Чи встигне зарядитись між відключеннями.</strong> Одне відключення забирає частину заряду: години без світла, поділені на час роботи. За години зі світлом зарядний пристрій повертає свою частину: повне відновлення триває ємність × розряд% × 1,2 ÷ струм (1,2 це втрати на заряджання свинцю, для LiFePO4 1,05). Якщо щоразу повертається менше, ніж забирається, різниця накопичується, і через кілька відключень поспіль техніка вимикатиметься раніше. Свинцеві акумулятори останні 10–20% добирають повільніше, тому беріть зарядний струм із невеликим запасом.</p>
 
@@ -357,6 +358,20 @@
     document.getElementById("r-wh").textContent = R.fmt(wh) + " Вт·год";
     document.getElementById("r-usable").textContent = R.fmt(wh * dod / 100) + " Вт·год";
     document.getElementById("r-amps").textContent = I > 0 ? R.fmt(I, 1) + " А (12 В)" : "—";
+    // "Where the energy goes" diagram: stored → usable → idle draw and conversion losses → what the devices get.
+    if (load > 0) {
+      const usable = wh * dod / 100, drawn = t * pdc, idleWh = t * idle, convWh = t * (load / (eff / 100) - load), got = t * load;
+      const wht = (v) => R.fmt(v) + " Вт·год";
+      R.chain("r-chain", [
+        { l: "Енергія в акумуляторах", v: wh, t: wht(wh) },
+        { l: `Можна взяти (розряд до ${R.fmt(dod)}%)`, v: usable, t: wht(usable) },
+        ...(usable - drawn > usable * 0.01 ? [{ l: "Мінус ефект Пейкерта (великий струм)", v: usable - drawn, x: drawn, t: "−" + wht(usable - drawn), k: "loss" }] : []),
+        { l: `Мінус холостий хід інвертора (${R.fmt(idle)} Вт)`, v: idleWh, x: drawn - idleWh, t: "−" + wht(idleWh), k: "loss" },
+        { l: `Мінус втрати на перетворення (ККД ${R.fmt(eff)}%)`, v: convWh, x: got, t: "−" + wht(convWh), k: "loss" },
+        { l: "Дійде до техніки", v: got, t: wht(got), k: "left" },
+      ], `${wht(got)} ÷ ${R.fmt(load)} Вт = <b>${R.hours(t)}</b>.${idleWh > convWh && idleWh > got * 0.15 ? " Холостий хід тут з'їдає більше, ніж саме перетворення: для малого навантаження беріть інвертор з малим власним споживанням або живіть роутер напряму від 12 В." : ""}`);
+    } else document.getElementById("r-chain").innerHTML = "<p class=\"chain-note\">Оберіть техніку вище, і тут з'явиться розрахунок.</p>";
+
     const tc = charge > 0 ? ah * n * dod / 100 * T.chargeFactor / charge : 0; // hours to put back the usable part
     document.getElementById("r-charge").textContent = charge > 0 ? "≈ " + R.hours(tc) : "—";
 

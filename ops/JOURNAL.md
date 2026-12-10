@@ -148,3 +148,19 @@
   (owner had approved site visits in chat): NerdWallet, brutto-netto-rechner, Wise, MoneySavingExpert, Minfin power,
   finance.ua (i.factor.ua: security check, bankchart: Cloudflare block — not bypassed). Findings in RESEARCH.md round 3.
   Shipped NerdWallet-style breakdown bar (R.split) on salary, FOP, credit, utilities; overview page updated.
+- ~18:15–21:00 (owner: «делаем все кроме клаудфлейр», www he fixes himself today; check the interface doesn't get overloaded).
+  Search Console mail «Страница с переадресацией»: old addresses (github.io, www, no trailing slash) redirecting to real pages,
+  internal links/canonicals clean, nothing to fix — told the owner.
+  Shipped: 404 page (finder + situation tiles); scripts/test.mjs (27 hand-checked answers, page health, teasers vs defaults,
+  404, menu, offline) + same tests in the tariffs workflow before its commit; scripts/ui-audit.mjs + ops/ui-budget.json
+  (first-screen budget); «Поділитися / Зберегти PDF» row + print layout; devices carried inverter ⇄ battery («Далі» links);
+  «Чи встигне зарядитись між відключеннями» (schedule + charger current → yes / almost / no + needed current) and FAQ
+  «скільки заряджається акумулятор 100 ампер»; credit offers comparison (up to 4, in the share link); fix: a tap on a
+  what-if button right after typing was lost (blur «change» re-render) — bind() now skips repeated states; offline mode
+  (service worker, offline page, manifest, icons, home-screen how-to on /pro-sait/); waterfall diagrams (battery energy,
+  salary money path); 2027: Rada adopted budget 16000 today (МЗП 9 546, ПМ 3 691), awaiting signature →
+  src/data/rates.json + rates.js, year-aware salary/FOP (hidden until inForce), January payments at 2027 rates with «≈»,
+  draft page shcho-zminytsia-2027 + gated TG post. PLAN.md: «2027 switch» procedure, new-calculator queue.
+  Interface budget vs start of session: phone first screens of all calculators unchanged (targets, words, answer position);
+  laptop +1 button (Зберегти PDF) on 3 calcs; new things are collapsed or below the answer; pages longer only in «як рахуємо».
+- Next: daily — check the 2027 law signature (PLAN «2027 switch»); one new calculator per run from the queue.
