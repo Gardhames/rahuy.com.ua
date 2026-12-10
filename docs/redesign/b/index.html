@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Варіант B «Довідник» — Рахуй</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../proto.css">
+<style>
+:root { --bg: #ffffff; --ink: #1d2433; --muted: #5d6576; --line: #e4e7ee; --tint: #f4f6f9; --cobalt: #2347d1; --mark: #fff0a6; --key: #ffc83d; }
+body { background: var(--bg); color: var(--ink); padding-bottom: 80px; font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
+header { display: flex; align-items: center; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.logo { display: flex; align-items: center; gap: 9px; text-decoration: none; font: 700 20px/1 Unbounded, sans-serif; }
+.logo i { width: 30px; height: 30px; border-radius: 8px; background: var(--key); display: grid; place-items: center; font: 800 19px/1 Unbounded; font-style: normal; }
+header nav { margin-left: auto; display: flex; gap: 16px; font-size: 15px; }
+header nav a { text-decoration: none; color: var(--muted); white-space: nowrap; }
+@media (max-width: 480px) { header nav a.hide-s { display: none; } }
+.intro { padding: 34px 0 18px; max-width: 680px; }
+.intro h1 { font: 800 clamp(28px, 6vw, 44px)/1.1 "Golos Text", sans-serif; letter-spacing: -.02em; margin: 0 0 12px; }
+.intro p { margin: 0 0 16px; color: var(--muted); font-size: 18px; }
+.search { display: flex; border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; max-width: 560px; }
+.search input { flex: 1; min-width: 0; border: 0; padding: 13px 14px; font-size: 17px; }
+.search input:focus { outline: none; }
+.search button { border: 0; background: var(--ink); color: #fff; padding: 0 18px; font-weight: 700; }
+.popular { margin-top: 12px; font-size: 15px; color: var(--muted); }
+.popular a { color: var(--ink); margin-right: 10px; }
+
+.hub { display: grid; gap: 18px; padding: 26px 0; border-top: 1px solid var(--line); }
+@media (min-width: 860px) { .hub { grid-template-columns: 300px 1fr; gap: 40px; } }
+.hub h2 { font: 800 24px/1.15 "Golos Text"; margin: 0 0 8px; letter-spacing: -.01em; }
+.hub .about { color: var(--muted); font-size: 16px; margin: 0; }
+.hub .upd { font-size: 13px; color: var(--muted); margin-top: 10px; }
+.list { display: grid; gap: 0; }
+.list a { display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; padding: 12px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.list a b { font-size: 18px; }
+.list a span { grid-column: 1; color: var(--muted); font-size: 15px; }
+.list a em { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-style: normal; font: 700 15px/1 Unbounded; background: var(--mark); padding: 6px 8px; border-radius: 6px; white-space: nowrap; }
+.list a:hover b { color: var(--cobalt); }
+.guides { margin-top: 10px; font-size: 15px; }
+.guides a { display: block; padding: 6px 0; color: var(--cobalt); }
+.trust { margin: 10px 0 30px; padding: 20px; border-radius: 14px; background: var(--tint); display: grid; gap: 14px; }
+@media (min-width: 760px) { .trust { grid-template-columns: repeat(3, 1fr); } }
+.trust b { display: block; margin-bottom: 4px; }
+.trust p { margin: 0; font-size: 15px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a class="logo" href="./"><i>=</i>Рахуй</a><nav><a href="#teme">Теми</a><a href="#yak" class="hide-s">Як перевіряємо</a><a href="https://t.me/rahuy_calc">Telegram</a></nav></header>
+
+  <section class="intro">
+    <h1>Порахуйте, а потім розберіться чому так</h1>
+    <p>Калькулятори для життя в Україні з поясненнями, прикладами й джерелами. Кожну цифру можна перевірити.</p>
+    <form class="search" role="search" onsubmit="location.hash='teme';return false"><input type="search" placeholder="Наприклад: скільки платить ФОП" aria-label="Пошук"><button>Знайти</button></form>
+    <div class="popular">Цього тижня рахують: <a href="fop.html">податки ФОП</a><a href="https://rahuy.com.ua/potuzhnist-invertora/">інвертор для котла</a><a href="https://rahuy.com.ua/kalkulyator-komunalnykh-posluh/">комуналку</a></div>
+  </section>
+
+  <div id="teme"></div>
+
+  <section class="trust" id="yak">
+    <div><b>Офіційні джерела</b><p>Ставки й тарифи звіряємо з Податковим кодексом, НБУ, НКРЕКП і рішеннями громад. Посилання є на кожній сторінці.</p></div>
+    <div><b>Дата перевірки</b><p>На кожній сторінці написано, коли цифри перевіряли востаннє і що змінилося.</p></div>
+    <div><b>Формула на виду</b><p>Пояснюємо, як рахуємо, з прикладом. Помітили помилку — одна кнопка, і лист у нас.</p></div>
+  </section>
+</div>
+<nav class="proto-bar" aria-label="Варіанти дизайну"><a href="../">Огляд</a><a href="../a/">A</a><a href="./" aria-current="page">B: головна</a><a href="fop.html">B: ФОП</a><a href="../c/">C</a></nav>
+<script src="../proto.js"></script>
+<script>
+const ABOUT = {
+  light: ["Підготуватися до відключень", "Який інвертор брати, на скільки вистачить акумулятора і повербанка. З урахуванням втрат, яких не пишуть на коробці.", ["Як вибрати інвертор для котла", "Чому акумулятор сідає швидше, ніж обіцяли"]],
+  money: ["Податки, зарплата й кредити", "Скільки платить ФОП, що лишиться із зарплати і скільки насправді коштує «0%» розстрочка.", ["Коли платити податки ФОП у 2026", "2 чи 3 група: що вигідніше"]],
+  home: ["Комуналка", "Рахунок за світло, газ і воду за тарифами вашого міста. Тарифи оновлюємо щодня з відкритих даних.", ["Як читати платіжку за світло", "Двозонний лічильник: коли окупається"]],
+};
+const EM = { "akumulyator-invertor": "11 год", "potuzhnist-invertora": "600 Вт", "router-vid-poverbanka": "8 год", "kalkulyator-fop": "4 902 ₴", "zarplata-na-ruky": "15 400 ₴", "kredyt-rozstrochka": "65%", "kalkulyator-komunalnykh-posluh": "₴ / міс" };
+let h = "";
+for (const task of Object.keys(P.tasks)) {
+  const [title, about, guides] = ABOUT[task];
+  h += `<section class="hub"><div><h2>${title}</h2><p class="about">${about}</p><div class="upd">Оновлено 10 грудня 2026</div></div><div><div class="list">`;
+  for (const t of P.tools.filter((x) => x.task === task)) h += `<a href="${P.url(t.slug, "fop.html")}"><b>${t.name}</b><span>${t.hint}</span><em>${EM[t.slug]}</em></a>`;
+  h += `</div><div class="guides">${guides.map((g) => `<a href="#">Читати: ${g}</a>`).join("")}</div></div></section>`;
+}
+document.getElementById("teme").innerHTML = h;
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Варіант C «Помічник» — Рахуй</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../proto.css">
+<style>
+:root { --bg: #eef1f8; --card: #fff; --ink: #172033; --muted: #5a6479; --line: #dde2ee; --cobalt: #2347d1; --cobalt-2: #e6ebfc; --key: #ffc83d; }
+body { background: var(--bg); color: var(--ink); padding-bottom: 90px; font-size: 18px; line-height: 1.5; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+header { display: flex; align-items: center; gap: 10px; padding: 16px 0; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 700 21px/1 Unbounded, sans-serif; }
+.logo i { width: 34px; height: 34px; border-radius: 9px; background: var(--key); display: grid; place-items: center; font: 800 21px/1 Unbounded; font-style: normal; }
+header a.all { margin-left: auto; font-size: 15px; color: var(--muted); }
+h1 { font: 700 clamp(26px, 7vw, 40px)/1.12 Unbounded, sans-serif; letter-spacing: -.02em; margin: 18px 0 8px; }
+.sub { color: var(--muted); margin: 0 0 22px; }
+
+.choices { display: grid; gap: 10px; }
+.choice { display: grid; grid-template-columns: 52px 1fr 24px; gap: 14px; align-items: center; width: 100%; text-align: left; border: 0; border-radius: 22px; background: var(--card);
+  padding: 16px; cursor: pointer; box-shadow: 0 1px 0 var(--line); font-size: 18px; }
+.choice .ic { width: 52px; height: 52px; border-radius: 16px; background: var(--cobalt-2); display: grid; place-items: center; font-size: 26px; }
+.choice b { display: block; font-size: 19px; }
+.choice small { color: var(--muted); font-size: 15px; }
+.choice .ch { transition: transform .2s; color: var(--muted); }
+.choice[aria-expanded="true"] { border-radius: 22px 22px 0 0; box-shadow: none; }
+.choice[aria-expanded="true"] .ch { transform: rotate(90deg); }
+.path { background: var(--card); border-radius: 0 0 22px 22px; padding: 4px 16px 18px; margin-top: -10px; }
+.path[hidden] { display: none; }
+.path p { margin: 6px 0 12px; color: var(--muted); font-size: 16px; }
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+.steps li { counter-increment: s; }
+.steps a { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; padding: 12px; border-radius: 16px; text-decoration: none; }
+.steps a:hover { background: var(--bg); }
+.steps a::before { content: counter(s); width: 34px; height: 34px; border-radius: 50%; background: var(--cobalt); color: #fff; display: grid; place-items: center; font: 700 16px/1 Unbounded; }
+.steps b { display: block; }
+.steps small { color: var(--muted); font-size: 15px; }
+.go { display: block; text-align: center; margin-top: 8px; padding: 14px; border-radius: 14px; background: var(--cobalt); color: #fff; text-decoration: none; font-weight: 700; }
+.foot { margin-top: 26px; font-size: 15px; color: var(--muted); }
+.foot a { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a class="logo" href="./"><i>=</i>Рахуй</a><a class="all" href="#vsi">Усі калькулятори</a></header>
+  <h1>Що у вас сталося?</h1>
+  <p class="sub">Оберіть ситуацію. Підкажемо, що порахувати і в якому порядку.</p>
+  <div class="choices" id="choices"></div>
+  <p class="foot" id="vsi"></p>
+</div>
+<nav class="proto-bar" aria-label="Варіанти дизайну"><a href="../">Огляд</a><a href="../a/">A</a><a href="../b/">B</a><a href="./" aria-current="page">C: головна</a><a href="fop.html">C: ФОП</a></nav>
+<script src="../proto.js"></script>
+<script>
+const S = "https://rahuy.com.ua/";
+const SIT = [
+  { ic: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#2347d1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>', t: "Вимикають світло", s: "Інвертор, акумулятор, інтернет", p: "Порахуйте по черзі. Кожен крок бере цифри з попереднього.",
+    steps: [["Яка потужність інвертора потрібна", "Котел, холодильник чи вся квартира", S + "potuzhnist-invertora/"], ["На скільки вистачить акумулятора", "Скільки годин без світла протримаєтесь", S + "akumulyator-invertor/"], ["Інтернет від повербанка", "Роутер і оптика, коли сяде все інше", S + "router-vid-poverbanka/"]] },
+  { ic: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#2347d1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>', t: "Я ФОП, треба платити податки", s: "Скільки, коли і чи вигідна група", p: "Дайте відповідь на 2 питання, і отримаєте план платежів з датами.", go: ["Почати: 2 питання", "fop.html"] },
+  { ic: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#2347d1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg>', t: "Прийшли рахунки за комуналку", s: "Перевірити суму за тарифами міста", p: "Порівняйте платіжку з розрахунком за чинними тарифами.", steps: [["Порахувати комуналку", "Світло день/ніч, газ, вода", S + "kalkulyator-komunalnykh-posluh/"], ["Подивитись тарифи", "Що змінилось і з якої дати", S + "taryfy-komunalni-posluhy/"]] },
+  { ic: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#2347d1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>', t: "Беру кредит чи розстрочку", s: "Скільки насправді переплачу", p: "«0%» часто має комісію. Порахуйте реальну ставку до підписання.", go: ["Порахувати розстрочку", S + "kredyt-rozstrochka/"] },
+  { ic: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#2347d1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/></svg>', t: "Пропонують зарплату", s: "Скільки дійде на картку", p: "Роботодавці часто називають суму до податків.", go: ["Порахувати зарплату на руки", S + "zarplata-na-ruky/"] },
+];
+const box = document.getElementById("choices");
+box.innerHTML = SIT.map((x, i) => `<button class="choice" aria-expanded="false" aria-controls="p${i}"><span class="ic" aria-hidden="true">${x.ic}</span><span><b>${x.t}</b><small>${x.s}</small></span><span class="ch" aria-hidden="true">›</span></button>
+  <div class="path" id="p${i}" hidden><p>${x.p}</p>${x.steps ? `<ol class="steps">${x.steps.map(([a, b, h]) => `<li><a href="${h}"><span><b>${a}</b><small>${b}</small></span></a></li>`).join("")}</ol>` : ""}${x.go ? `<a class="go" href="${x.go[1]}">${x.go[0]}</a>` : ""}</div>`).join("");
+box.addEventListener("click", (e) => {
+  const b = e.target.closest(".choice"); if (!b) return;
+  const open = b.getAttribute("aria-expanded") === "true";
+  box.querySelectorAll(".choice").forEach((c) => { c.setAttribute("aria-expanded", "false"); document.getElementById(c.getAttribute("aria-controls")).hidden = true; });
+  if (!open) { b.setAttribute("aria-expanded", "true"); document.getElementById(b.getAttribute("aria-controls")).hidden = false; }
+});
+document.getElementById("vsi").innerHTML = "Знаєте, що шукаєте: " + P.tools.map((t) => `<a href="${P.url(t.slug, "fop.html")}">${t.short.toLowerCase()}</a>`).join(", ") + ".";
+</script>
+</body>
+</html>

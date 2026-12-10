@@ -15,7 +15,8 @@ header { display: flex; align-items: center; gap: 12px; padding: 16px 0; border-
 .logo { display: flex; align-items: center; gap: 9px; text-decoration: none; font: 700 20px/1 Unbounded, sans-serif; }
 .logo i { width: 30px; height: 30px; border-radius: 8px; background: var(--key); display: grid; place-items: center; font: 800 19px/1 Unbounded; font-style: normal; }
 header nav { margin-left: auto; display: flex; gap: 16px; font-size: 15px; }
-header nav a { text-decoration: none; color: var(--muted); }
+header nav a { text-decoration: none; color: var(--muted); white-space: nowrap; }
+@media (max-width: 480px) { header nav a.hide-s { display: none; } }
 .intro { padding: 34px 0 18px; max-width: 680px; }
 .intro h1 { font: 800 clamp(28px, 6vw, 44px)/1.1 "Golos Text", sans-serif; letter-spacing: -.02em; margin: 0 0 12px; }
 .intro p { margin: 0 0 16px; color: var(--muted); font-size: 18px; }
@@ -47,7 +48,7 @@ header nav a { text-decoration: none; color: var(--muted); }
 </head>
 <body>
 <div class="wrap">
-  <header><a class="logo" href="./"><i>=</i>Рахуй</a><nav><a href="#teme">Теми</a><a href="#yak">Як перевіряємо</a><a href="https://t.me/rahuy_calc">Telegram</a></nav></header>
+  <header><a class="logo" href="./"><i>=</i>Рахуй</a><nav><a href="#teme">Теми</a><a href="#yak" class="hide-s">Як перевіряємо</a><a href="https://t.me/rahuy_calc">Telegram</a></nav></header>
 
   <section class="intro">
     <h1>Порахуйте, а потім розберіться чому так</h1>

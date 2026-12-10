@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Варіант A: Калькулятор ФОП — Рахуй</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../proto.css">
+<style>
+:root { --paper: #e9edf3; --panel: #fff; --ink: #172033; --muted: #59637a; --line: #d5dbe5; --cobalt: #2347d1; --key: #ffc83d;
+  --lcd: #cfd8bd; --lcd-ink: #1f2a12; --lcd-muted: #55613f; --shadow: 0 3px 0 #c5ccd8; }
+body { background: var(--paper); color: var(--ink); padding-bottom: 80px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+header { display: flex; align-items: center; gap: 10px; padding: 14px 0 6px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 700 20px/1 Unbounded, sans-serif; }
+.logo i { width: 32px; height: 32px; border-radius: 8px; background: var(--key); display: grid; place-items: center; font: 800 20px/1 Unbounded; font-style: normal; box-shadow: inset 0 -3px 0 rgba(0,0,0,.14); }
+header a.back { margin-left: auto; font-size: 15px; color: var(--muted); text-decoration: none; }
+h1 { font: 700 clamp(22px, 5.4vw, 34px)/1.15 Unbounded, sans-serif; letter-spacing: -.015em; margin: 10px 0 6px; }
+.lead { margin: 0 0 14px; color: var(--muted); font-size: 16px; line-height: 1.45; }
+
+/* Layout: the answer sits ABOVE the inputs and sticks to the top on phones, so every tap shows its effect. */
+.calc { display: grid; gap: 14px; }
+@media (min-width: 900px) { .calc { grid-template-columns: 1fr 380px; align-items: start; } .lcd { order: 2; top: 16px; } }
+.lcd { position: sticky; top: 0; z-index: 5; padding: 14px 16px; border-radius: 0 0 18px 18px; margin: 0 -16px; background: var(--lcd); color: var(--lcd-ink);
+  box-shadow: 0 6px 16px rgba(23,32,51,.12); }
+@media (min-width: 900px) { .lcd { margin: 0; border-radius: 20px; } }
+.lcd .lbl { font-size: 13px; color: var(--lcd-muted); }
+.lcd .big { font: 800 clamp(30px, 9vw, 42px)/1.05 Unbounded, sans-serif; letter-spacing: -.02em; margin: 2px 0 4px; }
+.lcd .ctx { font-size: 14px; font-weight: 600; }
+.lcd .parts { display: flex; gap: 6px; margin-top: 10px; overflow-x: auto; }
+.lcd .parts span { flex: none; font-size: 13px; padding: 6px 9px; border-radius: 9px; background: rgba(255,255,255,.45); }
+.lcd .parts b { display: block; font-size: 15px; }
+.lcd details { margin-top: 8px; font-size: 14px; }
+.lcd summary { cursor: pointer; font-weight: 600; }
+.lcd dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 10px 0 0; }
+.lcd dt { color: var(--lcd-muted); } .lcd dd { margin: 0; font-weight: 700; text-align: right; }
+
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+.q { margin: 0 0 18px; border: 0; padding: 0; }
+.q:last-child { margin-bottom: 0; }
+.q legend, .q > label { display: block; font-weight: 700; font-size: 16px; margin-bottom: 8px; padding: 0; }
+.keysrow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.keysrow label { position: relative; }
+.keysrow input { position: absolute; opacity: 0; inset: 0; }
+.keysrow span { display: grid; place-items: center; min-height: 54px; border-radius: 13px; background: var(--paper); border: 1px solid var(--line);
+  box-shadow: var(--shadow); font: 700 16px/1.1 Unbounded, sans-serif; text-align: center; padding: 6px; cursor: pointer; }
+.keysrow span small { display: block; font: 500 12px/1.2 "Golos Text"; color: var(--muted); margin-top: 3px; }
+.keysrow input:checked + span { background: var(--cobalt); color: #fff; border-color: var(--cobalt); box-shadow: 0 3px 0 #142c8f; }
+.keysrow input:checked + span small { color: #d6defd; }
+.keysrow input:focus-visible + span { outline: 3px solid var(--key); }
+.num { display: grid; grid-template-columns: 54px 1fr 54px; gap: 8px; }
+.num button { border: 1px solid var(--line); background: var(--paper); border-radius: 13px; font: 700 24px/1 Unbounded; box-shadow: var(--shadow); cursor: pointer; }
+.num input { min-width: 0; text-align: center; border: 2px solid var(--line); border-radius: 13px; font: 700 22px/1 Unbounded; padding: 14px 6px; background: #fff; }
+.num input:focus { outline: none; border-color: var(--cobalt); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chips button { border: 1px dashed #aab3c4; background: transparent; border-radius: 999px; padding: 7px 12px; font-size: 14px; cursor: pointer; }
+
+/* Next steps: right under the answer, explained by what the person just did (NN/g: label why it's suggested). */
+.next h2, .help h2 { font: 700 18px/1.2 Unbounded; margin: 26px 0 10px; }
+.next .cards { display: grid; gap: 10px; }
+@media (min-width: 700px) { .next .cards { grid-template-columns: repeat(3, 1fr); } }
+.next a { display: block; padding: 14px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); text-decoration: none; }
+.next a small { display: block; color: var(--muted); font-size: 13px; margin-bottom: 4px; }
+.next a b { font-size: 16px; }
+.when { margin-top: 10px; }
+.when li { margin: 6px 0; }
+.fb { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 22px; padding: 14px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); }
+.fb button { border: 1px solid var(--line); background: var(--paper); border-radius: 10px; padding: 8px 14px; cursor: pointer; font-weight: 600; }
+.more { margin-top: 26px; font-size: 16px; line-height: 1.55; }
+.more h2 { font: 700 18px/1.2 Unbounded; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a class="logo" href="./"><i>=</i>Рахуй</a><a class="back" href="./">Усі калькулятори</a></header>
+  <h1>Скільки платить ФОП у 2026</h1>
+  <p class="lead">Натискайте кнопки, відповідь угорі оновлюється одразу.</p>
+
+  <div class="calc">
+    <section class="lcd" aria-live="polite" aria-label="Результат">
+      <div class="lbl" id="lbl">Податки за місяць</div>
+      <div class="big" id="big">—</div>
+      <div class="ctx" id="ctx"></div>
+      <div class="parts" id="parts"></div>
+      <details><summary>Звідки ця сума</summary><dl id="dl"></dl></details>
+    </section>
+
+    <form class="panel" id="f" onsubmit="return false">
+      <fieldset class="q"><legend>Група</legend>
+        <div class="keysrow">
+          <label><input type="radio" name="g" value="1"><span>1<small>ринок, побут</small></span></label>
+          <label><input type="radio" name="g" value="2"><span>2<small>для людей і ФОП</small></span></label>
+          <label><input type="radio" name="g" value="3" checked><span>3<small>будь-хто</small></span></label>
+        </div>
+      </fieldset>
+      <fieldset class="q"><legend>Дохід за</legend>
+        <div class="keysrow">
+          <label><input type="radio" name="per" value="1" checked><span>місяць</span></label>
+          <label><input type="radio" name="per" value="3"><span>квартал</span></label>
+          <label><input type="radio" name="per" value="12"><span>рік</span></label>
+        </div>
+      </fieldset>
+      <div class="q"><label for="inc">Скільки отримали, грн</label>
+        <div class="num"><button type="button" data-step="-5000" aria-label="Мінус 5 000">−</button><input id="inc" type="number" inputmode="numeric" value="50000" min="0" step="1000"><button type="button" data-step="5000" aria-label="Плюс 5 000">+</button></div>
+        <div class="chips"><button type="button" data-v="20000">20 000</button><button type="button" data-v="50000">50 000</button><button type="button" data-v="100000">100 000</button><button type="button" data-v="200000">200 000</button></div>
+      </div>
+    </form>
+  </div>
+
+  <section class="next"><h2>Далі</h2><div class="cards" id="next"></div>
+    <ul class="when"><li><b>до 20 січня</b>: ЄСВ за IV квартал, 5 707,02 грн</li><li><b>до 9 лютого</b>: декларація 3 групи</li><li><b>до 19 лютого</b>: єдиний податок і військовий збір за IV квартал</li></ul>
+  </section>
+
+  <div class="fb" id="fb"><span>Калькулятор допоміг?</span><button type="button">Так</button><button type="button">Ні, бракує…</button></div>
+
+  <section class="more"><h2>Як рахуємо</h2><p>3 група: 5% єдиного податку і 1% військового збору від усього доходу, плюс ЄСВ 1 902,34 грн на місяць. 1 і 2 група платять фіксовані суми навіть без доходу. Тут скорочена версія для показу дизайну: повна, з валютою за курсом НБУ і пільгами, на <a href="https://rahuy.com.ua/kalkulyator-fop/">сторінці калькулятора</a>.</p></section>
+</div>
+<nav class="proto-bar" aria-label="Варіанти дизайну"><a href="../">Огляд</a><a href="./">A: головна</a><a href="fop.html" aria-current="page">A: ФОП</a><a href="../b/fop.html">B</a><a href="../c/fop.html">C</a></nav>
+<script src="../proto.js"></script>
+<script>
+const f = document.getElementById("f"), $ = (id) => document.getElementById(id);
+const val = (n) => f.querySelector(`input[name="${n}"]:checked`).value;
+const WORD = { 1: "місяць", 3: "квартал", 12: "рік" };
+function run() {
+  const g = +val("g"), per = +val("per"), inc = Math.max(0, +$("inc").value || 0);
+  const x = P.fop(g, per, inc);
+  $("lbl").textContent = `Податки ${g} групи за ${WORD[per]}`;
+  $("big").textContent = P.money(x.total);
+  $("ctx").textContent = inc > 0 ? `${(x.total / inc * 100).toFixed(1).replace(".", ",")}% доходу. Вам лишається ${P.money(x.net, 0)}.` : "Без доходу платите лише фіксовані внески.";
+  $("parts").innerHTML = `<span>Єдиний<b>${P.money(x.ep, 0)}</b></span><span>Військовий<b>${P.money(x.vz, 0)}</b></span><span>ЄСВ<b>${P.money(x.esv, 0)}</b></span>`;
+  $("dl").innerHTML = g === 3
+    ? `<dt>Єдиний податок 5% від ${P.fmt(inc)}</dt><dd>${P.money(x.ep)}</dd><dt>Військовий збір 1%</dt><dd>${P.money(x.vz)}</dd><dt>ЄСВ 1 902,34 × ${per}</dt><dd>${P.money(x.esv)}</dd>`
+    : `<dt>Єдиний податок, фіксований</dt><dd>${P.money(x.ep)}</dd><dt>Військовий збір 864,70 × ${per}</dt><dd>${P.money(x.vz)}</dd><dt>ЄСВ 1 902,34 × ${per}</dt><dd>${P.money(x.esv)}</dd>`;
+  const other = g === 3 ? P.fop(2, per, inc) : P.fop(3, per, inc);
+  const diff = other.total - x.total;
+  $("next").innerHTML = [
+    `<a href="#" data-g="${g === 3 ? 2 : 3}"><small>Ви порахували ${g} групу</small><b>На ${g === 3 ? 2 : 3} групі було б ${P.money(other.total, 0)} (${diff > 0 ? "+" : "−"}${P.fmt(Math.abs(diff))})</b></a>`,
+    `<a href="https://rahuy.com.ua/zarplata-na-ruky/"><small>Думаєте, чи йти в найм</small><b>Скільки лишилося б із зарплати ${P.fmt(inc / per)} грн</b></a>`,
+    `<a href="https://rahuy.com.ua/kredyt-rozstrochka/"><small>Плануєте покупку з доходу</small><b>Реальна ставка розстрочки</b></a>`,
+  ].join("");
+  P.recent.add({ slug: "kalkulyator-fop", title: `ФОП ${g} гр., ${P.fmt(inc)} грн/${WORD[per]}`, value: P.money(x.total, 0), href: location.pathname });
+}
+f.addEventListener("input", run);
+f.addEventListener("change", run);
+f.querySelectorAll("[data-step]").forEach((b) => b.addEventListener("click", () => { $("inc").value = Math.max(0, (+$("inc").value || 0) + +b.dataset.step); run(); }));
+f.querySelectorAll("[data-v]").forEach((b) => b.addEventListener("click", () => { $("inc").value = b.dataset.v; run(); }));
+$("next").addEventListener("click", (e) => { const a = e.target.closest("[data-g]"); if (!a) return; e.preventDefault(); f.querySelector(`input[name="g"][value="${a.dataset.g}"]`).checked = true; run(); scrollTo({ top: 0, behavior: "smooth" }); });
+$("fb").addEventListener("click", (e) => { if (e.target.tagName === "BUTTON") $("fb").innerHTML = "<span>Дякуємо! Це допомагає вирішити, що покращити.</span>"; });
+run();
+</script>
+</body>
+</html>

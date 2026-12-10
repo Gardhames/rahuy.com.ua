@@ -127,3 +127,10 @@
 - Telegram: NEW 12-11 18:30 inverter post. Queue: 12-10 router (18:30), 12-11 inverter, 12-12 boiler, 12-13 FOP 2 vs 3.
 - www.rahuy.com.ua: certificate still *.github.io (not fixed).
 - Next: «базова соціальна допомога» calculator research (law + formula) or credit page depth (bank «оплата частинами» section); 2027 budget for salary/FOP.
+
+## 2026-12-10 (owner /goal: 3 redesign variants)
+- Research (ops/redesign/RESEARCH.md): Omni, Calculator.net, Bankrate, NN/g recommendation guidelines, UA FOP competitors.
+- Built 3 working prototypes in src/redesign → https://rahuy.com.ua/redesign/ (noindex + robots Disallow): A «Кнопки» (tool-first,
+  sticky LCD on top, Далі cards, recent calcs), B «Довідник» (guide with TOC, sentence answer, examples, terms, sources),
+  C «Помічник» (situations → journeys, 2-question FOP wizard, payment plan + .ics reminders). Overview page in Russian with
+  comparison + recommendation (A base + B lower page + C situations/calendar). Waiting for owner's choice before rolling out.

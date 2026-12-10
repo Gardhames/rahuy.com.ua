@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Варіант C: Податки ФОП за 2 питання — Рахуй</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../proto.css">
+<style>
+:root { --bg: #eef1f8; --card: #fff; --ink: #172033; --muted: #5a6479; --line: #dde2ee; --cobalt: #2347d1; --cobalt-2: #e6ebfc; --key: #ffc83d; --ok: #1f7a4d; }
+body { background: var(--bg); color: var(--ink); padding-bottom: 90px; font-size: 18px; line-height: 1.5; }
+.wrap { max-width: 680px; margin: 0 auto; padding: 0 16px; }
+header { display: flex; align-items: center; gap: 10px; padding: 16px 0 8px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 700 20px/1 Unbounded, sans-serif; }
+.logo i { width: 32px; height: 32px; border-radius: 9px; background: var(--key); display: grid; place-items: center; font: 800 20px/1 Unbounded; font-style: normal; }
+header a.back { margin-left: auto; font-size: 15px; color: var(--muted); }
+.progress { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin: 8px 0 18px; }
+.progress i { display: block; height: 100%; width: 0; background: var(--cobalt); transition: width .3s; }
+h1 { font: 700 clamp(22px, 6vw, 30px)/1.2 Unbounded, sans-serif; margin: 0 0 16px; }
+
+/* One question at a time. Answered questions collapse into a line you can tap to change. */
+.step { background: var(--card); border-radius: 22px; padding: 18px; margin-bottom: 10px; }
+.step h2 { font: 700 20px/1.3 "Golos Text"; margin: 0 0 4px; }
+.step .why { color: var(--muted); font-size: 15px; margin: 0 0 14px; }
+.opts { display: grid; gap: 8px; }
+.opt { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 10px; width: 100%; text-align: left; border: 2px solid var(--line); background: #fff; border-radius: 16px; padding: 14px 16px; cursor: pointer; font-size: 18px; }
+.opt small { grid-column: 1; color: var(--muted); font-size: 14px; }
+.opt:hover { border-color: var(--cobalt); }
+.opt.alt { border-style: dashed; }
+.done { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: var(--card); border: 0; border-radius: 16px; padding: 12px 16px; margin-bottom: 8px; font-size: 16px; cursor: pointer; }
+.done span { color: var(--muted); }
+.done b { margin-left: auto; color: var(--cobalt); font-size: 14px; }
+.own { display: flex; gap: 8px; margin-top: 8px; }
+.own input { flex: 1; min-width: 0; border: 2px solid var(--line); border-radius: 14px; padding: 14px; font: 700 20px/1 Unbounded; }
+.own button { border: 0; border-radius: 14px; background: var(--cobalt); color: #fff; padding: 0 18px; font-weight: 700; }
+
+.plan { background: var(--ink); color: #fff; border-radius: 24px; padding: 20px; }
+.plan .lbl { color: #b9c3da; font-size: 15px; }
+.plan .big { font: 800 clamp(32px, 10vw, 46px)/1.05 Unbounded; margin: 4px 0 6px; letter-spacing: -.02em; }
+.plan .big small { display: block; font: 600 16px/1.3 'Golos Text'; color: #b9c3da; margin-top: 2px; }
+.plan .ctx { color: #dfe5f2; font-size: 16px; }
+.plan ol { list-style: none; margin: 18px 0 0; padding: 0; }
+.plan li { display: grid; grid-template-columns: 74px 1fr auto; gap: 10px; align-items: baseline; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.14); font-size: 16px; }
+.plan li time { font-weight: 700; color: var(--key); }
+.plan li b { white-space: nowrap; }
+.plan .btns { display: grid; gap: 8px; margin-top: 16px; }
+.plan .btns a, .plan .btns button { display: block; text-align: center; padding: 14px; border-radius: 14px; font-weight: 700; text-decoration: none; border: 0; font-size: 16px; cursor: pointer; }
+.plan .primary { background: var(--key); color: var(--ink); }
+.plan .ghost { background: rgba(255,255,255,.1); color: #fff; }
+.then { margin-top: 14px; display: grid; gap: 8px; }
+.then a { display: block; background: var(--card); border-radius: 18px; padding: 14px 16px; text-decoration: none; }
+.then small { display: block; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a class="logo" href="./"><i>=</i>Рахуй</a><a class="back" href="./">Інша ситуація</a></header>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <h1>Податки ФОП за 2 питання</h1>
+  <div id="flow" aria-live="polite"></div>
+</div>
+<nav class="proto-bar" aria-label="Варіанти дизайну"><a href="../">Огляд</a><a href="../a/fop.html">A</a><a href="../b/fop.html">B</a><a href="./">C: головна</a><a href="fop.html" aria-current="page">C: ФОП</a></nav>
+<script src="../proto.js"></script>
+<script>
+const st = { g: null, inc: null, helper: false };
+const flow = document.getElementById("flow"), bar = document.getElementById("bar");
+const GNAME = { 1: "1 група", 2: "2 група", 3: "3 група" };
+
+function render() {
+  let h = "";
+  // Q1: group
+  if (st.g === null) {
+    if (!st.helper) {
+      h += `<section class="step"><h2>Яка у вас група?</h2><p class="why">Від групи залежить, чи податок фіксований, чи відсоток від доходу.</p><div class="opts">
+        <button class="opt" data-g="3">3 група<small>податок 5% від доходу</small></button>
+        <button class="opt" data-g="2">2 група<small>фіксовано 1 729,40 грн на місяць</small></button>
+        <button class="opt" data-g="1">1 група<small>фіксовано до 332,80 грн на місяць</small></button>
+        <button class="opt alt" data-help>Не знаю або ще обираю</button></div></section>`;
+    } else {
+      h += `<section class="step"><h2>З ким ви працюєте?</h2><p class="why">Підберемо групу, яка вам дозволена.</p><div class="opts">
+        <button class="opt" data-g="3">З компаніями або іноземними клієнтами<small>підходить лише 3 група</small></button>
+        <button class="opt" data-g="2">Тільки з людьми та іншими ФОП<small>можна 2 група, до 10 працівників</small></button>
+        <button class="opt" data-g="1">Продаю на ринку або побутові послуги<small>можна 1 група, без працівників</small></button></div></section>`;
+    }
+  } else h += `<button class="done" data-edit="g"><span>Група</span>${GNAME[st.g]}<b>змінити</b></button>`;
+
+  // Q2: income
+  if (st.g !== null && st.inc === null) {
+    h += `<section class="step"><h2>Скільки отримуєте за місяць?</h2><p class="why">${st.g === 3 ? "На 3 групі від цього залежать податок і збір." : "Податки 1 і 2 групи від доходу не залежать, але покажемо, скільки лишиться вам."}</p><div class="opts">
+      ${[20000, 40000, 60000, 100000].map((v) => `<button class="opt" data-inc="${v}">${P.fmt(v)} грн</button>`).join("")}</div>
+      <form class="own" id="own"><input type="number" inputmode="numeric" placeholder="Своя сума" aria-label="Своя сума, грн"><button>Далі</button></form></section>`;
+  } else if (st.inc !== null) h += `<button class="done" data-edit="inc"><span>Дохід</span>${P.fmt(st.inc)} грн на місяць<b>змінити</b></button>`;
+
+  // Result: a plan, not just a number.
+  if (st.g !== null && st.inc !== null) {
+    const m = P.fop(st.g, 1, st.inc), q = P.fop(st.g, 3, st.inc * 3), y = P.fop(st.g, 12, st.inc * 12);
+    const q3 = st.g === 3;
+    h += `<section class="plan"><div class="lbl">Ваші податки</div><div class="big">${P.money(m.total, 0)} <small>на місяць</small></div>
+      <div class="ctx">${st.inc ? (m.total / st.inc * 100).toFixed(1).replace(".", ",") + "% доходу. " : ""}За рік ${P.money(y.total, 0)}. Вам лишається ${P.money(Math.max(0, m.net), 0)} на місяць.</div>
+      <ol>
+        ${q3 ? "" : `<li><time>до 20 грудня</time><span>Єдиний податок і військовий збір за грудень</span><b>${P.money(m.ep + m.vz, 0)}</b></li>`}
+        <li><time>до 20 січня</time><span>ЄСВ за IV квартал</span><b>${P.money(q.esv, 0)}</b></li>
+        ${q3 ? `<li><time>до 9 лютого</time><span>Подати декларацію за IV квартал</span><b></b></li><li><time>до 19 лютого</time><span>Єдиний податок і військовий збір за квартал</span><b>${P.money(q.ep + q.vz, 0)}</b></li>` : `<li><time>до 1 березня</time><span>Річна декларація за 2026</span><b></b></li>`}
+      </ol>
+      <div class="btns"><button class="primary" id="ics">Додати нагадування в календар</button><a class="ghost" href="https://t.me/rahuy_calc">Нагадувати в Telegram</a></div></section>
+      <div class="then">
+        <a href="#" data-cmp="${q3 ? 2 : 3}"><small>А якби інша група?</small>${q3 ? "2 група" : "3 група"}: ${P.money(P.fop(q3 ? 2 : 3, 1, st.inc).total, 0)} на місяць</a>
+        <a href="https://rahuy.com.ua/zarplata-na-ruky/"><small>Порівняти з найманою роботою</small>Скільки лишилося б із зарплати ${P.fmt(st.inc)} грн</a>
+      </div>`;
+    P.recent.add({ slug: "kalkulyator-fop", title: `ФОП ${st.g} гр., ${P.fmt(st.inc)} грн/міс`, value: P.money(m.total, 0), href: location.pathname });
+  }
+  flow.innerHTML = h;
+  bar.style.width = (st.g === null ? 10 : st.inc === null ? 55 : 100) + "%";
+}
+
+flow.addEventListener("click", (e) => {
+  const t = e.target.closest("button, a"); if (!t) return;
+  if (t.dataset.g) { st.g = +t.dataset.g; st.helper = false; }
+  else if ("help" in t.dataset) st.helper = true;
+  else if (t.dataset.inc) st.inc = +t.dataset.inc;
+  else if (t.dataset.edit === "g") { st.g = null; }
+  else if (t.dataset.edit === "inc") { st.inc = null; }
+  else if (t.dataset.cmp) { e.preventDefault(); st.g = +t.dataset.cmp; }
+  else if (t.id === "ics") { ics(); return; }
+  else return;
+  render();
+  const focus = flow.querySelector(".step .opt, .plan");
+  focus?.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+flow.addEventListener("submit", (e) => { e.preventDefault(); const v = +e.target.querySelector("input").value; if (v >= 0 && e.target.querySelector("input").value !== "") { st.inc = v; render(); } });
+
+// Calendar reminders (.ics) with the amounts and a link back to the calculator.
+function ics() {
+  const q = P.fop(st.g, 3, st.inc * 3);
+  const ev = [["20270119", `ЄСВ за IV квартал: ${P.money(q.esv, 0)}`]];
+  if (st.g === 3) ev.push(["20270208", "Подати декларацію ФОП 3 групи за IV квартал"], ["20270218", `Єдиний податок і ВЗ за IV квартал: ${P.money(q.ep + q.vz, 0)}`]);
+  else ev.push(["20270228", "Річна декларація ФОП за 2026"]);
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Rahuy//UA"];
+  ev.forEach(([d, s], i) => lines.push("BEGIN:VEVENT", `UID:rahuy-fop-${d}-${i}@rahuy.com.ua`, `DTSTAMP:20261210T120000Z`, `DTSTART;VALUE=DATE:${d}`, `SUMMARY:${s}`, "DESCRIPTION:Перерахувати: https://rahuy.com.ua/kalkulyator-fop/", "BEGIN:VALARM", "TRIGGER:-P2D", "ACTION:DISPLAY", `DESCRIPTION:${s}`, "END:VALARM", "END:VEVENT"));
+  lines.push("END:VCALENDAR");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/calendar" }));
+  a.download = "podatky-fop.ics"; a.click();
+}
+render();
+</script>
+</body>
+</html>
