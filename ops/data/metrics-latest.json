@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T08:44:11.877Z",
+ "generated_at": "2026-12-10T22:26:51.405Z",
  "sources": {
   "gsc": {
    "range": {
@@ -45,6 +45,15 @@
      "impressions": 4,
      "ctr": 0,
      "position": 16.5
+    },
+    {
+     "keys": [
+      "2026-12-08"
+     ],
+     "clicks": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 6
     }
    ],
    "pages": [
@@ -59,12 +68,21 @@
     },
     {
      "keys": [
+      "https://rahuy.com.ua/akumulyator-invertor/"
+     ],
+     "clicks": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 11
+    },
+    {
+     "keys": [
       "https://rahuy.com.ua/kredyt-rozstrochka/"
      ],
      "clicks": 0,
-     "impressions": 4,
+     "impressions": 6,
      "ctr": 0,
-     "position": 17.5
+     "position": 12.833333333333334
     }
    ],
    "index": [
@@ -101,12 +119,14 @@
     },
     {
      "url": "https://rahuy.com.ua/kalkulyator-komunalnykh-posluh/",
-     "verdict": "NEUTRAL",
-     "coverage": "Невідома Google URL-адреса",
-     "lastCrawl": null,
-     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
-     "canonical": null,
-     "sitemaps": []
+     "verdict": "PASS",
+     "coverage": "Надіслано та проіндексовано",
+     "lastCrawl": "2026-12-10T21:53:53Z",
+     "fetch": "SUCCESSFUL",
+     "canonical": "https://rahuy.com.ua/kalkulyator-komunalnykh-posluh/",
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/kredyt-rozstrochka/",
@@ -120,13 +140,26 @@
      ]
     },
     {
+     "url": "https://rahuy.com.ua/potuzhnist-invertora/",
+     "verdict": "PASS",
+     "coverage": "Надіслано та проіндексовано",
+     "lastCrawl": "2026-12-10T21:57:01Z",
+     "fetch": "SUCCESSFUL",
+     "canonical": "https://rahuy.com.ua/potuzhnist-invertora/",
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
+    },
+    {
      "url": "https://rahuy.com.ua/pro-sait/",
-     "verdict": "NEUTRAL",
-     "coverage": "Невідома Google URL-адреса",
-     "lastCrawl": null,
-     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
-     "canonical": null,
-     "sitemaps": []
+     "verdict": "PASS",
+     "coverage": "Надіслано та проіндексовано",
+     "lastCrawl": "2026-12-10T21:55:59Z",
+     "fetch": "SUCCESSFUL",
+     "canonical": "https://rahuy.com.ua/pro-sait/",
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/router-vid-poverbanka/",
@@ -141,12 +174,14 @@
     },
     {
      "url": "https://rahuy.com.ua/taryfy-komunalni-posluhy/",
-     "verdict": "NEUTRAL",
-     "coverage": "Невідома Google URL-адреса",
-     "lastCrawl": null,
-     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
-     "canonical": null,
-     "sitemaps": []
+     "verdict": "PASS",
+     "coverage": "Надіслано та проіндексовано",
+     "lastCrawl": "2026-12-10T21:55:59Z",
+     "fetch": "SUCCESSFUL",
+     "canonical": "https://rahuy.com.ua/taryfy-komunalni-posluhy/",
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/zarplata-na-ruky/",
@@ -155,9 +190,7 @@
      "lastCrawl": "2026-12-09T16:10:21Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/zarplata-na-ruky/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     }
    ]
   },
@@ -165,21 +198,21 @@
    "site": "rahuy.com.ua",
    "countries": [
     {
-     "count": 180,
+     "count": 250,
      "dimensions": {
       "countryName": "UA"
      },
      "sum": {
-      "visits": 20
+      "visits": 30
      }
     },
     {
-     "count": 30,
+     "count": 60,
      "dimensions": {
       "countryName": "US"
      },
      "sum": {
-      "visits": 30
+      "visits": 60
      }
     }
    ],
@@ -212,56 +245,56 @@
      }
     },
     {
-     "count": 30,
+     "count": 130,
      "dimensions": {
       "date": "2026-12-10"
      },
      "sum": {
-      "visits": 20
+      "visits": 60
      }
     }
    ],
    "devices": [
     {
-     "count": 150,
+     "count": 220,
      "dimensions": {
       "deviceType": "mobile"
      },
      "sum": {
-      "visits": 30
+      "visits": 40
      }
     },
     {
-     "count": 60,
+     "count": 90,
      "dimensions": {
       "deviceType": "desktop"
      },
      "sum": {
-      "visits": 20
+      "visits": 50
      }
     }
    ],
    "pages": [
     {
-     "count": 80,
+     "count": 100,
      "dimensions": {
       "requestPath": "/zarplata-na-ruky/"
      },
      "sum": {
-      "visits": 0
+      "visits": 10
      }
     },
     {
-     "count": 60,
+     "count": 80,
      "dimensions": {
       "requestPath": "/"
      },
      "sum": {
-      "visits": 30
+      "visits": 40
      }
     },
     {
-     "count": 50,
+     "count": 60,
      "dimensions": {
       "requestPath": "/kalkulyator-fop/"
      },
@@ -270,7 +303,7 @@
      }
     },
     {
-     "count": 10,
+     "count": 20,
      "dimensions": {
       "requestPath": "/kalkulyator-komunalnykh-posluh/"
      },
@@ -279,18 +312,36 @@
      }
     },
     {
-     "count": 10,
+     "count": 20,
+     "dimensions": {
+      "requestPath": "/akumulyator-invertor/"
+     },
+     "sum": {
+      "visits": 0
+     }
+    },
+    {
+     "count": 20,
      "dimensions": {
       "requestPath": "/router-vid-poverbanka/"
      },
      "sum": {
-      "visits": 0
+      "visits": 10
+     }
+    },
+    {
+     "count": 10,
+     "dimensions": {
+      "requestPath": "/kredyt-rozstrochka/"
+     },
+     "sum": {
+      "visits": 10
      }
     }
    ],
    "refs": [
     {
-     "count": 160,
+     "count": 220,
      "dimensions": {
       "refererHost": "rahuy.com.ua"
      },
@@ -299,34 +350,16 @@
      }
     },
     {
-     "count": 50,
+     "count": 90,
      "dimensions": {
       "refererHost": ""
      },
      "sum": {
-      "visits": 50
+      "visits": 90
      }
     }
    ],
    "recent": [
-    {
-     "avg": {
-      "sampleInterval": 1
-     },
-     "count": 1,
-     "dimensions": {
-      "countryName": "GB",
-      "datetimeHour": "2026-12-09T05:00:00Z",
-      "deviceType": "desktop",
-      "refererHost": "",
-      "requestPath": "/",
-      "userAgentBrowser": "Chrome",
-      "userAgentOS": "Linux"
-     },
-     "sum": {
-      "visits": 1
-     }
-    },
     {
      "avg": {
       "sampleInterval": 1
@@ -343,6 +376,24 @@
      },
      "sum": {
       "visits": 0
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "GB",
+      "datetimeHour": "2026-12-09T05:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/",
+      "userAgentBrowser": "Chrome",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 1
      }
     },
     {
@@ -427,7 +478,7 @@
       "datetimeHour": "2026-12-09T15:00:00Z",
       "deviceType": "mobile",
       "refererHost": "rahuy.com.ua",
-      "requestPath": "/router-vid-poverbanka/",
+      "requestPath": "/",
       "userAgentBrowser": "MobileSafari",
       "userAgentOS": "iOS"
      },
@@ -445,7 +496,7 @@
       "datetimeHour": "2026-12-09T15:00:00Z",
       "deviceType": "mobile",
       "refererHost": "rahuy.com.ua",
-      "requestPath": "/",
+      "requestPath": "/router-vid-poverbanka/",
       "userAgentBrowser": "MobileSafari",
       "userAgentOS": "iOS"
      },
@@ -529,42 +580,6 @@
      "avg": {
       "sampleInterval": 1
      },
-     "count": 2,
-     "dimensions": {
-      "countryName": "UA",
-      "datetimeHour": "2026-12-10T08:00:00Z",
-      "deviceType": "mobile",
-      "refererHost": "",
-      "requestPath": "/kalkulyator-komunalnykh-posluh/",
-      "userAgentBrowser": "MobileSafari",
-      "userAgentOS": "iOS"
-     },
-     "sum": {
-      "visits": 2
-     }
-    },
-    {
-     "avg": {
-      "sampleInterval": 1
-     },
-     "count": 1,
-     "dimensions": {
-      "countryName": "UA",
-      "datetimeHour": "2026-12-10T08:00:00Z",
-      "deviceType": "mobile",
-      "refererHost": "rahuy.com.ua",
-      "requestPath": "/router-vid-poverbanka/",
-      "userAgentBrowser": "MobileSafari",
-      "userAgentOS": "iOS"
-     },
-     "sum": {
-      "visits": 0
-     }
-    },
-    {
-     "avg": {
-      "sampleInterval": 1
-     },
      "count": 1,
      "dimensions": {
       "countryName": "UA",
@@ -596,11 +611,1109 @@
      "sum": {
       "visits": 0
      }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-10T08:00:00Z",
+      "deviceType": "mobile",
+      "refererHost": "rahuy.com.ua",
+      "requestPath": "/router-vid-poverbanka/",
+      "userAgentBrowser": "MobileSafari",
+      "userAgentOS": "iOS"
+     },
+     "sum": {
+      "visits": 0
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 2,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-10T08:00:00Z",
+      "deviceType": "mobile",
+      "refererHost": "",
+      "requestPath": "/kalkulyator-komunalnykh-posluh/",
+      "userAgentBrowser": "MobileSafari",
+      "userAgentOS": "iOS"
+     },
+     "sum": {
+      "visits": 2
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 2,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-10T14:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/kalkulyator-fop/",
+      "userAgentBrowser": "ChromeHeadless",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 2
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-10T14:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/router-vid-poverbanka/",
+      "userAgentBrowser": "ChromeHeadless",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-10T14:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/akumulyator-invertor/",
+      "userAgentBrowser": "ChromeHeadless",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-10T14:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/pro-sait/",
+      "userAgentBrowser": "ChromeHeadless",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-10T14:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/taryfy-komunalni-posluhy/",
+      "userAgentBrowser": "ChromeHeadless",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 2,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-10T14:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/",
+      "userAgentBrowser": "ChromeHeadless",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 2
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 2,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-10T14:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/kalkulyator-komunalnykh-posluh/",
+      "userAgentBrowser": "ChromeHeadless",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 2
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 2,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-10T14:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/zarplata-na-ruky/",
+      "userAgentBrowser": "ChromeHeadless",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 2
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-10T14:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/potuzhnist-invertora/",
+      "userAgentBrowser": "ChromeHeadless",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 2,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-10T14:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/kredyt-rozstrochka/",
+      "userAgentBrowser": "ChromeHeadless",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 2
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-10T15:00:00Z",
+      "deviceType": "mobile",
+      "refererHost": "",
+      "requestPath": "/",
+      "userAgentBrowser": "MobileSafari",
+      "userAgentOS": "iOS"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-10T16:00:00Z",
+      "deviceType": "mobile",
+      "refererHost": "rahuy.com.ua",
+      "requestPath": "/kalkulyator-fop/",
+      "userAgentBrowser": "MobileSafari",
+      "userAgentOS": "iOS"
+     },
+     "sum": {
+      "visits": 0
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-10T16:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/akumulyator-invertor/",
+      "userAgentBrowser": "ChromeHeadless",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-10T16:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/router-vid-poverbanka/",
+      "userAgentBrowser": "ChromeHeadless",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-10T16:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/potuzhnist-invertora/",
+      "userAgentBrowser": "ChromeHeadless",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-10T16:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/pro-sait/",
+      "userAgentBrowser": "ChromeHeadless",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-10T16:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/kalkulyator-fop/",
+      "userAgentBrowser": "ChromeHeadless",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 2,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-10T16:00:00Z",
+      "deviceType": "mobile",
+      "refererHost": "rahuy.com.ua",
+      "requestPath": "/",
+      "userAgentBrowser": "MobileSafari",
+      "userAgentOS": "iOS"
+     },
+     "sum": {
+      "visits": 0
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-10T16:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/zarplata-na-ruky/",
+      "userAgentBrowser": "ChromeHeadless",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-10T16:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/kredyt-rozstrochka/",
+      "userAgentBrowser": "ChromeHeadless",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-10T16:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/takoi-nemaie/",
+      "userAgentBrowser": "ChromeHeadless",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-10T16:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/kalkulyator-komunalnykh-posluh/",
+      "userAgentBrowser": "ChromeHeadless",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-10T16:00:00Z",
+      "deviceType": "mobile",
+      "refererHost": "rahuy.com.ua",
+      "requestPath": "/router-vid-poverbanka/",
+      "userAgentBrowser": "MobileSafari",
+      "userAgentOS": "iOS"
+     },
+     "sum": {
+      "visits": 0
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-10T16:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/taryfy-komunalni-posluhy/",
+      "userAgentBrowser": "ChromeHeadless",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-10T16:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/",
+      "userAgentBrowser": "ChromeHeadless",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-10T16:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/",
+      "userAgentBrowser": "Chrome",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-10T17:00:00Z",
+      "deviceType": "mobile",
+      "refererHost": "rahuy.com.ua",
+      "requestPath": "/kredyt-rozstrochka/",
+      "userAgentBrowser": "MobileSafari",
+      "userAgentOS": "iOS"
+     },
+     "sum": {
+      "visits": 0
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 2,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-10T17:00:00Z",
+      "deviceType": "mobile",
+      "refererHost": "",
+      "requestPath": "/router-vid-poverbanka/",
+      "userAgentBrowser": "MobileSafari",
+      "userAgentOS": "iOS"
+     },
+     "sum": {
+      "visits": 2
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-10T17:00:00Z",
+      "deviceType": "mobile",
+      "refererHost": "rahuy.com.ua",
+      "requestPath": "/akumulyator-invertor/",
+      "userAgentBrowser": "MobileSafari",
+      "userAgentOS": "iOS"
+     },
+     "sum": {
+      "visits": 0
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-10T17:00:00Z",
+      "deviceType": "mobile",
+      "refererHost": "",
+      "requestPath": "/",
+      "userAgentBrowser": "MobileSafari",
+      "userAgentOS": "iOS"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 2,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-10T17:00:00Z",
+      "deviceType": "mobile",
+      "refererHost": "rahuy.com.ua",
+      "requestPath": "/",
+      "userAgentBrowser": "MobileSafari",
+      "userAgentOS": "iOS"
+     },
+     "sum": {
+      "visits": 0
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-10T18:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/router-vid-poverbanka/",
+      "userAgentBrowser": "ChromeHeadless",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-10T18:00:00Z",
+      "deviceType": "mobile",
+      "refererHost": "rahuy.com.ua",
+      "requestPath": "/akumulyator-invertor/",
+      "userAgentBrowser": "MobileSafari",
+      "userAgentOS": "iOS"
+     },
+     "sum": {
+      "visits": 0
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-10T18:00:00Z",
+      "deviceType": "mobile",
+      "refererHost": "rahuy.com.ua",
+      "requestPath": "/",
+      "userAgentBrowser": "MobileSafari",
+      "userAgentOS": "iOS"
+     },
+     "sum": {
+      "visits": 0
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-10T19:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/",
+      "userAgentBrowser": "ChromeHeadless",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-10T19:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/kalkulyator-fop/",
+      "userAgentBrowser": "ChromeHeadless",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-10T19:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/taryfy-komunalni-posluhy/",
+      "userAgentBrowser": "ChromeHeadless",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-10T19:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/zarplata-na-ruky/",
+      "userAgentBrowser": "ChromeHeadless",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 2,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-10T19:00:00Z",
+      "deviceType": "mobile",
+      "refererHost": "rahuy.com.ua",
+      "requestPath": "/",
+      "userAgentBrowser": "MobileSafari",
+      "userAgentOS": "iOS"
+     },
+     "sum": {
+      "visits": 0
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 2,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-10T19:00:00Z",
+      "deviceType": "mobile",
+      "refererHost": "rahuy.com.ua",
+      "requestPath": "/potuzhnist-invertora/",
+      "userAgentBrowser": "MobileSafari",
+      "userAgentOS": "iOS"
+     },
+     "sum": {
+      "visits": 0
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-10T19:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/router-vid-poverbanka/",
+      "userAgentBrowser": "ChromeHeadless",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 2,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-10T19:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/akumulyator-invertor/",
+      "userAgentBrowser": "ChromeHeadless",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 2
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-10T19:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/potuzhnist-invertora/",
+      "userAgentBrowser": "ChromeHeadless",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 6,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-10T19:00:00Z",
+      "deviceType": "mobile",
+      "refererHost": "rahuy.com.ua",
+      "requestPath": "/akumulyator-invertor/",
+      "userAgentBrowser": "MobileSafari",
+      "userAgentOS": "iOS"
+     },
+     "sum": {
+      "visits": 0
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-10T19:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/kredyt-rozstrochka/",
+      "userAgentBrowser": "ChromeHeadless",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "US",
+      "datetimeHour": "2026-12-10T19:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/kalkulyator-komunalnykh-posluh/",
+      "userAgentBrowser": "ChromeHeadless",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-10T20:00:00Z",
+      "deviceType": "mobile",
+      "refererHost": "",
+      "requestPath": "/",
+      "userAgentBrowser": "MobileSafari",
+      "userAgentOS": "iOS"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-10T20:00:00Z",
+      "deviceType": "mobile",
+      "refererHost": "rahuy.com.ua",
+      "requestPath": "/akumulyator-invertor/",
+      "userAgentBrowser": "MobileSafari",
+      "userAgentOS": "iOS"
+     },
+     "sum": {
+      "visits": 0
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-10T20:00:00Z",
+      "deviceType": "mobile",
+      "refererHost": "rahuy.com.ua",
+      "requestPath": "/",
+      "userAgentBrowser": "MobileSafari",
+      "userAgentOS": "iOS"
+     },
+     "sum": {
+      "visits": 0
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 2,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-10T20:00:00Z",
+      "deviceType": "mobile",
+      "refererHost": "rahuy.com.ua",
+      "requestPath": "/zarplata-na-ruky/",
+      "userAgentBrowser": "MobileSafari",
+      "userAgentOS": "iOS"
+     },
+     "sum": {
+      "visits": 0
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-10T20:00:00Z",
+      "deviceType": "mobile",
+      "refererHost": "rahuy.com.ua",
+      "requestPath": "/kalkulyator-fop/",
+      "userAgentBrowser": "MobileSafari",
+      "userAgentOS": "iOS"
+     },
+     "sum": {
+      "visits": 0
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-10T20:00:00Z",
+      "deviceType": "mobile",
+      "refererHost": "rahuy.com.ua",
+      "requestPath": "/kalkulyator-komunalnykh-posluh/",
+      "userAgentBrowser": "MobileSafari",
+      "userAgentOS": "iOS"
+     },
+     "sum": {
+      "visits": 0
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-10T21:00:00Z",
+      "deviceType": "mobile",
+      "refererHost": "rahuy.com.ua",
+      "requestPath": "/kalkulyator-fop/",
+      "userAgentBrowser": "MobileSafari",
+      "userAgentOS": "iOS"
+     },
+     "sum": {
+      "visits": 0
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-10T21:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/kalkulyator-fop/",
+      "userAgentBrowser": "Chrome",
+      "userAgentOS": "Windows"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-10T21:00:00Z",
+      "deviceType": "mobile",
+      "refererHost": "rahuy.com.ua",
+      "requestPath": "/",
+      "userAgentBrowser": "MobileSafari",
+      "userAgentOS": "iOS"
+     },
+     "sum": {
+      "visits": 0
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 2,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-10T21:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "rahuy.com.ua",
+      "requestPath": "/potuzhnist-invertora/",
+      "userAgentBrowser": "Chrome",
+      "userAgentOS": "Windows"
+     },
+     "sum": {
+      "visits": 0
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-10T21:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "rahuy.com.ua",
+      "requestPath": "/zarplata-na-ruky/",
+      "userAgentBrowser": "Chrome",
+      "userAgentOS": "Windows"
+     },
+     "sum": {
+      "visits": 0
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 3,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-10T21:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "rahuy.com.ua",
+      "requestPath": "/",
+      "userAgentBrowser": "Chrome",
+      "userAgentOS": "Windows"
+     },
+     "sum": {
+      "visits": 0
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-10T21:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "rahuy.com.ua",
+      "requestPath": "/kredyt-rozstrochka/",
+      "userAgentBrowser": "Chrome",
+      "userAgentOS": "Windows"
+     },
+     "sum": {
+      "visits": 0
+     }
     }
    ]
   },
   "telegram": {
-   "subscribers": 4
+   "subscribers": 6
   }
  }
 }
