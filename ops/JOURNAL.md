@@ -177,3 +177,13 @@
 - ~21:20 (owner sent the PDF: 3 pages, empty first page, cut device list, browser URL lines). PDF is now a one-page
   report: result first, notes/payment dates, «Що враховано» in two columns, short link (only changed fields), no browser
   header/footer. All 7 calculators fit one A4 page.
+- ~21:50 (owner: rewrite all site texts with rahuy-copywriter + copywriting + copy-editing skills, hide extra text in
+  tips; first asked about risks to Google/reputation). Told the owner: no harm if titles/H1/URLs/H2/FAQ questions and
+  numbers stay; tips only for field help (data-tip may not be indexed). Mode B edits on all 7 calculators, tariffs, home,
+  /pro-sait/: shorter leads, field hints → «i» tips (dynamic ones for FOP group/income/rate and salary benefit),
+  contrast/negation phrasing removed, FAQ answers start with the number. Fixes found while editing: «розстрочка 0%» is
+  more than twice «комісія × 12» (was «майже вдвічі»); gas distribution example 100 × 1,788 (was «1,79 = 178,80»);
+  two-zone meter is never dearer than one-zone for households, three-zone beats two-zone only if peak < 1/5 of night;
+  battery: inverter idle is 1/3–1/2 of a 15 W router's draw (was «майже половина»); home: tariffs are not all daily
+  (was «оновлюються щодня»); FOP 2027 note updated (budget adopted 12-10). New scripts/copy-audit.mjs: number diff
+  before/after — only intended changes. Phone first screens: 3–12 fewer words, answer 28–163 px higher, +1–6 «i» taps.

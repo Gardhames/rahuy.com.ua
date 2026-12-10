@@ -113,6 +113,13 @@ content, SEO, promotion, paid ads — is Claude's job.
   or #dzherela) — keep those ids on the "how we calculate"/sources sections.
 - Mobile: ONE sticky element — the compact answer strip under the header (calc.js), never a bottom bar (keyboard covers it).
 - Info tips (.tip) only for supplemental explanations of jargon; never hide something needed to use the calculator.
+  Field explanations live in a tip «i» next to the label, not in visible .hint lines (owner 2026-12-10: less text on screen);
+  a visible hint stays only where it is part of the answer (e.g. the source line under an auto-filled price). Text people
+  search for (explanations, tables, FAQ) never goes into tips: Google may ignore data-tip text.
+- Copy: skills rahuy-copywriter + copywriting + copy-editing (mode B: keep the voice, cut filler, numbers first). Keep
+  titles, H1, URLs, H2s and FAQ questions unless ops/keywords.json says otherwise. Before/after any rewrite:
+  `node scripts/copy-audit.mjs --save /tmp/before.json` … edit … `node scripts/copy-audit.mjs /tmp/before.json`: every
+  number that disappears or appears must be intended (a fix or a new verified fact).
 - Money results show a breakdown bar R.split(id, [{l, v}]) (where the money goes; legend in words). Use it on any
   new money calculator: place <div class="split" id="r-split" hidden></div> after .ctx.
 - money/home calculators get the Telegram "напишемо, коли варто перерахувати" line automatically; FOP has .ics reminders.

@@ -18,11 +18,11 @@
   "faq": [
     {
       "q": "На скільки вистачить повербанка 20000 мА·год для роутера?",
-      "a": "Звичайний Wi-Fi роутер бере близько 6 Вт, і повербанк на 20000 мА·год протримає його приблизно 10,5 години. Якщо разом з роутером живити оптичний термінал (ONU), навантаження зростає до 10 Вт, і виходить трохи більше 6 годин. Розрахунок для повербанка, який сам видає 12 В."
+      "a": "Приблизно 10,5 години, якщо це звичайний Wi-Fi роутер на 6 Вт. Разом з оптичним терміналом (ONU) навантаження зростає до 10 Вт, і виходить трохи більше 6 годин. Розрахунок для повербанка, який сам видає 12 В."
     },
     {
       "q": "Скільки працює роутер від повербанка 10000 мА·год?",
-      "a": "Роутер на 6 Вт працюватиме близько 5 годин, роутер з оптичним терміналом приблизно 3 години. Через підвищувальний кабель 5→12 В час скорочується ще приблизно на 12%, бо частина енергії йде на друге перетворення."
+      "a": "Близько 5 годин для роутера на 6 Вт і приблизно 3 години для роутера з оптичним терміналом. Через підвищувальний кабель 5→12 В час скорочується ще приблизно на 12%: частина енергії йде на друге перетворення."
     },
     {
       "q": "Скільки споживає роутер?",
@@ -40,6 +40,10 @@
   "changelog": [
     {
       "date": "2026-12-10",
+      "text": "Тексти скорочено: пояснення до полів перенесено в підказки «i». Цифри й формули не змінювалися."
+    },
+    {
+      "date": "2026-12-10",
       "text": "Поля перевіряють введене: кома або крапка в дробах, межі для кожного числа, підказка під полем, якщо щось не так."
     },
     {
@@ -53,7 +57,7 @@
 }
 -->
 <h1>Скільки працює роутер від повербанка</h1>
-<p class="lead">Виберіть, що живите, і вкажіть ємність повербанка з корпусу. Калькулятор враховує втрати на перетворення напруги, тому час вийде реальний, а не з реклами.</p>
+<p class="lead">Виберіть, що живите, і вкажіть ємність повербанка з корпусу. Калькулятор враховує втрати на перетворення напруги, тому час вийде реальний.</p>
 
 <div class="calc-layout">
 <form id="calc" class="panel" onsubmit="return false">
@@ -85,41 +89,36 @@
     </div>
     <div class="grid" style="margin-top:14px">
       <div class="field">
-        <label for="mah">Ємність одного повербанка</label>
+        <label for="mah">Ємність одного <span class="nw">повербанка <button type="button" class="tip" aria-label="Пояснення" data-tip="Найбільше число на корпусі, в мА·год.">i</button></span></label>
         <div class="unit"><input id="mah" type="text" autocomplete="off" inputmode="numeric" max="500000" min="1000" step="1000" value="20000"><span>мА·год</span></div>
-        <div class="hint">Найбільше число на корпусі</div>
       </div>
       <div class="field">
         <label for="count">Скільки повербанків</label>
         <div class="unit"><input id="count" type="text" autocomplete="off" inputmode="numeric" max="50" min="1" step="1" value="1"><span>шт</span></div>
       </div>
     </div>
-    <span class="flabel" id="conn-l">Як підключено роутер</span>
+    <span class="flabel" id="conn-l">Як підключено <span class="nw">роутер <button type="button" class="tip" aria-label="Пояснення" data-tip="Перший варіант: тригер-кабель USB-C (Power Delivery) або окремий DC-вихід на повербанку.">i</button></span></span>
     <div class="seg seg-col" role="radiogroup" aria-labelledby="conn-l">
       <label><input type="radio" name="conn" value="out12" checked><span>Повербанк сам дає 9 або 12 В</span></label>
       <label><input type="radio" name="conn" value="boost"><span>USB 5 В + підвищувальний кабель</span></label>
       <label><input type="radio" name="conn" value="usb5"><span>Роутер живиться від 5 В</span></label>
     </div>
-    <div class="hint" style="margin-top:6px">Перший варіант: тригер-кабель USB-C (Power Delivery) або окремий DC-вихід</div>
   </fieldset>
 
   <details class="group more">
     <summary>Точніші налаштування</summary>
     <div class="grid" style="margin-top:14px">
       <div class="field">
-        <label for="eff">Скільки енергії доходить до роутера <button type="button" class="tip" aria-label="Звідки цифра" data-tip="Повербанк перетворює 3,7 В елементів на 5, 9 чи 12 В і втрачає на цьому частину енергії. Xiaomi для моделі на 20000 мА·год обіцяє 88–91% у лабораторних умовах. Ми беремо 85% із запасом на кабель і знос, а для підвищувального кабелю 75%, бо там друге перетворення.">i</button></label>
+        <label for="eff">Скільки енергії доходить до роутера <button type="button" class="tip" aria-label="Звідки цифра" data-tip="Повербанк перетворює 3,7 В елементів на 5, 9 чи 12 В і втрачає на цьому частину енергії. Xiaomi для моделі на 20000 мА·год обіцяє 88–91% у лабораторних умовах. Ми беремо 85% із запасом на кабель і знос, а для підвищувального кабелю 75%, бо там друге перетворення. Старий повербанк або холод: ставте менше.">i</button></label>
         <div class="unit"><input id="eff" type="text" autocomplete="off" inputmode="decimal" min="30" max="100" value="85"><span>%</span></div>
-        <div class="hint">Старий повербанк або холод: ставте менше</div>
       </div>
       <div class="field">
-        <label for="vcell">Напруга елементів</label>
+        <label for="vcell">Напруга <span class="nw">елементів <button type="button" class="tip" aria-label="Пояснення" data-tip="Пишуть на корпусі: 3,6 В, 3,7 В або 3,85 В.">i</button></span></label>
         <div class="unit"><input id="vcell" type="text" autocomplete="off" inputmode="decimal" min="3" max="12" step="0.05" value="3.7"><span>В</span></div>
-        <div class="hint">На корпусі: 3,6 В, 3,7 В або 3,85 В</div>
       </div>
       <div class="field">
-        <label for="pin">Потужність зарядки повербанка</label>
+        <label for="pin">Потужність зарядки <span class="nw">повербанка <button type="button" class="tip" aria-label="Пояснення" data-tip="Потужність зарядного пристрою, від якого заряджаєте повербанк. Потрібна, щоб оцінити час зарядки.">i</button></span></label>
         <div class="unit"><input id="pin" type="text" autocomplete="off" inputmode="decimal" max="300" min="0" value="18"><span>Вт</span></div>
-        <div class="hint">Щоб оцінити, скільки він заряджатиметься</div>
       </div>
     </div>
   </details>
@@ -171,7 +170,7 @@
 <p>Через підвищувальний кабель 5→12 В час буде приблизно на 12% меншим. Для відключень по 4 години на роутер з оптикою потрібен повербанк щонайменше на 20000 мА·год.</p>
 
 <h2 id="spozhyvannia">Скільки споживає роутер і оптичний термінал</h2>
-<p>На блоці живлення роутера пишуть максимум, наприклад «12 V 1 A», тобто 12 Вт. Насправді роутер бере помітно менше, і саме реальне споживання визначає, на скільки вистачить повербанка.</p>
+<p>На блоці живлення роутера пишуть максимум, наприклад «12 V 1 A», тобто 12 Вт. Насправді роутер бере помітно менше, а час роботи залежить саме від реального споживання.</p>
 <div class="panel table-panel scroll">
 <table class="data">
   <tr><th>Пристрій</th><th>Типово, Вт</th></tr>
@@ -182,7 +181,7 @@
   <tr><td>Модем-роутер DSL або кабельний</td><td>9–13</td></tr>
 </table>
 </div>
-<p>Цифри взяті із замірів у <a href="https://www.prysmian.com/staticres/energy-consumption-whitepaper/18/" rel="noopener">звіті Prysmian про енергоспоживання мереж доступу</a>: простий роутер 3–4 Вт, DSL-роутер 9–11 Вт, кабельний модем 11–13 Вт, <a href="https://www.prysmian.com/staticres/energy-consumption-whitepaper/26/" rel="noopener">оптичний термінал близько 3,5 Вт</a>. Найточніше можна заміряти свій роутер побутовим ватметром з розеткою.</p>
+<p>Цифри взяті із замірів у <a href="https://www.prysmian.com/staticres/energy-consumption-whitepaper/18/" rel="noopener">звіті Prysmian про енергоспоживання мереж доступу</a>: простий роутер 3–4 Вт, DSL-роутер 9–11 Вт, кабельний модем 11–13 Вт, <a href="https://www.prysmian.com/staticres/energy-consumption-whitepaper/26/" rel="noopener">оптичний термінал близько 3,5 Вт</a>. Найточніше заміряти свій роутер ватметром-розеткою.</p>
 
 <h2 id="pidkliuchennia">Як підключити роутер до повербанка</h2>
 <ol>

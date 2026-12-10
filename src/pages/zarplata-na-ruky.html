@@ -39,6 +39,10 @@
   "changelog": [
     {
       "date": "2026-12-10",
+      "text": "Тексти скорочено: пояснення до полів перенесено в підказки «i». Цифри й формули не змінювалися. Додали, скільки буде на руки з мінімальної зарплати у 2027 році."
+    },
+    {
+      "date": "2026-12-10",
       "text": "Поля перевіряють введене: кома або крапка в дробах, межі для кожного числа, підказка під полем, якщо щось не так."
     },
     {
@@ -62,7 +66,7 @@
 }
 -->
 <h1>Калькулятор зарплати на руки 2026</h1>
-<p class="lead">Введіть нараховану зарплату і побачите, скільки прийде на картку після ПДФО та військового збору. Або навпаки: скільки треба нарахувати, щоб на руки вийшла потрібна сума.</p>
+<p class="lead">Введіть нараховану зарплату і побачите, скільки прийде на картку після податків. Або навпаки: скільки треба нарахувати, щоб отримати потрібну суму.</p>
 
 <div class="calc-layout">
 <form id="calc" class="panel" onsubmit="return false">
@@ -73,9 +77,8 @@
       <label><input type="radio" name="dir" value="net"><span>Знаю суму на руки</span></label>
     </div>
     <div class="field" style="margin-top:14px">
-      <label for="amount" id="amount-label">Нарахована зарплата за місяць</label>
+      <label for="amount"><span id="amount-label">Нарахована зарплата за місяць</span> <button type="button" class="tip" id="amount-tip" aria-label="Яку суму вводити" data-tip="Сума з договору чи наказу, до утримання податків.">i</button></label>
       <div class="unit"><input id="amount" type="text" autocomplete="off" inputmode="decimal" max="10000000" min="0" step="0.01" value="20000"><span>грн</span></div>
-      <div class="hint" id="amount-hint">Сума з договору чи наказу, до утримання податків</div>
     </div>
     <div class="chips" id="presets" aria-label="Типові суми" style="margin:14px 0 0">
       <button type="button" class="chip" data-v="8647">Мінімалка 8 647</button>
@@ -88,13 +91,12 @@
   <details class="group more" id="psp-box">
     <summary>Податкова соціальна пільга</summary>
     <div class="field" style="margin-top:14px">
-      <span class="flabel">Чи є у вас пільга</span>
+      <span class="flabel">Чи є у вас <span class="nw">пільга <button type="button" class="tip" id="psp-tip" aria-label="Коли діє пільга" data-tip="Пільга зменшує ПДФО, тільки якщо зарплата не більша за 4 660 грн. Для батьків двох і більше дітей межа 4 660 грн на кожну дитину до 18 років.">i</button></span></span>
       <div class="seg" role="radiogroup" aria-label="Податкова соціальна пільга">
         <label><input type="radio" name="psp" value="none" checked><span>Немає</span></label>
         <label><input type="radio" name="psp" value="base"><span>Звичайна</span></label>
         <label><input type="radio" name="psp" value="kids"><span>Двоє і більше дітей</span></label>
       </div>
-      <div class="hint">Пільга діє, тільки якщо зарплата не більша за граничну суму: 4 660 грн, а для батьків 4 660 грн на кожну дитину до 18 років.</div>
     </div>
     <div class="field" id="kids-field" style="margin-top:14px" hidden>
       <label for="kids">Скільки дітей до 18 років</label>
@@ -148,6 +150,7 @@
 </table>
 </div>
 <p>Податкова пільга до мінімальної зарплати за повний місяць не застосовується: 8 647 грн більше за граничні 4 660 грн. Виняток: батьки двох і більше дітей, бо для них граничний дохід множиться на кількість дітей.</p>
+<p>З 1 січня 2027 року мінімальна зарплата буде 9 546 грн за бюджетом, який Верховна Рада ухвалила 10 грудня 2026 року. Закон чекає підпису Президента. На руки з такої зарплати лишиться 7 350,42 грн.</p>
 
 <h2 id="tablytsia">Зарплата до і після податків: таблиця 2026</h2>
 <p>Без податкової пільги. Натисніть на суму, щоб відкрити розрахунок у калькуляторі.</p>
@@ -287,8 +290,9 @@
     lastDir = dir;
 
     $("amount-label").textContent = dir === "gross" ? "Нарахована зарплата за місяць" : "Скільки хочете отримати на руки";
-    $("amount-hint").textContent = dir === "gross" ? "Сума з договору чи наказу, до утримання податків" : "Сума, яка має прийти на картку";
+    $("amount-tip").dataset.tip = dir === "gross" ? "Сума з договору чи наказу, до утримання податків." : "Сума, яка має прийти на картку.";
     useYear(R.rates("year"));
+    $("psp-tip").dataset.tip = `Пільга зменшує ПДФО, тільки якщо зарплата не більша за ${R.fmt(PSP_LIMIT)} грн. Для батьків двох і більше дітей межа ${R.fmt(PSP_LIMIT)} грн на кожну дитину до 18 років. Діє на одній роботі, після вашої заяви роботодавцю.`;
     const amount = Math.max(0, R.num("amount"));
     const x = dir === "gross" ? fromGross(amount, pspType, kids) : fromNet(amount, pspType, kids);
     if (!x || amount <= 0) {
