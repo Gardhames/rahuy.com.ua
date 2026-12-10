@@ -207,3 +207,6 @@
   folded per-city sources. All tests OK; ui-audit: no first screen heavier, reference saved.
 - Next: the 2027 switch when law 16000 is signed; then the calculator queue from KNOWLEDGE.md (ПДВ first).
 
+
+## 2026-12-11 — numbers out of Google snippets
+- Google showed «3250,00 грн» (default monthly payment) under the credit page as if a price. Build now marks LCD answers, the phone strip and home teasers with data-nosnippet (WebApplication JSON-LD already has offers price 0). Tests OK.

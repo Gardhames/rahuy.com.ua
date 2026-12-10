@@ -443,9 +443,12 @@ function build() {
     const dest = path.join(OUT, p.slug, "index.html");
     fs.mkdirSync(path.dirname(dest), { recursive: true });
     let out = tableRegions(html.replaceAll("{{og_image}}", ogImage(p, url, dest)));
+    // Calculated numbers (LCD answers, home teasers) are examples, not prices: keep them out of Google snippets
+    // (owner 2026-12-11: Google showed «3250,00 грн» under the credit page as if it were a product price).
+    out = out.replace(/<(div|aside|section) class="([^"]*\blcd\b[^"]*)"/g, '<$1 class="$2" data-nosnippet').replaceAll('<span class="ex">', '<span class="ex" data-nosnippet>');
     // Calculator pages: the phone answer strip (filled by calc.js) is in the HTML from the start, so the page does
     // not jump down when the script runs after the first paint (Lighthouse CLS 0.06 on a slow connection).
-    if (body.includes('class="calc-layout"')) out = out.replace("</header>", `</header>\n<div class="bar" hidden role="region" aria-label="Коротка відповідь"><div><small></small><b></b></div><button type="button">Деталі</button></div>`);
+    if (body.includes('class="calc-layout"')) out = out.replace("</header>", `</header>\n<div class="bar" hidden data-nosnippet role="region" aria-label="Коротка відповідь"><div><small></small><b></b></div><button type="button">Деталі</button></div>`);
     if (p.meta.draft) out = out.replace("</head>", '<meta name="robots" content="noindex, nofollow">\n</head>');
     fs.writeFileSync(dest, out);
   }
