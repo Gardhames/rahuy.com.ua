@@ -15,7 +15,14 @@
 - [ ] Salary page ideas: підвищена ПСП 150%/200% (verify per-child rules first), hourly (52 грн/год 2026), vacation pay («калькулятор відпусток» in suggest)
 - [x] Calculator: FOP single tax + ЄСВ + військовий збір 2026 (groups 1–3) — `kalkulyator-fop`, released 2026-12-08
 - [ ] Calculator: car customs clearance (розмитнення авто) — verify current rules
-- [ ] Calculator: utilities (electricity incl. day/night zones, gas, water) — verify current tariffs
+- [x] Calculator: utilities `kalkulyator-komunalnykh-posluh` + tariffs page `taryfy-komunalni-posluhy` (2026-12-10, owner /goal).
+      Data: src/data/tariffs.json (hand-verified) + src/data/live.json (scripts/fetch-tariffs.mjs, .github/workflows/tariffs.yml daily:
+      OREE DAM price, Kyiv water from data.gov.ua). MUST-DO: Kyiv water tariff expires 2026-12-31 (auto-picks new KMDA act if published
+      in open data; else check manually early Jan); Lutsk to 2026-12-31; Kharkiv/Rivne switch 2027-01-01 automatically (daily rebuild);
+      other 2027 water proposals: Чернігів, Чернівці, Тернопіль, Ужгород, Дніпро, Запоріжжя, Полтава, Біла Церква — re-check in January.
+      Business water not confirmed: Кривий Ріг, Кропивницький. Household power 4,32 and gas 7,96 valid to 2027-04-30. Gas distribution
+      tariffs for 2027 (NERC) — check in January. YASNO business price + Naftogaz business gas price change monthly: update each month.
+      Titles contain «2026» — switch to 2027 in January.
 - [x] Contact email on /pro-sait/ (rahuy.com.ua@gmail.com)
 ### Ideas from query research (2026-12-06)
 - [x] Power bank: «скільки працює роутер від повербанка» — `router-vid-poverbanka`, released 2026-12-09 (router/ONT/mesh/DSL, 5 V / PD 12 V / boost cable, reverse mode)

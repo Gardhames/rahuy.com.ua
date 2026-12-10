@@ -33,6 +33,7 @@ window.R = {
     const p = new URLSearchParams();
     for (const el of R.fields(form)) {
       if (el.type === "radio") { if (el.checked) p.set(el.name, el.value); }
+      else if (el.type === "checkbox") p.set(el.id, el.checked ? "1" : "0");
       else p.set(el.id, el.value);
     }
     history.replaceState(null, "", "#" + p.toString());
@@ -42,6 +43,7 @@ window.R = {
     const p = new URLSearchParams(location.hash.slice(1));
     for (const el of R.fields(form)) {
       if (el.type === "radio") { if (p.get(el.name) === el.value) el.checked = true; }
+      else if (el.type === "checkbox") { if (p.has(el.id)) el.checked = p.get(el.id) === "1"; }
       else if (p.has(el.id)) el.value = p.get(el.id);
     }
   },

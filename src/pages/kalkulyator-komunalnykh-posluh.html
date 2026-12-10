@@ -1,0 +1,459 @@
+<!--meta
+{
+  "title": "Калькулятор комунальних послуг 2026: світло, газ, вода",
+  "description": "Онлайн калькулятор комунальних платежів: світло день/ніч і 3 зони, газ з розподілом, вода за тарифом вашого міста. Рахує з показників лічильника.",
+  "order": 1.7,
+  "icon": "home",
+  "updated": "2026-12-10",
+  "scripts": [
+    "tariffs.js",
+    "calc.js"
+  ],
+  "card": {
+    "title": "Калькулятор комунальних послуг",
+    "text": "Світло день/ніч, газ і вода за місяць за тарифами вашого міста"
+  },
+  "faq": [
+    {
+      "q": "Скільки коштує світло для населення у 2026 році?",
+      "a": "4,32 грн за кВт·год з ПДВ, без обмежень за обсягом. Ціна зафіксована постановою Кабміну № 483 до 30 квітня 2027 року. З двозонним лічильником ніч (з 23:00 до 7:00) коштує 2,16 грн. З тризонним: ніч 1,728 грн, напівпік 4,32, пік 6,48."
+    },
+    {
+      "q": "Як порахувати світло по лічильнику день/ніч?",
+      "a": "Від поточних показників кожної зони відніміть попередні. Денні кВт·год помножте на 4,32 грн, нічні на 2,16 грн і додайте. Наприклад, 180 кВт·год вдень і 100 вночі: 777,60 + 216,00 = 993,60 грн. За однозонним тарифом ці 280 кВт·год коштували б 1 209,60 грн."
+    },
+    {
+      "q": "Як розраховується розподіл газу?",
+      "a": "Це окрема щомісячна плата оператору газових мереж (облгазу) за доставку газу. Вона не залежить від того, скільки газу ви спожили цього місяця: річну замовлену потужність з платіжки ділять на 12 і множать на тариф вашого оператора. Наприклад, 1 200 м³ на рік у Київській області: 100 × 1,79 = 178,80 грн на місяць."
+    },
+    {
+      "q": "Чи однакові тарифи на воду для квартири й підприємства?",
+      "a": "У більшості міст так: з 2026 року місцеві ради встановлюють один тариф для всіх, хто не є водоканалом. Винятки: Київ (для бізнесу 49,80 і 37,33 грн за воду й водовідведення проти 36,85 і 26,94 для населення), Житомир і Миколаїв. Таблиця по містах є на сторінці тарифів."
+    },
+    {
+      "q": "Скільки коштує світло для підприємств і ФОП?",
+      "a": "Фіксованої ціни для бізнесу немає: вона складається з ринкової ціни, тарифів на передачу й розподіл і змінюється щомісяця. Наприклад, у YASNO (Київ) у грудні 2026 року малий бізнес платить 9,65 грн за кВт·год з ПДВ на 1 класі напруги і 10,49 грн на 2 класі. Точну ціну публікує ваш постачальник."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "text": "Калькулятор опубліковано: світло (1, 2 і 3 зони, пільга для електроопалення, бізнес), газ з розподілом, вода в 23 містах."
+    }
+  ]
+}
+-->
+<h1>Калькулятор комунальних послуг</h1>
+<p class="lead">Порахуйте комуналку за місяць: виберіть місто і впишіть, скільки спожили. Тарифи підставляються самі: світло й газ за державними цінами, вода за рішенням вашого міста. Можна рахувати і з показників лічильника.</p>
+
+<div class="calc-layout">
+<form id="calc" class="panel" onsubmit="return false">
+  <fieldset class="group">
+    <legend>Де і для кого</legend>
+    <div class="chips" id="presets" aria-label="Готові сценарії">
+      <button type="button" class="chip" data-p="0">Квартира з газовою плитою</button>
+      <button type="button" class="chip" data-p="1">Квартира без газу</button>
+      <button type="button" class="chip" data-p="2">Будинок з газовим котлом</button>
+      <button type="button" class="chip" data-p="3">Офіс або магазин</button>
+    </div>
+    <div class="seg" role="radiogroup" aria-label="Хто платить" style="margin-top:14px">
+      <label><input type="radio" name="who" value="hh" checked><span>Квартира, будинок</span></label>
+      <label><input type="radio" name="who" value="biz"><span>Бізнес, ФОП</span></label>
+    </div>
+    <div class="grid" style="margin-top:14px">
+      <div class="field">
+        <label for="city">Місто</label>
+        <select id="city"></select>
+      </div>
+      <div class="field">
+        <label for="month">Місяць споживання</label>
+        <select id="month"></select>
+      </div>
+    </div>
+    <label class="check" style="margin-top:14px"><input type="checkbox" id="rd"><span>Рахувати за показниками лічильників (попередні й поточні)</span></label>
+  </fieldset>
+
+  <fieldset class="group svc" id="f-e">
+    <legend><label class="check"><input type="checkbox" id="se" checked><span>Світло</span></label></legend>
+    <div class="svc-body">
+      <div class="hh-only">
+        <span class="flabel" id="ez-l">Який у вас лічильник</span>
+        <div class="seg" role="radiogroup" aria-labelledby="ez-l">
+          <label><input type="radio" name="ez" value="1" checked><span>Однозонний</span></label>
+          <label><input type="radio" name="ez" value="2"><span>День / ніч</span></label>
+          <label><input type="radio" name="ez" value="3"><span>Три зони</span></label>
+        </div>
+      </div>
+      <div class="grid meters" style="margin-top:14px">
+        <div class="field meter z1" data-id="e1"><label for="e1">Спожито за місяць</label><div class="unit"><input id="e1" type="number" inputmode="decimal" min="0" value="200"><span>кВт·год</span></div></div>
+        <div class="field meter z2" data-id="ed"><label for="ed">День, 7:00–23:00</label><div class="unit"><input id="ed" type="number" inputmode="decimal" min="0" value="180"><span>кВт·год</span></div></div>
+        <div class="field meter z3" data-id="ep"><label for="ep">Пік, 8–11 і 20–22</label><div class="unit"><input id="ep" type="number" inputmode="decimal" min="0" value="60"><span>кВт·год</span></div></div>
+        <div class="field meter z3" data-id="eh"><label for="eh">Напівпік <button type="button" class="tip" aria-label="Години напівпіку" data-tip="Напівпік: з 7:00 до 8:00, з 11:00 до 20:00 і з 22:00 до 23:00.">i</button></label><div class="unit"><input id="eh" type="number" inputmode="decimal" min="0" value="120"><span>кВт·год</span></div></div>
+        <div class="field meter z2 z3" data-id="en"><label for="en">Ніч, 23:00–7:00</label><div class="unit"><input id="en" type="number" inputmode="decimal" min="0" value="100"><span>кВт·год</span></div></div>
+      </div>
+      <label class="check hh-only" style="margin-top:14px"><input type="checkbox" id="heat"><span>Електроопалення (пільгова ціна з жовтня по квітень) <button type="button" class="tip" aria-label="Хто має пільгу" data-tip="Ціна 2,64 грн діє з 1 жовтня по 30 квітня для будинків і квартир з електроопаленням, встановленим в установленому порядку, а також для негазифікованих будинків без робочого централізованого опалення. Якщо за місяць спожито понад 2 000 кВт·год, увесь обсяг рахується за 4,32 грн.">i</button></span></label>
+      <div class="biz-only grid" style="margin-top:14px">
+        <div class="field">
+          <span class="flabel" id="ecl-l">Клас напруги</span>
+          <div class="seg" role="radiogroup" aria-labelledby="ecl-l">
+            <label><input type="radio" name="ecl" value="2" checked><span>2 клас</span></label>
+            <label><input type="radio" name="ecl" value="1"><span>1 клас</span></label>
+          </div>
+          <div class="hint">Офіси й магазини зазвичай на 2 класі</div>
+        </div>
+        <div class="field">
+          <label for="eprice">Ціна за кВт·год з ПДВ</label>
+          <div class="unit"><input id="eprice" type="number" inputmode="decimal" min="0" step="0.01" value="10.49"><span>грн</span></div>
+          <div class="hint" id="eprice-hint"></div>
+        </div>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="group svc" id="f-g">
+    <legend><label class="check"><input type="checkbox" id="sg" checked><span>Газ</span></label></legend>
+    <div class="svc-body">
+      <div class="grid meters">
+        <div class="field meter" data-id="g"><label for="g">Спожито газу</label><div class="unit"><input id="g" type="number" inputmode="decimal" min="0" value="8"><span>м³</span></div></div>
+        <div class="field">
+          <label for="gprice">Ціна газу з ПДВ</label>
+          <div class="unit"><input id="gprice" type="number" inputmode="decimal" min="0" step="0.01" value="7.96"><span>грн/м³</span></div>
+          <div class="hint" id="gprice-hint"></div>
+        </div>
+        <div class="field">
+          <label for="gop">Оператор розподілу (облгаз)</label>
+          <select id="gop"></select>
+        </div>
+        <div class="field">
+          <label for="gcap">Річна замовлена потужність <button type="button" class="tip" aria-label="Де її взяти" data-tip="Цю цифру пише облгаз у платіжці за розподіл газу або в особистому кабінеті. Зазвичай вона дорівнює вашому споживанню за попередній газовий рік (з 1 травня по 30 квітня). Якщо газ є, а потужність не знаєте, залиште приклад: розподіл просто буде орієнтовним.">i</button></label>
+          <div class="unit"><input id="gcap" type="number" inputmode="decimal" min="0" value="100"><span>м³/рік</span></div>
+        </div>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="group svc" id="f-w">
+    <legend><label class="check"><input type="checkbox" id="sw" checked><span>Вода</span></label></legend>
+    <div class="svc-body">
+      <div class="grid meters">
+        <div class="field meter" data-id="wc"><label for="wc">Холодна вода</label><div class="unit"><input id="wc" type="number" inputmode="decimal" min="0" value="6"><span>м³</span></div></div>
+        <div class="field meter" data-id="wh"><label for="wh">Гаряча вода</label><div class="unit"><input id="wh" type="number" inputmode="decimal" min="0" value="0"><span>м³</span></div></div>
+      </div>
+      <p class="water-tariff" id="w-tariff"></p>
+      <details class="more-inline" id="w-own">
+        <summary>Інший тариф (з договору або платіжки)</summary>
+        <div class="grid" style="margin-top:12px">
+          <div class="field"><label for="ww">Водопостачання</label><div class="unit"><input id="ww" type="number" inputmode="decimal" min="0" step="0.001" value=""><span>грн/м³</span></div></div>
+          <div class="field"><label for="ws">Водовідведення</label><div class="unit"><input id="ws" type="number" inputmode="decimal" min="0" step="0.001" value=""><span>грн/м³</span></div></div>
+          <div class="field"><label for="whp">Гаряча вода</label><div class="unit"><input id="whp" type="number" inputmode="decimal" min="0" step="0.01" value=""><span>грн/м³</span></div><div class="hint">Тариф вашого теплопостачальника</div></div>
+        </div>
+        <label class="check" style="margin-top:12px"><input type="checkbox" id="wsh" checked><span>Водовідведення рахувати й за гарячу воду</span></label>
+      </details>
+    </div>
+  </fieldset>
+
+  <details class="group more" id="f-o">
+    <summary>Опалення, сміття, утримання будинку</summary>
+    <p class="hint" style="margin:4px 0 12px">Ці суми різні в кожному будинку. Впишіть з платіжок, щоб побачити повну суму.</p>
+    <div class="grid">
+      <div class="field"><label for="o1">Опалення</label><div class="unit"><input id="o1" type="number" inputmode="decimal" min="0" value="0"><span>грн</span></div></div>
+      <div class="field"><label for="o2">Вивезення сміття</label><div class="unit"><input id="o2" type="number" inputmode="decimal" min="0" value="0"><span>грн</span></div></div>
+      <div class="field"><label for="o3">Утримання будинку (ОСББ, управитель)</label><div class="unit"><input id="o3" type="number" inputmode="decimal" min="0" value="0"><span>грн</span></div></div>
+      <div class="field"><label for="o4">Абонплати та інше</label><div class="unit"><input id="o4" type="number" inputmode="decimal" min="0" value="0"><span>грн</span></div></div>
+    </div>
+  </details>
+</form>
+
+<aside>
+  <div class="result lcd" aria-live="polite">
+    <div class="label">Комуналка за місяць</div>
+    <div class="big" id="r-total">—</div>
+    <div class="sub" id="r-sub"></div>
+    <div class="ctx" id="r-ctx"></div>
+    <dl id="r-list"></dl>
+  </div>
+  <div class="whatif" id="r-whatif" hidden>
+    <p class="whatif-title">Світло за іншим лічильником</p>
+    <ul></ul>
+  </div>
+  <div class="notes" id="r-note"></div>
+</aside>
+</div>
+
+<nav class="jump" aria-label="На цій сторінці">
+  <span>На цій сторінці:</span>
+  <a href="#svitlo">світло день/ніч</a>
+  <a href="#haz">газ і розподіл</a>
+  <a href="#voda">вода</a>
+  <a href="#biznes">для бізнесу</a>
+</nav>
+
+<p>Усі тарифи в одному місці: <a href="../taryfy-komunalni-posluhy/">тарифи на світло, газ і воду по містах</a>.</p>
+
+<h2 id="svitlo">Як порахувати світло по лічильнику: день/ніч і три зони</h2>
+<p>Спочатку відніміть від поточних показників лічильника попередні: різниця і є споживання за місяць (для зонного лічильника окремо по кожній зоні). Для населення кіловат-година коштує <strong>4,32 грн</strong> незалежно від обсягу. Якщо стоїть зонний лічильник, ціну множать на коефіцієнт для кожної зони:</p>
+<div class="panel table-panel scroll">
+<table class="data">
+  <tr><th>Лічильник і зона</th><th>Коефіцієнт</th><th>Ціна, грн/кВт·год</th></tr>
+  <tr><td>Однозонний, цілодобово</td><td>1</td><td>4,32</td></tr>
+  <tr><td>Двозонний: ніч 23:00–7:00</td><td>0,5</td><td>2,16</td></tr>
+  <tr><td>Двозонний: день 7:00–23:00</td><td>1</td><td>4,32</td></tr>
+  <tr><td>Тризонний: ніч 23:00–7:00</td><td>0,4</td><td>1,728</td></tr>
+  <tr><td>Тризонний: напівпік (7–8, 11–20, 22–23)</td><td>1</td><td>4,32</td></tr>
+  <tr><td>Тризонний: пік (8–11, 20–22)</td><td>1,5</td><td>6,48</td></tr>
+</table>
+</div>
+<p>Двозонний лічильник вигідний, якщо вночі ви споживаєте хоча б 15–20% (бойлер, пральна машина, посудомийка за таймером): кожна нічна кіловат-година дешевша вдвічі. Тризонний виграє лише тоді, коли в пікові години (8–11 і 20–22) майже нічого не вмикається. Калькулятор показує, скільки ви заплатили б з іншим лічильником.</p>
+<p><strong>Електроопалення.</strong> З 1 жовтня по 30 квітня для будинків з електроопаленням ціна <strong>2,64 грн</strong> (вночі на двозонному 1,32 грн), якщо за місяць спожито не більше 2 000 кВт·год. Якщо більше, весь обсяг за місяць рахується за 4,32.</p>
+
+<h2 id="haz">Розрахунок газу: ціна і плата за розподіл</h2>
+<p>У платіжці за газ дві різні суми:</p>
+<ol>
+  <li><strong>Сам газ.</strong> Нафтогаз продає його населенню за <strong>7,96 грн/м³</strong> (тариф «Фіксований», діє до 30 квітня 2027 року). Платите стільки, скільки спожили.</li>
+  <li><strong>Розподіл газу.</strong> Окрема плата облгазу за доставку. Її рахують від <em>річної замовленої потужності</em>, а не від спожитого: потужність ÷ 12 × тариф оператора. Тому розподіл приходить і влітку, коли газ майже не витрачається.</li>
+</ol>
+<p>Тариф на розподіл у різних областях відрізняється у кілька разів: від 0,38 грн у Києві (Київгаз) до 2,39 грн у Харківській, Миколаївській, Закарпатській і Чернівецькій областях за 1 м³ потужності на місяць з ПДВ. Свого оператора шукайте в платіжці.</p>
+
+<h2 id="voda">Тарифи на воду 2026 по містах</h2>
+<p>З 2026 року тарифи на воду встановлюють місцеві ради, тому різниця між містами велика: у грудні 2026 року 1 м³ води з водовідведенням коштує 56,38 грн у Львові і 95,10 грн у Білій Церкві. Водовідведення зазвичай рахують за весь обсяг води, холодної й гарячої разом.</p>
+{{tariffs:water}}
+<p>Натисніть на місто, щоб відкрити його в калькуляторі. Звідки цифри для кожного міста, дивіться на <a href="../taryfy-komunalni-posluhy/#dzherela">сторінці тарифів</a>.</p>
+
+<h2 id="biznes">Комунальні послуги для бізнесу, ФОП і орендарів</h2>
+<ul>
+  <li><strong>Світло.</strong> Фіксованої ціни немає. Постачальник універсальних послуг (наприклад, YASNO, Львівенергозбут) щомісяця публікує ціну, яка залежить від ринку і класу напруги. У калькуляторі за замовчуванням ціна YASNO для Києва на грудень 2026: 10,49 грн з ПДВ на 2 класі. Ринкова ціна на біржі зараз {{tariffs:dam}}, без передачі й розподілу.</li>
+  <li><strong>Газ.</strong> Нафтогаз продає бізнесу газ за ринковою ціною, у грудні 2026 року 28,20 грн/м³ з ПДВ. Тариф на розподіл для бізнесу вищий, ніж для населення.</li>
+  <li><strong>Вода.</strong> У більшості міст тариф однаковий для всіх, але в Києві, Житомирі й Миколаєві бізнес платить більше.</li>
+  <li><strong>Орендарям.</strong> Якщо орендодавець виставляє комуналку за показниками окремих лічильників, порахуйте її тут з тарифом для бізнесу або для населення, як вказано в договорі.</li>
+  <li><strong>ПДВ.</strong> Усі ціни в калькуляторі з ПДВ. Якщо ваша компанія платник ПДВ, частину суми можна повернути через податковий кредит.</li>
+</ul>
+
+<h2 id="yak-rakhuiemo">Як рахує калькулятор і звідки тарифи</h2>
+<p>Світло: кВт·год кожної зони × 4,32 × коефіцієнт зони (<a href="https://zakon.rada.gov.ua/laws/show/483-2019-п" rel="noopener">постанова КМУ № 483</a>, додаток 3; ціну продовжено до 30.04.2027). Газ: м³ × ціна постачальника + річна потужність ÷ 12 × тариф на розподіл × 1,2 (ПДВ). Тарифи на розподіл узяті з <a href="https://data.gov.ua/dataset/5738fcbd-ffd2-4587-8fc7-698aa00a3f15" rel="noopener">відкритих даних НКРЕКП</a>. Вода: (холодна) × тариф на водопостачання + (холодна + гаряча) × тариф на водовідведення.</p>
+<p>Тарифи Києва на воду й ринкова ціна електроенергії оновлюються автоматично щодня з відкритих джерел: <a href="https://data.gov.ua/dataset/ee463c9b-d854-45d4-b1c0-ebeb2ccb6997" rel="noopener">набору даних КМДА на data.gov.ua</a> і <a href="https://www.oree.com.ua/index.php/pricectr" rel="noopener">сайту Оператора ринку</a>. Решту перевірено вручну {{tariffs:checked}} року. Якщо тариф вашого міста змінився, напишіть нам, і ми оновимо його.</p>
+
+<script>
+(function () {
+  const T = window.TARIFFS;
+  const $ = (id) => document.getElementById(id);
+  const form = $("calc");
+  const MONTHS = ["січень", "лютий", "березень", "квітень", "травень", "червень", "липень", "серпень", "вересень", "жовтень", "листопад", "грудень"];
+  const fmtD = (iso) => { const [y, m, d] = iso.split("-"); return `${+d}.${m}.${y}`; };
+  const money = (x) => R.money(x);
+
+  // Selects: cities, months (previous, current and two next), gas operators
+  T.water.cities.forEach((c) => $("city").add(new Option(c.name, c.id)));
+  $("city").add(new Option("Інше місто", "other"));
+  const now = new Date(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Kyiv" }).format(new Date()) + "T12:00:00");
+  for (let k = -1; k <= 2; k++) {
+    const d = new Date(now.getFullYear(), now.getMonth() + k, 1);
+    const v = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    $("month").add(new Option(`${MONTHS[d.getMonth()]} ${d.getFullYear()}`, v, k === 0, k === 0));
+  }
+  T.gas.operators.forEach(([id, name]) => $("gop").add(new Option(name, id)));
+  $("gop").value = "kyivgaz";
+
+  // Meter readings: each .meter gets "previous / current" inputs; in readings mode the amount is their difference.
+  document.querySelectorAll(".meter").forEach((m) => {
+    const id = m.dataset.id, unit = m.querySelector(".unit > span").textContent;
+    const r = document.createElement("div");
+    r.className = "reads";
+    const name = m.querySelector("label").textContent.trim();
+    r.innerHTML = `<input id="${id}_a" type="number" inputmode="decimal" min="0" placeholder="попередні" aria-label="${name}: попередні показники, ${unit}">
+      <input id="${id}_b" type="number" inputmode="decimal" min="0" placeholder="поточні" aria-label="${name}: поточні показники, ${unit}">`;
+    m.appendChild(r);
+  });
+
+  const presets = [
+    { who: "hh", se: 1, ez: "1", e1: 200, heat: 0, sg: 1, g: 8, gcap: 100, sw: 1, wc: 6, wh: 0 },
+    { who: "hh", se: 1, ez: "2", ed: 180, en: 100, heat: 0, sg: 0, sw: 1, wc: 6, wh: 0 },
+    { who: "hh", se: 1, ez: "1", e1: 250, heat: 0, sg: 1, g: 250, gcap: 1800, sw: 1, wc: 8, wh: 0 },
+    { who: "biz", se: 1, e1: 600, sg: 0, sw: 1, wc: 3, wh: 0 },
+  ];
+  function setRadio(name, v) { const el = form.querySelector(`input[name=${name}][value="${v}"]`); if (el) el.checked = true; }
+  $("presets").addEventListener("click", (e) => {
+    const b = e.target.closest(".chip");
+    if (!b) return;
+    const p = presets[b.dataset.p];
+    $("rd").checked = false;
+    for (const k in p) {
+      if (k === "who" || k === "ez") setRadio(k, p[k]);
+      else if (["se", "sg", "sw", "heat"].includes(k)) $(k).checked = !!p[k];
+      else $(k).value = p[k];
+    }
+    form.dispatchEvent(new Event("input"));
+  });
+
+  // Tariff helpers
+  const cityOf = (id) => T.water.cities.find((c) => c.id === id) || null;
+  function waterAt(c, date) {
+    let t = c;
+    if (c.next && date >= c.next.from) t = { ...c, ...c.next, to: c.next.to, next: null };
+    return { ...t, expired: !!(t.to && date > t.to) };
+  }
+  const opOf = (id) => T.gas.operators.find((o) => o[0] === id) || T.gas.operators[0];
+  function powerHH(z, kwh, heat, monthNum) {
+    const H = T.power.household;
+    const total = z === "1" ? kwh.e1 : z === "2" ? kwh.ed + kwh.en : kwh.ep + kwh.eh + kwh.en;
+    const heatOn = heat && H.heat.months.includes(monthNum) && total <= H.heat.limit;
+    const base = heatOn ? H.heat.price : H.price;
+    const cost = z === "1" ? kwh.e1 * base
+      : z === "2" ? (kwh.ed * H.zones2.day + kwh.en * H.zones2.night) * base
+      : (kwh.ep * H.zones3.peak + kwh.eh * H.zones3.half + kwh.en * H.zones3.night) * base;
+    return { cost, total, base, heatOn };
+  }
+
+  let last = { city: null, who: null, ecl: null };
+  function calc() {
+    const who = R.radio("who"), biz = who === "biz";
+    const cityId = $("city").value, city = cityOf(cityId);
+    const month = $("month").value, monthNum = Number(month.slice(5)), date = month + "-01";
+    if (!$("month").value) $("month").selectedIndex = 1;
+    if (!$("city").value) $("city").value = "kyiv";
+    const rd = $("rd").checked;
+    ["e", "g", "w"].forEach((k) => $("f-" + k).classList.toggle("off", !$("s" + k).checked));
+    form.classList.toggle("is-biz", biz);
+    form.classList.toggle("is-rd", rd);
+
+    // Defaults that follow a choice (only when that choice changes, so manual edits survive)
+    if (last.city !== null && cityId !== last.city && city) $("gop").value = city.gas;
+    if (last.who !== null && who !== last.who) {
+      $("gprice").value = biz ? T.gas.business.price : T.gas.household.price;
+      if (biz) $("eprice").value = R.radio("ecl") === "1" ? T.power.business.class1 : T.power.business.class2;
+    }
+    if (last.ecl !== null && R.radio("ecl") !== last.ecl) $("eprice").value = R.radio("ecl") === "1" ? T.power.business.class1 : T.power.business.class2;
+    last = { city: cityId, who, ecl: R.radio("ecl") };
+
+    // Readings -> amounts
+    const notes = [];
+    document.querySelectorAll(".meter").forEach((m) => {
+      const id = m.dataset.id, q = $(id);
+      // Amount is computed only when both readings are filled; otherwise the field stays editable.
+      const a = $(id + "_a").value, b = $(id + "_b").value, both = rd && a !== "" && b !== "";
+      q.readOnly = both;
+      if (both) {
+        const d = R.num(id + "_b") - R.num(id + "_a");
+        if (d < 0) notes.push({ t: `«${m.querySelector("label").textContent.trim()}»: поточні показники менші за попередні. Перевірте цифри.` });
+        q.value = Math.max(0, Math.round(d * 1000) / 1000);
+      }
+    });
+
+    const z = biz ? "1" : R.radio("ez");
+    form.dataset.z = z;
+    const rows = [];
+    let total = 0;
+
+    // Electricity
+    let eRes = null;
+    if ($("se").checked) {
+      const kwh = { e1: R.num("e1"), ed: R.num("ed"), en: R.num("en"), ep: R.num("ep"), eh: R.num("eh") };
+      if (biz) {
+        const price = R.num("eprice");
+        const cost = Math.round(kwh.e1 * price * 100) / 100;
+        rows.push(["Світло", cost, `${R.fmt(kwh.e1)} кВт·год × ${R.fmt(price, 2)} грн`]);
+        total += cost;
+      } else {
+        eRes = powerHH(z, kwh, $("heat").checked, monthNum);
+        const cost = Math.round(eRes.cost * 100) / 100;
+        rows.push(["Світло", cost, `${R.fmt(eRes.total)} кВт·год${z !== "1" ? `, ${z} зони` : ""}${eRes.heatOn ? ", пільга електроопалення" : ""}`]);
+        total += cost;
+        if ($("heat").checked && !H().heat.months.includes(monthNum)) notes.push({ info: true, t: "Пільгова ціна для електроопалення діє лише з 1 жовтня по 30 квітня. Цього місяця рахуємо 4,32 грн." });
+        if ($("heat").checked && H().heat.months.includes(monthNum) && eRes.total > H().heat.limit) notes.push({ t: `Спожито понад ${R.fmt(H().heat.limit)} кВт·год, тому весь обсяг за місяць рахується за ${R.fmt(H().price, 2)} грн, без пільги.` });
+        if (date > H().to) notes.push({ info: true, t: `Ціну ${R.fmt(H().price, 2)} грн встановлено до ${fmtD(H().to)}. Яка буде далі, ще не вирішено.` });
+      }
+    }
+
+    // Gas
+    if ($("sg").checked) {
+      const m3 = R.num("g"), price = R.num("gprice"), op = opOf($("gop").value);
+      const tariff = (biz ? op[3] : op[2]) * 1.2;
+      const gasCost = Math.round(m3 * price * 100) / 100;
+      const dist = Math.round(R.num("gcap") / 12 * tariff * 100) / 100;
+      rows.push(["Газ", gasCost, `${R.fmt(m3, m3 % 1 ? 1 : 0)} м³ × ${R.fmt(price, 2)} грн`]);
+      rows.push(["Розподіл газу", dist, `${R.fmt(R.num("gcap"))} м³ ÷ 12 × ${R.fmt(tariff, 3)} грн`]);
+      total += gasCost + dist;
+      $("gprice-hint").textContent = biz ? `${T.gas.business.supplier}, ${MONTHS[Number(T.gas.business.month.slice(5)) - 1]} ${T.gas.business.month.slice(0, 4)}` : T.gas.household.supplier;
+      if (date > T.gas.household.to && !biz) notes.push({ info: true, t: `Ціна Нафтогазу ${R.fmt(T.gas.household.price, 2)} грн діє до ${fmtD(T.gas.household.to)}.` });
+    }
+
+    // Water
+    let wt = null;
+    const ownW = $("ww").value !== "", ownS = $("ws").value !== "";
+    if (city) {
+      wt = waterAt(city, date);
+      const tw = biz ? wt.biz : wt.hh;
+      const desc = tw ? `${city.name}, ${biz ? "для бізнесу" : "для населення"}: вода ${R.fmt(tw[0], 2)}, водовідведення ${R.fmt(tw[1], 2)} грн/м³ з ПДВ (з ${fmtD(wt.from)})` : "";
+      $("w-tariff").textContent = desc;
+      if (biz && !wt.biz) notes.push({ t: `Тариф на воду для бізнесу в місті ${city.name} ми ще не підтвердили. Рахуємо за тарифом для населення. Точну ціну впишіть у полі «Інший тариф».` });
+      if (wt.expired) notes.push({ t: `Тариф на воду в місті ${city.name} діяв до ${fmtD(wt.to)}. Новий ще не опубліковано, тому рахуємо за останнім.` });
+      if (date < wt.from) notes.push({ info: true, t: `Тариф на воду в місті ${city.name} діє з ${fmtD(wt.from)}. За попередні дні ціна могла бути інша.` });
+      if (wt.next && date < wt.next.from) notes.push({ info: true, t: `З ${fmtD(wt.next.from)} вода в місті ${city.name} подорожчає: разом ${R.fmt(wt.next.hh[0] + wt.next.hh[1], 2)} грн/м³ для населення.` });
+    } else {
+      $("w-tariff").textContent = "Для іншого міста впишіть тарифи з платіжки нижче.";
+      $("w-own").open = true;
+    }
+    if ($("sw").checked) {
+      const base = city ? ((biz ? wt.biz : wt.hh) || wt.hh) : [0, 0];
+      const pw = ownW ? R.num("ww") : base[0], ps = ownS ? R.num("ws") : base[1];
+      const cold = R.num("wc"), hot = R.num("wh"), hotP = R.num("whp");
+      const sewVol = cold + ($("wsh").checked ? hot : 0);
+      const wCost = Math.round(cold * pw * 100) / 100, sCost = Math.round(sewVol * ps * 100) / 100;
+      rows.push(["Вода", wCost, `${R.fmt(cold, cold % 1 ? 1 : 0)} м³ × ${R.fmt(pw, 2)} грн`]);
+      rows.push(["Водовідведення", sCost, `${R.fmt(sewVol, sewVol % 1 ? 1 : 0)} м³ × ${R.fmt(ps, 2)} грн`]);
+      total += wCost + sCost;
+      if (hot > 0) {
+        const hCost = Math.round(hot * hotP * 100) / 100;
+        rows.push(["Гаряча вода", hCost, hotP > 0 ? `${R.fmt(hot, hot % 1 ? 1 : 0)} м³ × ${R.fmt(hotP, 2)} грн` : "впишіть тариф у «Інший тариф»"]);
+        total += hCost;
+        if (!(hotP > 0)) { notes.push({ info: true, t: "Тариф на гарячу воду встановлює теплопостачальник вашого міста. Впишіть його з платіжки в полі «Інший тариф», щоб врахувати." }); }
+      }
+    }
+
+    // Other
+    const others = ["o1", "o2", "o3", "o4"].reduce((s, id) => s + R.num(id), 0);
+    if (others > 0) { rows.push(["Інше", others, "опалення, сміття, утримання"]); total += others; }
+
+    // Output
+    total = Math.round(total * 100) / 100;
+    $("r-total").textContent = rows.length ? money(total) : "оберіть послуги";
+    $("r-sub").textContent = `${MONTHS[monthNum - 1]} ${month.slice(0, 4)}, ${city ? city.name : "інше місто"}, ${biz ? "бізнес" : "квартира або будинок"}`;
+    const top = rows.filter((r) => r[1] > 0).sort((a, b) => b[1] - a[1])[0];
+    $("r-ctx").textContent = top && total > 0 ? `Найбільше йде на ${top[0].toLowerCase()}: ${Math.round(top[1] / total * 100)}%` : "";
+    $("r-list").innerHTML = rows.map(([n, v, d]) => `<dt>${n}<small>${d}</small></dt><dd>${money(v)}</dd>`).join("");
+
+    // What-if for household electricity: the same consumption on other meter types
+    const wi = [];
+    if (eRes && eRes.total > 0) {
+      const kwhAll = eRes.total, heat = $("heat").checked;
+      const one = powerHH("1", { e1: kwhAll }, heat, monthNum).cost;
+      if (z === "1") {
+        const n = kwhAll / 3;
+        wi.push(["Двозонний, якщо третина вночі", powerHH("2", { ed: kwhAll - n, en: n }, heat, monthNum).cost, one]);
+        wi.push(["Тризонний, якщо третина вночі, а в пік 20%", powerHH("3", { ep: kwhAll * 0.2, eh: kwhAll - n - kwhAll * 0.2, en: n }, heat, monthNum).cost, one]);
+      } else {
+        wi.push(["Однозонний лічильник", one, eRes.cost]);
+        if (z === "2") wi.push(["Тризонний, якщо в пік 20% денного", powerHH("3", { ep: R.num("ed") * 0.2, eh: R.num("ed") * 0.8, en: R.num("en") }, heat, monthNum).cost, eRes.cost]);
+        else wi.push(["Двозонний лічильник", powerHH("2", { ed: R.num("ep") + R.num("eh"), en: R.num("en") }, heat, monthNum).cost, eRes.cost]);
+      }
+    }
+    const wbox = $("r-whatif");
+    wbox.hidden = !wi.length;
+    wbox.querySelector("ul").innerHTML = wi.map(([label, v, ref]) => {
+      const d = Math.round((v - ref) * 100) / 100;
+      return `<li><span>${label}</span><span>${money(v)} <small class="${d < 0 ? "gain" : "loss"}">${d < 0 ? "−" + money(-d) : d > 0 ? "+" + money(d) : ""}</small></span></li>`;
+    }).join("");
+
+    if (biz) {
+      const b = T.power.business;
+      $("eprice-hint").textContent = `Приклад: ${b.provider}, ${MONTHS[Number(b.month.slice(5)) - 1]} ${b.month.slice(0, 4)}. Свою ціну беріть з рахунку.`;
+      if ($("se").checked && T.power.dam) notes.push({ info: true, t: `Ціна світла для бізнесу змінюється щомісяця. На біржі електроенергія зараз коштує в середньому ${R.fmt(T.power.dam.avg30 / 1000, 2)} грн/кВт·год без ПДВ, до цього постачальник додає передачу, розподіл і свою націнку.` });
+      notes.push({ info: true, t: "Усі ціни з ПДВ. Платник ПДВ може віднести його до податкового кредиту." });
+    }
+    $("r-note").innerHTML = notes.map((x) => `<div class="note${x.info ? " info" : ""}">${x.t}</div>`).join("");
+
+    document.querySelectorAll("#presets .chip").forEach((b) => b.classList.remove("on"));
+  }
+  const H = () => T.power.household;
+  R.bind(form, calc);
+})();
+</script>

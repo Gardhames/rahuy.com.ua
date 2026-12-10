@@ -144,7 +144,7 @@ p, li { max-width: 68ch; }
 
 .field label, .field .flabel { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
 .field .hint { font-size: 13px; color: var(--muted); margin-top: 5px; }
-input[type=number], input[type=date], select {
+input[type=number], input[type=date], input[type=month], select {
   width: 100%; font: 500 17px/1.2 var(--text); font-variant-numeric: tabular-nums;
   padding: 12px 13px; min-height: 48px; border-radius: 10px;
   border: 1px solid var(--line); background: var(--paper); color: var(--ink);
@@ -167,7 +167,7 @@ input:focus { outline: 2px solid var(--cobalt); outline-offset: 0; border-color:
 .seg input:checked + span { background: var(--cobalt); border-color: var(--cobalt); color: var(--on-cobalt); box-shadow: inset 0 -2px 0 rgba(0,0,0,.25); }
 .seg input:focus-visible + span { outline: 3px solid var(--cobalt); outline-offset: 2px; }
 .seg-col { flex-direction: column; }
-.group > .flabel { display: block; font-size: 14px; font-weight: 600; margin: 16px 0 8px; }
+.group > .flabel, .svc-body .flabel { display: block; font-size: 14px; font-weight: 600; margin: 16px 0 8px; }
 .seg-col span { display: block; }
 
 /* Load rows */
@@ -351,3 +351,33 @@ fieldset.group > legend + * { clear: both; }
 .whatif .wl { display: grid; font-weight: 400 !important; text-align: left !important; }
 .whatif .wl small { font-size: 13px; color: var(--muted); }
 .nw { white-space: nowrap; }
+
+/* Utilities calculator */
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; font-weight: 600; cursor: pointer; }
+.check input { width: 20px; height: 20px; margin: 1px 0 0; flex: none; accent-color: var(--cobalt); }
+fieldset.svc > legend .check { font-size: 17px; }
+fieldset.svc > legend .check input { width: 22px; height: 22px; }
+fieldset.svc.off .svc-body { display: none; }
+fieldset.svc.off > legend { color: var(--muted); margin-bottom: 0; }
+.meters .z2, .meters .z3 { display: none; }
+form[data-z="2"] .meters .z2, form[data-z="3"] .meters .z3 { display: block; }
+form[data-z="2"] .meters .z1, form[data-z="3"] .meters .z1 { display: none; }
+.biz-only { display: none; }
+form.is-biz .biz-only { display: grid; }
+form.is-biz .hh-only { display: none; }
+.reads { display: none; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+form.is-rd .reads { display: grid; }
+.reads input { min-height: 42px; padding: 8px 10px; font-size: 16px; }
+input[readonly] { background: var(--surface); color: var(--muted); }
+.water-tariff { font-size: 14px; color: var(--muted); margin: 10px 0 6px; }
+details.more-inline summary { cursor: pointer; color: var(--cobalt); font-size: 15px; font-weight: 600; }
+.lcd dt small { display: block; font-size: 12px; margin-top: 2px; opacity: .85; }
+.whatif small.gain { color: #1f7a3a; font-weight: 600; }
+.whatif small.loss { color: var(--warn); font-weight: 600; }
+@media (prefers-color-scheme: dark) { .whatif small.gain { color: #7fd69a; } }
+ul.sources { font-size: 14px; color: var(--muted); }
+table.data small { color: var(--muted); font-size: 12px; white-space: normal; }
+table.data.sticky th:first-child, table.data.sticky td:first-child { position: sticky; left: 0; background: var(--surface); z-index: 1; }
+@media (max-width: 560px) { table.data.sticky td:first-child { min-width: 128px; max-width: 150px; } }
+#r-whatif li span:first-child { font-weight: 400; text-align: left; }
+#r-whatif li small { display: block; }

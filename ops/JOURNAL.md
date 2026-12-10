@@ -92,3 +92,19 @@
 - Telegram: 12-09 salary (18:30), NEW 12-10 router post, 12-11 boiler, 12-13 FOP 2 vs 3.
 - www.rahuy.com.ua: certificate still invalid (owner not done yet).
 - Next: inverter sizing («калькулятор потужності інвертора») or utilities; 2027 budget figures for salary/FOP once law adopted.
+
+## 2026-12-10
+- Owner /goal: utilities calculator + separate tariffs page, with flats and business, water by city, all electricity zone schemes,
+  official open APIs where possible, TG post, GSC indexing link, then careful title selection.
+- Research (4 parallel agents + own checks): power 4,32 (КМУ 483 дод. 3, to 30.04.2027 by №1245 of 07.10.2026), zones 2: 0,5/1; 3: 0,4/1/1,5,
+  electric heating 2,64 Oct–Apr ≤2000 kWh; business: YASNO Dec 2026 9,65/10,49 (class 1/2), Ukrenergo 928,45 (NERC 1228).
+  Gas: Naftogaz 7,96 (01.05.2026–30.04.2027), business 28,20 (Dec 2026); distribution tariffs for 33 operators from NERC open-data XLSX
+  (data.gov.ua). Water: 23 cities, official vodokanal/council sources; same tariff for all non-utility consumers except Kyiv, Zhytomyr,
+  Mykolaiv; Kryvyi Rih & Kropyvnytskyi business not confirmed (calculator asks). Approved 2027: Kharkiv 57,50/27,99, Rivne 50,64/41,184.
+- Open APIs wired: scripts/fetch-tariffs.mjs → src/data/live.json: OREE (Оператор ринку) DAM daily weighted price (30-day avg 10 344 грн/МВт·год),
+  KMDA open data CSV (Kyivvodokanal act 242, valid to 31.12.2026). Daily workflow tariffs.yml rebuilds the site.
+- Built `kalkulyator-komunalnykh-posluh` (presets, hh/biz, city, month, readings mode, 1/2/3-zone, heating discount, gas + distribution,
+  water + hot water + own tariff, other bills, what-if other meter types) and `taryfy-komunalni-posluhy` (tables from the same data, clickable
+  water table). calc.js: checkboxes now saved in share links. Tests: 22 Playwright assertions (all zone/heat/biz/city/month/readings/
+  restore cases), all 9 pages × light/dark at 390 px: no errors, no h-scroll, valid JSON-LD.
+- Titles chosen from autocomplete research (see keywords-log). TG: utilities post today (dispatched), router 18:30, boiler moved to 12-12.

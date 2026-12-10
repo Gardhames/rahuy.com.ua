@@ -95,7 +95,7 @@ function pageMeta(p) {
 function changesHtml(pages, root) {
   const all = pages.filter((p) => !p.meta.draft).flatMap((p) => (p.meta.changelog || []).map((c) => ({ ...c, p })))
     .sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
-  return `<ul class="changes">${all.map((c) => `<li><time datetime="${c.date}">${fmtDate(c.date)}</time><span><a href="${root}${c.p.slug}/">${esc(c.p.meta.card?.title || c.p.meta.title)}</a>: ${esc(c.text)}</span></li>`).join("")}</ul>`;
+  return `<ul class="changes">${all.map((c) => `<li><time datetime="${c.date}">${fmtDate(c.date)}</time><span><a href="${root}${c.p.slug}/">${esc(c.p.meta.card?.title || c.p.meta.crumb || c.p.meta.title)}</a>: ${esc(c.text)}</span></li>`).join("")}</ul>`;
 }
 
 function faqHtml(faq) {
@@ -114,6 +114,90 @@ function ogImage(p, url, dest) {
   return url + "og.png?v=" + v;
 }
 
+
+// Utility tariffs: src/data/tariffs.json (checked by hand) + src/data/live.json (scripts/fetch-tariffs.mjs, open APIs).
+// Emitted as docs/tariffs.js (window.TARIFFS) for calculators and rendered into {{tariffs:*}} tables at build time.
+function loadTariffs() {
+  const f = path.join(SRC, "data", "tariffs.json");
+  if (!fs.existsSync(f)) return null;
+  const T = JSON.parse(fs.readFileSync(f, "utf8"));
+  delete T._about;
+  const lf = path.join(SRC, "data", "live.json");
+  const live = fs.existsSync(lf) ? JSON.parse(fs.readFileSync(lf, "utf8")) : {};
+  const today = kyivDate();
+  const kw = live.kyivWater?.periods;
+  const kyiv = T.water.cities.find((c) => c.id === "kyiv");
+  if (kyiv && kw?.length) {
+    const cur = kw.filter((p) => p.from <= today).pop() || kw[0];
+    const fut = kw.find((p) => p.from > today);
+    Object.assign(kyiv, { hh: cur.hh, biz: cur.biz[0] ? cur.biz : kyiv.biz, from: cur.from, to: cur.to || undefined,
+      act: cur.act.replace(/^Розпорядження/, "розпорядження КМДА"), actUrl: cur.actUrl, live: true });
+    if (fut) kyiv.next = { from: fut.from, hh: fut.hh, biz: fut.biz[0] ? fut.biz : fut.hh, act: fut.act, url: fut.actUrl };
+  }
+  if (live.dam) T.power.dam = { avg30: live.dam.avg30, last: live.dam.last, from: live.dam.days[0]?.date, source: live.dam.source };
+  T.live = live.checked || null;
+  return T;
+}
+function kyivDate(d = new Date()) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Kyiv" }).format(d);
+}
+// Water tariff in force on a date (same logic as the client).
+function waterAt(c, date) {
+  let t = c;
+  if (c.next && date >= c.next.from) t = { ...c, ...c.next, to: c.next.to, next: null };
+  return { ...t, expired: !!(t.to && date > t.to) };
+}
+const fmtDateLong = (d) => { const [y, m, dd] = d.split("-"); return `${+dd} ${["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"][+m - 1]} ${y}`; };
+const n2f = (x) => Number(x).toLocaleString("uk-UA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const n3 = (x) => Number(x).toLocaleString("uk-UA", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+const n2 = (x, d = 2) => Number(x).toLocaleString("uk-UA", { minimumFractionDigits: d, maximumFractionDigits: 3 });
+function tariffHtml(T, key, root) {
+  const today = kyivDate();
+  const calc = `${root}kalkulyator-komunalnykh-posluh/`;
+  if (key === "checked") return fmtDateLong(T.checked);
+  if (key === "power") {
+    const h = T.power.household, p = h.price, z2 = h.zones2, z3 = h.zones3, hp = h.heat.price;
+    const row = (name, k, extra = "") => `<tr><td>${name}${extra}</td><td>${n2(p * k)}</td><td>${n2(hp * k)}</td></tr>`;
+    return `<div class="panel table-panel scroll"><table class="data sticky">
+<tr><th>Тариф і час</th><th>Звичайна ціна</th><th>З електроопаленням<br>жовт.–квіт.</th></tr>
+<tr><td><strong>Однозонний</strong> (весь день)</td><td>${n2(p)}</td><td>${n2(hp)}</td></tr>
+${row("<strong>Двозонний</strong>: ніч 23:00–7:00", z2.night)}
+${row("Двозонний: день 7:00–23:00", z2.day)}
+${row("<strong>Тризонний</strong>: ніч 23:00–7:00", z3.night)}
+${row("Тризонний: напівпік 7–8, 11–20, 22–23", z3.half)}
+${row("Тризонний: пік 8:00–11:00 і 20:00–22:00", z3.peak)}
+</table></div>`;
+  }
+  if (key === "gas") {
+    return `<div class="panel table-panel scroll"><table class="data sticky">
+<tr><th>Оператор газорозподільної мережі</th><th>Населення</th><th>Бізнес</th></tr>
+${T.gas.operators.map(([id, name, hh, bz]) => `<tr><td>${esc(name.replace("Газмережі, ", ""))}</td><td>${n3(hh * 1.2)}</td><td>${n3(bz * 1.2)}</td></tr>`).join("\n")}
+</table></div>`;
+  }
+  if (key === "water") {
+    const rows = T.water.cities.map((c) => {
+      const t = waterAt(c, today);
+      const hh = t.hh[0] + t.hh[1], bz = t.biz ? t.biz[0] + t.biz[1] : null;
+      const nx = t.next ? `<br><small>з ${fmtDate(t.next.from)}: ${n2(t.next.hh[0] + t.next.hh[1])}</small>` : "";
+      const ex = t.expired ? `<br><small>діяв до ${fmtDate(t.to)}</small>` : t.to ? `<br><small>до ${fmtDate(t.to)}</small>` : "";
+      return `<tr><td><a href="${calc}#city=${c.id}&who=hh">${esc(c.name)}</a><br><small>${esc(c.op)}</small></td><td>${n2(t.hh[0])}</td><td>${n2(t.hh[1])}</td><td><strong>${n2(hh)}</strong>${nx}</td><td>${bz == null ? "уточнюйте" : bz === hh ? "так само" : `<a href="${calc}#city=${c.id}&who=biz">${n2(bz)}</a>`}</td><td>${fmtDate(t.from)}${ex}</td></tr>`;
+    });
+    return `<div class="panel table-panel scroll"><table class="data sticky" id="water-table">
+<tr><th>Місто</th><th>Вода</th><th>Водо&shy;відведення</th><th>Разом</th><th>Для бізнесу, разом</th><th>Діє з</th></tr>
+${rows.join("\n")}
+</table></div>`;
+  }
+  if (key === "water-sources") {
+    return `<ul class="sources">${T.water.cities.map((c) => { const t = waterAt(c, today); return `<li>${esc(c.name)}: <a href="${esc(t.actUrl || c.url)}" rel="noopener">${esc(t.act || c.act)}</a>${c.live ? " (відкриті дані КМДА на data.gov.ua, оновлюються автоматично)" : ""}${t.next ? `; з ${fmtDate(t.next.from)}: ${t.next.url ? `<a href="${esc(t.next.url)}" rel="noopener">${esc(t.next.act)}</a>` : esc(t.next.act)}` : ""}</li>`; }).join("")}</ul>`;
+  }
+  if (key === "dam") {
+    const d = T.power.dam;
+    if (!d) return "немає даних";
+    return `у середньому ${n2f(d.avg30 / 1000)} грн/кВт·год без ПДВ за 30 днів до ${fmtDateLong(d.last.date)} (за ${fmtDateLong(d.last.date)}: ${n2f(d.last.price / 1000)} грн)`;
+  }
+  throw new Error("Unknown tariffs key " + key);
+}
+
 function build() {
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
@@ -124,6 +208,12 @@ function build() {
   // Cache-busting: append a content hash to CSS/JS URLs so returning visitors get fresh files.
   const ver = (f) => crypto.createHash("md5").update(fs.readFileSync(path.join(SRC, "static", f))).digest("hex").slice(0, 8);
   const V = { css: ver("style.css"), js: ver("calc.js") };
+  const T = loadTariffs();
+  if (T) {
+    const js = "window.TARIFFS=" + JSON.stringify(T) + ";\n";
+    fs.writeFileSync(path.join(OUT, "tariffs.js"), js);
+    V.tar = crypto.createHash("md5").update(js).digest("hex").slice(0, 8);
+  }
   const urls = [];
   for (const p of pages) {
     const root = p.slug ? "../" : "./";
@@ -131,15 +221,16 @@ function build() {
     // meta.draft: page is built (for preview by link) but noindex, not in sitemap, home list or related links.
     if (!p.meta.draft) urls.push({ url, updated: p.meta.updated });
     let body = p.body.replace("{{calc_list}}", () => calcList(cards(pages), root))
-      .replace("{{changes}}", () => changesHtml(pages, root));
+      .replace("{{changes}}", () => changesHtml(pages, root))
+      .replace(/\{\{tariffs:([\w-]+)\}\}/g, (m, k) => tariffHtml(T, k, root));
     if (p.meta.updated && p.slug) body += pageMeta(p);
     body += "\n" + faqHtml(p.meta.faq);
     if (p.meta.card) {
       const others = cards(pages).filter((x) => x.slug !== p.slug);
       if (others.length) body += `\n<section><h2>Інші калькулятори</h2>\n${calcList(others, root)}\n</section>`;
     }
-    const crumbs = p.slug ? `<nav class="crumbs"><a href="../">Калькулятори</a> › ${esc(p.meta.card?.title || p.meta.title)}</nav>` : "";
-    const scripts = (p.meta.scripts || []).map((s) => `<script src="${root}${s}?v=${V.js}"></script>`).join("\n");
+    const crumbs = p.slug ? `<nav class="crumbs"><a href="../">Калькулятори</a> › ${esc(p.meta.crumb || p.meta.card?.title || p.meta.title)}</nav>` : "";
+    const scripts = (p.meta.scripts || []).map((s) => `<script src="${root}${s}?v=${s === "tariffs.js" ? V.tar : V.js}"></script>`).join("\n");
     const html = layout
       .replaceAll("{{title}}", esc(p.meta.title))
       .replaceAll("{{description}}", esc(p.meta.description))
