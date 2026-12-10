@@ -164,3 +164,8 @@
   Interface budget vs start of session: phone first screens of all calculators unchanged (targets, words, answer position);
   laptop +1 button (Зберегти PDF) on 3 calcs; new things are collapsed or below the answer; pages longer only in «як рахуємо».
 - Next: daily — check the 2027 law signature (PLAN «2027 switch»); one new calculator per run from the queue.
+- ~20:00 (owner screenshot: router calc with absurd numbers → e+78 hours, page wider than the screen). Validation on all
+  calculators: every number field got min/max; fields are text + inputmode (type=number dropped «12,5» → 125); R.num
+  parses comma/«20 000» and keeps values in range; inline messages under the field (too big at once; too small / whole
+  number / empty on leaving); meter readings «менше за попередні» inline; long numbers wrap instead of widening the page;
+  test.mjs checks absurd input, comma and spaced numbers.

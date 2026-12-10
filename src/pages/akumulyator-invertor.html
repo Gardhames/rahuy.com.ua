@@ -41,6 +41,10 @@
   "changelog": [
     {
       "date": "2026-12-10",
+      "text": "Поля перевіряють введене: кома або крапка в дробах, межі для кожного числа, підказка під полем, якщо щось не так."
+    },
+    {
+      "date": "2026-12-10",
       "text": "Новий блок «Чи встигне зарядитись між відключеннями»: вкажіть свій графік і зарядний струм. Техніка тепер переноситься з калькулятора інвертора й назад."
     },
     {
@@ -84,7 +88,7 @@
     </div>
     <div class="field" style="margin-top:14px">
       <label for="extra">Ще щось, сумарно</label>
-      <div class="unit"><input id="extra" type="number" inputmode="decimal" min="0" value="0"><span>Вт</span></div>
+      <div class="unit"><input id="extra" type="text" autocomplete="off" inputmode="decimal" max="20000" min="0" value="0"><span>Вт</span></div>
     </div>
   </fieldset>
 
@@ -98,12 +102,12 @@
     <div class="grid" style="margin-top:14px">
       <div class="field">
         <label for="ah">Ємність одного акумулятора</label>
-        <div class="unit"><input id="ah" type="number" inputmode="decimal" min="1" value="100"><span>А·год</span></div>
+        <div class="unit"><input id="ah" type="text" autocomplete="off" inputmode="decimal" max="2000" min="1" value="100"><span>А·год</span></div>
         <div class="hint">«На 100 ампер» означає 100 А·год</div>
       </div>
       <div class="field">
         <label for="count">Скільки акумуляторів по 12 В</label>
-        <div class="unit"><input id="count" type="number" inputmode="numeric" min="1" step="1" value="1"><span>шт</span></div>
+        <div class="unit"><input id="count" type="text" autocomplete="off" inputmode="numeric" max="50" min="1" step="1" value="1"><span>шт</span></div>
       </div>
     </div>
   </fieldset>
@@ -113,20 +117,20 @@
     <div class="grid" style="margin-top:14px">
       <div class="field">
         <label for="dod">Допустимий розряд</label>
-        <div class="unit"><input id="dod" type="number" inputmode="decimal" min="10" max="100" value="50"><span>%</span></div>
+        <div class="unit"><input id="dod" type="text" autocomplete="off" inputmode="decimal" min="10" max="100" value="50"><span>%</span></div>
         <div class="hint">Свинцеві до 50%, LiFePO4 до 90%</div>
       </div>
       <div class="field">
         <label for="inv">Потужність інвертора</label>
-        <div class="unit"><input id="inv" type="number" inputmode="decimal" min="0" value="1000"><span>Вт</span></div>
+        <div class="unit"><input id="inv" type="text" autocomplete="off" inputmode="decimal" max="30000" min="0" value="1000"><span>Вт</span></div>
       </div>
       <div class="field">
         <label for="eff">ККД інвертора</label>
-        <div class="unit"><input id="eff" type="number" inputmode="decimal" min="50" max="100" value="88"><span>%</span></div>
+        <div class="unit"><input id="eff" type="text" autocomplete="off" inputmode="decimal" min="50" max="100" value="88"><span>%</span></div>
       </div>
       <div class="field">
         <label for="idle">Інвертор сам споживає</label>
-        <div class="unit"><input id="idle" type="number" inputmode="decimal" min="0" value="10"><span>Вт</span></div>
+        <div class="unit"><input id="idle" type="text" autocomplete="off" inputmode="decimal" max="200" min="0" value="10"><span>Вт</span></div>
         <div class="hint">Холостий хід, зазвичай 5–20 Вт</div>
       </div>
     </div>
@@ -149,16 +153,16 @@
   <div class="whatif need">
     <label class="whatif-title" for="need">Скільки ємності треба, щоб протрималось</label>
     <div class="need-row">
-      <div class="unit"><input id="need" type="number" inputmode="decimal" min="1" max="200" value="8"><span>год</span></div>
+      <div class="unit"><input id="need" type="text" autocomplete="off" inputmode="decimal" min="1" max="200" value="8"><span>год</span></div>
     </div>
     <ul id="r-need"></ul>
   </div>
   <details class="whatif cycle" id="cycle">
     <summary>Чи встигне зарядитись між відключеннями</summary>
     <div class="cycle-row">
-      <div class="field"><label for="off">Без світла</label><div class="unit"><input id="off" form="calc" type="number" inputmode="decimal" min="0" max="48" step="0.5" value="4"><span>год</span></div></div>
-      <div class="field"><label for="on">Зі світлом</label><div class="unit"><input id="on" form="calc" type="number" inputmode="decimal" min="0" max="48" step="0.5" value="4"><span>год</span></div></div>
-      <div class="field"><label for="charge">Зарядний струм</label><div class="unit"><input id="charge" form="calc" type="number" inputmode="decimal" min="0" value="10"><span>А</span></div></div>
+      <div class="field"><label for="off">Без світла</label><div class="unit"><input id="off" form="calc" type="text" autocomplete="off" inputmode="decimal" min="0" max="48" step="0.5" value="4"><span>год</span></div></div>
+      <div class="field"><label for="on">Зі світлом</label><div class="unit"><input id="on" form="calc" type="text" autocomplete="off" inputmode="decimal" min="0" max="48" step="0.5" value="4"><span>год</span></div></div>
+      <div class="field"><label for="charge">Зарядний струм</label><div class="unit"><input id="charge" form="calc" type="text" autocomplete="off" inputmode="decimal" max="500" min="0" value="10"><span>А</span></div></div>
     </div>
     <p class="cycle-out" id="r-cycle" aria-live="polite"></p>
   </details>
@@ -267,15 +271,15 @@
     const row = document.createElement("div");
     row.className = "load-row";
     row.innerHTML = `<span class="name">${name}</span>
-      <div class="unit"><input type="number" inputmode="decimal" min="0" value="${w}" id="w${i}" aria-label="${name}, потужність у ватах"><span>Вт</span></div>
-      <div class="stepper"><button type="button" data-step="-1" data-i="${i}" aria-label="Менше">−</button><input type="number" inputmode="numeric" min="0" step="1" value="${q}" id="q${i}" aria-label="${name}, кількість"><button type="button" data-step="1" data-i="${i}" aria-label="Більше">+</button></div>`;
+      <div class="unit"><input type="text" autocomplete="off" inputmode="decimal" max="5000" min="0" value="${w}" id="w${i}" aria-label="${name}, потужність у ватах"><span>Вт</span></div>
+      <div class="stepper"><button type="button" data-step="-1" data-i="${i}" aria-label="Менше">−</button><input type="text" autocomplete="off" inputmode="numeric" max="50" min="0" step="1" value="${q}" id="q${i}" aria-label="${name}, кількість"><button type="button" data-step="1" data-i="${i}" aria-label="Більше">+</button></div>`;
     box.appendChild(row);
   });
   box.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-step]");
     if (!b) return;
     const inp = document.getElementById("q" + b.dataset.i);
-    inp.value = Math.max(0, (parseInt(inp.value, 10) || 0) + Number(b.dataset.step));
+    inp.value = Math.min(+inp.max || Infinity, Math.max(0, (parseInt(inp.value, 10) || 0) + Number(b.dataset.step)));
     inp.dispatchEvent(new Event("input", { bubbles: true }));
   });
 

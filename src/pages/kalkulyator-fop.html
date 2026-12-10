@@ -39,6 +39,10 @@
   "changelog": [
     {
       "date": "2026-12-10",
+      "text": "Поля перевіряють введене: кома або крапка в дробах, межі для кожного числа, підказка під полем, якщо щось не так."
+    },
+    {
+      "date": "2026-12-10",
       "text": "Платежі за періоди 2027 року (наприклад, єдиний податок за січень) рахуються за ставками бюджету-2027, з позначкою «≈», поки закон не підписано."
     },
     {
@@ -89,7 +93,7 @@
     <div class="field" style="margin-top:14px">
       <label for="inc" id="inc-label">Дохід за місяць</label>
       <div class="fop-inc">
-        <div class="unit"><input id="inc" type="number" inputmode="decimal" min="0" step="0.01" value="50000"><span id="inc-cur">грн</span></div>
+        <div class="unit"><input id="inc" type="text" autocomplete="off" inputmode="decimal" max="50000000" min="0" step="0.01" value="50000"><span id="inc-cur">грн</span></div>
         <div class="seg seg-sm" role="radiogroup" aria-label="Валюта доходу">
           <label><input type="radio" name="cur" value="UAH" checked><span>₴</span></label>
           <label><input type="radio" name="cur" value="USD"><span>$</span></label>
@@ -101,7 +105,7 @@
     <div class="fx" id="fx" hidden>
       <div class="field">
         <label for="rate">Курс НБУ <button type="button" class="tip" aria-label="Що за курс" data-tip="Дохід у валюті переводять у гривні за офіційним курсом НБУ на день, коли гроші надійшли на ваш рахунок. Курс, за яким ви потім продали валюту, не важливий. Якщо надходжень було кілька, кожне рахують за курсом свого дня.">i</button></label>
-        <div class="unit"><input id="rate" type="number" inputmode="decimal" min="0" step="0.0001" value=""><span>грн</span></div>
+        <div class="unit"><input id="rate" type="text" autocomplete="off" inputmode="decimal" max="1000" min="0" step="0.0001" value=""><span>грн</span></div>
       </div>
       <div class="field">
         <label for="rdate">На дату надходження</label>
@@ -131,7 +135,7 @@
     <legend>Ставка єдиного податку</legend>
     <div class="field">
       <label for="ep" id="ep-label">Єдиний податок на місяць <button type="button" class="tip" id="ep-tip" aria-label="Хто встановлює ставку" data-tip="">i</button></label>
-      <div class="unit" style="max-width:240px"><input id="ep" type="number" inputmode="decimal" min="0" step="0.01" value=""><span>грн</span></div>
+      <div class="unit" style="max-width:240px"><input id="ep" type="text" autocomplete="off" inputmode="decimal" max="10000" min="0" step="0.01" value=""><span>грн</span></div>
       <div class="hint" id="ep-hint"></div>
     </div>
   </fieldset>
@@ -149,7 +153,7 @@
     </div>
     <div class="field" id="esv-own" style="margin-top:14px" hidden>
       <label for="esvb">З якої суми платити ЄСВ (на місяць) <button type="button" class="tip" aria-label="Навіщо платити більше" data-tip="Більший ЄСВ збільшує майбутню пенсію: вона залежить від суми, з якої сплачено внесок. Мінімальна база 8 647 грн, максимальна 172 940 грн (20 мінімальних зарплат). Стаж за місяць зараховується повністю вже з мінімального внеску.">i</button></label>
-      <div class="unit" style="max-width:240px"><input id="esvb" type="number" inputmode="decimal" min="8647" max="172940" step="1" value="20000"><span>грн</span></div>
+      <div class="unit" style="max-width:240px"><input id="esvb" type="text" autocomplete="off" inputmode="decimal" min="8647" max="172940" step="1" value="20000"><span>грн</span></div>
     </div>
   </details>
   <input type="hidden" id="year" value="">
@@ -414,7 +418,7 @@
     // Another year: a single tax that was at the old maximum moves to the new maximum.
     if (g !== 3 && lastYear !== null && lastYear !== YR.year && Math.abs(R.num("ep") - (prevMax[g] || 0)) < 0.005) $("ep").value = EP_MAX[g];
     lastGroup = g; lastYear = YR.year;
-    $("esvb").min = MZP; $("esvb").max = ESV_MAX_BASE;
+    $("esvb").setAttribute("min", MZP); $("esvb").setAttribute("max", ESV_MAX_BASE);
     $("ep-tip").dataset.tip = g === 1
       ? `Ставку встановлює рада вашої громади: до 10% прожиткового мінімуму, тобто не більше ${R.fmt(EP_MAX[1], 2)} грн на місяць у ${YR.year} році.`
       : `Ставку встановлює рада вашої громади: до 20% мінімальної зарплати, тобто не більше ${R.fmt(EP_MAX[2], 2)} грн на місяць у ${YR.year} році.`;

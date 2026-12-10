@@ -40,6 +40,10 @@
   "changelog": [
     {
       "date": "2026-12-10",
+      "text": "Поля перевіряють введене: кома або крапка в дробах, межі для кожного числа, підказка під полем, якщо щось не так."
+    },
+    {
+      "date": "2026-12-10",
       "text": "Обрана техніка переноситься в калькулятор акумулятора: там одразу видно, скільки вона пропрацює."
     },
     {
@@ -71,7 +75,7 @@
     </div>
     <div class="field" style="margin-top:14px">
       <label for="extra">Ще щось, сумарно</label>
-      <div class="unit"><input id="extra" type="number" inputmode="decimal" min="0" value="0"><span>Вт</span></div>
+      <div class="unit"><input id="extra" type="text" autocomplete="off" inputmode="decimal" max="30000" min="0" value="0"><span>Вт</span></div>
       <div class="hint">Техніка без мотора: лампи, зарядки, обігрівач</div>
     </div>
   </fieldset>
@@ -80,7 +84,7 @@
     <legend>Перевірити свій інвертор</legend>
     <div class="field">
       <label for="have">Потужність інвертора, який уже є або дивитеся</label>
-      <div class="unit"><input id="have" type="number" inputmode="decimal" min="0" value="0"><span>Вт</span></div>
+      <div class="unit"><input id="have" type="text" autocomplete="off" inputmode="decimal" max="30000" min="0" value="0"><span>Вт</span></div>
       <div class="hint">Залиште 0, якщо ще не обрали. Якщо на коробці лише ВА, помножте на 0,8</div>
     </div>
   </fieldset>
@@ -90,12 +94,12 @@
     <div class="grid" style="margin-top:14px">
       <div class="field">
         <label for="margin">Запас потужності</label>
-        <div class="unit"><input id="margin" type="number" inputmode="decimal" min="0" max="100" value="25"><span>%</span></div>
+        <div class="unit"><input id="margin" type="text" autocomplete="off" inputmode="decimal" min="0" max="100" value="25"><span>%</span></div>
         <div class="hint">Виробники радять 20–25%</div>
       </div>
       <div class="field">
         <label for="surge">Пік інвертора від номіналу <button type="button" class="tip" aria-label="Що це" data-tip="Скільки разів інвертор може перевищити свою номінальну потужність на кілька секунд, поки запускається мотор. У хороших моделях пишуть 2 і більше (Victron на 1300 Вт тримає 3000 Вт), але дешеві тримають пік лише частки секунди. Беремо 1,5 із запасом. Якщо в характеристиках вашого інвертора вказана пікова потужність, поділіть її на номінальну.">i</button></label>
-        <div class="unit"><input id="surge" type="number" inputmode="decimal" min="1" max="4" step="0.1" value="1.5"><span>×</span></div>
+        <div class="unit"><input id="surge" type="text" autocomplete="off" inputmode="decimal" min="1" max="4" step="0.1" value="1.5"><span>×</span></div>
       </div>
     </div>
   </details>
@@ -235,15 +239,15 @@
     const row = document.createElement("div");
     row.className = "load-row";
     row.innerHTML = `<span class="name">${name}</span>
-      <div class="unit"><input type="number" inputmode="decimal" min="0" value="${w}" id="w${i}" aria-label="${name}, потужність у ватах"><span>Вт</span></div>
-      <div class="stepper"><button type="button" data-step="-1" data-i="${i}" aria-label="Менше">−</button><input type="number" inputmode="numeric" min="0" step="1" value="${presets[2][1][i] || 0}" id="q${i}" aria-label="${name}, кількість"><button type="button" data-step="1" data-i="${i}" aria-label="Більше">+</button></div>`;
+      <div class="unit"><input type="text" autocomplete="off" inputmode="decimal" max="10000" min="0" value="${w}" id="w${i}" aria-label="${name}, потужність у ватах"><span>Вт</span></div>
+      <div class="stepper"><button type="button" data-step="-1" data-i="${i}" aria-label="Менше">−</button><input type="text" autocomplete="off" inputmode="numeric" max="50" min="0" step="1" value="${presets[2][1][i] || 0}" id="q${i}" aria-label="${name}, кількість"><button type="button" data-step="1" data-i="${i}" aria-label="Більше">+</button></div>`;
     box.appendChild(row);
   });
   box.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-step]");
     if (!b) return;
     const inp = document.getElementById("q" + b.dataset.i);
-    inp.value = Math.max(0, (parseInt(inp.value, 10) || 0) + Number(b.dataset.step));
+    inp.value = Math.min(+inp.max || Infinity, Math.max(0, (parseInt(inp.value, 10) || 0) + Number(b.dataset.step)));
     inp.dispatchEvent(new Event("input", { bubbles: true }));
   });
 

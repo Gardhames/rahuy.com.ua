@@ -144,7 +144,7 @@ p, li { max-width: 68ch; }
 
 .field label, .field .flabel { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
 .field .hint { font-size: 13px; color: var(--muted); margin-top: 5px; }
-input[type=number], input[type=date], input[type=month], select {
+input[type=number], input[inputmode], input[type=date], input[type=month], select {
   width: 100%; font: 500 17px/1.2 var(--text); font-variant-numeric: tabular-nums;
   padding: 12px 13px; min-height: 48px; border-radius: 10px;
   border: 1px solid var(--line); background: var(--paper); color: var(--ink);
@@ -192,6 +192,12 @@ input:focus { outline: 2px solid var(--cobalt); outline-offset: 0; border-color:
 .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
 .result-actions .share { margin-top: 0; padding: 0 8px; }
 .print-note { display: none; }
+/* Inline validation (R.check): red frame + a short message right under the field */
+input[aria-invalid="true"] { border-color: var(--warn) !important; box-shadow: 0 0 0 1px var(--warn); }
+.stepper:has(input[aria-invalid="true"]) { border-color: var(--warn); }
+.err { grid-column: 1 / -1; margin: 4px 0 0; font-size: 13px; line-height: 1.35; color: var(--warn); }
+/* Long numbers never widen the page */
+.result dd, .result .big, .result .sub, .ctx { overflow-wrap: anywhere; }
 
 /* Mobile answer strip: the one sticky element, small, at the TOP (the keyboard takes the bottom half).
    It lives in the flow under the header, so its space is always reserved (no layout jumps when it hides). */

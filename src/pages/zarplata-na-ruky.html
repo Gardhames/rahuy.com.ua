@@ -38,6 +38,10 @@
   ],
   "changelog": [
     {
+      "date": "2026-12-10",
+      "text": "Поля перевіряють введене: кома або крапка в дробах, межі для кожного числа, підказка під полем, якщо щось не так."
+    },
+    {
       "date": "2026-12-07",
       "text": "Калькулятор опубліковано. Ставки та мінімальна зарплата звірені із Податковим кодексом і Законом про держбюджет на 2026 рік."
     }
@@ -70,7 +74,7 @@
     </div>
     <div class="field" style="margin-top:14px">
       <label for="amount" id="amount-label">Нарахована зарплата за місяць</label>
-      <div class="unit"><input id="amount" type="number" inputmode="decimal" min="0" step="0.01" value="20000"><span>грн</span></div>
+      <div class="unit"><input id="amount" type="text" autocomplete="off" inputmode="decimal" max="10000000" min="0" step="0.01" value="20000"><span>грн</span></div>
       <div class="hint" id="amount-hint">Сума з договору чи наказу, до утримання податків</div>
     </div>
     <div class="chips" id="presets" aria-label="Типові суми" style="margin:14px 0 0">
@@ -94,7 +98,7 @@
     </div>
     <div class="field" id="kids-field" style="margin-top:14px" hidden>
       <label for="kids">Скільки дітей до 18 років</label>
-      <div class="stepper" style="max-width:160px"><button type="button" data-step="-1" aria-label="Менше">−</button><input id="kids" type="number" inputmode="numeric" min="2" max="12" step="1" value="2"><button type="button" data-step="1" aria-label="Більше">+</button></div>
+      <div class="stepper" style="max-width:160px"><button type="button" data-step="-1" aria-label="Менше">−</button><input id="kids" type="text" autocomplete="off" inputmode="numeric" min="2" max="12" step="1" value="2"><button type="button" data-step="1" aria-label="Більше">+</button></div>
     </div>
   </details>
   <input type="hidden" id="year" value="">

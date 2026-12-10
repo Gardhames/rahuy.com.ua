@@ -23,7 +23,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="preload" href="../unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=146c6e19">
+<link rel="stylesheet" href="../style.css?v=6c3a1f7b">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Калькулятор комунальних послуг","url":"https://rahuy.com.ua/kalkulyator-komunalnykh-posluh/","description":"Онлайн калькулятор комунальних платежів: світло день/ніч і 3 зони, газ з розподілом, вода за тарифом вашого міста. Рахує з показників лічильника.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"uk","offers":{"@type":"Offer","price":"0","priceCurrency":"UAH"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Скільки коштує світло для населення у 2026 році?","acceptedAnswer":{"@type":"Answer","text":"4,32 грн за кВт·год з ПДВ, без обмежень за обсягом. Ціна зафіксована постановою Кабміну № 483 до 30 квітня 2027 року. З двозонним лічильником ніч (з 23:00 до 7:00) коштує 2,16 грн. З тризонним: ніч 1,728 грн, напівпік 4,32, пік 6,48."}},{"@type":"Question","name":"Як порахувати світло по лічильнику день/ніч?","acceptedAnswer":{"@type":"Answer","text":"Від поточних показників кожної зони відніміть попередні. Денні кВт·год помножте на 4,32 грн, нічні на 2,16 грн і додайте. Наприклад, 180 кВт·год вдень і 100 вночі: 777,60 + 216,00 = 993,60 грн. За однозонним тарифом ці 280 кВт·год коштували б 1 209,60 грн."}},{"@type":"Question","name":"Як розраховується розподіл газу?","acceptedAnswer":{"@type":"Answer","text":"Це окрема щомісячна плата оператору газових мереж (облгазу) за доставку газу. Вона не залежить від того, скільки газу ви спожили цього місяця: річну замовлену потужність з платіжки ділять на 12 і множать на тариф вашого оператора. Наприклад, 1 200 м³ на рік у Київській області: 100 × 1,79 = 178,80 грн на місяць."}},{"@type":"Question","name":"Чи однакові тарифи на воду для квартири й підприємства?","acceptedAnswer":{"@type":"Answer","text":"У більшості міст так: з 2026 року місцеві ради встановлюють один тариф для всіх, хто не є водоканалом. Винятки: Київ (для бізнесу 49,80 і 37,33 грн за воду й водовідведення проти 36,85 і 26,94 для населення), Житомир і Миколаїв. Таблиця по містах є на сторінці тарифів."}},{"@type":"Question","name":"Скільки коштує світло для підприємств і ФОП?","acceptedAnswer":{"@type":"Answer","text":"Фіксованої ціни для бізнесу немає: вона складається з ринкової ціни, тарифів на передачу й розподіл і змінюється щомісяця. Наприклад, у YASNO (Київ) у грудні 2026 року малий бізнес платить 9,65 грн за кВт·год з ПДВ на 1 класі напруги і 10,49 грн на 2 класі. Точну ціну публікує ваш постачальник."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Калькулятори","item":"https://rahuy.com.ua/"},{"@type":"ListItem","position":2,"name":"Калькулятор комунальних послуг","item":"https://rahuy.com.ua/kalkulyator-komunalnykh-posluh/"}]}</script>
@@ -42,7 +42,7 @@
 <main class="wrap">
 <nav class="crumbs" aria-label="Ви тут"><a href="../">Калькулятори</a> › <a href="../#dim">Дім і комуналка</a></nav>
 <script src="../tariffs.js?v=825527af"></script>
-<script src="../calc.js?v=5809ab0e"></script>
+<script src="../calc.js?v=9ffbb11e"></script>
 <h1>Калькулятор комунальних послуг</h1>
 <p class="byline">Перевірено й оновлено <time datetime="2026-12-10">10 грудня 2026</time> · <a href="#yak-rakhuiemo">як рахуємо і джерела</a></p>
 <p class="lead">Порахуйте комуналку за місяць: виберіть місто і впишіть, скільки спожили. Тарифи підставляються самі: світло й газ за державними цінами, вода за рішенням вашого міста. Можна рахувати і з показників лічильника.</p>
@@ -86,11 +86,11 @@
         </div>
       </div>
       <div class="grid meters" style="margin-top:14px">
-        <div class="field meter z1" data-id="e1"><label for="e1">Спожито за місяць</label><div class="unit"><input id="e1" type="number" inputmode="decimal" min="0" value="200"><span>кВт·год</span></div></div>
-        <div class="field meter z2" data-id="ed"><label for="ed">День, 7:00–23:00</label><div class="unit"><input id="ed" type="number" inputmode="decimal" min="0" value="180"><span>кВт·год</span></div></div>
-        <div class="field meter z3" data-id="ep"><label for="ep">Пік, 8–11 і 20–22</label><div class="unit"><input id="ep" type="number" inputmode="decimal" min="0" value="60"><span>кВт·год</span></div></div>
-        <div class="field meter z3" data-id="eh"><label for="eh">Напівпік <button type="button" class="tip" aria-label="Години напівпіку" data-tip="Напівпік: з 7:00 до 8:00, з 11:00 до 20:00 і з 22:00 до 23:00.">i</button></label><div class="unit"><input id="eh" type="number" inputmode="decimal" min="0" value="120"><span>кВт·год</span></div></div>
-        <div class="field meter z2 z3" data-id="en"><label for="en">Ніч, 23:00–7:00</label><div class="unit"><input id="en" type="number" inputmode="decimal" min="0" value="100"><span>кВт·год</span></div></div>
+        <div class="field meter z1" data-id="e1"><label for="e1">Спожито за місяць</label><div class="unit"><input id="e1" type="text" autocomplete="off" inputmode="decimal" max="20000" min="0" value="200"><span>кВт·год</span></div></div>
+        <div class="field meter z2" data-id="ed"><label for="ed">День, 7:00–23:00</label><div class="unit"><input id="ed" type="text" autocomplete="off" inputmode="decimal" max="20000" min="0" value="180"><span>кВт·год</span></div></div>
+        <div class="field meter z3" data-id="ep"><label for="ep">Пік, 8–11 і 20–22</label><div class="unit"><input id="ep" type="text" autocomplete="off" inputmode="decimal" max="20000" min="0" value="60"><span>кВт·год</span></div></div>
+        <div class="field meter z3" data-id="eh"><label for="eh">Напівпік <button type="button" class="tip" aria-label="Години напівпіку" data-tip="Напівпік: з 7:00 до 8:00, з 11:00 до 20:00 і з 22:00 до 23:00.">i</button></label><div class="unit"><input id="eh" type="text" autocomplete="off" inputmode="decimal" max="20000" min="0" value="120"><span>кВт·год</span></div></div>
+        <div class="field meter z2 z3" data-id="en"><label for="en">Ніч, 23:00–7:00</label><div class="unit"><input id="en" type="text" autocomplete="off" inputmode="decimal" max="20000" min="0" value="100"><span>кВт·год</span></div></div>
       </div>
       <label class="check hh-only" style="margin-top:14px"><input type="checkbox" id="heat"><span>Електроопалення (пільгова ціна з жовтня по квітень) <button type="button" class="tip" aria-label="Хто має пільгу" data-tip="Ціна 2,64 грн діє з 1 жовтня по 30 квітня для будинків і квартир з електроопаленням, встановленим в установленому порядку, а також для негазифікованих будинків без робочого централізованого опалення. Якщо за місяць спожито понад 2 000 кВт·год, увесь обсяг рахується за 4,32 грн.">i</button></span></label>
       <div class="biz-only grid" style="margin-top:14px">
@@ -104,7 +104,7 @@
         </div>
         <div class="field">
           <label for="eprice">Ціна за кВт·год з ПДВ</label>
-          <div class="unit"><input id="eprice" type="number" inputmode="decimal" min="0" step="0.01" value="10.49"><span>грн</span></div>
+          <div class="unit"><input id="eprice" type="text" autocomplete="off" inputmode="decimal" max="100" min="0" step="0.01" value="10.49"><span>грн</span></div>
           <div class="hint" id="eprice-hint"></div>
         </div>
       </div>
@@ -115,10 +115,10 @@
     <legend><label class="check"><input type="checkbox" id="sg" checked><span>Газ</span></label></legend>
     <div class="svc-body">
       <div class="grid meters">
-        <div class="field meter" data-id="g"><label for="g">Спожито газу</label><div class="unit"><input id="g" type="number" inputmode="decimal" min="0" value="8"><span>м³</span></div></div>
+        <div class="field meter" data-id="g"><label for="g">Спожито газу</label><div class="unit"><input id="g" type="text" autocomplete="off" inputmode="decimal" max="10000" min="0" value="8"><span>м³</span></div></div>
         <div class="field">
           <label for="gprice">Ціна газу з ПДВ</label>
-          <div class="unit"><input id="gprice" type="number" inputmode="decimal" min="0" step="0.01" value="7.96"><span>грн/м³</span></div>
+          <div class="unit"><input id="gprice" type="text" autocomplete="off" inputmode="decimal" max="200" min="0" step="0.01" value="7.96"><span>грн/м³</span></div>
           <div class="hint" id="gprice-hint"></div>
         </div>
         <div class="field">
@@ -127,7 +127,7 @@
         </div>
         <div class="field">
           <label for="gcap">Річна замовлена потужність <button type="button" class="tip" aria-label="Де її взяти" data-tip="Цю цифру пише облгаз у платіжці за розподіл газу або в особистому кабінеті. Зазвичай вона дорівнює вашому споживанню за попередній газовий рік (з 1 травня по 30 квітня). Якщо газ є, а потужність не знаєте, залиште приклад: розподіл просто буде орієнтовним.">i</button></label>
-          <div class="unit"><input id="gcap" type="number" inputmode="decimal" min="0" value="100"><span>м³/рік</span></div>
+          <div class="unit"><input id="gcap" type="text" autocomplete="off" inputmode="decimal" max="100000" min="0" value="100"><span>м³/рік</span></div>
         </div>
       </div>
     </div>
@@ -137,16 +137,16 @@
     <legend><label class="check"><input type="checkbox" id="sw" checked><span>Вода</span></label></legend>
     <div class="svc-body">
       <div class="grid meters">
-        <div class="field meter" data-id="wc"><label for="wc">Холодна вода</label><div class="unit"><input id="wc" type="number" inputmode="decimal" min="0" value="6"><span>м³</span></div></div>
-        <div class="field meter" data-id="wh"><label for="wh">Гаряча вода</label><div class="unit"><input id="wh" type="number" inputmode="decimal" min="0" value="0"><span>м³</span></div></div>
+        <div class="field meter" data-id="wc"><label for="wc">Холодна вода</label><div class="unit"><input id="wc" type="text" autocomplete="off" inputmode="decimal" max="1000" min="0" value="6"><span>м³</span></div></div>
+        <div class="field meter" data-id="wh"><label for="wh">Гаряча вода</label><div class="unit"><input id="wh" type="text" autocomplete="off" inputmode="decimal" max="1000" min="0" value="0"><span>м³</span></div></div>
       </div>
       <p class="water-tariff" id="w-tariff"></p>
       <details class="more-inline" id="w-own">
         <summary>Інший тариф (з договору або платіжки)</summary>
         <div class="grid" style="margin-top:12px">
-          <div class="field"><label for="ww">Водопостачання</label><div class="unit"><input id="ww" type="number" inputmode="decimal" min="0" step="0.001" value=""><span>грн/м³</span></div></div>
-          <div class="field"><label for="ws">Водовідведення</label><div class="unit"><input id="ws" type="number" inputmode="decimal" min="0" step="0.001" value=""><span>грн/м³</span></div></div>
-          <div class="field"><label for="whp">Гаряча вода</label><div class="unit"><input id="whp" type="number" inputmode="decimal" min="0" step="0.01" value=""><span>грн/м³</span></div><div class="hint">Тариф вашого теплопостачальника</div></div>
+          <div class="field"><label for="ww">Водопостачання</label><div class="unit"><input id="ww" type="text" autocomplete="off" inputmode="decimal" max="1000" min="0" step="0.001" value=""><span>грн/м³</span></div></div>
+          <div class="field"><label for="ws">Водовідведення</label><div class="unit"><input id="ws" type="text" autocomplete="off" inputmode="decimal" max="1000" min="0" step="0.001" value=""><span>грн/м³</span></div></div>
+          <div class="field"><label for="whp">Гаряча вода</label><div class="unit"><input id="whp" type="text" autocomplete="off" inputmode="decimal" max="1000" min="0" step="0.01" value=""><span>грн/м³</span></div><div class="hint">Тариф вашого теплопостачальника</div></div>
         </div>
         <label class="check" style="margin-top:12px"><input type="checkbox" id="wsh" checked><span>Водовідведення рахувати й за гарячу воду</span></label>
       </details>
@@ -157,10 +157,10 @@
     <summary>Опалення, сміття, утримання будинку</summary>
     <p class="hint" style="margin:4px 0 12px">Ці суми різні в кожному будинку. Впишіть з платіжок, щоб побачити повну суму.</p>
     <div class="grid">
-      <div class="field"><label for="o1">Опалення</label><div class="unit"><input id="o1" type="number" inputmode="decimal" min="0" value="0"><span>грн</span></div></div>
-      <div class="field"><label for="o2">Вивезення сміття</label><div class="unit"><input id="o2" type="number" inputmode="decimal" min="0" value="0"><span>грн</span></div></div>
-      <div class="field"><label for="o3">Утримання будинку (ОСББ, управитель)</label><div class="unit"><input id="o3" type="number" inputmode="decimal" min="0" value="0"><span>грн</span></div></div>
-      <div class="field"><label for="o4">Абонплати та інше</label><div class="unit"><input id="o4" type="number" inputmode="decimal" min="0" value="0"><span>грн</span></div></div>
+      <div class="field"><label for="o1">Опалення</label><div class="unit"><input id="o1" type="text" autocomplete="off" inputmode="decimal" max="200000" min="0" value="0"><span>грн</span></div></div>
+      <div class="field"><label for="o2">Вивезення сміття</label><div class="unit"><input id="o2" type="text" autocomplete="off" inputmode="decimal" max="200000" min="0" value="0"><span>грн</span></div></div>
+      <div class="field"><label for="o3">Утримання будинку (ОСББ, управитель)</label><div class="unit"><input id="o3" type="text" autocomplete="off" inputmode="decimal" max="200000" min="0" value="0"><span>грн</span></div></div>
+      <div class="field"><label for="o4">Абонплати та інше</label><div class="unit"><input id="o4" type="text" autocomplete="off" inputmode="decimal" max="200000" min="0" value="0"><span>грн</span></div></div>
     </div>
   </details>
 </form>
@@ -287,8 +287,8 @@
     const r = document.createElement("div");
     r.className = "reads";
     const name = m.querySelector("label").textContent.trim();
-    r.innerHTML = `<input id="${id}_a" type="number" inputmode="decimal" min="0" placeholder="попередні" aria-label="${name}: попередні показники, ${unit}">
-      <input id="${id}_b" type="number" inputmode="decimal" min="0" placeholder="поточні" aria-label="${name}: поточні показники, ${unit}">`;
+    r.innerHTML = `<input id="${id}_a" type="text" autocomplete="off" inputmode="decimal" max="9999999" min="0" placeholder="попередні" aria-label="${name}: попередні показники, ${unit}">
+      <input id="${id}_b" type="text" autocomplete="off" inputmode="decimal" max="9999999" min="0" placeholder="поточні" aria-label="${name}: поточні показники, ${unit}">`;
     m.appendChild(r);
   });
 
@@ -359,9 +359,13 @@
       // Amount is computed only when both readings are filled; otherwise the field stays editable.
       const a = $(id + "_a").value, b = $(id + "_b").value, both = rd && a !== "" && b !== "";
       q.readOnly = both;
+      if (!both && R._err($(id + "_b"))?.dataset.page) R.mark($(id + "_b"), "");
       if (both) {
         const d = R.num(id + "_b") - R.num(id + "_a");
         if (d < 0) notes.push({ t: `«${m.querySelector("label").textContent.trim()}»: поточні показники менші за попередні. Перевірте цифри.` });
+        const eb = $(id + "_b");
+        if (d < 0) R.mark(eb, "Менше за попередні показники", true);
+        else if (R._err(eb)?.dataset.page) R.mark(eb, "");
         q.value = Math.max(0, Math.round(d * 1000) / 1000);
       }
     });
@@ -488,7 +492,7 @@
 })();
 </script>
 
-<div class="page-meta" id="perevirka"><p>Перевірено й оновлено 10 груд 2026.</p><details><summary>Що змінилося</summary><ul class="changes"><li><time datetime="2026-12-10">10 груд 2026</time><span>Калькулятор опубліковано: світло (1, 2 і 3 зони, пільга для електроопалення, бізнес), газ з розподілом, вода в 23 містах.</span></li></ul></details></div>
+<div class="page-meta" id="perevirka"><p>Перевірено й оновлено 10 груд 2026.</p><details><summary>Що змінилося</summary><ul class="changes"><li><time datetime="2026-12-10">10 груд 2026</time><span>Поля перевіряють введене: кома або крапка в дробах, межі для кожного числа, підказка під полем, якщо щось не так.</span></li><li><time datetime="2026-12-10">10 груд 2026</time><span>Калькулятор опубліковано: світло (1, 2 і 3 зони, пільга для електроопалення, бізнес), газ з розподілом, вода в 23 містах.</span></li></ul></details></div>
 <section class="faq"><h2>Часті питання</h2>
 <details><summary>Скільки коштує світло для населення у 2026 році?</summary><p>4,32 грн за кВт·год з ПДВ, без обмежень за обсягом. Ціна зафіксована постановою Кабміну № 483 до 30 квітня 2027 року. З двозонним лічильником ніч (з 23:00 до 7:00) коштує 2,16 грн. З тризонним: ніч 1,728 грн, напівпік 4,32, пік 6,48.</p></details>
 <details><summary>Як порахувати світло по лічильнику день/ніч?</summary><p>Від поточних показників кожної зони відніміть попередні. Денні кВт·год помножте на 4,32 грн, нічні на 2,16 грн і додайте. Наприклад, 180 кВт·год вдень і 100 вночі: 777,60 + 216,00 = 993,60 грн. За однозонним тарифом ці 280 кВт·год коштували б 1 209,60 грн.</p></details>

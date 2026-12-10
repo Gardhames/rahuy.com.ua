@@ -1,8 +1,74 @@
 // Shared helpers for calculators
 window.R = {
+  // A field's number as the calculation uses it: kept within the field's min/max (the field itself shows what is
+  // wrong, see R.check), whole numbers where step="1". Empty or not a number → 0.
+  // Number fields are type="text" + inputmode (the phone shows a number keypad): type="number" throws away "12,5"
+  // typed with a comma in some browsers and lets anything through on others. So parsing and limits are ours:
+  // spaces and NBSP between thousands are fine, comma or dot as the decimal mark; min / max / step="1" attributes.
+  isNum(el) { return !!el && el.tagName === "INPUT" && /^(decimal|numeric)$/.test(el.getAttribute("inputmode") || ""); },
+  parse(raw) {
+    const t = String(raw).trim().replace(/[\s\u00a0\u202f]/g, "").replace(",", ".");
+    return /^-?(\d+\.?\d*|\.\d+)$/.test(t) ? parseFloat(t) : NaN;
+  },
+  // A field's number as the calculation uses it: kept within the field's min/max (the field itself says what is
+  // wrong, see R.check), whole where step="1". Empty or not a number → 0.
   num(id) {
-    const v = parseFloat(String(document.getElementById(id).value).replace(",", "."));
-    return Number.isFinite(v) ? v : 0;
+    const el = document.getElementById(id);
+    let v = R.parse(el.value);
+    const min = el.getAttribute("min"), max = el.getAttribute("max");
+    // left empty where 0 is not allowed (efficiency, voltage…): count with the default rather than with nonsense
+    if (el.value.trim() === "" && +min > 0 && el.defaultValue !== "") v = R.parse(el.defaultValue);
+    if (!Number.isFinite(v)) return 0;
+    if (min !== null && min !== "" && v < +min) v = +min;
+    if (max !== null && max !== "" && v > +max) v = +max;
+    if (el.getAttribute("step") === "1") v = Math.round(v);
+    return v;
+  },
+  // Inline validation. While typing only "not a number" and "too big" show at once; "too small", "whole number" and
+  // "empty" show when the person leaves the field (no red while they type "1" on the way to "150"). The calculation
+  // goes on with the nearest allowed value, and the message says which one.
+  check(el, leaving) {
+    if (!R.isNum(el)) return true;
+    const raw = el.value.trim(), v = R.parse(raw);
+    const min = el.getAttribute("min"), max = el.getAttribute("max");
+    const unit = (el.closest(".unit")?.querySelector("span")?.textContent || "").trim();
+    const f = (x) => R.fmt(+x, Number.isInteger(+x) ? 0 : 2) + (!unit || unit === "×" ? "" : unit === "%" ? "%" : " " + unit);
+    const n = (x) => R.fmt(+x, Number.isInteger(+x) ? 0 : 2);
+    let now = "", later = "";
+    if (raw !== "" && !Number.isFinite(v)) now = /^-/.test(raw) ? "Тут не може бути мінуса" : "Тут потрібне число, наприклад 12,5";
+    else if (raw === "") { if (+min > 0 && el.defaultValue !== "") later = `Порожньо, рахуємо з ${n(R.parse(el.defaultValue))}`; }
+    else if (max && v > +max) now = `Не більше ${f(max)}, рахуємо з ${n(max)}`;
+    else if (min && v < +min) later = +min === 0 ? "Тут не може бути мінуса" : `Не менше ${f(min)}, рахуємо з ${n(min)}`;
+    else if (el.getAttribute("step") === "1" && !Number.isInteger(v)) later = `Тут ціле число, рахуємо з ${Math.round(v)}`;
+    // a message the page set itself (a check across fields, e.g. meter readings) stays until the page clears it
+    if (!(now || later) && R._err(el)?.dataset.page) return true;
+    if (now || leaving) R.mark(el, now || later);
+    else if (!later) R.mark(el, "");
+    return !(now || later);
+  },
+  _err(el) { return document.getElementById("err-" + el.id); },
+  // msg "" clears. page = true: a page-level message (R.check leaves it alone).
+  mark(el, msg, page) {
+    let box = R._err(el);
+    if (!msg) {
+      if (box) box.remove();
+      el.removeAttribute("aria-invalid");
+      return;
+    }
+    if (!box) {
+      box = document.createElement("div");
+      box.className = "err";
+      box.id = "err-" + el.id;
+      box.setAttribute("role", "alert");
+      // In a grid row of several fields (devices, meter readings) the message goes at the end of the row, full
+      // width, so the row keeps its columns; elsewhere right under the field's wrapper (unit / stepper).
+      const row = el.closest(".load-row, .reads");
+      if (row) row.append(box); else (el.closest(".unit, .stepper") || el).after(box);
+      el.setAttribute("aria-describedby", [el.getAttribute("aria-describedby"), box.id].filter(Boolean).join(" "));
+    }
+    box.textContent = msg;
+    if (page) box.dataset.page = "1"; else delete box.dataset.page;
+    el.setAttribute("aria-invalid", "true");
   },
   radio(name) {
     const el = document.querySelector(`input[name="${name}"]:checked`);
@@ -103,7 +169,15 @@ window.R = {
     };
     form.addEventListener("input", run);
     form.addEventListener("change", run);
+    // inline validation for every number field, including ones outside the form (form="calc") and added later
+    const scope = form.closest("main") || document;
+    scope.addEventListener("input", (e) => { if (R.isNum(e.target)) R.check(e.target, false); });
+    scope.addEventListener("focusout", (e) => { if (R.isNum(e.target)) R.check(e.target, true); });
     R.fields(form).filter((el) => !form.contains(el)).forEach((el) => { el.addEventListener("input", run); el.addEventListener("change", run); });
+    // nobody types more than 15 characters into a number field (an absurd paste is cut, not calculated)
+    scope.querySelectorAll("input[inputmode]").forEach((el) => { if (R.isNum(el) && el.maxLength < 1) el.maxLength = 15; });
+    // a shared link may carry values out of range: show it right away
+    R.fields(form).forEach((el) => { if (R.isNum(el) && el.value !== el.defaultValue) R.check(el, true); });
     fn();
     last = state();
     R.enhance();

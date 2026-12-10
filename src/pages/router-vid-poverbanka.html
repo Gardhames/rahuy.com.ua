@@ -39,6 +39,10 @@
   ],
   "changelog": [
     {
+      "date": "2026-12-10",
+      "text": "Поля перевіряють введене: кома або крапка в дробах, межі для кожного числа, підказка під полем, якщо щось не так."
+    },
+    {
       "date": "2026-12-09",
       "text": "Калькулятор опубліковано."
     }
@@ -66,7 +70,7 @@
     </div>
     <div class="field" style="margin-top:14px">
       <label for="extra">Ще щось, сумарно</label>
-      <div class="unit"><input id="extra" type="number" inputmode="decimal" min="0" value="0"><span>Вт</span></div>
+      <div class="unit"><input id="extra" type="text" autocomplete="off" inputmode="decimal" max="500" min="0" value="0"><span>Вт</span></div>
     </div>
   </fieldset>
 
@@ -82,12 +86,12 @@
     <div class="grid" style="margin-top:14px">
       <div class="field">
         <label for="mah">Ємність одного повербанка</label>
-        <div class="unit"><input id="mah" type="number" inputmode="numeric" min="1000" step="1000" value="20000"><span>мА·год</span></div>
+        <div class="unit"><input id="mah" type="text" autocomplete="off" inputmode="numeric" max="500000" min="1000" step="1000" value="20000"><span>мА·год</span></div>
         <div class="hint">Найбільше число на корпусі</div>
       </div>
       <div class="field">
         <label for="count">Скільки повербанків</label>
-        <div class="unit"><input id="count" type="number" inputmode="numeric" min="1" step="1" value="1"><span>шт</span></div>
+        <div class="unit"><input id="count" type="text" autocomplete="off" inputmode="numeric" max="50" min="1" step="1" value="1"><span>шт</span></div>
       </div>
     </div>
     <span class="flabel" id="conn-l">Як підключено роутер</span>
@@ -104,17 +108,17 @@
     <div class="grid" style="margin-top:14px">
       <div class="field">
         <label for="eff">Скільки енергії доходить до роутера <button type="button" class="tip" aria-label="Звідки цифра" data-tip="Повербанк перетворює 3,7 В елементів на 5, 9 чи 12 В і втрачає на цьому частину енергії. Xiaomi для моделі на 20000 мА·год обіцяє 88–91% у лабораторних умовах. Ми беремо 85% із запасом на кабель і знос, а для підвищувального кабелю 75%, бо там друге перетворення.">i</button></label>
-        <div class="unit"><input id="eff" type="number" inputmode="decimal" min="30" max="100" value="85"><span>%</span></div>
+        <div class="unit"><input id="eff" type="text" autocomplete="off" inputmode="decimal" min="30" max="100" value="85"><span>%</span></div>
         <div class="hint">Старий повербанк або холод: ставте менше</div>
       </div>
       <div class="field">
         <label for="vcell">Напруга елементів</label>
-        <div class="unit"><input id="vcell" type="number" inputmode="decimal" min="3" max="12" step="0.05" value="3.7"><span>В</span></div>
+        <div class="unit"><input id="vcell" type="text" autocomplete="off" inputmode="decimal" min="3" max="12" step="0.05" value="3.7"><span>В</span></div>
         <div class="hint">На корпусі: 3,6 В, 3,7 В або 3,85 В</div>
       </div>
       <div class="field">
         <label for="pin">Потужність зарядки повербанка</label>
-        <div class="unit"><input id="pin" type="number" inputmode="decimal" min="0" value="18"><span>Вт</span></div>
+        <div class="unit"><input id="pin" type="text" autocomplete="off" inputmode="decimal" max="300" min="0" value="18"><span>Вт</span></div>
         <div class="hint">Щоб оцінити, скільки він заряджатиметься</div>
       </div>
     </div>
@@ -137,7 +141,7 @@
   <div class="whatif need">
     <label class="whatif-title" for="need">Яка ємність потрібна, щоб протриматись</label>
     <div class="need-row">
-      <div class="unit"><input id="need" type="number" inputmode="decimal" min="1" max="200" value="8"><span>год</span></div>
+      <div class="unit"><input id="need" type="text" autocomplete="off" inputmode="decimal" min="1" max="200" value="8"><span>год</span></div>
     </div>
     <ul id="r-need"></ul>
   </div>
@@ -231,15 +235,15 @@
     const row = document.createElement("div");
     row.className = "load-row";
     row.innerHTML = `<span class="name">${name}</span>
-      <div class="unit"><input type="number" inputmode="decimal" min="0" step="0.5" value="${w}" id="w${i}" aria-label="${name}, потужність у ватах"><span>Вт</span></div>
-      <div class="stepper"><button type="button" data-step="-1" data-i="${i}" aria-label="Менше">−</button><input type="number" inputmode="numeric" min="0" step="1" value="${q}" id="q${i}" aria-label="${name}, кількість"><button type="button" data-step="1" data-i="${i}" aria-label="Більше">+</button></div>`;
+      <div class="unit"><input type="text" autocomplete="off" inputmode="decimal" max="200" min="0" step="0.5" value="${w}" id="w${i}" aria-label="${name}, потужність у ватах"><span>Вт</span></div>
+      <div class="stepper"><button type="button" data-step="-1" data-i="${i}" aria-label="Менше">−</button><input type="text" autocomplete="off" inputmode="numeric" max="20" min="0" step="1" value="${q}" id="q${i}" aria-label="${name}, кількість"><button type="button" data-step="1" data-i="${i}" aria-label="Більше">+</button></div>`;
     box.appendChild(row);
   });
   box.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-step]");
     if (!b) return;
     const inp = document.getElementById("q" + b.dataset.i);
-    inp.value = Math.max(0, (parseInt(inp.value, 10) || 0) + Number(b.dataset.step));
+    inp.value = Math.min(+inp.max || Infinity, Math.max(0, (parseInt(inp.value, 10) || 0) + Number(b.dataset.step)));
     inp.dispatchEvent(new Event("input", { bubbles: true }));
   });
 

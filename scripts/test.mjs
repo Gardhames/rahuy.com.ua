@@ -111,6 +111,22 @@ for (const p of pages) {
   }
 }
 
+// 2b. Validation: absurd input never breaks the page; comma decimals and "20 000" work; limits are explained.
+{
+  await open("/router-vid-poverbanka/");
+  const type = async (sel, txt) => { await page.fill(sel, ""); await page.type(sel, txt); };
+  await type("#w0", "60000"); await type("#mah", "60000000000000000"); await type("#count", "1000000");
+  await page.click("h1"); await page.waitForTimeout(200);
+  const v = await page.evaluate(() => ({ ov: document.documentElement.scrollWidth - innerWidth, t: document.getElementById("r-time").textContent,
+    errs: [...document.querySelectorAll(".err")].map((e) => e.textContent) }));
+  if (v.ov > 1 || /e\+|NaN|Infinity/.test(v.t)) fails.push(`validation: huge values break the router page (${v.t}, sideways ${v.ov}px)`);
+  if (v.errs.length < 3 || !v.errs.every((t) => /^Не більше .*рахуємо з/.test(t))) fails.push(`validation: expected 3 "Не більше …" messages, got ${JSON.stringify(v.errs)}`);
+  await open("/akumulyator-invertor/");
+  await type("#ah", "12,5"); await type("#w0", "1 000"); await page.click("h1"); await page.waitForTimeout(200);
+  const u = norm(await page.textContent("#r-usable")), l = norm(await page.textContent("#r-load"));
+  if (u !== "75 Вт·год" || !l.includes("1 028 Вт")) fails.push(`validation: "12,5" / "1 000" read as ${u} / ${l}`);   // 12 × 12,5 × 50%; 1000 + 2×9 + 10
+}
+
 // 3. 404 page: status, finder filters the tiles
 {
   const r = await open("/takoi-storinky-nemaie/");

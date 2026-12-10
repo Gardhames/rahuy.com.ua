@@ -23,7 +23,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="preload" href="../unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=146c6e19">
+<link rel="stylesheet" href="../style.css?v=6c3a1f7b">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Потужність інвертора","url":"https://rahuy.com.ua/potuzhnist-invertora/","description":"Яка потужність інвертора потрібна для квартири, котла чи холодильника. Калькулятор враховує пускові струми, різницю ВА і Вт та напругу 12, 24 чи 48 В.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"uk","offers":{"@type":"Offer","price":"0","priceCurrency":"UAH"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Яка потужність інвертора потрібна для газового котла?","acceptedAnswer":{"@type":"Answer","text":"Автоматика й насос газового котла беруть близько 120 Вт, а на старті насоса до 360 Вт. Для котла з роутером і двома лампами вистачить інвертора на 300 Вт (або 500 ВА). Якщо разом з котлом працюватиме холодильник, беріть 800 Вт. Для котла потрібна чиста синусоїда."}},{"@type":"Question","name":"Який інвертор потрібен для холодильника?","acceptedAnswer":{"@type":"Answer","text":"Компресор холодильника працює на 100–200 Вт, але в момент запуску бере в кілька разів більше: у замірах ITC.ua холодильник із наклейкою 120 Вт на старті тягнув 740–750 Вт. Тому для холодильника з роутером і світлом потрібен інвертор щонайменше на 600 Вт з чистою синусоїдою."}},{"@type":"Question","name":"Яка потужність інвертора потрібна для квартири?","acceptedAnswer":{"@type":"Answer","text":"Для холодильника, котла, телевізора, роутера й світла вистачить 800 Вт. Якщо хочете вмикати мікрохвильовку, потрібно вже 2,5 кВт, а для електрочайника чи пральної машини з нагрівом води 2,5–3 кВт. Порахуйте свій набір техніки в калькуляторі вище: важливо лише те, що працює одночасно."}},{"@type":"Question","name":"Чим відрізняються ВА і Вт на інверторі?","acceptedAnswer":{"@type":"Answer","text":"ВА (вольт-ампери) це повна потужність, а Вт це та, яку реально може взяти техніка. У інверторів Вт зазвичай близько 80% від ВА: Victron на 1600 ВА видає 1300 Вт. У ДБЖ для комп'ютерів різниця більша: APC Back-UPS на 1000 ВА розрахований лише на 600 Вт. Порівнюйте навантаження саме з ватами."}},{"@type":"Question","name":"Який інвертор брати: 12, 24 чи 48 В?","acceptedAnswer":{"@type":"Answer","text":"Що більша потужність, то вища має бути напруга акумуляторів, інакше струм і кабелі стають завеликими. Victron радить 12 В для інверторів до 3000 ВА, 24 В до 5000 ВА і 48 В для потужніших. На практиці вже при 1,5 кВт на 12 В струм сягає близько 140 А, тому для таких систем зручніше 24 В."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Калькулятори","item":"https://rahuy.com.ua/"},{"@type":"ListItem","position":2,"name":"Потужність інвертора","item":"https://rahuy.com.ua/potuzhnist-invertora/"}]}</script>
@@ -41,7 +41,7 @@
 </header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Ви тут"><a href="../">Калькулятори</a> › <a href="../#svitlo">Коли вимикають світло</a> <span class="step">крок 1 з 3</span></nav>
-<script src="../calc.js?v=5809ab0e"></script>
+<script src="../calc.js?v=9ffbb11e"></script>
 <h1>Яка потужність інвертора потрібна: калькулятор</h1>
 <p class="byline">Перевірено й оновлено <time datetime="2026-12-10">10 грудня 2026</time> · <a href="#yak-rakhuiemo">як рахуємо і джерела</a></p>
 <p class="lead">Позначте техніку, яка працюватиме одночасно. Калькулятор додасть пусковий струм холодильника чи насоса, запас 25% і підкаже, що шукати на коробці: Вт, ВА і напругу акумулятора.</p>
@@ -62,7 +62,7 @@
     </div>
     <div class="field" style="margin-top:14px">
       <label for="extra">Ще щось, сумарно</label>
-      <div class="unit"><input id="extra" type="number" inputmode="decimal" min="0" value="0"><span>Вт</span></div>
+      <div class="unit"><input id="extra" type="text" autocomplete="off" inputmode="decimal" max="30000" min="0" value="0"><span>Вт</span></div>
       <div class="hint">Техніка без мотора: лампи, зарядки, обігрівач</div>
     </div>
   </fieldset>
@@ -71,7 +71,7 @@
     <legend>Перевірити свій інвертор</legend>
     <div class="field">
       <label for="have">Потужність інвертора, який уже є або дивитеся</label>
-      <div class="unit"><input id="have" type="number" inputmode="decimal" min="0" value="0"><span>Вт</span></div>
+      <div class="unit"><input id="have" type="text" autocomplete="off" inputmode="decimal" max="30000" min="0" value="0"><span>Вт</span></div>
       <div class="hint">Залиште 0, якщо ще не обрали. Якщо на коробці лише ВА, помножте на 0,8</div>
     </div>
   </fieldset>
@@ -81,12 +81,12 @@
     <div class="grid" style="margin-top:14px">
       <div class="field">
         <label for="margin">Запас потужності</label>
-        <div class="unit"><input id="margin" type="number" inputmode="decimal" min="0" max="100" value="25"><span>%</span></div>
+        <div class="unit"><input id="margin" type="text" autocomplete="off" inputmode="decimal" min="0" max="100" value="25"><span>%</span></div>
         <div class="hint">Виробники радять 20–25%</div>
       </div>
       <div class="field">
         <label for="surge">Пік інвертора від номіналу <button type="button" class="tip" aria-label="Що це" data-tip="Скільки разів інвертор може перевищити свою номінальну потужність на кілька секунд, поки запускається мотор. У хороших моделях пишуть 2 і більше (Victron на 1300 Вт тримає 3000 Вт), але дешеві тримають пік лише частки секунди. Беремо 1,5 із запасом. Якщо в характеристиках вашого інвертора вказана пікова потужність, поділіть її на номінальну.">i</button></label>
-        <div class="unit"><input id="surge" type="number" inputmode="decimal" min="1" max="4" step="0.1" value="1.5"><span>×</span></div>
+        <div class="unit"><input id="surge" type="text" autocomplete="off" inputmode="decimal" min="1" max="4" step="0.1" value="1.5"><span>×</span></div>
       </div>
     </div>
   </details>
@@ -227,15 +227,15 @@
     const row = document.createElement("div");
     row.className = "load-row";
     row.innerHTML = `<span class="name">${name}</span>
-      <div class="unit"><input type="number" inputmode="decimal" min="0" value="${w}" id="w${i}" aria-label="${name}, потужність у ватах"><span>Вт</span></div>
-      <div class="stepper"><button type="button" data-step="-1" data-i="${i}" aria-label="Менше">−</button><input type="number" inputmode="numeric" min="0" step="1" value="${presets[2][1][i] || 0}" id="q${i}" aria-label="${name}, кількість"><button type="button" data-step="1" data-i="${i}" aria-label="Більше">+</button></div>`;
+      <div class="unit"><input type="text" autocomplete="off" inputmode="decimal" max="10000" min="0" value="${w}" id="w${i}" aria-label="${name}, потужність у ватах"><span>Вт</span></div>
+      <div class="stepper"><button type="button" data-step="-1" data-i="${i}" aria-label="Менше">−</button><input type="text" autocomplete="off" inputmode="numeric" max="50" min="0" step="1" value="${presets[2][1][i] || 0}" id="q${i}" aria-label="${name}, кількість"><button type="button" data-step="1" data-i="${i}" aria-label="Більше">+</button></div>`;
     box.appendChild(row);
   });
   box.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-step]");
     if (!b) return;
     const inp = document.getElementById("q" + b.dataset.i);
-    inp.value = Math.max(0, (parseInt(inp.value, 10) || 0) + Number(b.dataset.step));
+    inp.value = Math.min(+inp.max || Infinity, Math.max(0, (parseInt(inp.value, 10) || 0) + Number(b.dataset.step)));
     inp.dispatchEvent(new Event("input", { bubbles: true }));
   });
 
@@ -374,7 +374,7 @@
 })();
 </script>
 
-<div class="page-meta" id="perevirka"><p>Перевірено й оновлено 10 груд 2026.</p><details><summary>Що змінилося</summary><ul class="changes"><li><time datetime="2026-12-10">10 груд 2026</time><span>Обрана техніка переноситься в калькулятор акумулятора: там одразу видно, скільки вона пропрацює.</span></li><li><time datetime="2026-12-10">10 груд 2026</time><span>Калькулятор опубліковано.</span></li></ul></details></div>
+<div class="page-meta" id="perevirka"><p>Перевірено й оновлено 10 груд 2026.</p><details><summary>Що змінилося</summary><ul class="changes"><li><time datetime="2026-12-10">10 груд 2026</time><span>Поля перевіряють введене: кома або крапка в дробах, межі для кожного числа, підказка під полем, якщо щось не так.</span></li><li><time datetime="2026-12-10">10 груд 2026</time><span>Обрана техніка переноситься в калькулятор акумулятора: там одразу видно, скільки вона пропрацює.</span></li><li><time datetime="2026-12-10">10 груд 2026</time><span>Калькулятор опубліковано.</span></li></ul></details></div>
 <section class="faq"><h2>Часті питання</h2>
 <details><summary>Яка потужність інвертора потрібна для газового котла?</summary><p>Автоматика й насос газового котла беруть близько 120 Вт, а на старті насоса до 360 Вт. Для котла з роутером і двома лампами вистачить інвертора на 300 Вт (або 500 ВА). Якщо разом з котлом працюватиме холодильник, беріть 800 Вт. Для котла потрібна чиста синусоїда.</p></details>
 <details><summary>Який інвертор потрібен для холодильника?</summary><p>Компресор холодильника працює на 100–200 Вт, але в момент запуску бере в кілька разів більше: у замірах ITC.ua холодильник із наклейкою 120 Вт на старті тягнув 740–750 Вт. Тому для холодильника з роутером і світлом потрібен інвертор щонайменше на 600 Вт з чистою синусоїдою.</p></details>
