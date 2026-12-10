@@ -108,3 +108,22 @@
   water table). calc.js: checkboxes now saved in share links. Tests: 22 Playwright assertions (all zone/heat/biz/city/month/readings/
   restore cases), all 9 pages × light/dark at 390 px: no errors, no h-scroll, valid JSON-LD.
 - Titles chosen from autocomplete research (see keywords-log). TG: utilities post today (dispatched), router 18:30, boiler moved to 12-12.
+
+## 2026-12-10 (daily run, 10:40 Kyiv)
+- Metrics (dispatched metrics.yml, snapshot 08:44 UTC): GSC still only data to 12-07 (4 impressions, 0 clicks, «калькулятор розстрочки» pos 43).
+  Indexed: /, battery, credit, FOP, salary, router. Unknown to Google yet: utilities, tariffs (published today), /pro-sait/.
+  Cloudflare: 12-09/12-10 real rows are UA iPhone Safari (router page, utilities, tariffs, home) = owner checking + maybe 1–2 from TG;
+  US/GB/CA desktop rows = crawlers. Telegram 4 (=).
+- Search-demand audit: full snapshot ops/data/suggest/2026-12-10.json (first one that includes router/utilities/tariffs seeds). Only change vs 12-09:
+  home «онлайн калькулятор» → new «…базової соціальної допомоги». «тариф на розподіл газу 2027» visible. No title changes (cooldown).
+- NEW calculator `potuzhnist-invertora` («Яка потужність інвертора потрібна: калькулятор»): 12 devices with running W and start multipliers
+  (fridge compressor 150 W ×5 matches ITC.ua measurement 740–750 W; pumps/boiler ×3 per EcoFlow/Renogy 2–3×; microwave 1300 W ×1.5, Beko 800→1270 W),
+  size = max(run × 1.25, peak ÷ 1.5) rounded to standard sizes; VA for inverter (÷0,8, Victron 1600 VA = 1300 W) and UPS (÷0,6, APC 1000 VA = 600 W);
+  battery voltage by Victron Wiring Unlimited (12 V ≤3000 VA, 24 V ≤5000, 48 V above; 24 V suggested from 1,5 kW run), DC current; "check my inverter"
+  mode; what-if (without the device that drives the size); clickable examples table + start-power table from the same data. Math checked in node,
+  Playwright 390 px light/dark all 10 pages: no JS errors (only CF beacon CORS on localhost), no h-scroll. OG card generated.
+- Fix (all calculators): mobile .calc-layout column now minmax(0,1fr) — long content could push the grid wider than the screen.
+- Battery page: link to the inverter calculator under the consumption table.
+- Telegram: NEW 12-11 18:30 inverter post. Queue: 12-10 router (18:30), 12-11 inverter, 12-12 boiler, 12-13 FOP 2 vs 3.
+- www.rahuy.com.ua: certificate still *.github.io (not fixed).
+- Next: «базова соціальна допомога» calculator research (law + formula) or credit page depth (bank «оплата частинами» section); 2027 budget for salary/FOP.

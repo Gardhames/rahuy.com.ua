@@ -26,10 +26,11 @@
 - [x] Contact email on /pro-sait/ (rahuy.com.ua@gmail.com)
 ### Ideas from query research (2026-12-06)
 - [x] Power bank: «скільки працює роутер від повербанка» — `router-vid-poverbanka`, released 2026-12-09 (router/ONT/mesh/DSL, 5 V / PD 12 V / boost cable, reverse mode)
-- [ ] Inverter sizing: "калькулятор потужності інвертора", "калькулятор інвертора 12 220"
+- [x] Inverter sizing: `potuzhnist-invertora`, released 2026-12-10 (start multipliers, 25% headroom, surge 1.5×, VA/W for inverter 0,8 and UPS 0,6,
+      12/24/48 V by Victron limits, DC current, "check my inverter" mode, what-if). Ideas: add hybrid/solar sizing only with solid sources.
 - [ ] Battery capacity for inverter: "розрахунок ємності акумулятора для інвертора" (maybe a mode of the battery calc)
 ### Week 2
-- [ ] 5 more calculators (ideas: generator fuel consumption, power station sizing, salary net from gross,
+- [ ] 5 more calculators (ideas: «базова соціальна допомога 2026» calculator (new in home suggest 12-10, verify law first), generator fuel consumption, power station sizing, salary net from gross,
       deposit income after tax, subsidy estimate, ОСАГО? (only if a reliable source exists), BMI? (low priority))
 - [ ] Telegram channel: owner creates channel + bot; Claude posts via GitHub Actions (bot token in repo secrets)
 ### Before monetization (must)
