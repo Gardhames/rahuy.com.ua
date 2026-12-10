@@ -30,3 +30,22 @@ Saved as I go so a cut-off session doesn't lose it.
   reviewed-by/sources block, topic hubs on home.
 - C «Помічник» — scenario wizard: home asks "що сталося?"; calc asks one question per step with big answers, ends with a plan
   card (amounts + deadlines + next tool), journeys combine calculators.
+
+## Round 2 (2026-12-10 16:10, owner: "analyze competitors fully, take the best features, dig into literature, restructure")
+### Literature so far
+- Liu, White, Dumais (MSR, SIGIR'10) via NN/g: dwell time follows Weibull; 99% pages "negative aging" — first ~10 s decide;
+  pages that survive the screening keep users. => answer + credibility in the first screen.
+- NN/g 12 recommendations for calculator & quiz tools: SEO title with "калькулятор"; embed tool in the page and load fast;
+  only essential inputs, rough values OK ("ballpark figures are fine"); no registration; results immediately, update live;
+  easy adjust + reset; explain why an input matters; clarify inputs in context (examples, typical values, definitions,
+  but long explanations overwhelm); interpret outputs with a framework users can act on (Voya user planned to return);
+  avoid misleading defaults (mortgage default property tax 4× local typical scared a user off); reveal the algorithm.
+- NN/g calculator expectations: rough numbers first, forward and backward use. NN/g 3 calculator types: conversion,
+  prediction, recommendation — frame outputs around the user's task.
+- GOV.UK "one thing per page" (GDS research, Register to vote/Verify): simplest one-question pages work best as a start,
+  esp. low-confidence users and mobile; hint text; details component for help relevant to a subset.
+- Google/Univ. Basel (Tuch et al. 2012): first impression within 50 ms (Lindgaard 2006); low visual complexity + high
+  prototypicality = most attractive. => keep pages calm, look like a calculator site.
+- Google/SOASTA: bounce probability +32% from 1 s to 3 s load; more page elements => lower conversion.
+- Stanford web credibility (Fogg 2002): easy to verify (citations), real organization, contact, useful + easy, updated
+  recently (show review date), restraint with promo, avoid errors of all types.
