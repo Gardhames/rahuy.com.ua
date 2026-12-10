@@ -325,6 +325,19 @@ details.cycle[open] > summary::before { content: "−"; }
 .cycle-row label { font-size: 13px; color: var(--muted); font-weight: 400; }
 .cycle-row input { min-height: 42px; padding: 8px 40px 8px 10px; }
 .cycle-out { margin: 0; font-size: 15px; }
+details.compare > summary { cursor: pointer; list-style: none; font-size: 15px; font-weight: 600; color: var(--cobalt); }
+details.compare > summary::-webkit-details-marker { display: none; }
+details.compare > summary::before { content: "+"; display: inline-block; width: 1.1em; font-weight: 700; }
+details.compare[open] > summary::before { content: "−"; }
+details.compare .hint { margin: 8px 0 4px; font-size: 14px; color: var(--muted); }
+.offers { list-style: none; margin: 0 0 8px; padding: 0; }
+.offers li { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 10px 0; border-top: 1px dashed var(--line); }
+.offers li:first-child { border-top: 0; }
+.offers li > div > b { display: block; font-size: 15px; }
+.offers small { display: block; font-size: 13px; color: var(--muted); }
+.whatif .offers li > div > span { display: block; font-size: 14px; font-weight: 400; font-variant-numeric: tabular-nums; text-align: left; margin-top: 2px; }
+.offers i { font-style: normal; }
+.offers .linkish { font-size: 13px; white-space: nowrap; margin-top: 2px; }
 .whatif.need .whatif-title { display: block; }
 .need-row { max-width: 160px; margin: 4px 0 6px; }
 .need-row input { min-height: 42px; padding: 8px 46px 8px 10px; }

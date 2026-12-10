@@ -4,7 +4,7 @@
   "description": "Розрахунок кредиту онлайн: щомісячний платіж, переплата й реальна річна процентна ставка з комісіями. Калькулятор розстрочки та оплати частинами, графік.",
   "order": 2,
   "icon": "credit",
-  "updated": "2026-12-06",
+  "updated": "2026-12-10",
   "scripts": [
     "calc.js"
   ],
@@ -36,6 +36,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-10",
+      "text": "Можна порівняти до чотирьох пропозицій поруч: платіж, переплата й реальна ставка кожної."
+    },
     {
       "date": "2026-12-06",
       "text": "Додали підказки «а якщо»: інший строк і варіант без комісії."
@@ -109,6 +113,7 @@
       </div>
     </div>
   </details>
+  <input type="hidden" id="cmp" value="">
 </form>
 
 <aside>
@@ -127,6 +132,12 @@
     <p class="whatif-title">А якщо змінити одну річ</p>
     <ul></ul>
   </div>
+  <details class="whatif compare" id="compare">
+    <summary>Порівняти з іншою пропозицією</summary>
+    <p class="hint">Введіть зверху умови іншої пропозиції: порівняння оновлюється одразу.</p>
+    <ul class="offers" id="r-offers"></ul>
+    <p class="cycle-out" id="r-cmp" aria-live="polite"></p>
+  </details>
   <div class="notes" id="r-note"></div>
 </aside>
 </div>
@@ -180,6 +191,56 @@
       if (npv(mid) > 0) lo = mid; else hi = mid;
     }
     return (lo + hi) / 2;
+  }
+
+  // One offer → monthly payment (first and last), total paid, overpayment, real annual rate (NBU method: effective IRR).
+  function offer(o) {
+    const rows = schedule(o.sum, o.n, o.rate, o.mfee, o.scheme);
+    const oneTime = o.sum * o.ofee / 100;
+    const total = rows.reduce((a, x) => a + x.pay, 0) + oneTime;
+    const apr = (Math.pow(1 + irrMonthly(o.sum - oneTime, rows.map((x) => x.pay)), 12) - 1) * 100;
+    return { rows, oneTime, total, over: total - o.sum, apr, pay: rows[0].pay, last: rows[rows.length - 1].pay };
+  }
+  // Saved offers for comparison live in the hidden #cmp field (so they are in the shareable link):
+  // "sum-months-rate-mfee-ofee-scheme" joined by "_".
+  const KEYS = ["sum", "n", "rate", "mfee", "ofee", "scheme"];
+  const readSaved = () => (document.getElementById("cmp").value || "").split("_").filter(Boolean).map((t) => {
+    const v = t.split("-"); const o = {};
+    KEYS.forEach((k, i) => { o[k] = k === "scheme" ? (v[i] === "diff" ? "diff" : "ann") : Number(v[i]) || 0; });
+    return o;
+  }).filter((o) => o.sum > 0 && o.n >= 1);
+  const writeSaved = (list) => { document.getElementById("cmp").value = list.map((o) => KEYS.map((k) => o[k]).join("-")).join("_"); };
+  const same = (a, b) => KEYS.every((k) => a[k] === b[k]);
+  const pc = (x) => R.fmt(x, Number.isInteger(x) ? 0 : Number.isInteger(Math.round(x * 1000) / 100) ? 1 : 2);
+  const terms = (o, cur) => (o.sum !== cur.sum ? `${R.fmt(o.sum)} грн, ` : "") + `${o.n} міс., ${pc(o.rate)}% річних` +
+    (o.mfee ? ` + ${pc(o.mfee)}% на місяць` : "") + (o.ofee ? ` + ${pc(o.ofee)}% разово` : "") + (o.scheme === "diff" ? ", тіло рівними частинами" : "");
+
+  function compare(cur) {
+    const box = document.getElementById("compare");
+    if (!box.open) return;
+    let saved = readSaved();
+    const live = !saved.some((o) => same(o, cur));
+    const all = saved.map((o, i) => ({ o, name: `Пропозиція ${i + 1}`, i })).concat(live ? [{ o: cur, name: "Поточна пропозиція", i: -1 }] : []);
+    all.forEach((x) => { x.r = offer(x.o); });
+    const pay = (x) => x.o.scheme === "diff" ? `${R.fmt(x.r.pay)} → ${R.fmt(x.r.last)} грн/міс.` : `${R.fmt(x.r.pay)} грн/міс.`;
+    document.getElementById("r-offers").innerHTML = all.map((x) => `<li><div><b>${x.name}</b><small>${terms(x.o, cur)}</small>` +
+      `<span><i class="nw">${pay(x)}</i> · <i class="nw">переплата ${R.fmt(x.r.over)} грн</i> · <i class="nw"><b>${R.fmt(x.r.apr, 1)}%</b> річних</i></span></div>` +
+      (x.i >= 0 ? `<button type="button" class="linkish" data-del="${x.i}" aria-label="Прибрати ${x.name}">Прибрати</button>`
+        : saved.length < 3 ? `<button type="button" class="linkish" data-add>Запам'ятати</button>` : "") + `</li>`).join("");
+    let v = "";
+    if (all.length < 2) v = "Змініть умови зверху на іншу пропозицію, і тут з'явиться порівняння.";
+    else {
+      const min = Math.min(...all.map((x) => x.r.apr)), max = Math.max(...all.map((x) => x.r.apr));
+      const best = all.filter((x) => x.r.apr - min < 0.05);
+      const low = [...all].sort((a, b) => a.r.over - b.r.over)[0];
+      const nm = (x) => x.name.toLowerCase();
+      if (max - min < 0.05) v = `За вартістю однакові: ${R.fmt(min, 1)}% річних.`;
+      else v = (best.length > 1 ? `<b>Найдешевші: ${best.map(nm).join(" і ")}</b>, по ${R.fmt(min, 1)}% річних` : `<b>Найдешевша: ${nm(best[0])}</b>, ${R.fmt(min, 1)}% річних`) +
+        ` проти ${R.fmt(max, 1)}% у найдорожчої.`;
+      if (!best.includes(low) && low.r.over < best[0].r.over - 0.5)
+        v += ` Найменша переплата в «${low.name}» (${R.fmt(low.r.over)} грн): там коротший строк або менша сума, хоча ставка вища.`;
+    }
+    document.getElementById("r-cmp").innerHTML = v;
   }
 
   function calc() {
@@ -239,6 +300,7 @@
       notes.push(`Відсотків немає, але через комісії кредит коштує ${R.fmt(apr, 1)}% річних.`);
     if (mfee > 0) notes.push(`Щомісячна комісія ${R.fmt(mfee, 2)}% × 12 = ${R.fmt(mfee * 12, 1)}% на рік, але нараховується на початкову суму, тому реальна ставка вища.`);
     document.getElementById("r-note").innerHTML = notes.map((x) => `<div class="note info">${x}</div>`).join("");
+    compare({ sum, n, rate, mfee, ofee, scheme });
 
     const show = rows.length <= 60 ? rows : rows.slice(0, 24).concat([null], rows.slice(-12));
     document.getElementById("sched").innerHTML =
@@ -254,6 +316,22 @@
     for (const k in set) document.getElementById(k).value = set[k];
     form.dispatchEvent(new Event("input"));
   });
+  const cbox = document.getElementById("compare");
+  const current = () => ({ sum: R.num("sum"), n: Math.max(1, Math.round(R.num("months"))), rate: R.num("rate"), mfee: R.num("mfee"), ofee: R.num("ofee"), scheme: R.radio("scheme") });
+  const changed = () => form.dispatchEvent(new Event("change"));
+  cbox.addEventListener("toggle", () => {
+    // Opening the block starts a comparison with the terms already entered as offer 1.
+    if (cbox.open && !readSaved().length) { writeSaved([current()]); changed(); } else calc();
+  });
+  cbox.addEventListener("click", (e) => {
+    const del = e.target.closest("[data-del]"), add = e.target.closest("[data-add]");
+    if (!del && !add) return;
+    const list = readSaved();
+    if (del) list.splice(Number(del.dataset.del), 1); else list.push(current());
+    writeSaved(list.slice(0, 3));
+    changed();
+  });
   R.bind(form, calc);
+  if (readSaved().length) cbox.open = true;
 })();
 </script>

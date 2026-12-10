@@ -35,6 +35,8 @@ const CASES = [
   ["kredyt-rozstrochka", "", { "r-pay": "3 250,00 грн", "r-total": "39 000,00 грн", "r-apr": "65,5%" }],
   ["kredyt-rozstrochka", "mfee=0&rate=24", { "r-pay": "2 836,79 грн", "r-apr": "26,8%" }],
   ["kredyt-rozstrochka", "mfee=0&rate=0&ofee=0", { "r-pay": "2 500,00 грн", "r-apr": "0,0%" }],
+  // Comparison: saved offer «0% + 2,5%» (65,5%) vs the current 24% a year without fees (26,8%).
+  ["kredyt-rozstrochka", "cmp=30000-12-0-2.5-0-ann&mfee=0&rate=24", { "r-cmp": "~Найдешевша: поточна пропозиція, 26,8% річних проти 65,5%" }],
   // Battery: 12 V × 100 А·год × 50% = 600 Вт·год ÷ (38 Вт ÷ 0,88 + 10 Вт idle = 53,2 Вт) = 11,28 год.
   ["akumulyator-invertor", "", { "r-time": "11 год 17 хв", "r-usable": "600 Вт·год" }],
   ["akumulyator-invertor", "ah=200&dod=80", { "r-time": "36 год 6 хв" }],                                         // 1 920 ÷ 53,2

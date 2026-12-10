@@ -91,11 +91,21 @@ window.R = {
 
   bind(form, fn) {
     R.restore(form);
-    const run = () => { R.touched = true; fn(); R.save(form); };
+    // A "change" event that follows typing (it fires when the field loses focus) repeats the last "input" event.
+    // Skipping it matters: re-rendering the what-if/compare buttons at that moment would swallow the tap that
+    // moved the focus (the tapped button gets replaced between press and release).
+    const state = () => R.fields(form).map((el) => (el.type === "radio" || el.type === "checkbox") ? +el.checked : el.value).join("|");
+    let last = null;
+    const run = (e) => {
+      const st = state();
+      if (e && e.type === "change" && st === last) return;
+      last = st; R.touched = true; fn(); R.save(form);
+    };
     form.addEventListener("input", run);
     form.addEventListener("change", run);
     R.fields(form).filter((el) => !form.contains(el)).forEach((el) => { el.addEventListener("input", run); el.addEventListener("change", run); });
     fn();
+    last = state();
     R.enhance();
     R.tips();
     // "Ви рахували": remember the latest result of this calculator once the person has changed something
