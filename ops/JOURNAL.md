@@ -174,3 +174,6 @@
 - ~21:10 (owner: too much text to scroll on calculator pages). Reading part under every calculator folds into sections
   (H2 = title, «+»), FAQ same style, related lists merged into one names-only «Інші калькулятори», jump menu removed.
   Phone page height: battery 9 632 → 4 866 px, FOP 9 795 → 4 643, utilities 11 581 → 5 342, salary 8 147 → 3 886.
+- ~21:20 (owner sent the PDF: 3 pages, empty first page, cut device list, browser URL lines). PDF is now a one-page
+  report: result first, notes/payment dates, «Що враховано» in two columns, short link (only changed fields), no browser
+  header/footer. All 7 calculators fit one A4 page.

@@ -191,7 +191,6 @@ input:focus { outline: 2px solid var(--cobalt); outline-offset: 0; border-color:
 .share:hover { border-color: var(--cobalt); color: var(--cobalt); }
 .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
 .result-actions .share { margin-top: 0; padding: 0 8px; }
-.print-note { display: none; }
 /* Inline validation (R.check): red frame + a short message right under the field */
 input[aria-invalid="true"] { border-color: var(--warn) !important; box-shadow: 0 0 0 1px var(--warn); }
 .stepper:has(input[aria-invalid="true"]) { border-color: var(--warn); }
@@ -588,26 +587,35 @@ details.menu[open] > summary::after { transform: rotate(-135deg); vertical-align
 /* Print / "Save as PDF": the form with its values, the answer, warnings and payment dates, plus a note with the date
    and the link to reopen the calculation. Navigation, explanations, FAQ and buttons stay on screen only. */
 @media print {
-  .table-panel.scroll { max-height: none; overflow: visible; }
   :root {
     --paper: #fff; --surface: #fff; --ink: #172033; --muted: #5b6577; --line: #c9d0db; --cobalt: #2347d1;
     --cobalt-soft: #e7ecfd; --on-cobalt: #fff; --lcd: #eef2e4; --lcd-ink: #1d2616; --lcd-muted: #56644a;
     --lcd-line: #b5c0a1; --warn: #8f3510; --warn-bg: #fff0e3;
   }
-  @page { margin: 14mm 12mm; }
+  /* no page margins = no browser date/URL lines; the report keeps its own margins */
+  @page { size: A4; margin: 0; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  body { background: #fff; font-size: 13px; }
-  header.top { position: static; border: 0; }
-  header.top nav, .bar, .crumbs, .byline, .lead, .result-actions, .result-tools, .tip, .whatif:not(.next):not(.need),
-  .nextsteps, .tg-alert, .chips, .ics, footer.bottom ul, #tipbox { display: none !important; }
-  main > :not(h1):not(.calc-layout):not(.print-note) { display: none !important; }
-  main { padding-bottom: 0; }
-  h1 { font-size: 22px; margin: 6px 0 4px; }
-  .print-note { display: block; font-size: 11px; color: var(--muted); overflow-wrap: anywhere; margin: 0 0 10px; }
-  .calc-layout { display: block; margin-top: 0; }
-  .calc-layout aside { position: static; margin-top: 12px; }
-  .panel, .result { box-shadow: none !important; break-inside: avoid; }
-  input, select { border-color: #c9d0db !important; }
-  details.more:not([open]) { display: none; }
-  footer.bottom { padding: 8px 0 0; border: 0; font-size: 11px; }
+  body { background: #fff; font-size: 12px; padding: 10mm 15mm 8mm; }
+  header.top { position: static; border: 0; padding: 0; }
+  header.top nav, .bar, #tipbox, footer.bottom { display: none !important; }
+  main { padding: 0; max-width: none; }
+  main > :not(h1):not(.print-report) { display: none !important; }
+  h1 { font-size: 22px; margin: 8px 0 4px; }
+  .print-report { display: block !important; }
+  .pr-meta { color: var(--muted); margin: 0 0 12px; font-size: 11.5px; }
+  .print-report .result { box-shadow: none !important; break-inside: avoid; margin: 0 0 8px; padding: 14px 16px; }
+  .print-report .result .big { font-size: 30px; }
+  .print-report .result dl > div, .print-report .result dt, .print-report .result dd { padding-top: 5px; padding-bottom: 5px; }
+  .print-report .result .split, .print-report .result dl { break-inside: avoid; }
+  .print-report .notes .note, .print-report .whatif { margin: 8px 0; break-inside: avoid; }
+  .print-report h2 { font-size: 15px; margin: 16px 0 6px; }
+  .pr-in { columns: 2; column-gap: 26px; font-size: 11.5px; }
+  .pr-r { display: flex; justify-content: space-between; gap: 10px; margin: 0; padding: 3px 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+  .pr-r b { text-align: right; font-weight: 600; }
+  .pr-g { margin: 0; padding: 8px 0 2px; font-size: 10.5px; color: var(--muted); font-weight: 600; break-after: avoid; }
+  .pr-in > .pr-g:first-child { padding-top: 0; }
+  .pr-link { margin: 14px 0 0; font-size: 10.5px; color: var(--muted); overflow-wrap: anywhere; }
+  .pr-link a { color: var(--ink); }
 }
+.print-report { display: none; }
+

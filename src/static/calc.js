@@ -180,7 +180,7 @@ window.R = {
     R.fields(form).forEach((el) => { if (R.isNum(el) && el.value !== el.defaultValue) R.check(el, true); });
     fn();
     last = state();
-    R.enhance();
+    R.enhance(form);
     R.tips();
     // "Ви рахували": remember the latest result of this calculator once the person has changed something
     // (or opened a shared link), so the home page and the menu can bring them back to it.
@@ -209,6 +209,63 @@ window.R = {
     if (shown.year !== def.year) return def;
     const next = all[def.year + 1];
     return next && next.inForce ? next : all[def.year - 1] || null;
+  },
+
+  // Print report (see enhance): inputs as label → value rows, grouped by the form's sections.
+  report(form, result) {
+    const txt = (el) => { if (!el) return ""; const c = el.cloneNode(true); c.querySelectorAll(".tip, button, .hint").forEach((x) => x.remove()); return c.textContent.replace(/\s+/g, " ").trim(); };
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const closed = [...form.querySelectorAll("details:not([open])")];
+    closed.forEach((d) => { d.open = true; });           // folded settings count too; opened only to read them
+    const shown = (el) => !!el.offsetParent || el.getClientRects().length > 0;
+    const rows = [];
+    let group = null;
+    const add = (el, label, value) => {
+      const g = txt(el.closest("fieldset")?.querySelector("legend"));
+      if (g && g !== group) { group = g; rows.push(`<p class="pr-g">${esc(g)}</p>`); }
+      rows.push(`<p class="pr-r"><span>${esc(label)}</span><b>${esc(value)}</b></p>`);
+    };
+    form.querySelectorAll(".seg, .load-row, input, select").forEach((el) => {
+      if (el.matches(".seg")) {
+        const on = el.querySelector("input:checked");
+        if (on && shown(el)) add(el, txt(el.closest(".field")?.querySelector(".flabel")) || el.getAttribute("aria-label") || txt(el.closest("fieldset")?.querySelector("legend")), txt(on.closest("label")));
+        return;
+      }
+      if (el.matches(".load-row")) {
+        const [w, q] = [...el.querySelectorAll("input")];
+        const n = q ? R.num(q.id) : 0;
+        if (w && n > 0) add(el, txt(el.querySelector(".name")) || w.getAttribute("aria-label"), `${n} × ${R.fmt(R.num(w.id), Number.isInteger(R.num(w.id)) ? 0 : 1)} ${txt(w.closest(".unit")?.querySelector("span"))}`.trim());
+        return;
+      }
+      if (el.closest(".seg, .load-row, .reads") || el.type === "hidden" || el.type === "radio" || !shown(el)) return;
+      const lab = txt(form.querySelector(`label[for="${el.id}"]`)) || el.getAttribute("aria-label") || "";
+      if (el.type === "checkbox") { if (el.checked && lab) add(el, lab, "так"); return; }
+      if (el.tagName === "SELECT") { add(el, lab, txt(el.selectedOptions[0])); return; }
+      if (el.value.trim() === "" || !lab) return;
+      // optional add-ons left at 0 (other devices, extra bills) say nothing; a 0% rate does
+      if (R.isNum(el) && R.num(el.id) === 0 && /^(extra|o\d|wh|have)$/.test(el.id)) return;
+      const unit = txt(el.closest(".unit")?.querySelector("span"));
+      add(el, lab, (R.isNum(el) ? R.fmt(R.num(el.id), 2).replace(/,00$/, "") : el.value) + (unit && unit !== "×" ? " " + unit : unit));
+    });
+    closed.forEach((d) => { d.open = false; });
+    // short link: only what differs from the page's defaults (the rest restores by itself)
+    const p = new URLSearchParams();
+    R.fields(form).forEach((el) => {
+      if (el.type === "radio") { if (el.checked && !el.defaultChecked) p.set(el.name, el.value); }
+      else if (el.type === "checkbox") { if (el.checked !== el.defaultChecked) p.set(el.id, el.checked ? "1" : "0"); }
+      else if (el.value !== el.defaultValue && !(el.tagName === "SELECT" && el.selectedIndex === [...el.options].findIndex((o) => o.defaultSelected))) p.set(el.id, el.value);
+    });
+    const link = location.origin + location.pathname + (p.toString() ? "#" + p.toString() : "");
+    const res = result.cloneNode(true);
+    res.querySelectorAll(".tip, button").forEach((x) => x.remove());
+    const extra = [document.getElementById("r-note"), document.querySelector(".whatif.next")]
+      .filter((x) => x && !x.hidden && x.textContent.trim()).map((x) => { const c = x.cloneNode(true); c.querySelectorAll("button, .ics").forEach((y) => y.remove()); c.removeAttribute("id"); return c.outerHTML; }).join("");
+    const checked = document.querySelector(".byline time")?.textContent;
+    return `<p class="pr-meta">Розрахунок на rahuy.com.ua, ${new Date().toLocaleDateString("uk-UA", { day: "numeric", month: "long", year: "numeric" }).replace(/ р\.$/, "")}` +
+      (checked ? `. Ставки й формули перевірено ${esc(checked)}` : "") + `.</p>` + res.outerHTML + extra +
+      (rows.length ? `<h2>Що враховано</h2><div class="pr-in">${rows.join("")}</div>` : "") +
+      `<p class="pr-link">Відкрити й змінити розрахунок:<br><a href="${esc(link)}">${esc(link)}</a><br>` +
+      `Розрахунок довідковий і не є фінансовою, юридичною чи податковою консультацією. Важливі цифри перевіряйте в першоджерелах.</p>`;
   },
 
   // Outage journey hand-off (inverter ⇄ battery): the step links under the result carry this page's equipment in
@@ -264,7 +321,7 @@ window.R = {
   },
 
   // Share button + compact answer strip on phones.
-  enhance() {
+  enhance(form = document.querySelector("form#calc")) {
     const result = document.querySelector(".result");
     if (!result || result.dataset.enhanced) return;
     result.dataset.enhanced = "1";
@@ -290,17 +347,14 @@ window.R = {
         setTimeout(() => { btn.textContent = "Поділитися"; }, 2200);
       } catch (e) { prompt("Скопіюйте посилання:", location.href); }
     });
-    const h1 = document.querySelector("h1");
-    const note = document.createElement("p");
-    note.className = "print-note";
-    (h1?.nextElementSibling?.classList.contains("byline") ? h1.nextElementSibling : h1 || result).after(note);
-    const fillNote = () => {
-      const checked = document.querySelector(".byline time")?.textContent;
-      note.textContent = `Розрахунок на rahuy.com.ua, ${new Date().toLocaleDateString("uk-UA")}` +
-        (checked ? ` (ставки й формули перевірено ${checked})` : "") + `. Відкрити й змінити: ${location.href}`;
-    };
-    window.addEventListener("beforeprint", fillNote);
-    pdf.addEventListener("click", () => { fillNote(); window.print(); });
+    // «Зберегти PDF»: a one-page report instead of a printout of the screen. Answer first, then what was entered
+    // (only devices that are on, chosen options, numbers with units), then a short link that reopens the case.
+    const report = document.createElement("section");
+    report.className = "print-report";
+    (document.querySelector(".byline") || document.querySelector("h1") || result).after(report);
+    const fill = () => { report.innerHTML = R.report(form, result); };
+    window.addEventListener("beforeprint", fill);
+    pdf.addEventListener("click", () => { fill(); window.print(); });
     result.after(acts);
 
     const tools = document.createElement("div");

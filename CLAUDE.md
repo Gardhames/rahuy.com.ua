@@ -120,8 +120,10 @@ content, SEO, promotion, paid ads — is Claude's job.
 - Extras live below the answer or collapsed (interface budget): what-if «Для порівняння», `details.whatif` blocks
   («Чи встигне зарядитись між відключеннями», «Порівняти з іншою пропозицією»). Inputs outside the form use `form="calc"`
   (R.fields = form.elements: they are in the share link and trigger the calc). Saved lists go into a hidden field (#cmp).
-- Under the result: one row «Поділитися» / «Зберегти PDF» (window.print). @media print keeps H1, form, answer, notes and
-  payment dates + a print-note with the date and the link; everything else is screen-only.
+- Under the result: one row «Поділитися» / «Зберегти PDF» (window.print). Print = a one-page A4 report built by R.report
+  (section.print-report under H1): date line, the result card, notes and payment dates, «Що враховано» (label → value from
+  the form: chosen options, devices that are on, numbers with units; two columns), short link with only non-default
+  fields, disclaimer. @page margin 0 hides the browser's URL/date lines. Check new calculators with page.pdf (1 page).
 - Journey hand-off: R.handoff(slug, hash) rewrites the «Далі» links to carry devices (inverter ⇄ battery, mapping tables in
   each page: fridge = compressor power for the inverter, average power for the battery); R.arrival + a `.note.info` on arrival.
 - «Як рахуємо» diagrams: R.chain(id, rows, note) waterfall (whole → losses → what is left), live from the same calc.
