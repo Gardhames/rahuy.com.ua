@@ -134,3 +134,13 @@
   sticky LCD on top, Далі cards, recent calcs), B «Довідник» (guide with TOC, sentence answer, examples, terms, sources),
   C «Помічник» (situations → journeys, 2-question FOP wizard, payment plan + .ics reminders). Overview page in Russian with
   comparison + recommendation (A base + B lower page + C situations/calendar). Waiting for owner's choice before rolling out.
+- 16:10–18:00 (owner /goal: full competitor + literature research → redesign & restructure). Research saved in
+  ops/redesign/RESEARCH.md (NN/g dwell time + calculator guidelines + info scent + return visits + sticky + tooltips,
+  GOV.UK one-thing-per-page/step-by-step, Google/Basel first impression, Google/SOASTA speed, Stanford credibility,
+  Baymard mobile forms; Omni, Calculator.net, Bankrate, NerdWallet, MSE, Wise/Xe, German salary calcs, Minfin,
+  finance.ua, bankchart). Direct page fetches paused mid-way (owner away, per-site approvals) → used search snippets.
+  Shipped «Рахуй 2»: meta.task situations (home/menu/crumbs), header menu with filter + «Ви рахували» (site.js,
+  calc.js R.remember), «Далі» next steps under results (meta.next + outage journey), byline «Перевірено…», mobile answer
+  strip moved to the top (sticky, in flow), jargon tips on 5 calculators, FOP .ics reminders, Telegram alert line on
+  money/home calcs, new home (finder, recent, situation tiles with teasers, journey, quick battery estimate, Telegram box).
+  Checked with Playwright 390/1280, light/dark, all 10 pages live with no JS errors. /redesign/ overview updated (RU).

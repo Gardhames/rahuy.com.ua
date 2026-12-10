@@ -90,6 +90,24 @@ content, SEO, promotion, paid ads — is Claude's job.
 - Telegram caches a link preview per URL: links in posts use `?utm_source=telegram`. To fix an already sent post, put the full new
   body in `telegram/edit/<name>.html` with `<!--edit {"message_id": N} -->` (ids are in telegram/sent) — push only after Pages deployed.
 
+## Site structure «Рахуй 2» (2026-12-10, research in ops/redesign/RESEARCH.md)
+- Three situations are the spine: meta.task = "light" (Коли вимикають світло) | "money" (Гроші й податки) | "home" (Дім і
+  комуналка). They drive home sections, the header menu, breadcrumbs and the related lists. Every new page MUST set meta.task.
+- Journeys (build.mjs JOURNEYS): ordered steps across calculators; light = інвертор → акумулятор → роутер. Crumbs show
+  «крок N з 3», «Далі» links the other steps. Add new outage tools to the journey only if they are a real step.
+- meta.next [{slug, why}]: 1–2 next steps shown under the result («Далі»), "why" = the reason in the user's words.
+- meta.teaser: real default result shown on the home tile (e.g. «20 000 грн нараховано: 15 400 грн на руки»). Update it
+  whenever the page defaults or the law change. meta.keywords: synonyms for the menu/home filter. meta.menu: text for
+  non-calculator pages that should appear in menu/home (e.g. tariffs).
+- Header menu «Калькулятори» (details, works without JS) + type-to-filter + «Ви рахували» (recent results, localStorage
+  only) — site.js on every page; calc.js R.remember() saves after the user changes something.
+- Byline under H1 «Перевірено й оновлено <дата> · як рахуємо і джерела» is automatic from meta.updated (links #yak-rakhuiemo
+  or #dzherela) — keep those ids on the "how we calculate"/sources sections.
+- Mobile: ONE sticky element — the compact answer strip under the header (calc.js), never a bottom bar (keyboard covers it).
+- Info tips (.tip) only for supplemental explanations of jargon; never hide something needed to use the calculator.
+- money/home calculators get the Telegram "напишемо, коли варто перерахувати" line automatically; FOP has .ics reminders.
+- Prototypes of the three explored directions + the research summary for the owner: /redesign/ (noindex, robots Disallow).
+
 ## Human quality & retention rules (research 2026-12-06: NN/g, Stanford credibility, AI-tell studies)
 - First 10 seconds decide stay/leave: H1 + one-sentence lead + a working answer visible at once (prefilled defaults,
   sticky answer bar on mobile). Home hero is a live mini-calculator.
