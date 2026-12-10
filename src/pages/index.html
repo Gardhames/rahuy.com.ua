@@ -5,11 +5,37 @@
   "updated": "2026-12-07"
 }
 -->
-<section class="hero">
-  <div class="hero-text">
-    <h1>Онлайн-калькулятори для життя в Україні</h1>
-    <p class="lead">Світло під час відключень, кредити й розстрочки, податки. Вводите свої цифри і бачите відповідь та звідки вона взялася. Безкоштовно, без реєстрації.</p>
-  </div>
+<section class="home-hero">
+  <h1>Онлайн-калькулятори для життя в Україні</h1>
+  <p class="lead">Світло під час відключень, податки й зарплата, кредити, комуналка. Вводите свої цифри і бачите відповідь та звідки вона взялася. Безкоштовно, без реєстрації.</p>
+  <form class="finder" role="search" onsubmit="return false">
+    <label for="home-q">Що потрібно порахувати?</label>
+    <div class="row"><span class="eq-key" aria-hidden="true">=</span><input id="home-q" type="search" placeholder="наприклад, податки ФОП" autocomplete="off"></div>
+    <div class="chips" aria-label="Часті ситуації">
+      <button type="button" class="chip" data-find="світло">Вимкнули світло</button>
+      <button type="button" class="chip" data-find="податки">Податки ФОП</button>
+      <button type="button" class="chip" data-find="зарплата">Зарплата</button>
+      <button type="button" class="chip" data-find="розстрочка">Кредит</button>
+      <button type="button" class="chip" data-find="комуналка">Комуналка</button>
+    </div>
+  </form>
+  <p class="home-empty" id="home-empty" hidden>Такого калькулятора ще немає. <a href="mailto:rahuy.com.ua@gmail.com?subject=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D0%B0%D0%BB%D1%8C%D0%BA%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80">Напишіть, що порахувати</a>, і ми його зробимо.</p>
+</section>
+
+<section class="recent-box" id="home-recent" hidden>
+  <h2>Ви рахували</h2>
+  <ul></ul>
+  <button type="button" class="linkish">Очистити. Ці розрахунки зберігаються лише на цьому пристрої</button>
+</section>
+
+<span id="kalkuliatory"></span>
+<div id="situations">
+{{situations}}
+</div>
+
+<!--extra:light-->
+<div class="quick">
+  <p class="journey-h">Швидка оцінка</p>
   <div class="lcd hero-calc" aria-live="polite">
     <div class="label">Скільки протримається, якщо живити</div>
     <div class="chips" id="h-load">
@@ -27,11 +53,13 @@
     <div class="big"><span class="eq-key" aria-hidden="true">=</span><span id="h-res">22 год 10 хв</span></div>
     <a class="hero-link" id="h-link" href="./akumulyator-invertor/">Порахувати для своєї техніки</a>
   </div>
-</section>
+</div>
+<!--/extra-->
 
-<h2 id="kalkuliatory">Калькулятори</h2>
-{{calc_list}}
-<p>Довідка: <a href="./taryfy-komunalni-posluhy/">тарифи на комунальні послуги 2026</a> (світло, газ, вода по містах).</p>
+<section class="tg-box">
+  <div><h2>Telegram-канал «Рахуй»</h2><p>Розбори прикладів і нові калькулятори кілька разів на тиждень. Змінилися тарифи, ставки чи ліміти ФОП — напишемо першими.</p></div>
+  <a class="btn" href="https://t.me/rahuy_calc" rel="noopener">Підписатися</a>
+</section>
 
 <h2>Останні зміни на сайті</h2>
 {{changes}}

@@ -24,11 +24,11 @@
 <link rel="stylesheet" href="{{root}}style.css">
 {{jsonld}}
 </head>
-<body>
+<body data-tool="{{tool}}">
 <header class="top">
   <div class="wrap">
     <a class="logo" href="{{root}}"><span class="logo-key" aria-hidden="true">=</span>Рахуй</a>
-    <nav><a href="{{root}}#kalkuliatory">Калькулятори</a><a href="https://t.me/rahuy_calc" rel="noopener">Telegram</a></nav>
+    <nav>{{menu}}<a class="tg-link" href="https://t.me/rahuy_calc" rel="noopener">Telegram</a></nav>
   </div>
 </header>
 <main class="wrap">
@@ -45,6 +45,7 @@
     </ul>
   </div>
 </footer>
+<script src="{{root}}site.js" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4e161ef88b8a418581b6c8c56044ae80", "spa": false}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

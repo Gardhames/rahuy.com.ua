@@ -40,6 +40,88 @@ const ICONS = {
 };
 const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.calc}</svg>`;
 
+// Site structure: three life situations (the words people use), shared by home, menu and breadcrumbs.
+// Pages join one via meta.task. Journeys are ordered steps across calculators (GOV.UK "step by step" pattern).
+const TASKS = {
+  light: { name: "Коли вимикають світло", id: "svitlo" },
+  money: { name: "Гроші й податки", id: "hroshi" },
+  home: { name: "Дім і комуналка", id: "dim" },
+};
+const JOURNEYS = {
+  light: { name: "Підготовка до відключень", steps: ["potuzhnist-invertora", "akumulyator-invertor", "router-vid-poverbanka"] },
+};
+const toolName = (p) => p.meta.card?.title || p.meta.crumb || p.meta.title;
+
+// Menu sheet in the header: every tool grouped by situation, with its one-line description (information scent).
+function menuHtml(pages, root) {
+  const groups = Object.entries(TASKS).map(([k, t]) => {
+    const items = pages.filter((p) => p.meta.task === k && !p.meta.draft && (p.meta.card || p.meta.menu))
+      .sort((a, b) => (a.meta.order ?? 99) - (b.meta.order ?? 99));
+    if (!items.length) return "";
+    return `<div class="menu-group" data-group><p class="menu-h">${esc(t.name)}</p><ul>${items.map((p) =>
+      `<li data-s="${esc((toolName(p) + " " + (p.meta.card?.text || p.meta.menu || "") + " " + (p.meta.keywords || "")).toLowerCase())}"><a href="${root}${p.slug}/"><span class="mi">${icon(p.meta.icon)}</span><span><b>${esc(toolName(p))}</b><small>${esc(p.meta.card?.text || p.meta.menu || "")}</small></span></a></li>`).join("")}</ul></div>`;
+  }).join("");
+  return `<details class="menu"><summary>Калькулятори</summary><div class="menu-panel">
+<label class="menu-search"><span class="eq-key" aria-hidden="true">=</span><input type="search" placeholder="що рахуємо?" aria-label="Знайти калькулятор" autocomplete="off"></label>
+<div class="menu-recent" hidden><p class="menu-h">Ви рахували</p><ul></ul></div>
+${groups}<p class="menu-empty" hidden>Такого калькулятора ще немає. <a href="mailto:rahuy.com.ua@gmail.com?subject=${encodeURIComponent("Хочу калькулятор")}">Напишіть, що порахувати</a>, ми зробимо.</p>
+</div></details>`;
+}
+
+// "Далі": next steps right under the result, each with the reason it is suggested (NN/g: place high, say why).
+function nextHtml(p, pages, root) {
+  const bySlug = Object.fromEntries(pages.map((x) => [x.slug, x]));
+  const items = [];
+  const j = p.meta.task && JOURNEYS[p.meta.task];
+  const pos = j ? j.steps.indexOf(p.slug) : -1;
+  if (pos >= 0) {
+    j.steps.forEach((s, i) => { if (i !== pos && bySlug[s]) items.push({ slug: s, why: `${j.name}, крок ${i + 1} з ${j.steps.length}` }); });
+  }
+  for (const n of p.meta.next || []) if (!items.some((x) => x.slug === n.slug) && bySlug[n.slug]) items.push(n);
+  if (!items.length) return "";
+  return `<nav class="next" aria-label="Що порахувати далі"><p class="next-title">Далі</p><ul>${items.slice(0, 3).map((n) => {
+    const t = bySlug[n.slug];
+    return `<li><a href="${root}${n.slug}/"><small>${esc(n.why)}</small><b>${esc(toolName(t))}</b></a></li>`;
+  }).join("")}</ul></nav>`;
+}
+
+// Bottom of a calculator page: the rest of its situation first, then the other situations.
+function relatedHtml(p, pages, root) {
+  const all = cards(pages).filter((x) => x.slug !== p.slug);
+  const same = all.filter((x) => x.meta.task && x.meta.task === p.meta.task);
+  const other = all.filter((x) => !same.includes(x));
+  let h = "";
+  if (same.length) h += `\n<section><h2>Ще в розділі «${esc(TASKS[p.meta.task].name)}»</h2>\n${calcList(same, root)}\n</section>`;
+  if (other.length) h += `\n<section><h2>${same.length ? "Інші калькулятори" : "Інші калькулятори"}</h2>\n${calcList(other, root)}\n</section>`;
+  return h;
+}
+
+// Home: one section per situation. Tools as key tiles with a real example result (meta.teaser),
+// the outage journey as numbered steps, and an optional extra block from the home page (<!--extra:task-->…<!--/extra-->).
+const TASK_INTRO = {
+  light: "Який інвертор брати, на скільки годин вистачить акумулятора і як залишитися з інтернетом. З урахуванням втрат, яких не пишуть на коробці.",
+  money: "Скільки платить ФОП, що лишиться із зарплати і скільки насправді коштує «0%» розстрочка. Ставки звірені з законами 2026 року.",
+  home: "Рахунок за світло, газ і воду за тарифами вашого міста. Тарифи оновлюються щодня з відкритих даних.",
+};
+function situationsHtml(pages, root, extras = {}) {
+  return Object.entries(TASKS).map(([k, t]) => {
+    const tools = pages.filter((p) => p.meta.task === k && !p.meta.draft && (p.meta.card || p.meta.menu))
+      .sort((a, b) => (a.meta.order ?? 99) - (b.meta.order ?? 99));
+    if (!tools.length) return "";
+    const j = JOURNEYS[k];
+    const bySlug = Object.fromEntries(tools.map((x) => [x.slug, x]));
+    const tile = (p, n) => `<li data-s="${esc((toolName(p) + " " + (p.meta.card?.text || p.meta.menu || "") + " " + (p.meta.keywords || "") + " " + t.name).toLowerCase())}"><a class="tile" href="${root}${p.slug}/">${n ? `<span class="n">${n}</span>` : `<span class="mi">${icon(p.meta.icon)}</span>`}<b>${esc(toolName(p))}</b><span class="tx">${esc(p.meta.card?.text || p.meta.menu || "")}</span>${p.meta.teaser ? `<span class="ex">${esc(p.meta.teaser)}</span>` : ""}</a></li>`;
+    let body = "";
+    if (j) {
+      const steps = j.steps.filter((s) => bySlug[s]);
+      body += `<p class="journey-h">${esc(j.name)} у ${steps.length} кроки</p><ol class="tiles journey">${steps.map((s, i) => tile(bySlug[s], i + 1)).join("")}</ol>`;
+      const rest = tools.filter((x) => !steps.includes(x.slug));
+      if (rest.length) body += `<ul class="tiles">${rest.map((x) => tile(x)).join("")}</ul>`;
+    } else body += `<ul class="tiles">${tools.map((x) => tile(x)).join("")}</ul>`;
+    return `<section class="situation" id="${t.id}" data-group><h2>${esc(t.name)}</h2><p class="intro">${esc(TASK_INTRO[k] || "")}</p>${body}${extras[k] || ""}</section>`;
+  }).join("\n");
+}
+
 function cards(pages) {
   return pages.filter((p) => p.meta.card && !p.meta.draft).sort((a, b) => (a.meta.order ?? 99) - (b.meta.order ?? 99));
 }
@@ -90,7 +172,7 @@ function pageMeta(p) {
   const log = p.meta.changelog || [];
   const list = log.length ? `<details><summary>Що змінилося</summary><ul class="changes">${log.map((c) =>
     `<li><time datetime="${c.date}">${fmtDate(c.date)}</time><span>${esc(c.text)}</span></li>`).join("")}</ul></details>` : "";
-  return `\n<div class="page-meta"><p>Перевірено й оновлено ${fmtDate(p.meta.updated)}.</p>${list}</div>`;
+  return `\n<div class="page-meta" id="perevirka"><p>Перевірено й оновлено ${fmtDate(p.meta.updated)}.</p>${list}</div>`;
 }
 
 function changesHtml(pages, root) {
@@ -208,7 +290,7 @@ function build() {
   const pages = readPages();
   // Cache-busting: append a content hash to CSS/JS URLs so returning visitors get fresh files.
   const ver = (f) => crypto.createHash("md5").update(fs.readFileSync(path.join(SRC, "static", f))).digest("hex").slice(0, 8);
-  const V = { css: ver("style.css"), js: ver("calc.js") };
+  const V = { css: ver("style.css"), js: ver("calc.js"), site: ver("site.js") };
   const T = loadTariffs();
   if (T) {
     const js = "window.TARIFFS=" + JSON.stringify(T) + ";\n";
@@ -221,16 +303,26 @@ function build() {
     const url = site.baseUrl + "/" + (p.slug ? p.slug + "/" : "");
     // meta.draft: page is built (for preview by link) but noindex, not in sitemap, home list or related links.
     if (!p.meta.draft) urls.push({ url, updated: p.meta.updated });
-    let body = p.body.replace("{{calc_list}}", () => calcList(cards(pages), root))
+    const extras = {};
+    const pbody = p.body.replace(/<!--extra:(\w+)-->([\s\S]*?)<!--\/extra-->/g, (m, k, h) => { extras[k] = h; return ""; });
+    let body = pbody.replace("{{calc_list}}", () => calcList(cards(pages), root))
+      .replace("{{situations}}", () => situationsHtml(pages, root, extras))
       .replace("{{changes}}", () => changesHtml(pages, root))
       .replace(/\{\{tariffs:([\w-]+)\}\}/g, (m, k) => tariffHtml(T, k, root));
     if (p.meta.updated && p.slug) body += pageMeta(p);
     body += "\n" + faqHtml(p.meta.faq);
-    if (p.meta.card) {
-      const others = cards(pages).filter((x) => x.slug !== p.slug);
-      if (others.length) body += `\n<section><h2>Інші калькулятори</h2>\n${calcList(others, root)}\n</section>`;
+    if (p.meta.card) body += relatedHtml(p, pages, root);
+    // Trust byline under H1 (Stanford web credibility: show it was reviewed recently, make it easy to verify).
+    if (p.slug && p.meta.updated) {
+      const src = /id="yak-rakhuiemo"/.test(body) ? "#yak-rakhuiemo" : /id="dzherela"/.test(body) ? "#dzherela" : "#perevirka";
+      body = body.replace("</h1>", `</h1>\n<p class="byline">Перевірено й оновлено <time datetime="${p.meta.updated}">${fmtDate(p.meta.updated)}</time> · <a href="${src}">як рахуємо і джерела</a></p>`);
     }
-    const crumbs = p.slug ? `<nav class="crumbs"><a href="../">Калькулятори</a> › ${esc(p.meta.crumb || p.meta.card?.title || p.meta.title)}</nav>` : "";
+    const nx = nextHtml(p, pages, root);
+    if (nx && body.includes("</aside>")) body = body.replace("</aside>", nx + "\n</aside>");
+    const task = p.meta.task && TASKS[p.meta.task];
+    const j = task && JOURNEYS[p.meta.task];
+    const step = j ? j.steps.indexOf(p.slug) : -1;
+    const crumbs = p.slug ? `<nav class="crumbs" aria-label="Ви тут"><a href="../">Калькулятори</a> › ${task ? `<a href="../#${task.id}">${esc(task.name)}</a>${step >= 0 ? ` <span class="step">крок ${step + 1} з ${j.steps.length}</span>` : ""}` : esc(toolName(p))}</nav>` : "";
     const scripts = (p.meta.scripts || []).map((s) => `<script src="${root}${s}?v=${s === "tariffs.js" ? V.tar : V.js}"></script>`).join("\n");
     const html = layout
       .replaceAll("{{title}}", esc(p.meta.title))
@@ -238,9 +330,12 @@ function build() {
       .replaceAll("{{canonical}}", url)
       .replaceAll("{{jsonld}}", jsonld(p, url))
       .replaceAll("{{breadcrumbs}}", crumbs)
+      .replace("{{menu}}", () => menuHtml(pages, root))
+      .replaceAll("{{tool}}", esc(p.slug ? toolName(p) : ""))
       .replaceAll("{{root}}", root)
       .replaceAll("{{base}}", site.baseUrl)
       .replace(`href="${root}style.css"`, `href="${root}style.css?v=${V.css}"`)
+      .replace(`src="${root}site.js"`, `src="${root}site.js?v=${V.site}"`)
       .replace("{{content}}", () => scripts + "\n" + body);
     const dest = path.join(OUT, p.slug, "index.html");
     fs.mkdirSync(path.dirname(dest), { recursive: true });

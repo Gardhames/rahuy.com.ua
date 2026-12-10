@@ -96,9 +96,30 @@ window.R = {
     fn();
     R.enhance();
     R.tips();
+    // "Ви рахували": remember the latest result of this calculator once the person has changed something
+    // (or opened a shared link), so the home page and the menu can bring them back to it.
+    let t;
+    const remember = () => { clearTimeout(t); t = setTimeout(R.remember, 900); };
+    form.addEventListener("input", remember);
+    form.addEventListener("change", remember);
+    form.addEventListener("click", (e) => { if (e.target.closest("button")) remember(); });
+    if (location.hash.length > 1) R.remember();
   },
 
-  // Share button + sticky answer bar on phones.
+  remember() {
+    const result = document.querySelector(".result"), big = result?.querySelector(".big");
+    const tool = document.body.dataset.tool;
+    if (!big || !tool || !/\d/.test(big.textContent)) return;
+    try {
+      const KEY = "rahuy-recent";
+      const list = JSON.parse(localStorage.getItem(KEY) || "[]").filter((r) => r.path !== location.pathname);
+      list.unshift({ path: location.pathname, hash: location.hash, tool, t: Date.now(),
+        label: (result.querySelector(".label")?.textContent || "").trim().slice(0, 60), value: big.textContent.trim().slice(0, 40) });
+      localStorage.setItem(KEY, JSON.stringify(list.slice(0, 6)));
+    } catch (e) { /* storage off: nothing to remember */ }
+  },
+
+  // Share button + compact answer strip on phones.
   enhance() {
     const result = document.querySelector(".result");
     if (!result || result.dataset.enhanced) return;
@@ -148,8 +169,9 @@ window.R = {
     sync();
     new MutationObserver(sync).observe(big, { childList: true, characterData: true, subtree: true });
     bar.querySelector("button").addEventListener("click", () => result.scrollIntoView({ behavior: "smooth", block: "center" }));
-    // Show the bar while the full result is still below the screen (so the answer is visible in the first seconds);
-    // hide it once the result is on screen or scrolled past.
+    // A compact strip pinned to the TOP of the screen while the full result is still below it, so the answer is
+    // visible from the first second and while typing (the phone keyboard covers the bottom half). Hidden once the
+    // result card is on screen or scrolled past.
     const place = () => {
       const r = result.getBoundingClientRect();
       bar.hidden = !(r.top > window.innerHeight - 40);
