@@ -15,7 +15,7 @@
     return d === 1 ? "вчора" : `${d} дн. тому`;
   };
   const recentItems = () => recent().map((r) =>
-    `<li><a href="${esc(root + r.path.replace(/^\//, "") + (r.hash || ""))}"><span><b>${esc(r.tool)}</b><small>${esc(r.label ? r.label + ": " : "")}${esc(r.value)}</small></span><time>${ago(r.t)}</time></a></li>`).join("");
+    `<li><a href="${esc(root + r.path.replace(/^\//, "") + (r.hash || ""))}"><span><b>${esc(r.tool)}</b>${r.label ? `<small>${esc(r.label)}</small>` : ""}<em>${esc(r.value)}</em></span><time>${ago(r.t)}</time></a></li>`).join("");
 
   // Filter items marked data-s inside groups marked data-group; hide empty groups; show the "nothing found" note.
   function filterer(input, scope, empty) {

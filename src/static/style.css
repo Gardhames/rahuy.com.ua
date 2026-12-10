@@ -67,7 +67,7 @@ a { color: var(--cobalt); text-underline-offset: 3px; }
 .prose { max-width: 680px; }
 
 /* Header */
-.top { padding: 18px 0; }
+.top { padding: 14px 0; }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink);
   font: 700 21px/1 var(--display); letter-spacing: -0.01em; }
@@ -190,16 +190,16 @@ input:focus { outline: 2px solid var(--cobalt); outline-offset: 0; border-color:
 }
 .share:hover { border-color: var(--cobalt); color: var(--cobalt); }
 
-/* Mobile answer strip: the one sticky element, small, at the TOP (the keyboard takes the bottom half) */
+/* Mobile answer strip: the one sticky element, small, at the TOP (the keyboard takes the bottom half).
+   It lives in the flow under the header, so its space is always reserved (no layout jumps when it hides). */
 .bar {
-  position: fixed; left: 0; right: 0; top: 0; z-index: 30;
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  background: var(--lcd); color: var(--lcd-ink); padding: 8px 12px 8px 16px;
-  padding-top: max(8px, env(safe-area-inset-top));
-  box-shadow: 0 6px 18px rgba(15,25,40,.18), inset 0 -1px 0 rgba(0,0,0,.08);
-  transform: translateY(0); transition: transform .2s ease, opacity .2s ease;
+  position: sticky; top: 0; z-index: 30; margin: 0 0 6px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px;
+  background: var(--lcd); color: var(--lcd-ink); padding: 7px 12px 7px 16px;
+  box-shadow: 0 6px 16px rgba(15,25,40,.14), inset 0 -1px 0 rgba(0,0,0,.08);
+  transition: opacity .2s ease;
 }
-.bar[hidden] { display: flex; transform: translateY(-120%); opacity: 0; pointer-events: none; }
+.bar[hidden] { display: flex; opacity: 0; pointer-events: none; box-shadow: none; }
 .bar > div { min-width: 0; }
 .bar b { display: block; font: 600 19px/1.15 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bar small { display: block; font-size: 12px; color: var(--lcd-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -427,15 +427,15 @@ details.menu[open] > summary::after { transform: rotate(-135deg); vertical-align
 .byline a { color: var(--muted); }
 
 /* "Далі": next steps right under the result */
-.next { margin-top: 14px; padding: 14px; border-radius: var(--r-panel); background: var(--surface); border: 1px solid var(--line); }
-.next-title { margin: 0 0 6px; font: 600 15px/1.2 var(--display); }
-.next ul { list-style: none; margin: 0; padding: 0; }
-.next li { max-width: none; margin: 0; border-top: 1px solid var(--line); }
-.next li:first-child { border-top: 0; }
-.next a { display: block; padding: 10px 2px; text-decoration: none; color: var(--ink); }
-.next a small { display: block; color: var(--muted); font-size: 13px; }
-.next a b { font-weight: 600; font-size: 15px; }
-.next a:hover b { color: var(--cobalt); }
+.nextsteps { margin-top: 14px; padding: 14px; border-radius: var(--r-panel); background: var(--surface); border: 1px solid var(--line); }
+.nextsteps .next-title { margin: 0 0 6px; font: 600 15px/1.2 var(--display); }
+.nextsteps ul { list-style: none; margin: 0; padding: 0; }
+.nextsteps li { max-width: none; margin: 0; border-top: 1px solid var(--line); }
+.nextsteps li:first-child { border-top: 0; }
+.nextsteps a { display: block; padding: 10px 2px; text-decoration: none; color: var(--ink); }
+.nextsteps a small { display: block; color: var(--muted); font-size: 13px; }
+.nextsteps a b { font-weight: 600; font-size: 15px; }
+.nextsteps a:hover b { color: var(--cobalt); }
 
 /* Home */
 .home-hero { padding: 12px 0 6px; }
@@ -459,7 +459,9 @@ details.menu[open] > summary::after { transform: rotate(-135deg); vertical-align
 .recent-box li { max-width: none; margin: 0; }
 .recent-box a { display: flex; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--ink); }
 .recent-box b { display: block; font-size: 14px; font-weight: 600; }
-.recent-box small { display: block; font: 600 17px/1.25 var(--display); margin-top: 2px; }
+.recent-box small { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.recent-box em, .menu-recent em { display: block; font: 600 17px/1.25 var(--display); font-style: normal; margin-top: 2px; }
+.menu-recent em { font-size: 15px; }
 .recent-box .linkish { font-size: 13px; color: var(--muted); margin-top: 8px; }
 .situation { padding-top: 6px; scroll-margin-top: 12px; }
 .situation h2 { margin-top: 40px; }
@@ -488,3 +490,5 @@ details.menu[open] > summary::after { transform: rotate(-135deg); vertical-align
 .tg-box h2 { margin: 0 0 6px; color: var(--paper); font-size: 20px; }
 .tg-box p { margin: 0; color: var(--paper); opacity: .8; font-size: 15px; }
 .tg-box a.btn { display: inline-block; padding: 13px 18px; border-radius: 12px; background: var(--key); color: #172033; font-weight: 700; text-decoration: none; box-shadow: inset 0 -3px 0 rgba(0,0,0,.15); text-align: center; }
+.whatif .ics { margin-top: 8px; font-size: 14px; }
+.tg-alert { margin: 12px 2px 0; font-size: 14px; color: var(--muted); }

@@ -36,6 +36,7 @@ const ICONS = {
   car: '<path d="M4 16v-4l2-5h12l2 5v4"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="16" r="1.3"/><circle cx="16.5" cy="16" r="1.3"/>',
   router: '<rect x="3" y="13" width="18" height="7" rx="2"/><path d="M6.5 13V9M17.5 13V9"/><path d="M7 16.5h.01M10 16.5h.01"/><path d="M9.8 7.2a3.2 3.2 0 0 1 4.4 0"/><path d="M8 5a6 6 0 0 1 8 0"/>',
   inverter: '<rect x="3" y="5" width="18" height="14" rx="2.4"/><path d="M6.5 12c1-2.6 2.2-2.6 3.2 0s2.2 2.6 3.2 0"/><path d="M15.8 9.8h2.4M15.8 14.2h2.4"/>',
+  tariff: '<path d="M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9z"/><circle cx="8.5" cy="8.5" r="1.4"/><path d="M11 14.5l3-3"/>',
   calc: '<rect x="5" y="3" width="14" height="18" rx="2.4"/><path d="M8 7h8M8.5 12h0M12 12h0M15.5 12h0M8.5 16h0M12 16h0M15.5 16h0"/>',
 };
 const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.calc}</svg>`;
@@ -79,7 +80,7 @@ function nextHtml(p, pages, root) {
   }
   for (const n of p.meta.next || []) if (!items.some((x) => x.slug === n.slug) && bySlug[n.slug]) items.push(n);
   if (!items.length) return "";
-  return `<nav class="next" aria-label="Що порахувати далі"><p class="next-title">Далі</p><ul>${items.slice(0, 3).map((n) => {
+  return `<nav class="nextsteps" aria-label="Що порахувати далі"><p class="next-title">Далі</p><ul>${items.slice(0, 3).map((n) => {
     const t = bySlug[n.slug];
     return `<li><a href="${root}${n.slug}/"><small>${esc(n.why)}</small><b>${esc(toolName(t))}</b></a></li>`;
   }).join("")}</ul></nav>`;
@@ -315,9 +316,12 @@ function build() {
     // Trust byline under H1 (Stanford web credibility: show it was reviewed recently, make it easy to verify).
     if (p.slug && p.meta.updated) {
       const src = /id="yak-rakhuiemo"/.test(body) ? "#yak-rakhuiemo" : /id="dzherela"/.test(body) ? "#dzherela" : "#perevirka";
-      body = body.replace("</h1>", `</h1>\n<p class="byline">Перевірено й оновлено <time datetime="${p.meta.updated}">${fmtDate(p.meta.updated)}</time> · <a href="${src}">як рахуємо і джерела</a></p>`);
+      body = body.replace("</h1>", `</h1>\n<p class="byline">Перевірено й оновлено <time datetime="${p.meta.updated}">${fmtDateLong(p.meta.updated)}</time> · <a href="${src}">як рахуємо і джерела</a></p>`);
     }
-    const nx = nextHtml(p, pages, root);
+    // Return hooks under the result: next steps, and for numbers that change by law (taxes, tariffs) an honest
+    // "we'll tell you when to recalculate" via the Telegram channel (the MoneySavingExpert / Wise-alerts idea).
+    let nx = nextHtml(p, pages, root);
+    if (["money", "home"].includes(p.meta.task) && p.meta.card) nx += `<p class="tg-alert">Ставки й тарифи змінюються. <a href="https://t.me/rahuy_calc" rel="noopener">Підпишіться на Telegram-канал</a>, і ми напишемо, коли варто перерахувати.</p>`;
     if (nx && body.includes("</aside>")) body = body.replace("</aside>", nx + "\n</aside>");
     const task = p.meta.task && TASKS[p.meta.task];
     const j = task && JOURNEYS[p.meta.task];

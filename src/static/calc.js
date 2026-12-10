@@ -161,7 +161,10 @@ window.R = {
     const bar = document.createElement("div");
     bar.className = "bar"; bar.hidden = true;
     bar.innerHTML = `<div><small></small><b></b></div><button type="button">Деталі</button>`;
-    document.body.appendChild(bar);
+    // In the page flow right under the header and sticky: at the top of the page it sits below the logo and menu
+    // (never covering them), and when scrolling it stays pinned to the top edge.
+    const header = document.querySelector("header.top");
+    if (header) header.after(bar); else document.body.prepend(bar);
     const sync = () => {
       bar.querySelector("b").textContent = big.textContent;
       bar.querySelector("small").textContent = label ? label.textContent : "";

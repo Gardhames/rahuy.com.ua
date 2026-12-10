@@ -52,7 +52,8 @@
       "slug": "kalkulyator-komunalnykh-posluh",
       "why": "Платите за світло чи воду як ФОП або орендар"
     }
-  ]
+  ],
+  "teaser": "50 000 грн на 3 групі: 4 902,34 грн на місяць"
 }
 -->
 <h1>Калькулятор ФОП 2026: скільки платить ФОП 1, 2 і 3 групи</h1>
@@ -168,6 +169,7 @@
   <div class="whatif next" id="r-next" hidden>
     <p class="whatif-title">Найближчі платежі</p>
     <ul></ul>
+    <button type="button" class="linkish ics" id="ics">Додати ці строки в календар</button>
   </div>
   <div class="notes" id="r-note"></div>
 </aside>
@@ -503,6 +505,7 @@
     });
     $("r-next").hidden = !rows.length;
     $("r-next").querySelector("ul").innerHTML = rows.join("");
+    plan = nx.map((i, n) => ({ due: i.due, what: i.what, sum: rows[n].match(/<span>([^<]*)<\/span><\/li>$/)?.[1] || "" }));
 
     const notes = [];
     if (x.over > 0) notes.push(`<div class="note">Дохід за рік більший за ліміт ${g} групи на ${R.fmt(x.over)} грн. З цієї суми береться 15% єдиного податку (${R.fmt(x.over * 0.15, 2)} грн, уже враховано), а з наступного кварталу треба перейти в іншу групу або на загальну систему.</div>`);
@@ -519,6 +522,34 @@
     e.preventDefault();
     document.querySelector(`input[name="g"][value="${a.dataset.g}"]`).checked = true;
     form.dispatchEvent(new Event("input"));
+  });
+
+  // Calendar reminders (.ics): the upcoming deadlines with amounts, a reminder 2 days before, and a link back
+  // to this calculation. Works in Google Calendar, Apple Calendar and Outlook; nothing is sent anywhere.
+  let plan = [];
+  $("ics").addEventListener("click", () => {
+    const d8 = (d) => d.toISOString().slice(0, 10).replaceAll("-", "");
+    const now = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+    const fold = (t) => t.replace(/([,;\\])/g, "\\$1");
+    const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Rahuy//FOP//UK", "CALSCALE:GREGORIAN"];
+    plan.forEach((p, n) => {
+      const sum = p.sum ? `: ${p.sum}` : "";
+      L.push("BEGIN:VEVENT", `UID:fop-${d8(p.due)}-${n}@rahuy.com.ua`, `DTSTAMP:${now}`, `DTSTART;VALUE=DATE:${d8(p.due)}`,
+        `SUMMARY:${fold("ФОП: " + p.what + sum)}`, `DESCRIPTION:${fold("Перерахувати: " + location.href.split("#")[0] + "?utm_source=calendar" + location.hash)}`,
+        "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:-P2D", `DESCRIPTION:${fold("ФОП: " + p.what)}`, "END:VALARM", "END:VEVENT");
+    });
+    L.push("END:VCALENDAR");
+    const a = document.createElement("a");
+    // RFC 5545: lines longer than 75 bytes are folded (CRLF + space); Cyrillic is 2 bytes per letter.
+    const enc = new TextEncoder();
+    const folded = L.map((line) => {
+      let out = "", cur = "", n = 0;
+      for (const ch of line) { const b = enc.encode(ch).length; if (n + b > 73) { out += cur + "\r\n "; cur = ""; n = 1; } cur += ch; n += b; }
+      return out + cur;
+    });
+    a.href = URL.createObjectURL(new Blob([folded.join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" }));
+    a.download = "fop-stroky.ics"; document.body.appendChild(a); a.click(); a.remove();
+    $("ics").textContent = "Файл календаря завантажено";
   });
 
   R.bind(form, calc);
