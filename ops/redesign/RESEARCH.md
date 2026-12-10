@@ -95,3 +95,33 @@ Home:
    journey for outages; Telegram as weekly digest/alerts; «Останні зміни»; «Звідки цифри».
 Skip (for now): feedback yes/no (no backend — would be fake), personal alerts (needs backend), hub pages (thin with
 2–3 tools each), 2027 numbers (law not adopted), social-proof counters (no honest data).
+
+## Round 3 (2026-12-10 ~18:30): direct review in a real browser (Playwright, 390 px), screenshots + DOM outline
+(owner had said in chat that site visits are approved in advance; i.factor.ua showed a security check and
+bankchart.com.ua a Cloudflare block — not bypassed, those stay as search-only)
+- NerdWallet mortgage calculator: H1 + one-line lead, form at y≈460; result = big monthly payment with context
+  ("at 6.93% · 30-year fixed") and a STACKED BAR of where the money goes (principal & interest / taxes / insurance) with a
+  legend; "View details"; savings framing ("$14,538 stays in your pocket"); one CTA (get my rate) with "no impact to
+  your credit score"; "Updated <date> · FACT CHECKED" + authors; sticky "On this page"; numbered "How to use" that
+  explains every field and says estimates are fine; "What the Nerds think" tip box; "How can I lower my payment?"
+  actionable section; "More tools"; state pages. Cookie banner.
+- brutto-netto-rechner.info: many fields incl. year 2027; NOT live (button "berechnen"); full-screen ad interstitial +
+  sticky bottom ad + inline ads; long glossary with inline links to related calculators; deductions tree diagram;
+  author + "aktualisiert am 28.11.2026" + official method (BMF-PAP) at the end.
+- Wise USD→UAH: H1 "… today", converter card with rate + ⓘ, swap, "Track exchange rate" (alerts = return hook),
+  "No hidden fees" comparison, chart 48H…5Y, 30/90-day stats table, POPULAR AMOUNTS tables both directions (1…10 000),
+  long FAQ, links to other pairs.
+- MoneySavingExpert income tax calculator: "?" help on fields, advanced options collapsed, OPTIONAL EMAIL SIGNUP INSIDE
+  THE FORM (weekly email), NOT live (CALCULATE; empty results box says "scroll back up"), then "11 need-to-knows": numbered
+  benefit-framed tips each linking to another tool ("Check your tax code — you may be owed £1,000s"), "Report problem",
+  "How this site works". Fixed app-install overlay (223 px).
+- Minfin power calc (UA): device library by category in accordions, but the first input is at y≈2290 on a phone (tool far
+  below the fold), list of typical device watts, email digest signup, huge footer, app banners.
+- finance.ua salary calc: ~1000 network requests and 18 iframes on load (heavy), result after input; stale 1.5% levy.
+### Takeaways added to the design
+1. Breakdown bar in results (NerdWallet): show at a glance where the money goes — salary, FOP, credit, utilities.
+2. Benefit-framed cross-links (MSE need-to-knows) = our «Далі» with "why"; keep it next to the result.
+3. Subscription inside the tool flow (MSE email) = Telegram line under money/home results (done).
+4. Popular-amount tables (Wise) = our clickable reference tables; keep them on every calculator where useful.
+5. Avoid: interstitials/app overlays (BNR, MSE, Minfin), tool below the fold (Minfin), "Calculate" buttons with empty
+   results (MSE, BNR), heavy pages (finance.ua). Our edge: live, light, no ads, dated sources.
