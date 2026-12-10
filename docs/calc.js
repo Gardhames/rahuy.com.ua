@@ -28,7 +28,8 @@ window.R = {
   },
 
   // Form state <-> URL hash, so a shared link reopens the same calculation.
-  fields(form) { return [...form.querySelectorAll("input, select")].filter((el) => el.id || (el.type === "radio" && el.name)); },
+  // Includes inputs placed outside the <form> with form="calc" (e.g. a block next to the result).
+  fields(form) { return [...form.elements].filter((el) => /^(INPUT|SELECT)$/.test(el.tagName) && (el.id || (el.type === "radio" && el.name))); },
   save(form) {
     const p = new URLSearchParams();
     for (const el of R.fields(form)) {
@@ -90,9 +91,10 @@ window.R = {
 
   bind(form, fn) {
     R.restore(form);
-    const run = () => { fn(); R.save(form); };
+    const run = () => { R.touched = true; fn(); R.save(form); };
     form.addEventListener("input", run);
     form.addEventListener("change", run);
+    R.fields(form).filter((el) => !form.contains(el)).forEach((el) => { el.addEventListener("input", run); el.addEventListener("change", run); });
     fn();
     R.enhance();
     R.tips();
@@ -105,6 +107,17 @@ window.R = {
     form.addEventListener("click", (e) => { if (e.target.closest("button")) remember(); });
     if (location.hash.length > 1) R.remember();
   },
+
+  // Outage journey hand-off (inverter ⇄ battery): the step links under the result carry this page's equipment in
+  // the hash, so the other calculator opens with the same devices instead of its own defaults. hash "" = plain link.
+  handoff(slug, hash) {
+    document.querySelectorAll(`.nextsteps a[href*="${slug}/"]`).forEach((a) => {
+      a.href = a.getAttribute("href").split("#")[0] + (hash ? "#" + hash : "");
+    });
+  },
+  // What a hand-off link brought (its hash has from=…); null when the page was opened directly. Pages show a short
+  // note about the carried devices until the person changes something (R.touched).
+  arrival: (() => { const p = new URLSearchParams(location.hash.slice(1)); return p.get("from") ? p : null; })(),
 
   // Breakdown bar: where the money goes (as on NerdWallet), with a text legend so it never relies on colour alone.
   // parts = [{ l: "label", v: number }]; shares are of their sum. Hidden when there is nothing sensible to show.

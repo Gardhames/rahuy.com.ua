@@ -2,6 +2,7 @@
 // Each expected figure below was worked out by hand from the law/formula (the comment says how) and matched
 // the page when the case was written. A failing case means a formula, a default or a rate changed: if the change
 // is on purpose (new law, new tariff), update the case together with the page and say why in the commit.
+// A value starting with "~" means "the text contains"; the same id twice: add a space to the second key.
 // Also checked: no JS errors on any page, no sideways scrolling on a phone, home teasers match the page defaults,
 // the 404 page and the finder work.
 //   node build.mjs && node scripts/test.mjs
@@ -37,6 +38,10 @@ const CASES = [
   // Battery: 12 V × 100 А·год × 50% = 600 Вт·год ÷ (38 Вт ÷ 0,88 + 10 Вт idle = 53,2 Вт) = 11,28 год.
   ["akumulyator-invertor", "", { "r-time": "11 год 17 хв", "r-usable": "600 Вт·год" }],
   ["akumulyator-invertor", "ah=200&dod=80", { "r-time": "36 год 6 хв" }],                                         // 1 920 ÷ 53,2
+  // Recharge between outages ("~" = the text contains): 6 h off uses 6/11,28 = 53% of the usable charge; 2 h of 10 A
+  // put back 2/6 = 33% (full recharge 100×50%×1,2/10 = 6 h) → 3 outages in a row; to break even 360/(11,28×2) = 16 A.
+  ["akumulyator-invertor", "off=6&on=2", { "r-cycle": "~3 відключення поспіль", "r-cycle ": "~від 16 А" }],
+  ["akumulyator-invertor", "", { "r-cycle": "~Так, встигає" }],
   // Power bank: 20 000 мА·год × 3,7 V = 74 Вт·год × 85% = 62,9 ÷ 6 Вт = 10,48 год.
   ["router-vid-poverbanka", "", { "r-time": "10 год 29 хв", "r-wh": "74 Вт·год" }],
   ["router-vid-poverbanka", "mah=10000", { "r-time": "5 год 15 хв" }],
@@ -73,9 +78,11 @@ const open = async (url) => {
 // 1. Known answers
 for (const [slug, hash, want] of CASES) {
   await open(`/${slug}/${hash ? "#" + hash : ""}`);
-  const got = await page.evaluate((ids) => Object.fromEntries(ids.map((id) => [id, document.getElementById(id)?.textContent ?? null])), Object.keys(want));
+  const got = await page.evaluate((ids) => Object.fromEntries(ids.map((id) => [id, document.getElementById(id.trim())?.textContent ?? null])), Object.keys(want));
   for (const [id, v] of Object.entries(want)) {
-    if (norm(got[id] ?? "∅") !== norm(v)) fails.push(`${slug}#${hash}: ${id} = "${norm(got[id] ?? "∅")}", expected "${v}"`);
+    const g = norm(got[id] ?? "∅");
+    const ok = v.startsWith("~") ? g.includes(norm(v.slice(1))) : g === norm(v);
+    if (!ok) fails.push(`${slug}#${hash}: ${id.trim()} = "${g}", expected ${v.startsWith("~") ? "to contain " : ""}"${v.replace(/^~/, "")}"`);
   }
 }
 

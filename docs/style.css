@@ -316,6 +316,15 @@ table.data a:hover { color: var(--cobalt); }
 .jump a { color: var(--cobalt); }
 h2[id] { scroll-margin-top: 16px; }
 .whatif.need { margin-top: 12px; }
+details.cycle > summary { cursor: pointer; list-style: none; font-size: 15px; font-weight: 600; color: var(--cobalt); }
+details.cycle > summary::-webkit-details-marker { display: none; }
+details.cycle > summary::before { content: "+"; display: inline-block; width: 1.1em; font-weight: 700; }
+details.cycle[open] > summary::before { content: "−"; }
+.cycle-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0 8px; align-items: end; }
+.cycle-row .field { margin: 0; }
+.cycle-row label { font-size: 13px; color: var(--muted); font-weight: 400; }
+.cycle-row input { min-height: 42px; padding: 8px 40px 8px 10px; }
+.cycle-out { margin: 0; font-size: 15px; }
 .whatif.need .whatif-title { display: block; }
 .need-row { max-width: 160px; margin: 4px 0 6px; }
 .need-row input { min-height: 42px; padding: 8px 46px 8px 10px; }

@@ -40,6 +40,10 @@
   "changelog": [
     {
       "date": "2026-12-10",
+      "text": "Обрана техніка переноситься в калькулятор акумулятора: там одразу видно, скільки вона пропрацює."
+    },
+    {
+      "date": "2026-12-10",
       "text": "Калькулятор опубліковано."
     }
   ],
@@ -296,6 +300,19 @@
     });
 
     const r = size(watts, qty, extra, margin, surge);
+    // Step 2 (battery) opens with the same equipment. The battery calculator counts average power: a fridge there is
+    // 60 W on average (the compressor is off most of the time), so for it only the count is carried. Devices that run
+    // for minutes (pump station, washer, microwave, kettle) barely change the runtime and are left out; the heating
+    // pump runs nonstop, so its watts go to "other".
+    if (r.run > 0) {
+      const BAT = { 0: [1], 1: [2], 2: [3, 4], 3: [5], 4: [6], 5: [7], 6: [8] }; // this row → battery rows
+      const bq = Array(10).fill(0);
+      Object.entries(BAT).forEach(([i, js]) => js.forEach((j) => { bq[j] += qty[i]; }));
+      const bw = [[0, 1], [1, 2], [3, 5], [4, 6], [6, 8]].filter(([i]) => qty[i] > 0 && watts[i] !== devices[i][1]).map(([i, j]) => `&w${j}=${watts[i]}`).join("");
+      const left = [8, 9, 10, 11].some((i) => qty[i] > 0);
+      R.handoff("akumulyator-invertor", "from=inv&" + bq.map((v, j) => `q${j}=${v}`).join("&") + bw +
+        `&extra=${Math.round(extra + watts[7] * qty[7])}&inv=${r.rec}` + (left ? "&left=1" : ""));
+    } else R.handoff("akumulyator-invertor", "");
     const set = (id, t) => { document.getElementById(id).textContent = t; };
     if (r.run <= 0) {
       set("r-big", "оберіть техніку");
@@ -354,11 +371,12 @@
     };
 
     const notes = [];
+    if (R.arrival?.get("from") === "bat" && !R.touched) notes.push(`<div class="note info">Техніку перенесено з калькулятора акумулятора.${qty[5] > 0 ? " Холодильник тут рахуємо з пусковим струмом компресора, тому інвертор потрібен з запасом." : ""}</div>`);
     if (have > 0 && (r.run > have || r.peak > have * surge)) notes.push(`Інвертор на ${R.fmt(have)} Вт вимкнеться із захистом від перевантаження. Не вмикайте найпотужніший прилад разом з іншими або візьміть інвертор на ${kw(r.rec)}.`);
     if (qty[10] > 0 || qty[11] > 0 || qty[9] > 0) notes.push("Чайник, мікрохвильовка й пральна машина з нагрівом розряджають акумулятор дуже швидко. Часто вигідніше взяти менший інвертор і просто не вмикати їх під час відключення.");
     if (r.run > 1500 && volt === 24) notes.push(`На 12 В струм був би ≈ ${R.fmt(r.run / (12 * 0.9))} А. Для такої потужності беріть інвертор і акумулятори на 24 В.`);
     if (va > 5000) notes.push("Для такого навантаження зазвичай ставлять гібридний інвертор на 48 В. Підключення краще доручити електрику.");
-    document.getElementById("r-note").innerHTML = notes.map((x) => `<div class="note">${x}</div>`).join("");
+    document.getElementById("r-note").innerHTML = notes.map((x) => x.startsWith("<div") ? x : `<div class="note">${x}</div>`).join("");
   }
   R.bind(form, calc);
 })();
