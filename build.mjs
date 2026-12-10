@@ -347,6 +347,30 @@ function build() {
     if (p.meta.draft) out = out.replace("</head>", '<meta name="robots" content="noindex, nofollow">\n</head>');
     fs.writeFileSync(dest, out);
   }
+  // 404 for any missing address: GitHub Pages serves docs/404.html with status 404 at whatever path was asked,
+  // so links here are absolute ("/"). Same finder and situation tiles as the home page, nothing else.
+  const notFound = `<h1>Такої сторінки немає</h1>
+<p class="lead">Можливо, змінилася адреса або в посиланні помилка. Усі калькулятори на місці, знайдіть потрібний тут.</p>
+<form class="finder" role="search" onsubmit="return false">
+  <label for="home-q">Що потрібно порахувати?</label>
+  <div class="row"><span class="eq-key" aria-hidden="true">=</span><input id="home-q" type="search" placeholder="що рахуємо?" autocomplete="off"></div>
+</form>
+<p class="home-empty" id="home-empty" hidden>Такого калькулятора ще немає. <a href="mailto:rahuy.com.ua@gmail.com">Напишіть, що порахувати</a>, і ми його зробимо.</p>
+<div id="situations">
+${situationsHtml(pages, "/", {})}
+</div>`;
+  fs.writeFileSync(path.join(OUT, "404.html"), layout
+    .replace(/<link rel="canonical"[^>]*>\n/, "").replace(/<meta property="og:url"[^>]*>\n/, "")
+    .replaceAll("{{title}}", "Сторінку не знайдено · Рахуй")
+    .replaceAll("{{description}}", "Такої сторінки немає. Усі калькулятори Рахуй: світло, гроші й податки, комуналка.")
+    .replaceAll("{{jsonld}}", "").replaceAll("{{breadcrumbs}}", "")
+    .replace("{{menu}}", () => menuHtml(pages, "/"))
+    .replaceAll("{{tool}}", "").replaceAll("{{root}}", "/").replaceAll("{{base}}", site.baseUrl)
+    .replaceAll("{{og_image}}", site.baseUrl + "/og.png")
+    .replace(`href="/style.css"`, `href="/style.css?v=${V.css}"`)
+    .replace(`src="/site.js"`, `src="/site.js?v=${V.site}"`)
+    .replace("</head>", '<meta name="robots" content="noindex">\n</head>')
+    .replace("{{content}}", () => notFound));
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) =>
     `  <url><loc>${u.url}</loc>${u.updated ? `<lastmod>${u.updated}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`;
   fs.writeFileSync(path.join(OUT, "sitemap.xml"), sitemap);

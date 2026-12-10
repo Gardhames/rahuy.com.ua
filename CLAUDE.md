@@ -36,6 +36,14 @@ content, SEO, promotion, paid ads — is Claude's job.
    (zakon.rada.gov.ua, tax.gov.ua, bank.gov.ua, nerc.gov.ua, customs.gov.ua), put the date in `meta.updated`
    and cite the source on the page. Wrong numbers kill trust — when unsure, don't publish.
 4. Verify math with node before publishing; render the page with Playwright (390px viewport) and check console errors.
+   Before every push: `node build.mjs && node scripts/test.mjs` must say OK (known answers per calculator, worked out by hand,
+   + no JS errors / no sideways scroll / teasers match defaults / 404 / menu). New calculator → add 2–4 cases with the
+   arithmetic in a comment. A case changes only together with the page, for a stated reason (law, tariff).
+   The daily tariffs workflow runs the same tests and commits nothing if they fail: check `gh run list -w tariffs.yml -L 2`.
+   Interface budget: `node scripts/ui-audit.mjs` compares each page's first phone screen (tap targets, words, where the
+   answer is) with ops/ui-budget.json. A new feature must not make a calculator's first screen heavier or push the answer
+   down: extras go into collapsed `<details>` or below the result. Lines marked "!" = fix before pushing; after an
+   intended change, `--save` the new reference.
 5. `node build.mjs`, commit (src + docs), push to `main`.
 5a. Telegram: keep 3–5 posts/week in `telegram/queue/` with `after` dates spread over the coming days
    (evenings ~18:30 Kyiv work well). Every new calculator gets its own post. Never let the queue run empty.

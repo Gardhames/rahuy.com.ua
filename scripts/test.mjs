@@ -1,0 +1,127 @@
+// Checks before publishing: known inputs → known answers, plus page health.
+// Each expected figure below was worked out by hand from the law/formula (the comment says how) and matched
+// the page when the case was written. A failing case means a formula, a default or a rate changed: if the change
+// is on purpose (new law, new tariff), update the case together with the page and say why in the commit.
+// Also checked: no JS errors on any page, no sideways scrolling on a phone, home teasers match the page defaults,
+// the 404 page and the finder work.
+//   node build.mjs && node scripts/test.mjs
+import fs from "node:fs";
+import path from "node:path";
+import { ROOT, playwright, serveDocs, readPages } from "./lib.mjs";
+
+const T = JSON.parse(fs.readFileSync(path.join(ROOT, "src", "data", "tariffs.json"), "utf8"));
+const H = T.power.household;
+const today = new Date().toISOString().slice(0, 10);
+const uah = (v) => new Intl.NumberFormat("uk-UA", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v) + " грн";
+
+const CASES = [
+  // Salary 2026: ПДФО 18%, ВЗ 5% of the gross; employer ЄСВ 22%, not less than 22% of МЗП 8 647 = 1 902,34;
+  // ПСП 1 664 (50% of ПМ 3 328) if the salary ≤ 4 660; for 2+ children 1 664 × children, limit 4 660 × children.
+  ["zarplata-na-ruky", "year=2026", { "r-big": "15 400,00 грн", "r-pdfo": "−3 600,00 грн", "r-vz": "−1 000,00 грн", "r-cost": "24 400,00 грн" }],
+  ["zarplata-na-ruky", "year=2026&dir=net&amount=15400", { "r-big": "20 000,00 грн" }],
+  ["zarplata-na-ruky", "year=2026&amount=8000", { "r-big": "6 160,00 грн", "r-esv": "1 902,34 грн" }],
+  ["zarplata-na-ruky", "year=2026&psp=base&amount=4000", { "r-big": "3 379,52 грн", "r-pdfo": "−420,48 грн" }],   // (4000−1664)×18%
+  ["zarplata-na-ruky", "year=2026&psp=kids&kids=2&amount=9000", { "r-big": "7 529,04 грн" }],                     // (9000−3328)×18%, ВЗ 450
+  ["zarplata-na-ruky", "year=2026&psp=kids&kids=2&amount=10000", { "r-big": "7 700,00 грн" }],                    // above 9 320: no ПСП
+  // FOP 2026: group 1 ЄП 10% of ПМ = 332,80; group 2 20% of МЗП = 1 729,40; group 3 5% (or 3% with VAT);
+  // ВЗ groups 1–2 10% of МЗП = 864,70, group 3 1% of income; ЄСВ min 22% of МЗП = 1 902,34.
+  ["kalkulyator-fop", "year=2026", { "r-big": "4 902,34 грн", "r-ep": "2 500,00 грн", "r-vz": "500,00 грн", "r-esv": "1 902,34 грн" }],
+  ["kalkulyator-fop", "year=2026&g=3&vat=3&inc=50000", { "r-big": "3 902,34 грн" }],
+  ["kalkulyator-fop", "year=2026&g=2&inc=100000", { "r-big": "4 496,44 грн", "r-ep": "1 729,40 грн", "r-vz": "864,70 грн" }],
+  ["kalkulyator-fop", "year=2026&g=1&inc=20000", { "r-big": "3 099,84 грн", "r-ep": "332,80 грн" }],
+  // Credit: 30 000 for 12 months. Fee 2,5%/month → 2 500 + 750; real rate = effective annual IRR (65,48%).
+  // 24% a year with no fees: annuity 30 000 × 0,02 ÷ (1 − 1,02^−12) = 2 836,79; 1,02^12 − 1 = 26,8%.
+  ["kredyt-rozstrochka", "", { "r-pay": "3 250,00 грн", "r-total": "39 000,00 грн", "r-apr": "65,5%" }],
+  ["kredyt-rozstrochka", "mfee=0&rate=24", { "r-pay": "2 836,79 грн", "r-apr": "26,8%" }],
+  ["kredyt-rozstrochka", "mfee=0&rate=0&ofee=0", { "r-pay": "2 500,00 грн", "r-apr": "0,0%" }],
+  // Battery: 12 V × 100 А·год × 50% = 600 Вт·год ÷ (38 Вт ÷ 0,88 + 10 Вт idle = 53,2 Вт) = 11,28 год.
+  ["akumulyator-invertor", "", { "r-time": "11 год 17 хв", "r-usable": "600 Вт·год" }],
+  ["akumulyator-invertor", "ah=200&dod=80", { "r-time": "36 год 6 хв" }],                                         // 1 920 ÷ 53,2
+  // Power bank: 20 000 мА·год × 3,7 V = 74 Вт·год × 85% = 62,9 ÷ 6 Вт = 10,48 год.
+  ["router-vid-poverbanka", "", { "r-time": "10 год 29 хв", "r-wh": "74 Вт·год" }],
+  ["router-vid-poverbanka", "mah=10000", { "r-time": "5 год 15 хв" }],
+  // Inverter sizing, default preset (boiler + fridge): running 392 W, start peak 992 W → 800 W model.
+  ["potuzhnist-invertora", "", { "r-big": "800 Вт", "r-run": "392 Вт", "r-peak": "992 Вт" }],
+];
+// Utilities: household power price from tariffs.json (hand-verified; КМУ № 483), night zone × 0,5 on two-zone meters.
+if (today >= H.from && today <= H.to) {
+  CASES.push(["kalkulyator-komunalnykh-posluh", "who=hh&se=1&ez=1&e1=200&sg=0&sw=0", { "r-total": uah(200 * H.price) }]);
+  CASES.push(["kalkulyator-komunalnykh-posluh", "who=hh&se=1&ez=2&ed=180&en=100&sg=0&sw=0",
+    { "r-total": uah((180 * H.zones2.day + 100 * H.zones2.night) * H.price) }]);
+} else console.log(`! household power price period ${H.from}…${H.to} is over: update src/data/tariffs.json`);
+
+const IGNORE = /Failed to load resource: the server responded with a status of 404/;
+const norm = (s) => s.replace(/[\s  ]+/g, " ").trim();
+const fails = [];
+const { server, base } = await serveDocs();
+const browser = await playwright().chromium.launch();
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+// Outside requests (the analytics beacon) get an empty answer: the tests stay offline and quiet.
+await ctx.route((u) => !u.href.startsWith(base), (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: "" }));
+const page = await ctx.newPage();
+let errs = [];
+page.on("pageerror", (e) => errs.push(e.message));
+page.on("console", (m) => { if (m.type() === "error" && !IGNORE.test(m.text())) errs.push(m.text()); });
+const open = async (url) => {
+  errs = [];
+  await page.goto("about:blank");
+  const r = await page.goto(base + url, { waitUntil: "load" });
+  await page.waitForTimeout(250);
+  return r;
+};
+
+// 1. Known answers
+for (const [slug, hash, want] of CASES) {
+  await open(`/${slug}/${hash ? "#" + hash : ""}`);
+  const got = await page.evaluate((ids) => Object.fromEntries(ids.map((id) => [id, document.getElementById(id)?.textContent ?? null])), Object.keys(want));
+  for (const [id, v] of Object.entries(want)) {
+    if (norm(got[id] ?? "∅") !== norm(v)) fails.push(`${slug}#${hash}: ${id} = "${norm(got[id] ?? "∅")}", expected "${v}"`);
+  }
+}
+
+// 2. Every page: no JS errors, no sideways scroll on a phone; home teasers match what the page shows by default
+const pages = readPages();
+for (const p of pages) {
+  const url = `/${p.slug ? p.slug + "/" : ""}`;
+  await open(url);
+  const ov = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  if (ov > 1) fails.push(`${url}: page scrolls sideways by ${ov}px on a 390px phone`);
+  if (errs.length) fails.push(`${url}: JS errors: ${errs.join(" | ")}`);
+  if (p.meta.teaser && p.meta.card) {
+    const res = norm(await page.evaluate(() => document.querySelector(".result")?.innerText || ""));
+    const tail = norm(p.meta.teaser.split(/[:=]/).pop());
+    const nums = tail.match(/\d[\d\s ]*(,\d+)?/g)?.map((n) => norm(n)) || [];
+    const miss = nums.filter((n) => !res.includes(n));
+    if (miss.length) fails.push(`${url}: home teaser «${p.meta.teaser}» does not match the default result (missing ${miss.join(", ")})`);
+  }
+}
+
+// 3. 404 page: status, finder filters the tiles
+{
+  const r = await open("/takoi-storinky-nemaie/");
+  if (r.status() !== 404) fails.push(`404: status ${r.status()}`);
+  if (!/Такої сторінки немає/.test(await page.textContent("h1"))) fails.push("404: wrong heading");
+  await page.fill("#home-q", "зарплат");
+  await page.waitForTimeout(150);
+  const shown = await page.evaluate(() => [...document.querySelectorAll("#situations [data-s]")].filter((el) => el.offsetParent).length);
+  if (shown !== 1) fails.push(`404: finder «зарплат» shows ${shown} tiles, expected 1`);
+  if (errs.length) fails.push(`404: JS errors: ${errs.join(" | ")}`);
+}
+
+// 4. Header menu filter
+{
+  await open("/kredyt-rozstrochka/");
+  await page.click("details.menu > summary");
+  await page.fill(".menu-search", "інвертор");
+  await page.waitForTimeout(150);
+  const shown = await page.evaluate(() => [...document.querySelectorAll(".menu-panel [data-s]")].filter((el) => el.offsetParent).length);
+  if (shown < 1) fails.push("menu: filter «інвертор» shows nothing");
+}
+
+await browser.close();
+server.close();
+if (fails.length) {
+  console.log(`FAIL (${fails.length}):\n- ` + fails.join("\n- "));
+  process.exit(1);
+}
+console.log(`OK: ${CASES.length} known answers, ${pages.length} pages + 404 + menu`);
