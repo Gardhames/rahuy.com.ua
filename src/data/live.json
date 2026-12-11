@@ -1,12 +1,8 @@
 {
- "checked": "2026-12-11T03:56:55.774Z",
+ "checked": "2026-12-11T21:00:22.131Z",
  "dam": {
   "source": "https://www.oree.com.ua/index.php/pricectr",
   "days": [
-   {
-    "date": "2026-11-12",
-    "price": 6535.43
-   },
    {
     "date": "2026-11-13",
     "price": 8181.57
@@ -122,14 +118,18 @@
    {
     "date": "2026-12-11",
     "price": 9813.26
+   },
+   {
+    "date": "2026-12-12",
+    "price": 7781.62
    }
   ],
   "last": {
-   "date": "2026-12-11",
-   "price": 9813.26,
-   "volume": 80029.1
+   "date": "2026-12-12",
+   "price": 7781.62,
+   "volume": 71278.5
   },
-  "avg30": 10281.3
+  "avg30": 10320.46
  },
  "kyivWater": {
   "source": "https://data.gov.ua/dataset/ee463c9b-d854-45d4-b1c0-ebeb2ccb6997/resource/8316702d-00af-4be0-9e2d-907c28f8eb23/download/tariffs.csv",
