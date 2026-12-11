@@ -1,0 +1,284 @@
+<!--meta
+{
+  "title": "Калькулятор ПДВ онлайн: виділити або нарахувати 20%, 7%, 14%",
+  "description": "Калькулятор ПДВ: виділити ПДВ із суми або нарахувати 20%, 14%, 7%. У 12 000 грн з ПДВ податку 2 000 грн. Сума прописом для рахунку.",
+  "order": 4.5,
+  "icon": "percent",
+  "updated": "2026-12-11",
+  "scripts": [
+    "calc.js"
+  ],
+  "category": "FinanceApplication",
+  "card": {
+    "title": "Калькулятор ПДВ",
+    "text": "Виділити ПДВ із суми або нарахувати зверху: 20%, 14%, 7%, сума прописом для рахунку"
+  },
+  "faq": [
+    {
+      "q": "Як виділити ПДВ 20% із суми?",
+      "a": "Поділіть суму з ПДВ на 6. У 12 000 грн з ПДВ податку 2 000 грн, сума без ПДВ 10 000 грн. Те саме дає формула сума × 20 ÷ 120."
+    },
+    {
+      "q": "Скільки ПДВ у 100 грн?",
+      "a": "16,67 грн за ставки 20%, якщо 100 грн це ціна з ПДВ. За ставки 7% у 100 грн 6,54 грн ПДВ, за ставки 14% 12,28 грн."
+    },
+    {
+      "q": "Як нарахувати ПДВ на суму?",
+      "a": "Помножте суму без ПДВ на 0,2, і вийде ПДВ 20%. Сума з ПДВ дорівнює сумі без ПДВ × 1,2: на 10 000 грн ПДВ 2 000 грн, разом 12 000 грн."
+    },
+    {
+      "q": "Як виділити ПДВ 7% і 14% із суми?",
+      "a": "ПДВ 7% = сума × 7 ÷ 107, ПДВ 14% = сума × 14 ÷ 114. У 10 700 грн з ПДВ 7% податку 700 грн, у 11 400 грн з ПДВ 14% податку 1 400 грн."
+    },
+    {
+      "q": "Чому ПДВ у сумі не дорівнює 20% від неї?",
+      "a": "Бо 20% рахують від суми без ПДВ. У 12 000 грн з ПДВ податок 2 000 грн, а 20% від 12 000 це 2 400 грн, на 400 грн більше, ніж є насправді."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-11",
+      "text": "Калькулятор опубліковано."
+    }
+  ],
+  "task": "money",
+  "keywords": "пдв податок на додану вартість виділити нарахувати сума без пдв з пдв прописом рахунок 20% 14% 7%",
+  "next": [
+    {
+      "slug": "kalkulyator-fop",
+      "why": "Скільки податків платить ФОП, зокрема 3 група з ПДВ"
+    }
+  ],
+  "teaser": "12 000 грн з ПДВ: ПДВ 2 000 грн"
+}
+-->
+<h1>Калькулятор ПДВ: виділити ПДВ із суми або нарахувати</h1>
+<p class="lead">Введіть суму і скажіть, чи вона вже з ПДВ. Калькулятор покаже податок, суму без ПДВ і з ПДВ до копійки, а для рахунку напише суму прописом.</p>
+
+<div class="calc-layout">
+<form id="calc" class="panel" onsubmit="return false">
+  <fieldset class="group">
+    <legend>Сума</legend>
+    <div class="seg" role="radiogroup" aria-label="Яка у вас сума">
+      <label><input type="radio" name="dir" value="vyd" checked><span>Уже з ПДВ</span></label>
+      <label><input type="radio" name="dir" value="nar"><span>Без ПДВ</span></label>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label for="amount"><span id="amount-label">Сума з ПДВ</span> <button type="button" class="tip" id="amount-tip" aria-label="Яку суму вводити" data-tip="Ціна чи сума в рахунку, де ПДВ уже враховано. Калькулятор виділить з неї податок.">i</button></label>
+      <div class="unit"><input id="amount" type="text" autocomplete="off" inputmode="decimal" max="100000000000" min="0" step="0.01" value="12000"><span>грн</span></div>
+    </div>
+  </fieldset>
+  <fieldset class="group">
+    <legend>Ставка <span class="nw">ПДВ <button type="button" class="tip" aria-label="Яку ставку обрати" data-tip="20% для більшості товарів і послуг. 14% для окремої сільгосппродукції: пшениця, ячмінь, кукурудза, соя, ріпак, соняшник. 7% для ліків і медичних виробів, готелів, вистав і концертів.">i</button></span></legend>
+    <div class="seg" role="radiogroup" aria-label="Ставка ПДВ">
+      <label><input type="radio" name="rate" value="20" checked><span>20%</span></label>
+      <label><input type="radio" name="rate" value="14"><span>14%</span></label>
+      <label><input type="radio" name="rate" value="7"><span>7%</span></label>
+    </div>
+  </fieldset>
+</form>
+
+<aside>
+  <div class="result lcd" aria-live="polite">
+    <div class="label" id="r-label">ПДВ 20% у сумі</div>
+    <div class="big" id="r-vat">—</div>
+    <div class="ctx" id="r-ctx"></div>
+    <div class="split" id="r-split" hidden></div>
+    <dl>
+      <dt>Сума без ПДВ</dt><dd id="r-base">—</dd>
+      <dt>Сума з ПДВ</dt><dd id="r-total">—</dd>
+    </dl>
+  </div>
+  <div class="whatif" id="r-whatif" hidden>
+    <p class="whatif-title">Для порівняння</p>
+    <ul></ul>
+  </div>
+  <details class="whatif" id="words-box">
+    <summary>Сума прописом для рахунку</summary>
+    <p class="cycle-out" id="r-words"></p>
+    <button type="button" class="linkish" id="copy-words">Скопіювати</button>
+  </details>
+  <div class="notes" id="r-note"></div>
+</aside>
+</div>
+
+<h2 id="yak-rakhuiemo">Як виділити ПДВ із суми: формула</h2>
+<p>ПДВ нараховують на ціну без податку. Тому в сумі з ПДВ 20% лежить 120 частин: 100 частин ціни і 20 частин податку. Звідси формула: <code>ПДВ = сума з ПДВ × 20 ÷ 120</code>, тобто <code>сума ÷ 6</code>.</p>
+<p>Приклад: 12 000 грн з ПДВ. ПДВ = 12 000 ÷ 6 = 2 000 грн. Сума без ПДВ = 12 000 − 2 000 = 10 000 грн, або 12 000 ÷ 1,2.</p>
+<p>Для інших ставок так само: <code>ПДВ 14% = сума × 14 ÷ 114</code>, <code>ПДВ 7% = сума × 7 ÷ 107</code>.</p>
+<p>ПДВ округлюємо до копійки, а суму без ПДВ рахуємо як різницю. Так сума без ПДВ і податок разом дають рівно ту суму, яку ви ввели.</p>
+
+<h2 id="narakhuvaty">Як нарахувати ПДВ на суму</h2>
+<p>Якщо у вас ціна без ПДВ, податок рахують від неї: <code>ПДВ = сума × 0,2</code>, а <code>сума з ПДВ = сума × 1,2</code>. На 10 000 грн ПДВ 2 000 грн, разом 12 000 грн.</p>
+<p>Для 14% множник 1,14, для 7% множник 1,07. На 10 000 грн ПДВ 14% це 1 400 грн, ПДВ 7% це 700 грн.</p>
+
+<h2 id="pomylka">Чому ПДВ у сумі не дорівнює 20% від неї</h2>
+<p>Найчастіша помилка: взяти 20% від суми, де ПДВ уже є. З 12 000 грн вийде 2 400 грн, хоча податку там 2 000 грн. Різниця 400 грн, і вона росте разом із сумою.</p>
+<p>20% рахують від ціни без ПДВ. Якщо ж ПДВ уже в сумі, його частка 20 із 120, тобто 16,67% від суми з ПДВ. Для ставки 7% це 6,54%, для 14% це 12,28%.</p>
+
+<h2 id="tablytsia">Скільки ПДВ у сумі: таблиця</h2>
+<p id="tbl-note">Ставка 20%. Натисніть на суму, щоб відкрити її в калькуляторі.</p>
+<div class="panel table-panel scroll">
+<table class="data" id="ref-table">
+  <tr><th>Сума</th><th>ПДВ, якщо сума з ПДВ</th><th>ПДВ, якщо сума без ПДВ</th><th>Сума + ПДВ</th></tr>
+</table>
+</div>
+
+<h2 id="excel">Формули ПДВ для Excel і Google Таблиць</h2>
+<p>Сума в клітинці A1. Ставка 20%:</p>
+<div class="panel table-panel scroll">
+<table class="data">
+  <tr><th>Що треба</th><th>Формула</th></tr>
+  <tr><td>Виділити ПДВ із суми</td><td><code>=ROUND(A1/6;2)</code></td></tr>
+  <tr><td>Сума без ПДВ</td><td><code>=A1-ROUND(A1/6;2)</code></td></tr>
+  <tr><td>Нарахувати ПДВ</td><td><code>=ROUND(A1*0,2;2)</code></td></tr>
+  <tr><td>Сума з ПДВ</td><td><code>=A1+ROUND(A1*0,2;2)</code></td></tr>
+  <tr><td>Виділити ПДВ 14%</td><td><code>=ROUND(A1*14/114;2)</code></td></tr>
+  <tr><td>Виділити ПДВ 7%</td><td><code>=ROUND(A1*7/107;2)</code></td></tr>
+</table>
+</div>
+<p>ROUND округлює до копійки. Якщо таблиця налаштована на англійську мову, пишіть кому замість крапки з комою: <code>=ROUND(A1/6,2)</code>, і крапку в дробах: <code>0.2</code>.</p>
+
+<h2 id="dzherela">Ставки ПДВ в Україні у 2026 році</h2>
+<p>Ставки встановлює <a href="https://zakon.rada.gov.ua/laws/show/2755-17" rel="noopener">стаття 193 Податкового кодексу</a>. Перелік нижче за роз'ясненнями Державної податкової служби: <a href="https://tax.gov.ua/baneryi/onlayn-navchannya/zagalni-polojennya/print-748792.html" rel="noopener">«Ставки оподаткування»</a> і <a href="https://zir.tax.gov.ua/docs/stavki/pdv.pdf" rel="noopener">довідка ДПС про ставки ПДВ</a>. Перевірено 11 грудня 2026 року.</p>
+<div class="panel table-panel scroll">
+<table class="data">
+  <tr><th>Ставка</th><th>На що</th></tr>
+  <tr><td>20%</td><td>Більшість товарів і послуг, імпорт</td></tr>
+  <tr><td>14%</td><td>Окрема сільгосппродукція: пшениця, ячмінь, кукурудза, соя, ріпак, насіння соняшнику (коди УКТ ЗЕД 1001, 1003, 1005, 1201, 1205, 1206 00)</td></tr>
+  <tr><td>7%</td><td>Зареєстровані ліки й медичні вироби; вистави, концерти, цирк; музеї й зоопарки; проживання в готелях; квитки на спортивні змагання</td></tr>
+  <tr><td>0%</td><td>Експорт товарів, міжнародні перевезення</td></tr>
+</table>
+</div>
+<p>Точний перелік товарів для 7% і 14% та винятки дивіться в самій статті 193. Калькулятор рахує тільки суму: яку ставку застосувати до вашої операції, вирішує бухгалтер.</p>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const form = $("calc");
+
+  // VAT in kopecks, so rounding never drifts. "vyd": the amount already includes VAT, VAT = amount × rate ÷ (100 + rate);
+  // "nar": VAT is added on top, VAT = amount × rate ÷ 100. VAT is rounded to a kopeck, the other part is the difference.
+  function vat(amount, rate, dir) {
+    const c = Math.round(amount * 100);
+    if (dir === "vyd") { const v = Math.round(c * rate / (100 + rate)); return { vat: v / 100, base: (c - v) / 100, total: c / 100 }; }
+    const v = Math.round(c * rate / 100);
+    return { vat: v / 100, base: c / 100, total: (c + v) / 100 };
+  }
+
+  // Amount in words, Ukrainian, for invoices: «Дванадцять тисяч гривень 00 копійок».
+  const ONES_M = ["", "один", "два", "три", "чотири", "п'ять", "шість", "сім", "вісім", "дев'ять"];
+  const ONES_F = ["", "одна", "дві", "три", "чотири", "п'ять", "шість", "сім", "вісім", "дев'ять"];
+  const TEENS = ["десять", "одинадцять", "дванадцять", "тринадцять", "чотирнадцять", "п'ятнадцять", "шістнадцять", "сімнадцять", "вісімнадцять", "дев'ятнадцять"];
+  const TENS = ["", "", "двадцять", "тридцять", "сорок", "п'ятдесят", "шістдесят", "сімдесят", "вісімдесят", "дев'яносто"];
+  const HUND = ["", "сто", "двісті", "триста", "чотириста", "п'ятсот", "шістсот", "сімсот", "вісімсот", "дев'ятсот"];
+  const form3 = (n, fem) => {
+    const w = [HUND[Math.floor(n / 100)]], t = n % 100;
+    if (t >= 10 && t < 20) w.push(TEENS[t - 10]);
+    else { w.push(TENS[Math.floor(t / 10)]); w.push((fem ? ONES_F : ONES_M)[t % 10]); }
+    return w.filter(Boolean).join(" ");
+  };
+  const GROUPS = [["гривня", "гривні", "гривень", true], ["тисяча", "тисячі", "тисяч", true], ["мільйон", "мільйони", "мільйонів", false], ["мільярд", "мільярди", "мільярдів", false]];
+  function words(sum) {
+    const c = Math.round(sum * 100);
+    let h = Math.floor(c / 100);
+    const k = c % 100;
+    const parts = [];
+    for (let g = 0; g < GROUPS.length && (h > 0 || g === 0); g++) {
+      const n = h % 1000; h = Math.floor(h / 1000);
+      const [one, few, many, fem] = GROUPS[g];
+      if (g === 0) parts.unshift((n ? form3(n, fem) + " " : "") + R.plural(n, one, few, many));
+      else if (n) parts.unshift(form3(n, fem) + " " + R.plural(n, one, few, many));
+    }
+    let s = parts.join(" ");
+    if (Math.floor(c / 100) === 0) s = "нуль гривень";
+    s = s.replace(/\s+/g, " ").trim();
+    return s.charAt(0).toUpperCase() + s.slice(1) + " " + String(k).padStart(2, "0") + " " + R.plural(k, "копійка", "копійки", "копійок");
+  }
+
+  let lastDir = R.radio("dir");
+  function labels(dir) {
+    $("amount-label").textContent = dir === "vyd" ? "Сума з ПДВ" : "Сума без ПДВ";
+    $("amount-tip").dataset.tip = dir === "vyd" ? "Ціна чи сума в рахунку, де ПДВ уже враховано. Калькулятор виділить з неї податок."
+      : "Ціна до податку. Калькулятор нарахує ПДВ зверху.";
+  }
+
+  function calc() {
+    const amount = R.num("amount");
+    const rate = Number(R.radio("rate")) || 20;
+    const dir = R.radio("dir");
+    if (dir !== lastDir) { lastDir = dir; labels(dir); }
+    const x = vat(amount, rate, dir);
+    $("r-label").textContent = `ПДВ ${rate}% ${dir === "vyd" ? "у сумі" : "зверху"}`;
+    $("r-vat").textContent = R.money(x.vat);
+    $("r-base").textContent = R.money(x.base);
+    $("r-total").textContent = R.money(x.total);
+    R.split("r-split", [{ l: "Без ПДВ", v: x.base }, { l: "ПДВ", v: x.vat }]);
+    const naive = Math.round(amount * rate) / 100;
+    $("r-ctx").textContent = amount <= 0 ? "Введіть суму" : dir === "vyd"
+      ? (rate === 20 ? `Це сума ÷ 6. Не 20% від суми: так вийшло б ${R.money(naive)}` : `Це сума × ${rate} ÷ ${100 + rate}. Не ${rate}% від суми: так вийшло б ${R.money(naive)}`)
+      : `Сума з ПДВ = сума × ${R.fmt(1 + rate / 100, 2)}`;
+
+    // What-if: the same number read the other way, and the other rates.
+    const wi = [];
+    if (amount > 0) {
+      const other = dir === "vyd" ? "nar" : "vyd", y = vat(amount, rate, other);
+      wi.push([other === "nar" ? `Якщо ${R.fmt(amount, amount % 1 ? 2 : 0)} грн без ПДВ` : `Якщо ${R.fmt(amount, amount % 1 ? 2 : 0)} грн уже з ПДВ`,
+        other === "nar" ? `ПДВ ${R.money(y.vat)}, разом ${R.money(y.total)}` : `ПДВ ${R.money(y.vat)}, без ПДВ ${R.money(y.base)}`, { dir: other }]);
+      [20, 14, 7].filter((r) => r !== rate).forEach((r) => {
+        const z = vat(amount, r, dir);
+        wi.push([`За ставкою ${r}%`, `ПДВ ${R.money(z.vat)}`, { rate: r }]);
+      });
+    }
+    const wbox = $("r-whatif");
+    wbox.hidden = !wi.length;
+    wbox.querySelector("ul").innerHTML = wi.map(([label, txt], k) =>
+      `<li><button type="button" class="linkish" data-k="${k}">${label}</button><span>${txt}</span></li>`).join("");
+    wbox.onclick = (e) => {
+      const b = e.target.closest("button[data-k]");
+      if (!b) return;
+      const set = wi[b.dataset.k][2];
+      for (const k in set) document.querySelector(`input[name="${k}"][value="${set[k]}"]`).checked = true;
+      form.dispatchEvent(new Event("change"));
+    };
+
+    // Invoice line in words.
+    $("r-words").innerHTML = amount > 0
+      ? `Усього з ПДВ: ${words(x.total)}. <br>У тому числі ПДВ ${rate}%: ${words(x.vat).toLowerCase()}.` : "";
+
+    const notes = [];
+    if (rate === 14) notes.push("14% діє лише для окремої сільгосппродукції: зерно (пшениця, ячмінь, кукурудза), соя, ріпак, насіння соняшнику. Для решти товарів ставка 20%.");
+    if (rate === 7) notes.push("7% діє для ліків і медичних виробів, готелів, вистав, концертів, музеїв і квитків на спортивні змагання. Для решти товарів і послуг ставка 20%.");
+    $("r-note").innerHTML = notes.map((t) => `<div class="note info">${t}</div>`).join("");
+
+    // Reference table for the chosen rate.
+    $("tbl-note").textContent = `Ставка ${rate}%. Натисніть на суму, щоб відкрити її в калькуляторі.`;
+    const tbl = $("ref-table");
+    tbl.querySelectorAll("tr:not(:first-child)").forEach((tr) => tr.remove());
+    [100, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000].forEach((s) => {
+      const a = vat(s, rate, "vyd"), b = vat(s, rate, "nar");
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td><a href="#dir=vyd&amount=${s}&rate=${rate}" data-load>${R.fmt(s)} грн</a></td><td>${R.fmt(a.vat, 2)}</td><td>${R.fmt(b.vat, 2)}</td><td>${R.fmt(b.total, 2)}</td>`;
+      tbl.appendChild(tr);
+    });
+  }
+
+  $("ref-table").addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-load]");
+    if (!a) return;
+    e.preventDefault();
+    history.replaceState(null, "", a.getAttribute("href"));
+    R.restore(form);
+    form.dispatchEvent(new Event("input"));
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  $("copy-words").addEventListener("click", async () => {
+    const b = $("copy-words"), t = $("r-words").innerText.trim();
+    try { await navigator.clipboard.writeText(t); b.textContent = "Скопійовано"; setTimeout(() => { b.textContent = "Скопіювати"; }, 2200); }
+    catch (e) { prompt("Скопіюйте текст:", t); }
+  });
+  labels(lastDir);
+  R.bind(form, calc);
+  labels(R.radio("dir")); lastDir = R.radio("dir");
+})();
+</script>

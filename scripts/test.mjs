@@ -36,6 +36,13 @@ const CASES = [
   // 2027: group 2 1 909,20 + 954,60 + 2 100,12; group 1 369,10 + 954,60 + 2 100,12.
   ["kalkulyator-fop", "year=2027&g=2&inc=100000", { "r-big": "4 963,92 грн", "r-ep": "1 909,20 грн", "r-vz": "954,60 грн" }],
   ["kalkulyator-fop", "year=2027&g=1&inc=20000", { "r-big": "3 423,82 грн" }],
+  // VAT (ПКУ ст. 193: 20/14/7%). In the amount: VAT = sum × r ÷ (100 + r), rounded to a kopeck; without: sum × r ÷ 100.
+  // 12 000 ÷ 6 = 2 000; 100 × 7 ÷ 107 = 6,542 → 6,54; 1 234,56 ÷ 6 = 205,76; 10 000 × 14% = 1 400 → 11 400.
+  ["kalkulyator-pdv", "", { "r-vat": "2 000,00 грн", "r-base": "10 000,00 грн", "r-total": "12 000,00 грн" }],
+  ["kalkulyator-pdv", "amount=100&rate=7", { "r-vat": "6,54 грн", "r-base": "93,46 грн" }],
+  ["kalkulyator-pdv", "amount=1234,56", { "r-vat": "205,76 грн", "r-base": "1 028,80 грн" }],
+  ["kalkulyator-pdv", "dir=nar&amount=10000&rate=14", { "r-vat": "1 400,00 грн", "r-total": "11 400,00 грн",
+    "r-words": "~Усього з ПДВ: Одинадцять тисяч чотириста гривень 00 копійок. У тому числі ПДВ 14%: одна тисяча чотириста гривень 00 копійок." }],
   // Credit: 30 000 for 12 months. Fee 2,5%/month → 2 500 + 750; real rate = effective annual IRR (65,48%).
   // 24% a year with no fees: annuity 30 000 × 0,02 ÷ (1 − 1,02^−12) = 2 836,79; 1,02^12 − 1 = 26,8%.
   ["kredyt-rozstrochka", "", { "r-pay": "3 250,00 грн", "r-total": "39 000,00 грн", "r-apr": "65,5%" }],

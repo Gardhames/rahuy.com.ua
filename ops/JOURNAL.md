@@ -210,3 +210,20 @@
 
 ## 2026-12-11 — numbers out of Google snippets
 - Google showed «3250,00 грн» (default monthly payment) under the credit page as if a price. Build now marks LCD answers, the phone strip and home teasers with data-nosnippet (WebApplication JSON-LD already has offers price 0). Tests OK.
+
+## 2026-12-11 — daily run: VAT calculator
+- Metrics (08:44 UTC snapshot): GSC 30 d 12 impressions (was 7), 0 clicks, 1 query («калькулятор розстрочки», pos 43); by day
+  12-07 4, 12-08 3, 12-09 5 impressions. All 10 public URLs indexed. Cloudflare 30 d: 90 visits (UA 30, US 60 = mostly
+  ChromeHeadless crawlers); UA visits are mostly one iPhone (owner checks). Telegram 6 subscribers (no change).
+- Search-demand audit: snapshot ops/data/suggest/2026-12-11.json; no changes on any page seed; no title changes.
+- 2027 budget (16000): adopted 12-10, not signed yet → rates.json stays inForce=false. VAT news checked for the 2027 page:
+  FOP mandatory VAT is only a Minfin draft (85 000 EUR, from 2028); 16037-д is VAT administration only (PLAN.md note).
+- NEW: /kalkulyator-pdv/ (Калькулятор ПДВ): extract or add 20/14/7%, VAT in kopecks (VAT rounded, other part = difference),
+  live «not 20% of the total» line, what-if (other direction, other rates), amount in words for invoices + copy, table
+  100…100 000 for the chosen rate (clickable), Excel/Sheets formulas, rates table with STS sources (tax.gov.ua «Ставки
+  оподаткування» 23.01.2024, zir.tax.gov.ua VAT rates; ПКУ ст. 193). zakon.rada.gov.ua itself was not reachable today
+  (bot check), so the 14% list follows the STS pages (1001, 1003, 1005, 1201, 1205, 1206 00). Icon «percent», og card,
+  4 test cases (31 total OK), ui-audit OK (phone answer at 891 px), PDF one page, no console errors.
+- Telegram: queue 12-11 inverter, 12-12 kotel, 12-13 FOP 2 vs 3, 12-14 2027 (gated), NEW 12-15 VAT (gated by indexable).
+- www.rahuy.com.ua: certificate still invalid → asked the owner again.
+- Next: check the 2027 law signature; next calculator from the queue (генератор: витрата пального, or аліменти after the law).

@@ -73,6 +73,9 @@ Everything is prepared; one data change turns it on. EVERY daily run until done:
    gated by requireIndexable and goes out by itself after the release.
    BEFORE releasing: check other 2027 tax changes for FOP (e.g. any adopted bill on VAT for single-tax FOP, IMF benchmark);
    if adopted, add a section with sources, otherwise keep the page's scope sentence (only changes from МЗП/ПМ).
+   Status 2026-12-11: FOP mandatory VAT = only a Minfin draft (published 24.11.2026: 85 000 EUR, from 1 Jan 2028, 7eminar 16882);
+   bill 16037-д (VAT administration: monthly/quarterly periods, VIN/IMEI in invoices from 2027) adopted 11.11.2026, signature
+   not confirmed; it does not move single-tax FOP to VAT. Budget 16000: not signed as of 12-11 (search).
 4. January (content, after the switch): salary + FOP pages still say «2026» in titles, H1, tables, FAQ and text
    (FOP table rows 1 902,34 / 864,70 / limits; salary «Мінімалка 8 647» chip and table). Rewrite them for 2027, keep a short
    «як було у 2026» line. Mind the title cooldown in ops/keywords.json; teasers (meta.teaser) must match the new defaults
@@ -86,7 +89,7 @@ energy, salary money path); 2027 preparation (above).
 Next, one per daily run, each only after an autocomplete demand check and with sources (CLAUDE.md SEO rules):
 - [ ] відпускні (калькулятор відпускних 2026: середня зарплата за 12 міс., календарні дні)
 - [ ] лікарняні / декретні (стаж → %, ліміт бази, перші 5 днів роботодавець)
-- [ ] ПДВ: виділити / нарахувати 20% (і 7%, 14%)
+- [x] ПДВ: виділити / нарахувати 20% (і 7%, 14%) — `kalkulyator-pdv`, released 2026-12-11 (amount in words, table, Excel formulas, TG post 12-15)
 - [ ] депозит з податками (ПДФО 18% + ВЗ 5% на відсотки, капіталізація)
 - [ ] розмитнення авто (НБУ EUR API; мито, акциз за об'єм і вік, ПДВ; електромобілі) — verify on customs.gov.ua
 - [ ] аліменти (мінімум 50% ПМ дитини за віком; частка від доходу)
