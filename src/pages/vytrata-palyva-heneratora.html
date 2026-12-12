@@ -1,0 +1,337 @@
+<!--meta
+{
+  "title": "Витрата палива генератора: калькулятор бензину і дизелю",
+  "description": "Скільки бензину чи дизелю бере генератор 2–10 кВт за годину, за добу і за місяць. Генератор 3 кВт під 1 кВт навантаження: близько 1 л/год.",
+  "order": 1.6,
+  "icon": "fuel",
+  "updated": "2026-12-12",
+  "scripts": [
+    "tariffs.js",
+    "calc.js"
+  ],
+  "card": {
+    "title": "Витрата палива генератора",
+    "text": "Скільки бензину чи дизелю бере генератор за годину і скільки це коштує"
+  },
+  "faq": [
+    {
+      "q": "Скільки бензину бере генератор 3 кВт за годину?",
+      "a": "Близько 1,3 л на половині потужності (1,5 кВт) і 1,9 л на повній, якщо генератор звичайний. Інверторний на 3 кВт: 1,0 і 1,7 л. У конкретної моделі може бути на 30% більше чи менше."
+    },
+    {
+      "q": "Яка витрата палива генератора 5 кВт?",
+      "a": "2,1 л/год на половині потужності і 3,2 л/год на повній для звичайного бензинового. Дизельний на 5 кВт бере 1,2 і 1,85 л/год. Honda EM5000SX на 4,5 кВт за паспортом спалює 3,3 л/год на повній потужності."
+    },
+    {
+      "q": "Яка витрата палива дизельного генератора?",
+      "a": "Дизель на 5–6 кВт під половиною потужності бере 1,2–1,4 л/год. Könner & Söhnen KS 6100HDE за паспортом працює 8,5 год на 11 л при 50% навантаження, тобто 1,3 л/год. Дизель витрачає менше літрів, ніж бензиновий тієї ж потужності, але літр дизелю дорожчий."
+    },
+    {
+      "q": "Скільки коштує 1 кВт·год від генератора?",
+      "a": "67–83 грн від звичайного бензинового генератора на 3 кВт під навантаженням 1–1,5 кВт, за ціни А-95 79,71 грн. З мережі кіловат-година коштує 4,32 грн, у 15–19 разів дешевше."
+    },
+    {
+      "q": "Чому генератор їсть бензин навіть без навантаження?",
+      "a": "Двигун має крутитися, навіть коли техніка нічого не бере. Звичайний генератор на 3 кВт без навантаження спалює близько 0,6 л/год. Тому генератор, завантажений на 10–20%, дає найдорожчу електрику: менший генератор під те саме навантаження витрачав би менше."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-12",
+      "text": "Калькулятор опубліковано."
+    }
+  ],
+  "task": "light",
+  "keywords": "генератор бензин дизель паливо витрата розхід літрів за годину каністра відключення світла",
+  "next": [
+    {
+      "slug": "potuzhnist-invertora",
+      "why": "Скільки ват тягне ваша техніка одночасно, разом із пусковими струмами"
+    },
+    {
+      "slug": "akumulyator-invertor",
+      "why": "Порівняти з акумулятором та інвертором: скільки протримає без пального"
+    }
+  ],
+  "teaser": "Генератор 3 кВт під 1 кВт: 1,04 л/год"
+}
+-->
+<h1>Скільки бензину бере генератор: калькулятор витрати</h1>
+<p class="lead">Вкажіть потужність генератора і скільки ват бере техніка. Калькулятор покаже витрату за годину, за добу і за місяць та скільки коштує кіловат-година.</p>
+
+<div class="calc-layout">
+<form id="calc" class="panel" onsubmit="return false">
+  <fieldset class="group">
+    <legend>Генератор <button type="button" class="tip" aria-label="Який тип обрати" data-tip="Звичайний: двигун завжди крутиться на одних обертах, навіть коли техніка майже нічого не бере. Інверторний (на корпусі Inverter) скидає оберти на малому навантаженні, тому там він економніший. Дизельний витрачає менше літрів, але дизель дорожчий.">i</button></legend>
+    <div class="seg seg-fill" role="radiogroup" aria-label="Тип генератора">
+      <label><input type="radio" name="t" value="conv" checked><span>Звичайний</span></label>
+      <label><input type="radio" name="t" value="inv"><span>Інвертор</span></label>
+      <label><input type="radio" name="t" value="dsl"><span>Дизель</span></label>
+    </div>
+    <div class="chips" id="sizes" aria-label="Типова потужність" style="margin-top:14px">
+      <button type="button" class="chip" data-kw="2">2 кВт</button>
+      <button type="button" class="chip" data-kw="3">3 кВт</button>
+      <button type="button" class="chip" data-kw="5">5 кВт</button>
+      <button type="button" class="chip" data-kw="8">8 кВт</button>
+    </div>
+    <div class="grid" style="margin-top:14px">
+      <div class="field">
+        <label for="kw">Потужність <span class="nw">генератора <button type="button" class="tip" aria-label="Яку потужність вписати" data-tip="Номінальну, тобто тривалу (у паспорті «номінальна» або rated). Максимальна на 10–30% більша, але її генератор дає недовго.">i</button></span></label>
+        <div class="unit"><input id="kw" type="text" autocomplete="off" inputmode="decimal" min="0.5" max="20" value="3"><span>кВт</span></div>
+      </div>
+      <div class="field">
+        <label for="w">Техніка бере <span class="nw">разом <button type="button" class="tip" aria-label="Як дізнатися" data-tip="Сума потужностей того, що працює одночасно. Котел з холодильником і світлом це 300–400 Вт, з електрочайником ще 2 000 Вт. Порахувати свій набір можна в калькуляторі потужності інвертора.">i</button></span></label>
+        <div class="unit"><input id="w" type="text" autocomplete="off" inputmode="numeric" min="0" max="20000" step="1" value="1000"><span>Вт</span></div>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="group">
+    <legend>Скільки працює і почому пальне</legend>
+    <div class="grid">
+      <div class="field">
+        <label for="h">Годин на добу</label>
+        <div class="unit"><input id="h" type="text" autocomplete="off" inputmode="decimal" min="0.5" max="24" value="6"><span>год</span></div>
+      </div>
+      <div class="field">
+        <label for="price">Ціна пального</label>
+        <div class="unit"><input id="price" type="text" autocomplete="off" inputmode="decimal" min="0" max="500" value="" placeholder="середня"><span>грн/л</span></div>
+        <div class="hint" id="price-hint"></div>
+      </div>
+    </div>
+  </fieldset>
+
+  <details class="group more" id="mine">
+    <summary>Мій генератор: бак і витрата з паспорта</summary>
+    <div class="grid" style="margin-top:14px">
+      <div class="field">
+        <label for="tank">Об'єм бака</label>
+        <div class="unit"><input id="tank" type="text" autocomplete="off" inputmode="decimal" min="0" max="500" value=""><span>л</span></div>
+      </div>
+      <div class="field">
+        <label for="myl">Витрата за <span class="nw">паспортом <button type="button" class="tip" aria-label="Звідки взяти" data-tip="З паспорта або власного заміру: заправте повний бак, попрацюйте кілька годин з тією самою технікою і долийте до того самого рівня. Долиті літри поділіть на години.">i</button></span></label>
+        <div class="unit"><input id="myl" type="text" autocomplete="off" inputmode="decimal" min="0" max="50" value=""><span>л/год</span></div>
+      </div>
+      <div class="field">
+        <label for="myw">При <span class="nw">навантаженні <button type="button" class="tip" aria-label="Яке навантаження" data-tip="При якій потужності виміряна ця витрата. У паспорті її зазвичай пишуть поруч. Порожньо: така сама, як вище.">i</button></span></label>
+        <div class="unit"><input id="myw" type="text" autocomplete="off" inputmode="numeric" min="0" max="20000" step="1" value=""><span>Вт</span></div>
+      </div>
+    </div>
+  </details>
+</form>
+
+<aside>
+  <div class="result lcd" aria-live="polite">
+    <div class="label">Генератор спалює приблизно</div>
+    <div class="big" id="r-big">—</div>
+    <div class="sub" id="r-sub"></div>
+    <div class="ctx" id="r-ctx"></div>
+    <dl>
+      <dt>Навантаження</dt><dd id="r-load">—</dd>
+      <dt>За 30 днів</dt><dd id="r-month">—</dd>
+      <dt>1 кВт·год від <span class="nw">генератора <button type="button" class="tip" aria-label="Пояснення" data-tip="Ціна пального за годину роботи, поділена на кіловат-години, які за цю годину взяла техніка.">i</button></span></dt><dd id="r-kwh">—</dd>
+      <dt>1 кВт·год з мережі</dt><dd id="r-grid">—</dd>
+      <dt id="r-tank-l" hidden>Бака вистачить</dt><dd id="r-tank" hidden>—</dd>
+    </dl>
+  </div>
+  <div class="whatif" id="r-whatif" hidden>
+    <p class="whatif-title">Для порівняння</p>
+    <ul></ul>
+  </div>
+  <div class="notes" id="r-note"></div>
+</aside>
+</div>
+
+<h2 id="tablytsia">Скільки бензину бере генератор за годину: таблиця</h2>
+<p id="tbl-note">Звичайний бензиновий генератор, літрів за годину. Натисніть на потужність, щоб відкрити її в калькуляторі.</p>
+<div class="panel table-panel scroll">
+<table class="data" id="ref-table">
+  <tr><th>Генератор</th><th>25%</th><th>50%</th><th>75%</th><th>Повна</th></tr>
+</table>
+</div>
+<p>Відсотки це навантаження від номінальної потужності: 50% у генератора на 3 кВт означає 1,5 кВт техніки. У конкретної моделі витрата може відрізнятися на 30% в обидва боки.</p>
+
+<h2 id="yak-rakhuiemo">Як рахуємо витрату палива генератора</h2>
+<p>Витрата (часто кажуть «розхід») палива генератора росте з навантаженням по прямій, але не з нуля: частину пального двигун спалює, щоб просто крутитися. Так рахують і інженерні програми для енергосистем, наприклад HOMER. Формула:</p>
+<p><code>витрата, л/год = a × потужність генератора, кВт + b × навантаження, кВт</code></p>
+<div class="panel table-panel scroll">
+<table class="data">
+  <tr><th>Тип</th><th>a, л/год на кВт генератора</th><th>b, л на кВт·год техніки</th></tr>
+  <tr><td>Звичайний бензиновий</td><td>0,20</td><td>0,44</td></tr>
+  <tr><td>Інверторний бензиновий</td><td>0,10</td><td>0,48</td></tr>
+  <tr><td>Дизельний</td><td>0,11</td><td>0,26</td></tr>
+</table>
+</div>
+<p>Приклад: звичайний генератор на 3 кВт під навантаженням 1 кВт. 0,20 × 3 + 0,44 × 1 = 1,04 л/год. За 6 годин це 6,2 л.</p>
+<p>Коефіцієнти ми підібрали за паспортами 14 генераторів: виробники пишуть, скільки годин модель працює на повному баку при певному навантаженні. Об'єм бака, поділений на ці години, дає реальну витрату. Порівняння з нашою формулою:</p>
+<div class="panel table-panel scroll">
+<table class="data">
+  <tr><th>Модель</th><th>Тип і потужність</th><th>Навантаження</th><th>За паспортом, л/год</th><th>За формулою</th></tr>
+  <tr><td>Honda EU2200i</td><td>інверторний, 1,8 кВт</td><td>повне</td><td>3,6 л ÷ 3,2 год = 1,13</td><td>1,04</td></tr>
+  <tr><td>Honda EU2200i</td><td>інверторний, 1,8 кВт</td><td>25%</td><td>3,6 л ÷ 8,1 год = 0,44</td><td>0,40</td></tr>
+  <tr><td>Honda EU32i</td><td>інверторний, 2,6 кВт</td><td>повне</td><td>4,7 л ÷ 3,3 год = 1,42</td><td>1,51</td></tr>
+  <tr><td>Honda EU32i</td><td>інверторний, 2,6 кВт</td><td>25%</td><td>4,7 л ÷ 8,6 год = 0,55</td><td>0,57</td></tr>
+  <tr><td>Honda EU7000is</td><td>інверторний, 5,5 кВт</td><td>повне</td><td>19,3 л ÷ 6 год = 3,22</td><td>3,19</td></tr>
+  <tr><td>Honda EU7000is</td><td>інверторний, 5,5 кВт</td><td>25%</td><td>19,3 л ÷ 18 год = 1,07</td><td>1,21</td></tr>
+  <tr><td>Generac GP3500iO</td><td>інверторний, 3 кВт</td><td>50%</td><td>9,0 л ÷ 8 год = 1,12</td><td>1,02</td></tr>
+  <tr><td>Generac GP3500iO</td><td>інверторний, 3 кВт</td><td>25%</td><td>9,0 л ÷ 11 год = 0,82</td><td>0,66</td></tr>
+  <tr><td>Honda EM5000SX</td><td>звичайний, 4,5 кВт</td><td>повне</td><td>23,5 л ÷ 7,1 год = 3,31</td><td>2,88</td></tr>
+  <tr><td>Honda EM5000SX</td><td>звичайний, 4,5 кВт</td><td>50%</td><td>23,5 л ÷ 10,5 год = 2,24</td><td>1,89</td></tr>
+  <tr><td>Honda EG5000</td><td>звичайний, 4,5 кВт</td><td>повне</td><td>23,8 л ÷ 7,5 год = 3,18</td><td>2,88</td></tr>
+  <tr><td>Honda EG5000</td><td>звичайний, 4,5 кВт</td><td>50%</td><td>23,8 л ÷ 11 год = 2,17</td><td>1,89</td></tr>
+  <tr><td>Generac GP5500</td><td>звичайний, 5,5 кВт</td><td>50%</td><td>20,4 л ÷ 10,5 год = 1,95</td><td>2,31</td></tr>
+  <tr><td>Generac GP5500</td><td>звичайний, 5,5 кВт</td><td>25%</td><td>20,4 л ÷ 13,4 год = 1,53</td><td>1,71</td></tr>
+  <tr><td>Westinghouse WGen5300</td><td>звичайний, 5,3 кВт</td><td>50%</td><td>17,8 л ÷ 11 год = 1,62</td><td>2,23</td></tr>
+  <tr><td>Westinghouse WGen5300</td><td>звичайний, 5,3 кВт</td><td>25%</td><td>17,8 л ÷ 14,5 год = 1,23</td><td>1,64</td></tr>
+  <tr><td>Westinghouse WGen5500</td><td>звичайний, 5,5 кВт</td><td>50%</td><td>25,0 л ÷ 13 год = 1,92</td><td>2,31</td></tr>
+  <tr><td>Champion 3500</td><td>звичайний, 3,5 кВт</td><td>50%</td><td>17,8 л ÷ 14 год = 1,27</td><td>1,47</td></tr>
+  <tr><td>Könner &amp; Söhnen KS 6100HDE</td><td>дизель, 5 кВт</td><td>50%</td><td>11 л ÷ 8,5 год = 1,29</td><td>1,20</td></tr>
+  <tr><td>Hyundai DHY8500SE</td><td>дизель, 6,4 кВт</td><td>75%</td><td>13 л ÷ 7 год = 1,86</td><td>1,95</td></tr>
+  <tr><td>Hyundai DHY8700SE-LRS</td><td>дизель, 6,4 кВт</td><td>75%</td><td>25 л ÷ 13,5 год = 1,85</td><td>1,95</td></tr>
+  <tr><td>Hyundai DHY10000SE-LRS</td><td>дизель, 7,25 кВт</td><td>75%</td><td>25 л ÷ 7 год = 3,57</td><td>2,21</td></tr>
+</table>
+</div>
+<p>21 із 22 паспортних значень лежать у межах ±30% від формули. Тому калькулятор показує і діапазон. Американські галони переведено в літри (1 галон = 3,785 л), потужність у ВА прирівняно до ватів.</p>
+<p>Різниця між моделями велика: звичайні Honda на 4,5 кВт їдять на 10–19% більше за формулу, Westinghouse WGen5300 на чверть менше. Найточніша відповідь буде з витратою вашого генератора: впишіть її в «Мій генератор», і калькулятор перерахує все від неї.</p>
+
+<h2 id="svii">Як дізнатися витрату свого генератора</h2>
+<p><strong>Заміром.</strong> Заправте повний бак, попрацюйте 3–4 години з тією технікою, що зазвичай, і долийте до того самого рівня. Долиті літри поділіть на години. Впишіть результат і навантаження в «Мій генератор».</p>
+<p><strong>З паспорта.</strong> Якщо витрата вказана в л/год, шукайте поруч, при якому навантаженні. Якщо в г/кВт·год, переведіть: <code>л/год = г/кВт·год × навантаження, кВт ÷ 1000 ÷ густина</code>. Літр бензину важить близько 0,74 кг, дизелю близько 0,84 кг. Наприклад, 400 г/кВт·год при 2 кВт: 400 × 2 ÷ 1000 ÷ 0,74 = 1,08 л/год.</p>
+<p><strong>За часом роботи на баку.</strong> Об'єм бака поділіть на години, які обіцяє виробник. Так ми й рахували таблицю вище.</p>
+
+<h2 id="invertornyi">Інверторний чи звичайний генератор: який економніший</h2>
+<p>На малому навантаженні інверторний. Він скидає оберти, коли техніка бере мало: Honda EU7000is на чверті потужності працює 18 годин на баку, утричі довше, ніж на повній. Звичайний двигун крутиться на одних обертах завжди, і на холостому ходу генератор на 3 кВт спалює близько 0,6 л/год.</p>
+<p>Найбільше пального на кожен кіловат губиться, коли генератор завеликий. Звичайний генератор на 8 кВт під 1 кВт техніки бере 2,0 л/год, а на 2 кВт лише 0,84 л/год. Беріть генератор з запасом на пусковий струм холодильника чи насоса, але не в кілька разів більший. Скільки ват тягне ваша техніка на старті, покаже <a href="../potuzhnist-invertora/">калькулятор потужності інвертора</a>.</p>
+
+<h2 id="tsina">Скільки коштує електрика від генератора</h2>
+<p>Кіловат-година від бензинового генератора коштує 46–99 грн, від дизельного 35–65 грн, якщо генератор завантажений від чверті до повної потужності. У завеликого генератора ще дорожче. З мережі для населення 4,32 грн. Тому генератор вигідний для техніки, яка мусить працювати під час відключень: котел, насос, холодильник, інструмент. Для роутера і світла дешевше акумулятор, який заряджається від мережі між відключеннями: скільки він протримає, рахує <a href="../akumulyator-invertor/">калькулятор акумулятора з інвертором</a>.</p>
+<p>Генератор ставлять тільки надворі, подалі від вікон і дверей. Не в гаражі, не на балконі й не в під'їзді: у вихлопі чадний газ, який не має запаху.</p>
+
+<h2 id="dzherela">Джерела</h2>
+<p>Час роботи на баку і потужності взято з паспортів виробників: <a href="https://powerequipment.honda.com/Generators/models/eu2200i" rel="noopener">Honda EU2200i</a>, <a href="https://powerequipment.honda.com.au/models/generators/eu32/specifications" rel="noopener">Honda EU32i</a>, <a href="https://cdn.shopify.com/s/files/1/0558/0072/5555/files/EU7000is_spec.pdf" rel="noopener">Honda EU7000is</a>, <a href="https://powerequipment.honda.com/generators/models/em5000" rel="noopener">Honda EM5000SX</a>, <a href="https://www.sloans.adpearance.com/catalog/products-for-mowing/honda-mowing-equipment/honda-generators/eg5000" rel="noopener">Honda EG5000</a>, <a href="https://apelectric.com/content/PDF/Generac/7128_brochure.pdf" rel="noopener">Generac GP3500iO</a>, <a href="https://www.globalindustrial.com/p/gp5500e-50st-portable-generator-with-electricrecoil-start-gasoline-5500-rated-watts" rel="noopener">Generac GP5500</a>, <a href="https://westinghouse.com/products/wgen5300-generator" rel="noopener">Westinghouse WGen5300</a>, <a href="https://powerequipmentdirect.com/Westinghouse-WGEN5500-Portable-Generator/p77625.html" rel="noopener">Westinghouse WGen5500</a>, <a href="https://argo.webstaurantstore.com/documents/pdf/200963-sellsheet.pdf" rel="noopener">Champion 3500</a>, <a href="https://vencon.ua/ua/products/konner-sohnen-ks-6100hde" rel="noopener">Könner &amp; Söhnen KS 6100HDE</a>, <a href="https://mygenerator.com.au/assets/files/Hyundai_DHY8500SE_Product_Card.pdf" rel="noopener">Hyundai DHY8500SE</a>, <a href="https://www.mygenerator.com.au/assets/images/resource/pdf/Hyundai_DHY8700SE-LRS_8.5kVA_Product_Card.pdf" rel="noopener">Hyundai DHY8700SE-LRS</a>, <a href="https://www.mygenerator.com.au/assets/files/Hyundai-DHY10000SE-LRS-Product-Card.pdf" rel="noopener">Hyundai DHY10000SE-LRS</a>. Пряма лінія витрати: <a href="https://support.ul-renewables.com/homer-manual-pro/fuel_curve.html" rel="noopener">довідка HOMER Pro, «Fuel Curve»</a>.</p>
+<p id="fuel-src"></p>
+<p>Ціна світла для населення 4,32 грн за кВт·год: <a href="https://zakon.rada.gov.ua/laws/show/483-2019-п" rel="noopener">постанова КМУ № 483</a>. Перевірено 12 грудня 2026 року.</p>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const form = $("calc");
+  const T = window.TARIFFS || {};
+  const FUEL = T.fuel || {};
+  const GRID = T.power?.household?.price || 4.32;
+  // Straight fuel line (as in HOMER): L/h = a × rated kW + b × load kW. a and b fitted to run-time-per-tank figures of
+  // 14 makers' generators (table on the page); 21 of 22 points lie within ±30% of the line, hence the range.
+  const K = { conv: [0.20, 0.44], inv: [0.10, 0.48], dsl: [0.11, 0.26] };
+  const NAME = { conv: "Звичайний", inv: "Інверторний", dsl: "Дизельний" };
+  const fuelOf = (t) => (t === "dsl" ? FUEL.dp : FUEL.a95) || { price: t === "dsl" ? 93.49 : 79.71 };
+  const lph = (t, kw, load) => K[t][0] * kw + K[t][1] * load;
+  const SIZES = [1, 2, 2.5, 3, 3.5, 4, 5, 5.5, 6, 7, 8, 10, 12, 15, 20];
+  const l1 = (x) => R.fmt(x, x < 10 ? 1 : 0);
+  const kwTxt = (x) => R.fmt(x, x % 1 ? 1 : 0) + " кВт";
+  const dmy = (d) => d ? d.split("-").reverse().join(".") : "";
+
+  function calc() {
+    const t = R.radio("t") || "conv";
+    const kw = R.num("kw"), w = R.num("w"), h = R.num("h");
+    const f = fuelOf(t);
+    const price = R.num("price") > 0 ? R.num("price") : f.price;
+    const tank = R.num("tank"), myl = R.num("myl"), myw = R.num("myw");
+    const loadKw = Math.min(w / 1000, kw);
+    const over = w / 1000 > kw;
+
+    // A passport or measured figure scales the whole line for this generator.
+    let k = 1;
+    if (myl > 0) {
+      const at = myw > 0 ? Math.min(myw / 1000, kw) : loadKw;
+      k = myl / lph(t, kw, at);
+    }
+    const L = lph(t, kw, loadKw) * k;
+    const fuelName = t === "dsl" ? "дизелю" : "бензину";
+
+    $("r-big").textContent = R.fmt(L, 2) + " л/год";
+    $("r-sub").textContent = myl > 0
+      ? `За вашою витратою: це ${k >= 1 ? "на " + R.fmt(Math.round((k - 1) * 100)) + "% більше" : "на " + R.fmt(Math.round((1 - k) * 100)) + "% менше"} за типовий ${NAME[t].toLowerCase()}`
+      : `У різних моделей від ${R.fmt(L * 0.7, 2)} до ${R.fmt(L * 1.3, 2)} л/год`;
+    const day = L * h, dayCost = day * price;
+    $("r-ctx").textContent = `За ${R.hours(h)}: ${l1(day)} л ${fuelName}, ≈ ${R.fmt(dayCost)} грн`;
+    $("r-load").textContent = `${R.fmt(w)} Вт (${R.fmt(Math.round(w / 10 / kw))}%)`;
+    const month = day * 30;
+    $("r-month").textContent = `${R.fmt(month)} л · ${R.fmt(month * price)} грн`;
+    $("r-kwh").textContent = loadKw > 0 ? `${R.fmt(L * price / loadKw, 2)} грн` : "—";
+    $("r-grid").textContent = `${R.fmt(GRID, 2)} грн`;
+    const showTank = tank > 0;
+    $("r-tank-l").hidden = $("r-tank").hidden = !showTank;
+    if (showTank) $("r-tank").textContent = R.hours(tank / L);
+    $("price-hint").textContent = R.num("price") > 0 ? "" :
+      `Порожньо: середня ціна ${t === "dsl" ? "ДП" : "А-95"} ${R.fmt(f.price, 2)} грн${f.date ? " на " + dmy(f.date) : ""}`;
+
+    // What-if: the other two kinds at the same power; a smaller generator that still has 25% headroom.
+    const wi = [];
+    const per30 = (x) => x * h * 30 * price;
+    ["conv", "inv", "dsl"].filter((x) => x !== t).forEach((x) => {
+      const y = lph(x, kw, loadKw) * k, p2 = R.num("price") > 0 && (x === "dsl") === (t === "dsl") ? price : fuelOf(x).price;
+      const d = y * h * 30 * p2 - per30(L);
+      wi.push([`${NAME[x]} ${kwTxt(kw)}`, `${R.fmt(y, 2)} л/год, ${d < 0 ? "на " + R.fmt(-d) + " грн менше" : "на " + R.fmt(d) + " грн більше"} за 30 днів`, { t: x }]);
+    });
+    const small = SIZES.find((s) => s < kw && loadKw > 0 && loadKw <= s * 0.75 && s >= 1);
+    if (small) {
+      const y = lph(t, small, loadKw) * k;
+      wi.push([`Генератор ${kwTxt(small)}`, `${R.fmt(y, 2)} л/год, на ${R.fmt(per30(L) - per30(y))} грн менше за 30 днів`, { kw: small }]);
+    }
+    const wbox = $("r-whatif");
+    wbox.hidden = !wi.length;
+    wbox.querySelector("ul").innerHTML = wi.map(([label, txt], i) =>
+      `<li><button type="button" class="linkish" data-k="${i}">${label}</button><span>${txt}</span></li>`).join("");
+    wbox.onclick = (e) => {
+      const b = e.target.closest("button[data-k]");
+      if (!b) return;
+      const set = wi[b.dataset.k][2];
+      if (set.t) document.querySelector(`input[name="t"][value="${set.t}"]`).checked = true;
+      if (set.kw) $("kw").value = String(set.kw).replace(".", ",");
+      form.dispatchEvent(new Event("change"));
+    };
+
+    const notes = [];
+    if (over) notes.push({ t: `Техніка бере ${R.fmt(w)} Вт, а генератор тривало видає ${kwTxt(kw)}. Він вимкнеться від перевантаження. Витрату рахуємо для повної потужності.` });
+    else if (loadKw > 0 && loadKw < kw * 0.25) notes.push({ info: true, t: `Генератор завантажений менш як на чверть: ${R.fmt(Math.round(K[t][0] * kw / lph(t, kw, loadKw) * 100))}% пального йде на те, щоб двигун просто крутився. Менший генератор під це навантаження витрачав би менше.` });
+    if (w === 0) notes.push({ info: true, t: `Без навантаження генератор однаково спалює близько ${R.fmt(K[t][0] * kw * k, 2)} л/год.` });
+    $("r-note").innerHTML = notes.map((n) => `<div class="note${n.info ? " info" : ""}">${n.t}</div>`).join("");
+
+    // chips show the chosen size
+    $("sizes").querySelectorAll(".chip").forEach((b) => b.classList.toggle("on", +b.dataset.kw === kw));
+
+    // Reference table for the chosen kind (the typical line, without the passport correction).
+    $("tbl-note").textContent = `${t === "conv" ? "Звичайний бензиновий" : t === "inv" ? "Інверторний бензиновий" : "Дизельний"} генератор, літрів за годину. Натисніть на потужність, щоб відкрити її в калькуляторі.`;
+    const tbl = $("ref-table");
+    tbl.querySelectorAll("tr:not(:first-child)").forEach((tr) => tr.remove());
+    [2, 2.5, 3, 3.5, 5, 5.5, 7, 8, 10].forEach((s) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td><a href="#t=${t}&kw=${s}&w=${s * 500}" data-load>${kwTxt(s)}</a></td>` +
+        [0.25, 0.5, 0.75, 1].map((q) => `<td>${R.fmt(lph(t, s, s * q), 2)}</td>`).join("");
+      tbl.appendChild(tr);
+    });
+  }
+
+  // Fuel price sources under «Джерела», from the same data the calculator uses.
+  const fs = [FUEL.a95 && ["А-95", FUEL.a95], FUEL.dp && ["ДП", FUEL.dp]].filter(Boolean);
+  if (fs.length) $("fuel-src").innerHTML = "Ціни пального за замовчуванням: " + fs.map(([n, x]) =>
+    `${n} ${R.fmt(x.price, 2)} грн/л на ${dmy(x.date)}, <a href="${x.url}" rel="noopener">${x.source}</a>`).join("; ") + ". Ціни на АЗС різні, тому вписуйте свою.";
+
+  $("sizes").addEventListener("click", (e) => {
+    const b = e.target.closest(".chip");
+    if (!b) return;
+    $("kw").value = b.dataset.kw;
+    form.dispatchEvent(new Event("change"));
+  });
+  $("ref-table").addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-load]");
+    if (!a) return;
+    e.preventDefault();
+    history.replaceState(null, "", a.getAttribute("href"));
+    R.restore(form);
+    form.dispatchEvent(new Event("input"));
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  R.bind(form, calc);
+})();
+</script>

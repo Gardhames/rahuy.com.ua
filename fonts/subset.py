@@ -21,7 +21,7 @@ SOURCES = {  # upstream file, output name, weight range
     "Unbounded": ("https://raw.githubusercontent.com/google/fonts/main/ofl/unbounded/Unbounded%5Bwght%5D.ttf", "unbounded.woff2", (500, 700)),
     "GolosText": ("https://raw.githubusercontent.com/google/fonts/main/ofl/golostext/GolosText%5Bwght%5D.ttf", "golos-text.woff2", (400, 700)),
 }
-UNICODES = ("U+0020-007E,U+00A0-00BF,U+00D7,U+00F7,U+0301,U+0400-045F,U+0490-0491,U+2000-200B,U+2010-2027,U+202F,"
+UNICODES = ("U+0020-007E,U+00A0-00BF,U+00D6-00D7,U+00F6-00F7,U+0301,U+0400-045F,U+0490-0491,U+2000-200B,U+2010-2027,U+202F,"
             "U+2030,U+2032-2033,U+2039-203A,U+2044,U+2060,U+20AC,U+20B4,U+2116,U+2122,U+2190-2193,U+21C4,U+2212,"
             "U+2248,U+2260,U+2264-2265,U+22EE,U+FEFF,U+FFFD")
 FEATURES = "kern,mark,mkmk,ccmp,locl,calt,liga,clig,rlig,rvrn,tnum,pnum"

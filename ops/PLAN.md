@@ -75,7 +75,7 @@ Everything is prepared; one data change turns it on. EVERY daily run until done:
    if adopted, add a section with sources, otherwise keep the page's scope sentence (only changes from МЗП/ПМ).
    Status 2026-12-11: FOP mandatory VAT = only a Minfin draft (published 24.11.2026: 85 000 EUR, from 1 Jan 2028, 7eminar 16882);
    bill 16037-д (VAT administration: monthly/quarterly periods, VIN/IMEI in invoices from 2027) adopted 11.11.2026, signature
-   not confirmed; it does not move single-tax FOP to VAT. Budget 16000: not signed as of 12-11 (search).
+   not confirmed; it does not move single-tax FOP to VAT. Budget 16000: not signed as of 12-11 and 12-12 (news search: only «Рада ухвалила» articles).
 4. January (content, after the switch): salary + FOP pages still say «2026» in titles, H1, tables, FAQ and text
    (FOP table rows 1 902,34 / 864,70 / limits; salary «Мінімалка 8 647» chip and table). Rewrite them for 2027, keep a short
    «як було у 2026» line. Mind the title cooldown in ops/keywords.json; teasers (meta.teaser) must match the new defaults
@@ -93,7 +93,11 @@ Next, one per daily run, each only after an autocomplete demand check and with s
 - [ ] депозит з податками (ПДФО 18% + ВЗ 5% на відсотки, капіталізація)
 - [ ] розмитнення авто (НБУ EUR API; мито, акциз за об'єм і вік, ПДВ; електромобілі) — verify on customs.gov.ua
 - [ ] аліменти (мінімум 50% ПМ дитини за віком; частка від доходу)
-- [ ] витрата пального генератора (л/год від навантаження, скільки каністр на відключення) — fits the light journey?
+- [x] витрата пального генератора — `vytrata-palyva-heneratora`, released 2026-12-12 (fuel line a×rated + b×load fitted to 14 makers'
+      run-time-per-tank specs, ±30% range, own passport/measured figure rescales, what-if other type / smaller size, table 2–10 kW).
+      Not in the light journey (alternative, not a step). MUST-DO monthly: fuel prices in src/data/tariffs.json "fuel" (A-95 / ДП
+      averages, minfin.com.ua fuel index) — FAQ «67–83 грн» and TG post use A-95 79,71: re-check text if the price moves > 5%.
+      Ideas: LPG/dual-fuel generators (suggest «скільки споживає генератор газу») only with maker data.
 Owner decisions pending: name/contacts on /pro-sait/ (asked 2026-12-10); affiliate block «що підійде під ваш розрахунок»
 waits for the move to Cloudflare Pages (GitHub Pages ToS) and the owner's affiliate sign-ups.
 

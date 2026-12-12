@@ -2,8 +2,8 @@
 // without it. Pages: network first (fresh when online); with no answer in 3.5 s or no network, the saved copy.
 // Files with ?v= in the address (styles, scripts) and fonts/icons: cache first, they never change under one address.
 // build.mjs fills in the cache version and the list of files to save on install.
-const CACHE = "rahuy-79598bf5e8";
-const PRECACHE = ["/","/potuzhnist-invertora/","/akumulyator-invertor/","/router-vid-poverbanka/","/offline.html","/style.css?v=1ac9e0f2","/calc.js?v=709b6cd6","/site.js?v=b6c238b5","/favicon.svg","/golos-text.woff2","/unbounded.woff2"];
+const CACHE = "rahuy-440259033f";
+const PRECACHE = ["/","/vytrata-palyva-heneratora/","/potuzhnist-invertora/","/akumulyator-invertor/","/router-vid-poverbanka/","/offline.html","/style.css?v=b98c662b","/calc.js?v=709b6cd6","/site.js?v=b6c238b5","/favicon.svg","/golos-text.woff2","/unbounded.woff2"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));

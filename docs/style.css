@@ -161,6 +161,10 @@ input:focus { outline: 2px solid var(--cobalt); outline-offset: 0; border-color:
 .seg input:checked + span { background: var(--cobalt); border-color: var(--cobalt); color: var(--on-cobalt); box-shadow: inset 0 -2px 0 rgba(0,0,0,.25); }
 .seg input:focus-visible + span { outline: 3px solid var(--cobalt); outline-offset: 2px; }
 .seg-col { flex-direction: column; }
+/* one row of equal options that must fit a phone (e.g. generator type) */
+.seg-fill { flex-wrap: nowrap; gap: 6px; }
+.seg-fill label { flex: 1 1 0; min-width: 0; }
+.seg-fill span { display: block; text-align: center; padding: 10px 4px; }
 .group > .flabel, .svc-body .flabel { display: block; font-size: 14px; font-weight: 600; margin: 16px 0 8px; }
 .seg-col span { display: block; }
 

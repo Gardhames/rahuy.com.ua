@@ -227,3 +227,27 @@
 - Telegram: queue 12-11 inverter, 12-12 kotel, 12-13 FOP 2 vs 3, 12-14 2027 (gated), NEW 12-15 VAT (gated by indexable).
 - www.rahuy.com.ua: certificate still invalid → asked the owner again.
 - Next: check the 2027 law signature; next calculator from the queue (генератор: витрата пального, or аліменти after the law).
+
+## 2026-12-12 — daily run: generator fuel calculator
+- Metrics (snapshot 08:44 UTC): GSC 30 d 26 impressions (was 12), 0 clicks, 4 queries (розстрочка pos 39; «сколько стоит фоп
+  (в месяц)» pos 70–89; «розрахунок потужності інвертора» → battery page pos 86); 12-10 alone 14 impressions. PDV page
+  «Виявлено, не проіндексовано», the other 10 indexed. Cloudflare 30 d unchanged: 90 visits (UA 30, US 60 bots); real UA
+  visitors on 12-11/12: the owner's iPhone + 2 Chrome visits to /kalkulyator-fop/. Telegram 6 subscribers (no change).
+- Search-demand audit: snapshot ops/data/suggest/2026-12-12.json; only tail churn, no title changes (keywords-log).
+- 2027 budget (16000): still not signed (news search shows only the Rada vote) → rates.json inForce stays false.
+- NEW: /vytrata-palyva-heneratora/ «Витрата палива генератора»: type (звичайний / інвертор / дизель), rated kW + chips,
+  load W, hours/day, fuel price (empty = average from src/data/tariffs.json "fuel": А-95 79,71 on 11.12 minfin, ДП 93,49 on
+  9.12 minfin via UAPress). Model L/h = a×rated + b×load (HOMER-style straight fuel line), a/b fitted by least squares
+  to run-time-per-tank specs of 14 generators (Honda EU2200i/EU32i/EU7000is/EM5000SX/EG5000, Generac GP3500iO/GP5500,
+  Westinghouse WGen5300/5500, Champion 3500, K&S KS 6100HDE, Hyundai DHY8500SE/8700SE-LRS/10000SE-LRS): conv 0,20/0,44,
+  inverter 0,10/0,48, diesel 0,11/0,26; 21 of 22 points within ±30% → result shows the range; all points in a table on
+  the page. «Мій генератор»: tank → hours per tank; passport/measured L/h at a load rescales everything. Result: L/h,
+  per day, per 30 days, cost of 1 kWh vs grid 4,32; what-if other types + smaller generator (25% headroom); notes on
+  overload / under a quarter load / zero load; table 2–10 kW × 25–100%. New .seg-fill style (3 equal options on a
+  phone), icon «fuel», ö/Ö added to the font subset (+0,4 KB). 5 test cases (36 OK), ui-audit OK (new reference saved),
+  PDF one page, og card, no console errors at 390 px.
+- Telegram: queue 12-12 kotel, 12-13 FOP 2 vs 3, 12-14 2027 (gated), 12-15 VAT (gated), NEW 12-16 generator (gated by
+  indexable), NEW 12-18 two-zone meter worked example.
+- www.rahuy.com.ua: certificate still *.github.io only → owner action repeated in the report.
+- Next: 2027 law signature; next calculator from the queue (аліменти waits for the law → відпускні or «скільки коштує
+  робота приладу»); update fuel prices monthly (PLAN).

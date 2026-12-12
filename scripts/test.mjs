@@ -62,6 +62,14 @@ const CASES = [
   ["router-vid-poverbanka", "mah=10000", { "r-time": "5 год 15 хв" }],
   // Inverter sizing, default preset (boiler + fridge): running 392 W, start peak 992 W → 800 W model.
   ["potuzhnist-invertora", "", { "r-big": "800 Вт", "r-run": "392 Вт", "r-peak": "992 Вт" }],
+  // Generator fuel: L/h = a × rated kW + b × load kW; conventional a 0,20 b 0,44, inverter 0,10/0,48, diesel 0,11/0,26.
+  // 0,2×3 + 0,44×1 = 1,04 л/год; × 6 h × 30 days = 187,2 л × 80 грн = 14 976 грн; 1 кВт·год = 1,04 × 80 = 83,20 грн.
+  ["vytrata-palyva-heneratora", "price=80", { "r-big": "1,04 л/год", "r-month": "187 л · 14 976 грн", "r-kwh": "83,20 грн" }],
+  ["vytrata-palyva-heneratora", "t=inv&kw=8&w=1000", { "r-big": "1,28 л/год" }],                          // 0,8 + 0,48
+  ["vytrata-palyva-heneratora", "t=dsl&kw=5&w=2500&tank=15", { "r-big": "1,20 л/год", "r-tank": "12 год 30 хв" }], // 0,55 + 0,65; 15 ÷ 1,2
+  ["vytrata-palyva-heneratora", "t=dsl&kw=5&w=7000", { "r-big": "1,85 л/год" }],                          // overload → counted at 5 kW
+  // Own figure 1,3 л/год at 1 500 W: typical line there 0,6 + 0,66 = 1,26 → ×1,0317; at 1 kW 1,04 × 1,0317 = 1,073.
+  ["vytrata-palyva-heneratora", "myl=1,3&myw=1500", { "r-big": "1,07 л/год" }],
 ];
 // Utilities: household power price from tariffs.json (hand-verified; КМУ № 483), night zone × 0,5 on two-zone meters.
 if (today >= H.from && today <= H.to) {

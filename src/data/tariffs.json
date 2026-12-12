@@ -105,5 +105,10 @@
       { "id": "kropyvnytskyi", "name": "Кропивницький", "op": "ОКВП «Дніпро-Кіровоград»", "gas": "kropyvnytska", "hh": [45.678, 30.924], "biz": null, "from": "2026-11-01", "act": "рішення Кіровоградської обласної ради від 23.10.2026", "url": "https://suspilne.media/kropyvnytskiy/1434839-na-kirovogradsini-z-1-listopada-diatimut-novi-tarifi-na-vodu/" },
       { "id": "bilatserkva", "name": "Біла Церква", "op": "ТОВ «Білоцерківвода»", "gas": "kyivska", "hh": [36.90, 58.20], "biz": [36.90, 58.20], "from": "2026-09-01", "act": "рішення виконкому № 616 від 25.08.2026", "url": "https://bcvoda.com.ua/tarifi" }
     ]
+  },
+  "fuel": {
+    "_note": "Average pump prices for the generator calculator (vytrata-palyva-heneratora). Update monthly by hand.",
+    "a95": { "price": 79.71, "date": "2026-12-11", "source": "Мінфін.Індекс, середня ціна А-95 на АЗС України", "url": "https://index.minfin.com.ua/ua/markets/fuel/a95/" },
+    "dp": { "price": 93.49, "date": "2026-12-09", "source": "Мінфін.Індекс, середня ціна ДП (огляд UAPress 10.12.2026)", "url": "https://uapress.info/2026/12/10/tsiny-na-palne/" }
   }
 }
