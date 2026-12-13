@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T21:20:15.544Z",
+ "generated_at": "2026-12-13T23:05:55.133Z",
  "sources": {
   "gsc": {
    "range": {
@@ -266,9 +266,7 @@
      "lastCrawl": "2026-12-06T17:02:24Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/akumulyator-invertor/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/",
@@ -277,9 +275,7 @@
      "lastCrawl": "2026-12-06T16:48:12Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/kalkulyator-fop/",
@@ -306,13 +302,11 @@
     {
      "url": "https://rahuy.com.ua/kalkulyator-pdv/",
      "verdict": "NEUTRAL",
-     "coverage": "Виявлено – наразі не проіндексовано",
+     "coverage": "Невідома Google URL-адреса",
      "lastCrawl": null,
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "canonical": null,
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/kredyt-rozstrochka/",
@@ -321,9 +315,7 @@
      "lastCrawl": "2026-12-06T17:02:47Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/kredyt-rozstrochka/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/potuzhnist-invertora/",
@@ -343,7 +335,9 @@
      "lastCrawl": "2026-12-11T02:28:09Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/pro-sait/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/router-vid-poverbanka/",
@@ -385,9 +379,7 @@
      "lastCrawl": "2026-12-13T16:32:40Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/vytrata-palyva-heneratora/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/zarplata-na-ruky/",
