@@ -177,6 +177,8 @@ input:focus { outline: 2px solid var(--cobalt); outline-offset: 0; border-color:
 .load-row .unit > span { right: 10px; font-size: 13px; }
 .load-head { font-size: 13px; color: var(--muted); }
 .load-row[hidden] { display: none; }
+.loads.use .load-row { grid-template-columns: 1fr 112px 84px; }
+.loads.use .unit.wide input { padding-right: 62px; }
 /* «Ще техніка: …» under a device list (R.devices): names what else can be added; one tap shows every row. */
 .rows-more { display: block; width: 100%; margin: 6px 0 0; padding: 10px 0; min-height: 44px; border: 0; background: none;
   text-align: left; color: var(--cobalt); font: 600 15px/1.4 var(--text); cursor: pointer; }

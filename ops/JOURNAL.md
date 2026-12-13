@@ -251,3 +251,24 @@
 - www.rahuy.com.ua: certificate still *.github.io only → owner action repeated in the report.
 - Next: 2027 law signature; next calculator from the queue (аліменти waits for the law → відпускні or «скільки коштує
   робота приладу»); update fuel prices monthly (PLAN).
+
+## 2026-12-13 — daily run: appliance consumption calculator
+- Metrics (snapshot 08:44 UTC, dispatched): GSC 30 d 77 impressions (was 26), 0 clicks, 12 queries; 12-11 alone 51 impressions.
+  Utilities pages pick up: «ціна комунальних послуг» pos 9, «калькулятор комунальних послуг» pos 10, «тарифи на комунальні
+  послуги» pos 15,5; FOP: «фоп 2 група скільки платити» pos 17, «скільки платити єдиний податок 2 група» pos 23 (FAQ already
+  covers it). PDV «Виявлено, не проіндексовано», generator page «невідома Google URL» (1 day old). Cloudflare 30 d: 100 visits
+  (UA 30, US 60 bots, FR 10); 12-12: 10 visits. Telegram 6 (no change).
+- Search-demand audit: snapshot ops/data/suggest/2026-12-13.json; only tail churn on kredyt; no title changes.
+- 2027 budget (16000): still not signed (news: only the Rada vote 12-10) → rates.json inForce stays false.
+- NEW: /spozhyvannia-elektroenerhii/ «Калькулятор споживання електроенергії побутовими приладами» (H1 «Скільки споживає
+  техніка»): 15 devices (W × hours a day; washer kWh per wash × washes a week), presets Квартира / З бойлером / Гріємось
+  струмом / Робота з дому, price 4,32 from tariffs.json (own price possible), result грн per 30 days + kWh, per day, per year,
+  an hour of the most powerful device, split bar, what-if two-zone meter (always-on devices 1/3 at night, boiler and washer on
+  a timer) and AC instead of heater (SCOP 4,0). Data: Samsung UA energy-label sheets (fridges 254/300/320 kWh/year, washers
+  0,54–0,81 kWh per 60/40 wash, AR09TXHQ 770/750 W, SCOP 4,0), Tesy Bilight 80 L (4,27 kWh 15→60 °C vs formula 4,19),
+  Vencon 2–3 kWh/day for 80 L, Міненерго kWh definition, КМУ № 483. Default 363 грн / 83,9 kWh. Icon «plug», PDF report rows
+  via new data-rep hook in calc.js, 3 test cases (39 OK), ui-audit OK (reference saved), PDF one page, og card, no console
+  errors at 390 px.
+- Telegram: queue 12-13 FOP 2 vs 3, 12-14 2027 (gated), 12-15 VAT, 12-16 generator, NEW 12-17 appliances, 12-18 two-zone.
+- www.rahuy.com.ua: TLS still fails → owner action repeated.
+- Next: 2027 law signature; next calculator (відпускні or аліменти after the law); battery page fridge default review (PLAN).

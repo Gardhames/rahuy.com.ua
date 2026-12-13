@@ -1,0 +1,325 @@
+<!--meta
+{
+  "title": "Калькулятор споживання електроенергії побутовими приладами",
+  "description": "Скільки кВт·год і гривень на місяць бере холодильник, бойлер, обігрівач, кондиціонер, пральна машина чи ПК. За ціною 4,32 грн, з таблицею приладів.",
+  "order": 1.75,
+  "icon": "plug",
+  "updated": "2026-12-13",
+  "scripts": [
+    "tariffs.js",
+    "calc.js"
+  ],
+  "card": {
+    "title": "Скільки споживає техніка",
+    "text": "Скільки кВт·год і гривень на місяць бере кожен прилад удома"
+  },
+  "faq": [
+    {
+      "q": "Скільки споживає холодильник за місяць?",
+      "a": "21–26 кВт·год, тобто 90–114 грн за ціною 4,32 грн. Це сучасні двокамерні холодильники Samsung на 340–385 л: за енергетичною наліпкою вони беруть 254–320 кВт·год на рік. Старий холодильник може споживати помітно більше: найточніше заміряти ватметром-розеткою за добу."
+    },
+    {
+      "q": "Скільки споживає бойлер 80 л за місяць?",
+      "a": "Близько 60–90 кВт·год, або 259–389 грн, якщо щодня гріти 2–3 кВт·год (оцінка Vencon для 80 л у звичайному режимі). Нагріти повний бак з 15 до 60 °C коштує 4,19 кВт·год, це 18,09 грн. З двозонним лічильником нагрів уночі вдвічі дешевший: 2,16 грн за кВт·год."
+    },
+    {
+      "q": "Скільки коштує година роботи обігрівача на 2 кВт?",
+      "a": "8,64 грн, якщо нагрівальний елемент працює всю годину: 2 кВт·год × 4,32 грн. Обігрівач з термостатом у прогрітій кімнаті вмикається лише частину часу, тому в калькуляторі вказуйте години, коли він справді гріє."
+    },
+    {
+      "q": "Скільки споживає кондиціонер на обігрів?",
+      "a": "Кондиціонер на 9 000 BTU (2,6 кВт) бере близько 750 Вт на номінальному обігріві, це 3,24 грн за годину. За сезон він дає близько 4 кВт·год тепла на кожну кіловат-годину з розетки (SCOP 4,0 у паспорті Samsung AR09TXHQ), тож гріє приблизно вчетверо дешевше за масляний обігрівач. У сильний мороз ця перевага менша."
+    },
+    {
+      "q": "Скільки споживає пральна машина за одне прання?",
+      "a": "0,54–0,81 кВт·год на програмі ECO 40–60 у машин Samsung на 6,5 і 8 кг (паспорти енергоспоживання). Прання при 90 °C бере більше, бо більше енергії йде на нагрів води. Чотири прання на тиждень по 0,8 кВт·год дають близько 14 кВт·год і 59 грн на місяць."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-13",
+      "text": "Калькулятор опубліковано."
+    }
+  ],
+  "task": "home",
+  "keywords": "споживання електроенергії прилади техніка холодильник бойлер обігрівач кондиціонер пральна машина телевізор комп'ютер чайник квт кіловат світло скільки мотає",
+  "next": [
+    {
+      "slug": "kalkulyator-komunalnykh-posluh",
+      "why": "Порахувати весь рахунок за світло, газ і воду за показаннями лічильника"
+    },
+    {
+      "slug": "akumulyator-invertor",
+      "why": "Скільки ця техніка протримається від акумулятора, коли вимкнуть світло"
+    }
+  ],
+  "teaser": "Холодильник, пральна, чайник, ТВ, ноутбук, світло й роутер: 363 грн на місяць"
+}
+-->
+<h1>Скільки споживає техніка: калькулятор електроенергії</h1>
+<p class="lead">Вкажіть, скільки годин на добу працює кожен прилад. Калькулятор покаже кіловат-години й гривні за місяць і що з'їдає найбільше.</p>
+
+<div class="calc-layout">
+<form id="calc" class="panel" onsubmit="return false">
+  <fieldset class="group">
+    <legend>Що працює вдома</legend>
+    <div class="chips" id="presets" aria-label="Готові набори">
+      <button type="button" class="chip" data-p="0">Квартира</button>
+      <button type="button" class="chip" data-p="1">З бойлером</button>
+      <button type="button" class="chip" data-p="2">Гріємось струмом</button>
+      <button type="button" class="chip" data-p="3">Робота з дому</button>
+    </div>
+    <div class="loads use" id="loads">
+      <div class="load-row load-head"><span>Прилад</span><span>Потужність</span><span>Годин на <span class="nw">добу <button type="button" class="tip" aria-label="Які години вказати" data-tip="Скільки прилад справді працює за добу. Холодильник і роутер увімкнені весь час, тому 24 години. Обігрівач з термостатом і бойлер гріють лише частину часу: вказуйте ці години. Для пральної машини тут кількість прань на тиждень.">i</button></span></span></div>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label for="price">Ціна за <span class="nw">кВт·год <button type="button" class="tip" aria-label="Яку ціну вписати" data-tip="Для квартир і будинків 4,32 грн за кВт·год. Якщо у вас двозонний лічильник, калькулятор окремо покаже, скільки дасть нічний тариф.">i</button></span></label>
+      <div class="unit"><input id="price" type="text" autocomplete="off" inputmode="decimal" min="0" max="50" value="" placeholder="4,32"><span>грн</span></div>
+      <div class="hint" id="price-hint"></div>
+    </div>
+  </fieldset>
+</form>
+
+<aside>
+  <div class="result lcd" aria-live="polite">
+    <div class="label">Техніка накрутить за місяць</div>
+    <div class="big" id="r-big">—</div>
+    <div class="sub" id="r-sub"></div>
+    <div class="ctx" id="r-ctx"></div>
+    <div class="split" id="r-split" hidden></div>
+    <dl>
+      <dt>За добу</dt><dd id="r-day">—</dd>
+      <dt>За рік</dt><dd id="r-year">—</dd>
+      <dt id="r-hour-l">Година роботи</dt><dd id="r-hour">—</dd>
+    </dl>
+  </div>
+  <div class="whatif" id="r-whatif" hidden>
+    <p class="whatif-title">Для порівняння</p>
+    <ul></ul>
+  </div>
+  <div class="notes" id="r-note"></div>
+</aside>
+</div>
+
+<h2 id="tablytsia">Скільки споживають побутові прилади: таблиця</h2>
+<p>За типовою потужністю й тривалістю роботи, як у калькуляторі, за 30 днів і за ціною <span class="pr">4,32</span> грн. Натисніть на прилад, щоб відкрити його в калькуляторі й змінити години.</p>
+<div class="panel table-panel scroll">
+<table class="data" id="ref-table">
+  <tr><th>Прилад</th><th>грн на місяць</th><th>кВт·год на місяць</th><th>Як рахуємо</th></tr>
+</table>
+</div>
+<p>Ваші цифри можуть бути іншими: потужність шукайте на наклейці приладу або в інструкції, а години рахуйте свої.</p>
+
+<h2 id="kholodylnyk">Скільки споживає холодильник за добу і за місяць</h2>
+<p>Холодильник працює весь час, але компресор вмикається циклами. Тому потужність з наклейки (100–150 Вт) множити на 24 години не можна. Беріть річне споживання з енергетичної наліпки: сучасні двокамерні Samsung на 340–385 л беруть 254–320 кВт·год на рік.</p>
+<div class="panel table-panel scroll">
+<table class="data">
+  <tr><th>За наліпкою, кВт·год на рік</th><th>Середня потужність</th><th>За добу</th><th>За місяць</th><th>грн на місяць</th></tr>
+  <tr><td>254</td><td>29 Вт</td><td>0,70 кВт·год</td><td>20,9 кВт·год</td><td>90</td></tr>
+  <tr><td>300</td><td>34 Вт</td><td>0,82 кВт·год</td><td>24,7 кВт·год</td><td>107</td></tr>
+  <tr><td>320</td><td>37 Вт</td><td>0,88 кВт·год</td><td>26,3 кВт·год</td><td>114</td></tr>
+</table>
+</div>
+<p>Середня потужність = кВт·год на рік ÷ 8,76. Її й впишіть у калькулятор з 24 годинами. На старті компресор бере в кілька разів більше: це важливо для інвертора, а не для рахунку. Скільки ватів потрібно на запуск, рахує <a href="../potuzhnist-invertora/">калькулятор потужності інвертора</a>.</p>
+
+<h2 id="boiler">Скільки споживає бойлер 50, 80 і 100 л</h2>
+<p>Енергія на нагрів залежить від того, скільки гарячої води ви витрачаєте, а не від того, скільки годин бойлер увімкнений у розетку. Нагріти літр води на 1 °C коштує 1,163 Вт·год. Повний бак з 15 до 60 °C:</p>
+<div class="panel table-panel scroll">
+<table class="data">
+  <tr><th>Бойлер</th><th>Повний нагрів</th><th>грн</th><th>Час з ТЕНом 2 кВт</th><th>З ТЕНом 1,5 кВт</th></tr>
+  <tr><td>50 л</td><td>2,62 кВт·год</td><td>11,30</td><td>1 год 19 хв</td><td>1 год 45 хв</td></tr>
+  <tr><td>80 л</td><td>4,19 кВт·год</td><td>18,09</td><td>2 год 6 хв</td><td>2 год 47 хв</td></tr>
+  <tr><td>100 л</td><td>5,23 кВт·год</td><td>22,61</td><td>2 год 37 хв</td><td>3 год 29 хв</td></tr>
+</table>
+</div>
+<p>Формула збігається з паспортами: Tesy Bilight 80 л з ТЕНом 2 кВт гріє воду з 15 до 60 °C за 2 год 8 хв, тобто бере 4,27 кВт·год. Щодня повний бак гріти не доводиться: Vencon оцінює звичайну витрату бойлера на 80 л у 2–3 кВт·год на добу. У калькуляторі це 2 кВт × 1,25 години.</p>
+<p>Бойлер найвигідніше гріти вночі з двозонним лічильником: з 23:00 до 7:00 кВт·год коштує 2,16 грн замість 4,32. Наскільки менше вийде весь рахунок, покаже <a href="../kalkulyator-komunalnykh-posluh/">калькулятор комунальних послуг</a>.</p>
+
+<h2 id="obihrivach">Обігрівач чи кондиціонер: що дешевше гріє</h2>
+<p>Масляний, керамічний чи інфрачервоний обігрівач перетворює кожну кіловат-годину на одну кіловат-годину тепла. Обігрівач на 2 кВт, який гріє без перерви, коштує 8,64 грн за годину. Тип обігрівача на рахунок майже не впливає: важить потужність і скільки часу працює нагрівач.</p>
+<p>Кондиціонер переносить тепло з вулиці, тому з тієї самої кіловат-години дає більше тепла. У Samsung AR09TXHQ на 9 000 BTU сезонний коефіцієнт обігріву SCOP 4,0, а номінальна споживана потужність на обігрів 750 Вт. Тобто за сезон тепло від нього в середньому вчетверо дешевше. У сильний мороз кондиціонер віддає менше тепла, і різниця зменшується.</p>
+
+<h2 id="yak-rakhuiemo">Як порахувати споживання електроенергії самому</h2>
+<p>Потужність приладу у ватах помножте на години роботи й поділіть на 1 000. Вийдуть кіловат-години, як на лічильнику:</p>
+<p><code>кВт·год = потужність, Вт × години ÷ 1000</code></p>
+<p>Приклад: телевізор на 80 Вт дивляться 4 години на день. 80 × 4 ÷ 1000 = 0,32 кВт·год на добу, за 30 днів 9,6 кВт·год, за ціною 4,32 грн це 41,47 грн. Пральну машину рахуємо за пранням: кВт·год за одне прання × кількість прань на тиждень ÷ 7 = кВт·год на добу.</p>
+<p>Головна помилка: множити потужність з наклейки на всі години, коли прилад увімкнений. Холодильник, бойлер, обігрівач з термостатом і кондиціонер гріють чи охолоджують циклами, тому реально працюють лише частину часу. Для холодильника беріть річне споживання з наліпки, для решти години, коли справді працює нагрівач чи компресор. Найточніше показує ватметр-розетка: увімкніть через нього прилад на добу.</p>
+<p>Якщо рахунок за місяць більший, ніж вийшло в калькуляторі, шукайте те, що працює непомітно: друга морозильна камера, старий холодильник, тепла підлога, насос, техніка в режимі очікування.</p>
+
+<h2 id="dzherela">Джерела</h2>
+<p>Холодильники, річне споживання за енергетичною наліпкою: Samsung <a href="https://images.samsung.com/is/content/samsung/p6/common/energylabel/common-energylabel-rb34c600eel-ua-productfiche.pdf" rel="noopener">RB34C6</a> (254 кВт·год, 344 л), <a href="https://images.samsung.com/is/content/samsung/p6/common/energylabel/common-energylabel-rb34a6b4fap-ua-productfiche.pdf" rel="noopener">RB34A6B4F</a> (300 кВт·год), <a href="https://images.samsung.com/is/content/samsung/p6/common/energylabel/common-energylabel-rb38t676fb1-ua-productfiche.pdf" rel="noopener">RB38T</a> (320 кВт·год). Пральні машини, програма бавовна 60/40: Samsung <a href="https://images.samsung.com/is/content/samsung/p6/common/energylabel/common-energylabel-ww65ag4s00ceua-productfiche.pdf" rel="noopener">WW65AG</a> (0,59–0,76 кВт·год) і <a href="https://images.samsung.com/is/content/samsung/p6/common/energylabel/common-energylabel-ww80ag6s28aeua-productfiche.pdf" rel="noopener">WW80AG</a> (0,54–0,81 кВт·год). Кондиціонер: <a href="https://images.samsung.com/is/content/samsung/p6/common/energylabel/common-energylabel-ar12txhqasinua-productfiche.pdf" rel="noopener">Samsung AR09TXHQ</a> (2,64 кВт охолодження, 770 Вт на охолодження, 750 Вт на обігрів, SCOP 4,0).</p>
+<p>Бойлер: час нагріву <a href="https://comfy.ua/vodonagrevatel-tesy-bilight-80-v.html" rel="noopener">Tesy Bilight 80 V</a> (2 кВт, 15→60 °C за 2 год 8 хв); добова витрата 80 л за оцінкою <a href="https://itc.ua/ua/articles/yak-obraty-bojler-na-80-litriv-vidpovidi-na-populyarni-zapytannya-vid-ekspertiv-venkon/" rel="noopener">Vencon на ITC.ua</a> (2–3 кВт·год на день, партнерський матеріал). Що таке кіловат-година: <a href="https://www.kmu.gov.ua/news/reitynh-pobutovykh-pryladiv-za-spozhyvanniam-enerhii-iak-shchodenna-ekonomiia-elektroenerhii-znyzhuie-navantazhennia-na-enerhosystemu" rel="noopener">Міненерго, рейтинг побутових приладів за споживанням</a>. Потужність роутера, ноутбука, ПК, телевізора, мікрохвильовки й котла така сама, як у наших калькуляторах <a href="../akumulyator-invertor/">акумулятора</a> та <a href="../potuzhnist-invertora/">інвертора</a>.</p>
+<p>Ціна світла для населення 4,32 грн за кВт·год, уночі на двозонному лічильнику 2,16 грн: <a href="https://zakon.rada.gov.ua/laws/show/483-2019-п" rel="noopener">постанова КМУ № 483</a>, діє до 30 квітня 2027 року. Перевірено 13 грудня 2026 року.</p>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const form = $("calc");
+  const H = (window.TARIFFS || {}).power?.household || {};
+  const GRID = H.price || 4.32;
+  const NIGHT = GRID * (H.zones2?.night ?? 0.5);
+  // [name, power or kWh per wash, unit, default hours a day (washer: washes a week), on by default, night share on a
+  //  two-zone meter (always-on devices: 8 of 24 h; boiler and washer can run on a timer at night), tip]
+  // Fridge: 34 W average = 300 kWh/year from the energy label ÷ 8 760 h (Samsung RB34A6B4F, RB34T: 300 kWh/year).
+  // Washer: 0,8 kWh per ECO 40–60 wash (Samsung WW65AG / WW80AG: 0,54–0,81). Boiler: 2 kW × 1,25 h = 2,5 kWh a day
+  // (Vencon: 2–3 kWh a day for 80 L). AC: 770 W rated input (Samsung AR09TXHQ, 9 000 BTU). Router, laptop, PC, TV,
+  // microwave, kettle and gas boiler watts as on the battery and inverter pages.
+  const D = [
+    ["Холодильник", 34, "Вт", 24, 1, 1 / 3, "Середня потужність, а не та, що на наклейці: компресор вмикається циклами. Візьміть кВт·год на рік з енергетичної наліпки й поділіть на 8,76. Для 300 кВт·год це 34 Вт."],
+    ["Пральна машина", 0.8, "кВт·год", 4, 1, 1, "Ліворуч кВт·год за одне прання (ECO 40–60 бере 0,5–0,8), праворуч кількість прань на тиждень."],
+    ["Електрочайник", 2000, "Вт", 0.25, 1, 0],
+    ["Телевізор", 80, "Вт", 4, 1, 0],
+    ["Ноутбук", 60, "Вт", 4, 1, 0],
+    ["LED-лампи разом", 45, "Вт", 5, 1, 0, "Сума всіх ламп, що світять одночасно: 5 ламп по 9 Вт це 45 Вт."],
+    ["Wi-Fi роутер", 10, "Вт", 24, 1, 1 / 3],
+    ["Бойлер", 2000, "Вт", 1.25, 0, 1, "Потужність ТЕНа і скільки годин на добу він справді гріє. Бойлер на 80 л зазвичай бере 2–3 кВт·год на добу: це 1–1,5 години для ТЕНа на 2 кВт."],
+    ["Обігрівач", 2000, "Вт", 4, 0, 0, "Години, коли нагрівач справді гріє. З термостатом у прогрітій кімнаті він вмикається лише частину часу."],
+    ["Кондиціонер", 770, "Вт", 4, 0, 0, "Споживана потужність з паспорта (не холодопродуктивність): у моделі на 9 000 BTU близько 750–800 Вт. Інверторний кондиціонер, коли кімната вже прогріта чи охолоджена, бере менше."],
+    ["ПК з монітором", 300, "Вт", 4, 0, 0],
+    ["Мікрохвильовка", 1300, "Вт", 0.2, 0, 0],
+    ["Електроплита, конфорка", 1500, "Вт", 1, 0, 0, "Потужність конфорки з інструкції чи наклейки і скільки годин на добу вона гріє."],
+    ["Газовий котел", 100, "Вт", 24, 0, 1 / 3, "Автоматика й насос газового котла, поки працює опалення. Сам газ тут не враховано."],
+    ["Заряджання телефону", 10, "Вт", 2, 0, 0],
+  ];
+  const WASH = 1, BOIL = 7, HEAT = 8, AC = 9;
+  const presets = [
+    ["Квартира", [0, 1, 2, 3, 4, 5, 6]],
+    ["З бойлером", [0, 1, 2, 3, 4, 5, 6, 7]],
+    ["Гріємось струмом", [0, 1, 2, 3, 5, 6, 8]],
+    ["Робота з дому", [0, 1, 2, 5, 6, 10, 11, 14]],
+  ];
+  const n1 = (x) => R.fmt(x, x < 10 ? 2 : x < 100 ? 1 : 0);
+  const kwhDay = (i, a, q) => (i === WASH ? a * q / 7 : a * q / 1000);
+  const esc = (t) => t.replace(/"/g, "&quot;");
+
+  const box = $("loads");
+  D.forEach(([name, a, unit, q, on, , tip], i) => {
+    const row = document.createElement("div");
+    row.className = "load-row";
+    const wide = unit !== "Вт";
+    row.innerHTML = `<span class="name">${name}${tip ? ` <button type="button" class="tip" aria-label="${name}: що вписати" data-tip="${esc(tip)}">i</button>` : ""}</span>
+      <div class="unit${wide ? " wide" : ""}"><input type="text" autocomplete="off" inputmode="decimal" min="0" max="${wide ? 10 : 10000}" value="${String(a).replace(".", ",")}" id="w${i}" aria-label="${name}, ${wide ? "кВт·год за прання" : "потужність у ватах"}"><span>${wide ? "кВт·год" : "Вт"}</span></div>
+      <div class="unit"><input type="text" autocomplete="off" inputmode="decimal" min="0" max="${i === WASH ? 21 : 24}" value="${on ? String(q).replace(".", ",") : "0"}" id="q${i}" aria-label="${name}, ${i === WASH ? "прань на тиждень" : "годин на добу"}"><span>${i === WASH ? "/тиж" : "год"}</span></div>`;
+    box.appendChild(row);
+  });
+  const rows = R.devices(box, D.map((d) => d[0]));
+
+  const setOnly = (list) => {
+    D.forEach((d, i) => {
+      $("w" + i).value = String(d[1]).replace(".", ",");
+      $("q" + i).value = list.includes(i) ? String(d[3]).replace(".", ",") : "0";
+    });
+  };
+  $("presets").addEventListener("click", (e) => {
+    const b = e.target.closest(".chip");
+    if (!b) return;
+    setOnly(presets[b.dataset.p][1]);
+    form.dispatchEvent(new Event("input"));
+    rows.collapse();
+  });
+
+  function calc() {
+    rows.show();
+    const price = R.num("price") > 0 ? R.num("price") : GRID;
+    const items = D.map((d, i) => {
+      const a = R.num("w" + i), q = R.num("q" + i);
+      return { i, name: d[0], a, q, day: q > 0 ? kwhDay(i, a, q) : 0 };
+    });
+    const used = items.filter((x) => x.day > 0);
+    const day = used.reduce((s, x) => s + x.day, 0);
+    const month = day * 30;
+
+    $("r-big").textContent = day > 0 ? `${R.fmt(month * price)} грн` : "оберіть техніку";
+    $("r-sub").textContent = day > 0 ? `${n1(month)} кВт·год за 30 днів` : "";
+    const top = [...used].sort((x, y) => y.day - x.day)[0];
+    $("r-ctx").textContent = used.length > 1 ? `Найбільше бере ${top.name.toLowerCase()}: ${R.fmt(Math.round(top.day / day * 100))}% рахунку` : "";
+    $("r-day").textContent = day > 0 ? `${n1(day)} кВт·год · ${R.money(day * price)}` : "—";
+    $("r-year").textContent = day > 0 ? `${R.fmt(day * 365)} кВт·год · ${R.fmt(day * 365 * price)} грн` : "—";
+    // An hour of the most powerful device (by watts; the washer row is per wash, so it is left out)
+    const big = items.filter((x) => x.q > 0 && x.i !== WASH).sort((x, y) => y.a - x.a)[0];
+    $("r-hour-l").textContent = big ? `Година: ${big.name.toLowerCase()}` : "Година роботи";
+    $("r-hour").textContent = big ? R.money(big.a / 1000 * price) : "—";
+    $("price-hint").textContent = R.num("price") > 0 ? "" : `Порожньо: ${R.fmt(GRID, 2)} грн для населення, постанова КМУ № 483`;
+
+    // Where the money goes: the 4 biggest + the rest
+    const sorted = [...used].sort((x, y) => y.day - x.day);
+    const parts = sorted.slice(0, 4).map((x) => ({ l: x.name, v: x.day }));
+    const rest = sorted.slice(4).reduce((s, x) => s + x.day, 0);
+    if (rest > 0) parts.push({ l: "Решта", v: rest });
+    R.split("r-split", parts);
+
+    // Report lines (PDF): what each device was counted with
+    box.querySelectorAll(".load-row:not(.load-head)").forEach((r, i) => {
+      const x = items[i];
+      r.dataset.rep = x.day > 0 ? (i === WASH ? `${R.fmt(x.a, 2)} кВт·год × ${R.fmt(x.q)} прань на тиждень` : `${R.fmt(x.a)} Вт × ${R.fmt(x.q, x.q % 1 ? 2 : 0)} год на добу`) + ` = ${n1(x.day * 30)} кВт·год на місяць` : "";
+    });
+
+    // What-if: a two-zone meter (always-on devices 1/3 at night, boiler and washer on a timer at night);
+    // an air conditioner instead of the heater (seasonal COP 4,0 in the Samsung AR09TXHQ sheet).
+    const wi = [];
+    const nightKwh = used.reduce((s, x) => s + x.day * D[x.i][5], 0) * 30;
+    if (nightKwh > 0.5 && R.num("price") === 0) {
+      const save = nightKwh * (GRID - NIGHT);
+      const what = [used.some((x) => x.i === BOIL) && "бойлер", used.some((x) => x.i === WASH) && "прання"].filter(Boolean);
+      wi.push(`<li><a href="../kalkulyator-komunalnykh-posluh/">Двозонний лічильник</a><span>${R.fmt(month * GRID - save)} грн, на ${R.fmt(save)} грн менше${what.length ? `, якщо ${what.join(" і ")} вмикати після 23:00` : ""}</span></li>`);
+    }
+    const heat = used.find((x) => x.i === HEAT);
+    if (heat) {
+      const save = heat.day * 30 * price * 0.75;
+      wi.push(`<li><button type="button" class="linkish" data-ac="1">Кондиціонер замість обігрівача</button><span>те саме тепло приблизно на ${R.fmt(save)} грн менше за місяць (у мороз економія менша)</span></li>`);
+    }
+    const wbox = $("r-whatif");
+    wbox.hidden = !wi.length;
+    wbox.querySelector("ul").innerHTML = wi.join("");
+
+    const notes = [];
+    if (used.some((x) => x.i === 0 && x.a > 90)) notes.push({ info: true, t: "Холодильник рахуємо за середньою потужністю. Якщо ви вписали потужність з наклейки, результат завищений у 2–4 рази: візьміть кВт·год на рік з енергетичної наліпки й поділіть на 8,76." });
+    if (used.some((x) => x.i === HEAT && x.q >= 12)) notes.push({ info: true, t: "Обігрівач з термостатом у прогрітій кімнаті вмикається лише частину часу. Якщо він не гріє без перерви, вкажіть менше годин, інакше рахунок вийде завищеним." });
+    if (month > 2000) notes.push({ t: "Понад 2 000 кВт·год на місяць: перевірте години й потужність. Для будинків з електроопаленням з жовтня по квітень діє ціна 2,64 грн, але лише до 2 000 кВт·год на місяць." });
+    $("r-note").innerHTML = notes.map((n) => `<div class="note${n.info ? " info" : ""}">${n.t}</div>`).join("");
+
+    $("presets").querySelectorAll(".chip").forEach((b) => {
+      const list = presets[b.dataset.p][1];
+      b.classList.toggle("on", D.every((d, i) => (R.num("q" + i) > 0) === list.includes(i) && R.num("w" + i) === d[1] && (!list.includes(i) || R.num("q" + i) === d[3])));
+    });
+  }
+
+  $("r-whatif").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-ac]");
+    if (!b) return;
+    // same heat: hours of the heater × its watts ÷ 4 (seasonal COP) at the AC's 770 W rated input
+    const kwh = R.num("w" + HEAT) * R.num("q" + HEAT) / 1000 / 4;
+    $("q" + HEAT).value = "0";
+    $("w" + AC).value = "770";
+    $("q" + AC).value = String(Math.min(24, Math.round(kwh / 0.77 * 4) / 4)).replace(".", ",");
+    form.dispatchEvent(new Event("input"));
+  });
+
+  // Reference table: every device alone with its typical figures, from the same formula; a click opens that case.
+  const tbl = $("ref-table");
+  const hrs = (q) => (q < 1 ? `${R.fmt(q * 60)} хв на добу` : `${R.fmt(q, q % 1 ? 2 : 0)} год на добу`);
+  D.forEach(([name, a, unit, q], i) => {
+    const m = kwhDay(i, a, q) * 30;
+    const hash = D.map((d, j) => `q${j}=${j === i ? String(q).replace(".", ",") : 0}`).join("&");
+    const how = i === WASH ? `${R.fmt(a, 1)} кВт·год × ${q} прання на тиждень` : `${R.fmt(a)} Вт × ${hrs(q)}`.replace(" на добу", "/добу");
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><a href="#${hash}" data-load>${name}</a></td><td>${R.fmt(m * GRID)}</td><td>${n1(m)}</td><td>${how}</td>`;
+    tbl.appendChild(tr);
+  });
+  document.querySelectorAll(".pr").forEach((s) => { s.textContent = R.fmt(GRID, 2); });
+  tbl.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-load]");
+    if (!a) return;
+    e.preventDefault();
+    D.forEach((d, j) => { $("w" + j).value = String(d[1]).replace(".", ","); });
+    history.replaceState(null, "", a.getAttribute("href"));
+    R.restore(form);
+    form.dispatchEvent(new Event("input"));
+    rows.collapse();
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  R.bind(form, calc);
+  rows.collapse();
+})();
+</script>

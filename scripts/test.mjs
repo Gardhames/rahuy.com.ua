@@ -70,6 +70,14 @@ const CASES = [
   ["vytrata-palyva-heneratora", "t=dsl&kw=5&w=7000", { "r-big": "1,85 л/год" }],                          // overload → counted at 5 kW
   // Own figure 1,3 л/год at 1 500 W: typical line there 0,6 + 0,66 = 1,26 → ×1,0317; at 1 kW 1,04 × 1,0317 = 1,073.
   ["vytrata-palyva-heneratora", "myl=1,3&myw=1500", { "r-big": "1,07 л/год" }],
+  // Appliances at 4,32 грн (КМУ № 483). Default «Квартира», kWh a day: fridge 34 W × 24 = 0,816; washer 0,8 × 4 ÷ 7 = 0,457;
+  // kettle 2 000 × 0,25 = 0,5; TV 80 × 4 = 0,32; laptop 60 × 4 = 0,24; lamps 45 × 5 = 0,225; router 10 × 24 = 0,24 → 2,798;
+  // × 30 = 83,9 kWh × 4,32 = 362,6 грн. Two-zone: night (0,816 + 0,24) ÷ 3 + 0,457 = 0,809 × 30 × 2,16 = 52 грн less → 310.
+  ["spozhyvannia-elektroenerhii", "", { "r-big": "363 грн", "r-sub": "83,9 кВт·год за 30 днів", "r-day": "2,80 кВт·год · 12,09 грн", "r-whatif": "~310 грн, на 52 грн менше" }],
+  // Boiler alone 2 000 W × 1,25 h = 2,5 kWh × 30 = 75 kWh × 4,32 = 324 грн; an hour of it 2 × 4,32 = 8,64.
+  ["spozhyvannia-elektroenerhii", "q0=0&q1=0&q2=0&q3=0&q4=0&q5=0&q6=0&q7=1,25", { "r-big": "324 грн", "r-hour": "8,64 грн" }],
+  // Heater 2 kW × 8 h = 16 kWh a day × 30 = 480 kWh at 5 грн = 2 400 грн (own price, no two-zone line).
+  ["spozhyvannia-elektroenerhii", "q0=0&q1=0&q2=0&q3=0&q4=0&q5=0&q6=0&q8=8&price=5", { "r-big": "2 400 грн", "r-sub": "480 кВт·год за 30 днів" }],
 ];
 // Utilities: household power price from tariffs.json (hand-verified; КМУ № 483), night zone × 0,5 on two-zone meters.
 if (today >= H.from && today <= H.to) {

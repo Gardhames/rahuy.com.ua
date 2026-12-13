@@ -262,6 +262,8 @@ window.R = {
         return;
       }
       if (el.matches(".load-row")) {
+        // a page may say itself how a row was counted (data-rep, e.g. «80 Вт × 4 год на добу»); "" = not in use
+        if (el.dataset.rep !== undefined) { if (el.dataset.rep) add(el, txt(el.querySelector(".name")), el.dataset.rep); return; }
         const [w, q] = [...el.querySelectorAll("input")];
         const n = q ? R.num(q.id) : 0;
         if (w && n > 0) add(el, txt(el.querySelector(".name")) || w.getAttribute("aria-label"), `${n} × ${R.fmt(R.num(w.id), Number.isInteger(R.num(w.id)) ? 0 : 1)} ${txt(w.closest(".unit")?.querySelector("span"))}`.trim());
