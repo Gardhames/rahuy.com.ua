@@ -1,5 +1,13 @@
 // Shared helpers for calculators
 window.R = {
+  // Russian version of the site (/ru/…): <html lang="ru">. R.t(uk, ru) picks the text for the page language.
+  ru: document.documentElement.lang === "ru",
+  t(uk, ru) { return R.ru ? ru : uk; },
+  // Digits from other keyboards/layouts (fullwidth, Arabic-Indic) and typographic minus → plain ASCII.
+  ascii(s) {
+    return String(s).replace(/[\uff10-\uff19]/g, (d) => d.charCodeAt(0) - 0xff10).replace(/[\u0660-\u0669]/g, (d) => d.charCodeAt(0) - 0x660)
+      .replace(/[\u06f0-\u06f9]/g, (d) => d.charCodeAt(0) - 0x6f0).replace(/[\u2212\u2012\u2013\ufe63\uff0d]/g, "-").replace(/\uff0c/g, ",").replace(/\uff0e/g, ".");
+  },
   // A field's number as the calculation uses it: kept within the field's min/max (the field itself shows what is
   // wrong, see R.check), whole numbers where step="1". Empty or not a number → 0.
   // Number fields are type="text" + inputmode (the phone shows a number keypad): type="number" throws away "12,5"
@@ -7,7 +15,7 @@ window.R = {
   // spaces and NBSP between thousands are fine, comma or dot as the decimal mark; min / max / step="1" attributes.
   isNum(el) { return !!el && el.tagName === "INPUT" && /^(decimal|numeric)$/.test(el.getAttribute("inputmode") || ""); },
   parse(raw) {
-    const t = String(raw).trim().replace(/[\s\u00a0\u202f]/g, "").replace(",", ".");
+    const t = R.ascii(raw).trim().replace(/[\s\u00a0\u202f]/g, "").replace(",", ".");
     return /^-?(\d+\.?\d*|\.\d+)$/.test(t) ? parseFloat(t) : NaN;
   },
   // A field's number as the calculation uses it: kept within the field's min/max (the field itself says what is
@@ -35,11 +43,12 @@ window.R = {
     const f = (x) => R.fmt(+x, Number.isInteger(+x) ? 0 : 2) + (!unit || unit === "×" ? "" : unit === "%" ? "%" : " " + unit);
     const n = (x) => R.fmt(+x, Number.isInteger(+x) ? 0 : 2);
     let now = "", later = "";
-    if (raw !== "" && !Number.isFinite(v)) now = /^-/.test(raw) ? "Тут не може бути мінуса" : "Тут потрібне число, наприклад 12,5";
-    else if (raw === "") { if (+min > 0 && el.defaultValue !== "") later = `Порожньо, рахуємо з ${n(R.parse(el.defaultValue))}`; }
-    else if (max && v > +max) now = `Не більше ${f(max)}, рахуємо з ${n(max)}`;
-    else if (min && v < +min) later = +min === 0 ? "Тут не може бути мінуса" : `Не менше ${f(min)}, рахуємо з ${n(min)}`;
-    else if (el.getAttribute("step") === "1" && !Number.isInteger(v)) later = `Тут ціле число, рахуємо з ${Math.round(v)}`;
+    const noMinus = R.t("Тут не може бути мінуса", "Здесь не может быть минуса");
+    if (raw !== "" && !Number.isFinite(v)) now = /^-/.test(R.ascii(raw)) ? noMinus : R.t("Тут потрібне число, наприклад 12,5", "Здесь нужно число, например 12,5");
+    else if (raw === "") { if (+min > 0 && el.defaultValue !== "") later = R.t(`Порожньо, рахуємо з ${n(R.parse(el.defaultValue))}`, `Пусто, считаем с ${n(R.parse(el.defaultValue))}`); }
+    else if (max && v > +max) now = R.t(`Не більше ${f(max)}, рахуємо з ${n(max)}`, `Не больше ${f(max)}, считаем с ${n(max)}`);
+    else if (min && v < +min) later = +min === 0 ? noMinus : R.t(`Не менше ${f(min)}, рахуємо з ${n(min)}`, `Не меньше ${f(min)}, считаем с ${n(min)}`);
+    else if (el.getAttribute("step") === "1" && !Number.isInteger(v)) later = R.t(`Тут ціле число, рахуємо з ${Math.round(v)}`, `Здесь целое число, считаем с ${Math.round(v)}`);
     // a message the page set itself (a check across fields, e.g. meter readings) stays until the page clears it
     if (!(now || later) && R._err(el)?.dataset.page) return true;
     if (now || leaving) R.mark(el, now || later);
@@ -78,6 +87,7 @@ window.R = {
     return Number(n).toLocaleString("uk-UA", { minimumFractionDigits: digits, maximumFractionDigits: digits });
   },
   money(n) { return R.fmt(Math.round(n * 100) / 100, 2) + " грн"; },
+  // Number words: R.plural(n, "день", "дні", "днів") — pages pass the forms of their own language.
   plural(n, one, few, many) {
     const a = Math.abs(n) % 100, b = a % 10;
     if (a > 10 && a < 20) return many;
@@ -89,8 +99,9 @@ window.R = {
     if (!Number.isFinite(h) || h <= 0) return "—";
     const total = Math.round(h * 60);
     const H = Math.floor(total / 60), M = total % 60;
-    if (H === 0) return `${M} хв`;
-    return M ? `${H} год ${M} хв` : `${H} год`;
+    const h_ = R.t("год", "ч"), m_ = R.t("хв", "мин");
+    if (H === 0) return `${M} ${m_}`;
+    return M ? `${H} ${h_} ${M} ${m_}` : `${H} ${h_}`;
   },
 
   // Form state <-> URL hash, so a shared link reopens the same calculation.
@@ -131,7 +142,7 @@ window.R = {
     const paint = () => {
       const off = names.filter((n, i) => rows[i].hidden);
       btn.hidden = !open && !off.length;
-      btn.textContent = open ? "Сховати техніку, якої немає" : `Ще техніка: ${off.map(low).join(", ")}`;
+      btn.textContent = open ? R.t("Сховати техніку, якої немає", "Скрыть технику, которой нет") : `${R.t("Ще техніка", "Ещё техника")}: ${off.map(low).join(", ")}`;
       btn.setAttribute("aria-expanded", String(open));
     };
     btn.addEventListener("click", () => {
@@ -203,6 +214,35 @@ window.R = {
     const scope = form.closest("main") || document;
     scope.addEventListener("input", (e) => { if (R.isNum(e.target)) R.check(e.target, false); });
     scope.addEventListener("focusout", (e) => { if (R.isNum(e.target)) R.check(e.target, true); });
+    // Desktop keyboards can type anything into a text field (a phone shows the number keypad). Letters and other
+    // symbols are stopped at the key with a short message; digits from other layouts are turned into plain ones.
+    // A paste keeps only the number («12 500 грн» → «12 500»).
+    const allowed = (el) => (+el.getAttribute("min") < 0 ? /^[0-9.,\s\u00a0\u202f-]*$/ : /^[0-9.,\s\u00a0\u202f]*$/);
+    const put = (el, text) => {
+      const a = el.selectionStart ?? el.value.length, b = el.selectionEnd ?? el.value.length;
+      const room = (el.maxLength > 0 ? el.maxLength : 15) - (el.value.length - (b - a));
+      el.setRangeText(text.slice(0, Math.max(0, room)), a, b, "end");
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    };
+    scope.addEventListener("beforeinput", (e) => {
+      const el = e.target;
+      if (!R.isNum(el) || e.inputType !== "insertText" || !e.data) return;
+      const d = R.ascii(e.data);
+      if (!allowed(el).test(d)) { e.preventDefault(); R.mark(el, R.t("Тут лише цифри, кома або крапка", "Здесь только цифры, запятая или точка")); return; }
+      if (d !== e.data) { e.preventDefault(); put(el, d); }
+    });
+    scope.addEventListener("paste", (e) => {
+      const el = e.target;
+      if (!R.isNum(el)) return;
+      const raw = (e.clipboardData || window.clipboardData)?.getData("text") || "";
+      // exactly one number in the text («Зарплата: 30 000 грн»); two numbers or none → paste as is, the field says what is wrong
+      const nums = R.ascii(raw).match(/\d[\d\s\u00a0\u202f]*(?:[.,]\d+)*/g) || [];
+      if (nums.length !== 1) return;
+      const d = nums[0].replace(/\s+/g, " ").trim();
+      if (d === raw) return;
+      e.preventDefault();
+      put(el, d);
+    });
     R.fields(form).filter((el) => !form.contains(el)).forEach((el) => { el.addEventListener("input", run); el.addEventListener("change", run); });
     // nobody types more than 15 characters into a number field (an absurd paste is cut, not calculated)
     scope.querySelectorAll("input[inputmode]").forEach((el) => { if (R.isNum(el) && el.maxLength < 1) el.maxLength = 15; });
@@ -271,7 +311,7 @@ window.R = {
       }
       if (el.closest(".seg, .load-row, .reads") || el.type === "hidden" || el.type === "radio" || !shown(el)) return;
       const lab = txt(form.querySelector(`label[for="${el.id}"]`)) || el.getAttribute("aria-label") || "";
-      if (el.type === "checkbox") { if (el.checked && lab) add(el, lab, "так"); return; }
+      if (el.type === "checkbox") { if (el.checked && lab) add(el, lab, R.t("так", "да")); return; }
       if (el.tagName === "SELECT") { add(el, lab, txt(el.selectedOptions[0])); return; }
       if (el.value.trim() === "" || !lab) return;
       // optional add-ons left at 0 (other devices, extra bills) say nothing; a 0% rate does
@@ -293,11 +333,12 @@ window.R = {
     const extra = [document.getElementById("r-note"), document.querySelector(".whatif.next")]
       .filter((x) => x && !x.hidden && x.textContent.trim()).map((x) => { const c = x.cloneNode(true); c.querySelectorAll("button, .ics").forEach((y) => y.remove()); c.removeAttribute("id"); return c.outerHTML; }).join("");
     const checked = document.querySelector(".byline time")?.textContent;
-    return `<p class="pr-meta">Розрахунок на rahuy.com.ua, ${new Date().toLocaleDateString("uk-UA", { day: "numeric", month: "long", year: "numeric" }).replace(/ р\.$/, "")}` +
-      (checked ? `. Ставки й формули перевірено ${esc(checked)}` : "") + `.</p>` + res.outerHTML + extra +
-      (rows.length ? `<h2>Що враховано</h2><div class="pr-in">${rows.join("")}</div>` : "") +
-      `<p class="pr-link">Відкрити й змінити розрахунок:<br><a href="${esc(link)}">${esc(link)}</a><br>` +
-      `Розрахунок довідковий і не є фінансовою, юридичною чи податковою консультацією. Важливі цифри перевіряйте в першоджерелах.</p>`;
+    return `<p class="pr-meta">${R.t("Розрахунок на", "Расчёт на")} rahuy.com.ua, ${new Date().toLocaleDateString(R.t("uk-UA", "ru-RU"), { day: "numeric", month: "long", year: "numeric" }).replace(/ (р|г)\.$/, "")}` +
+      (checked ? `. ${R.t("Ставки й формули перевірено", "Ставки и формулы проверены")} ${esc(checked)}` : "") + `.</p>` + res.outerHTML + extra +
+      (rows.length ? `<h2>${R.t("Що враховано", "Что учтено")}</h2><div class="pr-in">${rows.join("")}</div>` : "") +
+      `<p class="pr-link">${R.t("Відкрити й змінити розрахунок:", "Открыть и изменить расчёт:")}<br><a href="${esc(link)}">${esc(link)}</a><br>` +
+      R.t("Розрахунок довідковий і не є фінансовою, юридичною чи податковою консультацією. Важливі цифри перевіряйте в першоджерелах.",
+        "Расчёт справочный и не является финансовой, юридической или налоговой консультацией. Важные цифры проверяйте в первоисточниках.") + `</p>`;
   },
 
   // Outage journey hand-off (inverter ⇄ battery): the step links under the result carry this page's equipment in
@@ -364,7 +405,7 @@ window.R = {
     // has "Save as PDF" on phones and computers). Printing keeps only the form, the answer and a note with the link.
     const acts = document.createElement("div");
     acts.className = "result-actions";
-    acts.innerHTML = `<button type="button" class="share">Поділитися</button><button type="button" class="share">Зберегти PDF</button>`;
+    acts.innerHTML = `<button type="button" class="share">${R.t("Поділитися", "Поделиться")}</button><button type="button" class="share">${R.t("Зберегти PDF", "Сохранить PDF")}</button>`;
     const [btn, pdf] = acts.querySelectorAll("button");
     btn.addEventListener("click", async () => {
       const title = document.querySelector("h1")?.textContent.trim() || document.title;
@@ -375,9 +416,9 @@ window.R = {
       }
       try {
         await navigator.clipboard.writeText(location.href);
-        btn.textContent = "Скопійовано";
-        setTimeout(() => { btn.textContent = "Поділитися"; }, 2200);
-      } catch (e) { prompt("Скопіюйте посилання:", location.href); }
+        btn.textContent = R.t("Скопійовано", "Скопировано");
+        setTimeout(() => { btn.textContent = R.t("Поділитися", "Поделиться"); }, 2200);
+      } catch (e) { prompt(R.t("Скопіюйте посилання:", "Скопируйте ссылку:"), location.href); }
     });
     // «Зберегти PDF»: a one-page report instead of a printout of the screen. Answer first, then what was entered
     // (only devices that are on, chosen options, numbers with units), then a short link that reopens the case.
@@ -391,16 +432,16 @@ window.R = {
 
     const tools = document.createElement("div");
     tools.className = "result-tools";
-    const subject = encodeURIComponent("Помилка в калькуляторі: " + (document.querySelector("h1")?.textContent.trim() || ""));
-    tools.innerHTML = `<button type="button" class="linkish">Почати заново</button>` +
-      `<a href="mailto:rahuy.com.ua@gmail.com?subject=${subject}">Бачите помилку? Напишіть нам</a>`;
+    const subject = encodeURIComponent(R.t("Помилка в калькуляторі: ", "Ошибка в калькуляторе: ") + (document.querySelector("h1")?.textContent.trim() || ""));
+    tools.innerHTML = `<button type="button" class="linkish">${R.t("Почати заново", "Начать заново")}</button>` +
+      `<a href="mailto:rahuy.com.ua@gmail.com?subject=${subject}">${R.t("Бачите помилку? Напишіть нам", "Видите ошибку? Напишите нам")}</a>`;
     tools.querySelector("button").addEventListener("click", () => {
       history.replaceState(null, "", location.pathname);
       location.reload();
     });
     acts.after(tools);
     tools.querySelector("a").addEventListener("click", (e) => {
-      e.currentTarget.href = e.currentTarget.href.split("&body=")[0] + "&body=" + encodeURIComponent("Сторінка: " + location.href + "\n\n");
+      e.currentTarget.href = e.currentTarget.href.split("&body=")[0] + "&body=" + encodeURIComponent(R.t("Сторінка: ", "Страница: ") + location.href + "\n\n");
     });
 
     // In the page flow right under the header and sticky: at the top of the page it sits below the logo and menu
@@ -411,8 +452,8 @@ window.R = {
     if (!bar) {
       bar = document.createElement("div");
       bar.className = "bar"; bar.hidden = true;
-      bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Коротка відповідь");
-      bar.innerHTML = `<div><small></small><b></b></div><button type="button">Деталі</button>`;
+      bar.setAttribute("role", "region"); bar.setAttribute("aria-label", R.t("Коротка відповідь", "Краткий ответ"));
+      bar.innerHTML = `<div><small></small><b></b></div><button type="button">${R.t("Деталі", "Подробнее")}</button>`;
       const header = document.querySelector("header.top");
       if (header) header.after(bar); else document.body.prepend(bar);
     }

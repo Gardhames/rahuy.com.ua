@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://bank.gov.ua https://cloudflareinsights.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Расход топлива генератора: калькулятор бензина и дизеля</title>
+<meta name="description" content="Сколько бензина или дизеля ест генератор 2–10 кВт за час, за сутки и за месяц. Генератор 3 кВт под нагрузкой 1 кВт: около 1 л/ч.">
+<link rel="canonical" href="https://rahuy.com.ua/ru/vytrata-palyva-heneratora/">
+<link rel="alternate" hreflang="uk" href="https://rahuy.com.ua/vytrata-palyva-heneratora/">
+<link rel="alternate" hreflang="ru" href="https://rahuy.com.ua/ru/vytrata-palyva-heneratora/">
+<link rel="alternate" hreflang="x-default" href="https://rahuy.com.ua/vytrata-palyva-heneratora/">
+<meta property="og:title" content="Расход топлива генератора: калькулятор бензина и дизеля">
+<meta property="og:description" content="Сколько бензина или дизеля ест генератор 2–10 кВт за час, за сутки и за месяц. Генератор 3 кВт под нагрузкой 1 кВт: около 1 л/ч.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rahuy.com.ua/ru/vytrata-palyva-heneratora/">
+<meta property="og:locale" content="ru_UA">
+<meta property="og:site_name" content="Рахуй">
+<meta property="og:image" content="https://rahuy.com.ua/ru/vytrata-palyva-heneratora/og.png?v=cad69829">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#eef1f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f131a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="preload" href="../../unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../golos-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=274c0cfb">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Расход топлива генератора","url":"https://rahuy.com.ua/ru/vytrata-palyva-heneratora/","description":"Сколько бензина или дизеля ест генератор 2–10 кВт за час, за сутки и за месяц. Генератор 3 кВт под нагрузкой 1 кВт: около 1 л/ч.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ru","offers":{"@type":"Offer","price":"0","priceCurrency":"UAH"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Сколько бензина ест генератор 3 кВт в час?","acceptedAnswer":{"@type":"Answer","text":"Около 1,3 л на половине мощности (1,5 кВт) и 1,9 л на полной, если генератор обычный. Инверторный на 3 кВт: 1,0 и 1,7 л. У конкретной модели может быть на 30% больше или меньше."}},{"@type":"Question","name":"Какой расход топлива у генератора 5 кВт?","acceptedAnswer":{"@type":"Answer","text":"2,1 л/ч на половине мощности и 3,2 л/ч на полной для обычного бензинового. Дизельный на 5 кВт берёт 1,2 и 1,85 л/ч. Honda EM5000SX на 4,5 кВт по паспорту сжигает 3,3 л/ч на полной мощности."}},{"@type":"Question","name":"Какой расход топлива у дизельного генератора?","acceptedAnswer":{"@type":"Answer","text":"Дизель на 5–6 кВт под половиной мощности берёт 1,2–1,4 л/ч. Könner & Söhnen KS 6100HDE по паспорту работает 8,5 ч на 11 л при нагрузке 50%, то есть 1,3 л/ч. Дизель расходует меньше литров, чем бензиновый той же мощности, но литр дизеля дороже."}},{"@type":"Question","name":"Сколько стоит 1 кВт·ч от генератора?","acceptedAnswer":{"@type":"Answer","text":"67–83 грн от обычного бензинового генератора на 3 кВт под нагрузкой 1–1,5 кВт, при цене А-95 79,71 грн. Из сети киловатт-час стоит 4,32 грн, в 15–19 раз дешевле."}},{"@type":"Question","name":"Почему генератор ест бензин даже без нагрузки?","acceptedAnswer":{"@type":"Answer","text":"Двигатель должен крутиться, даже когда техника ничего не берёт. Обычный генератор на 3 кВт без нагрузки сжигает около 0,6 л/ч. Поэтому генератор, загруженный на 10–20%, даёт самое дорогое электричество: меньший генератор под ту же нагрузку расходовал бы меньше."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Калькуляторы","item":"https://rahuy.com.ua/ru/"},{"@type":"ListItem","position":2,"name":"Расход топлива генератора","item":"https://rahuy.com.ua/ru/vytrata-palyva-heneratora/"}]}</script>
+</head>
+<body data-tool="Расход топлива генератора">
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../"><span class="logo-key" aria-hidden="true">=</span>Рахуй</a>
+    <nav><details class="menu"><summary>Калькуляторы</summary><div class="menu-panel">
+<label class="menu-search"><span class="eq-key" aria-hidden="true">=</span><input type="search" placeholder="что считаем?" aria-label="Найти калькулятор" autocomplete="off"></label>
+<div class="menu-recent" hidden><p class="menu-h">Вы считали</p><ul></ul></div>
+<div class="menu-group" data-group><p class="menu-h">Когда отключают свет</p><ul><li data-s="сколько проработает аккумулятор на сколько хватит аккумулятора с инвертором во время отключения света аккумулятор акб инвертор отключения свет блэкаут ампер час зарядная станция агм lifepo4 акумулятор"><a href="../akumulyator-invertor/"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="16.5" height="10" rx="2.2"/><path d="M21.5 10.5v3"/><path d="M11.6 8.8 9 12.2h3.6L10 15.6"/></svg></span><span><b>Сколько проработает аккумулятор</b><small>На сколько хватит аккумулятора с инвертором во время отключения света</small></span></a></li><li data-s="мощность инвертора какой инвертор нужен для котла, холодильника или квартиры инвертор мощность ватт котел холодильник ибп генератор зарядная станция інвертор потужність"><a href="../potuzhnist-invertora/"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.4"/><path d="M6.5 12c1-2.6 2.2-2.6 3.2 0s2.2 2.6 3.2 0"/><path d="M15.8 9.8h2.4M15.8 14.2h2.4"/></svg></span><span><b>Мощность инвертора</b><small>Какой инвертор нужен для котла, холодильника или квартиры</small></span></a></li><li data-s="роутер от повербанка на сколько хватит повербанка для роутера и оптики роутер повербанк интернет оптика onu wifi отключения свет starlink старлинк"><a href="../router-vid-poverbanka/"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M6.5 13V9M17.5 13V9"/><path d="M7 16.5h.01M10 16.5h.01"/><path d="M9.8 7.2a3.2 3.2 0 0 1 4.4 0"/><path d="M8 5a6 6 0 0 1 8 0"/></svg></span><span><b>Роутер от повербанка</b><small>На сколько хватит повербанка для роутера и оптики</small></span></a></li><li data-s="расход топлива генератора сколько бензина или дизеля ест генератор за час и сколько это стоит генератор бензин дизель топливо расход литров в час канистра отключения света витрата паливо"><a href="../vytrata-palyva-heneratora/"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 20.5V5A1.5 1.5 0 0 1 6 3.5h6A1.5 1.5 0 0 1 13.5 5v15.5"/><path d="M3 20.5h12"/><path d="M7 7h4v3.5H7z"/><path d="M13.5 9.5h1.5a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 0 3 0V8.5l-2.5-2.5"/></svg></span><span><b>Расход топлива генератора</b><small>Сколько бензина или дизеля ест генератор за час и сколько это стоит</small></span></a></li></ul></div><div class="menu-group" data-group><p class="menu-h">Деньги и налоги</p><ul><li data-s="кредитный калькулятор и рассрочка платёж, переплата и реальная годовая ставка с комиссиями, даже если пишут «0%» кредит рассрочка оплата частями проценты ставка заём займ переплата розстрочка"><a href="../kredyt-rozstrochka/"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.4"/><path d="M2.5 9.5h19"/><path d="M6.5 15h4"/><path d="M15 15.5l3-3"/><circle cx="15.2" cy="12.7" r=".6"/><circle cx="17.8" cy="15.3" r=".6"/></svg></span><span><b>Кредитный калькулятор и рассрочка</b><small>Платёж, переплата и реальная годовая ставка с комиссиями, даже если пишут «0%»</small></span></a></li><li data-s="калькулятор зарплаты на руки сколько останется после ндфл и военного сбора. или наоборот: сколько начислить, чтобы получить нужную сумму зарплата на руки ндфл налоги оклад минималка военный сбор пдфо зарплати"><a href="../zarplata-na-ruky/"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h14.5a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H5.5A2.5 2.5 0 0 1 3 17.5V6.5A2.5 2.5 0 0 1 5.5 4H16v3.5"/><path d="M20.5 11.5h-4a1.75 1.75 0 0 0 0 3.5h4"/></svg></span><span><b>Калькулятор зарплаты на руки</b><small>Сколько останется после НДФЛ и военного сбора. Или наоборот: сколько начислить, чтобы получить нужную сумму</small></span></a></li><li data-s="калькулятор фоп 2026 единый налог, военный сбор и есв для 1, 2 и 3 группы. доход в долларах или евро по курсу нбу фоп налоги единый налог есв военный сбор группа предприниматель декларация податки єсв"><a href="../kalkulyator-fop/"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h5"/></svg></span><span><b>Калькулятор ФОП 2026</b><small>Единый налог, военный сбор и ЕСВ для 1, 2 и 3 группы. Доход в долларах или евро по курсу НБУ</small></span></a></li><li data-s="калькулятор ндс выделить ндс из суммы или начислить сверху: 20%, 14%, 7%, сумма прописью для счёта ндс налог на добавленную стоимость выделить начислить сумма без ндс с ндс прописью счёт 20% 14% 7% пдв"><a href="../kalkulyator-pdv/"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 5.5l-13 13"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><span><b>Калькулятор НДС</b><small>Выделить НДС из суммы или начислить сверху: 20%, 14%, 7%, сумма прописью для счёта</small></span></a></li></ul></div><div class="menu-group" data-group><p class="menu-h">Дом и коммуналка</p><ul><li data-s="калькулятор коммунальных услуг свет день/ночь, газ и вода за месяц по тарифам вашего города коммуналка свет газ вода тарифы платёжка платежка счет счетчик комуналка світло"><a href="../kalkulyator-komunalnykh-posluh/"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span><span><b>Калькулятор коммунальных услуг</b><small>Свет день/ночь, газ и вода за месяц по тарифам вашего города</small></span></a></li><li data-s="сколько потребляет техника сколько квт·ч и гривен в месяц берёт каждый прибор дома потребление электроэнергии расход приборы техника холодильник бойлер обогреватель кондиционер стиральная машина телевизор компьютер чайник квт киловатт свет сколько мотает споживання"><a href="../spozhyvannia-elektroenerhii/"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v5M15 3v5"/><path d="M6.5 8h11v3a5.5 5.5 0 0 1-11 0z"/><path d="M12 16.5V21"/></svg></span><span><b>Сколько потребляет техника</b><small>Сколько кВт·ч и гривен в месяц берёт каждый прибор дома</small></span></a></li><li data-s="тарифы на коммунальные услуги свет, газ и вода по городам: что действует сейчас и что изменится тарифы цена свет газ вода коммуналка жкх жкп тарифи світло"><a href="../taryfy-komunalni-posluhy/"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9z"/><circle cx="8.5" cy="8.5" r="1.4"/><path d="M11 14.5l3-3"/></svg></span><span><b>Тарифы на коммунальные услуги</b><small>Свет, газ и вода по городам: что действует сейчас и что изменится</small></span></a></li></ul></div><p class="menu-empty" hidden>Такого калькулятора пока нет. <a href="mailto:rahuy.com.ua@gmail.com?subject=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D0%B0%D0%BB%D1%8C%D0%BA%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80">Напишите, что посчитать</a>, мы сделаем.</p>
+</div></details><span class="lang-switch" role="group" aria-label="Язык сайта"><a class="lang-alt" href="../../vytrata-palyva-heneratora/" hreflang="uk" lang="uk" title="Українською">UA</a><span class="lang-cur" aria-current="true" lang="ru">RU</span></span><a class="tg-link" href="https://t.me/rahuy_calc" rel="noopener">Telegram</a></nav>
+  </div>
+</header>
+<div class="bar" hidden data-nosnippet role="region" aria-label="Краткий ответ"><div><small></small><b></b></div><button type="button">Подробнее</button></div>
+<main class="wrap">
+<nav class="crumbs" aria-label="Вы здесь"><a href="../">Калькуляторы</a> › <a href="../#svitlo">Когда отключают свет</a></nav>
+<script src="../../tariffs.js?v=e3ad3a41"></script>
+<script src="../../calc.js?v=af06ccc6"></script>
+<h1>Сколько бензина ест генератор: калькулятор расхода</h1>
+<p class="byline">Проверено и обновлено <time datetime="2026-12-12">12 декабря 2026</time> · <a href="#yak-rakhuiemo">как считаем и источники</a></p>
+<p class="lead">Укажите мощность генератора и сколько ватт берёт техника. Калькулятор покажет расход за час, за сутки и за месяц и сколько стоит киловатт-час.</p>
+
+<div class="calc-layout">
+<form id="calc" class="panel" onsubmit="return false">
+  <fieldset class="group">
+    <legend>Генератор <button type="button" class="tip" aria-label="Какой тип выбрать" data-tip="Обычный: двигатель всегда крутится на одних оборотах, даже когда техника почти ничего не берёт. Инверторный (на корпусе Inverter) сбрасывает обороты при малой нагрузке, поэтому там он экономичнее. Дизельный расходует меньше литров, но дизель дороже.">i</button></legend>
+    <div class="seg seg-fill" role="radiogroup" aria-label="Тип генератора">
+      <label><input type="radio" name="t" value="conv" checked><span>Обычный</span></label>
+      <label><input type="radio" name="t" value="inv"><span>Инвертор</span></label>
+      <label><input type="radio" name="t" value="dsl"><span>Дизель</span></label>
+    </div>
+    <div class="chips" id="sizes" aria-label="Типичная мощность" style="margin-top:14px">
+      <button type="button" class="chip" data-kw="2">2 кВт</button>
+      <button type="button" class="chip" data-kw="3">3 кВт</button>
+      <button type="button" class="chip" data-kw="5">5 кВт</button>
+      <button type="button" class="chip" data-kw="8">8 кВт</button>
+    </div>
+    <div class="grid" style="margin-top:14px">
+      <div class="field">
+        <label for="kw">Мощность <span class="nw">генератора <button type="button" class="tip" aria-label="Какую мощность вписать" data-tip="Номинальную, то есть длительную (в паспорте «номинальная» или rated). Максимальная на 10–30% больше, но её генератор даёт недолго.">i</button></span></label>
+        <div class="unit"><input id="kw" type="text" autocomplete="off" inputmode="decimal" min="0.5" max="20" value="3"><span>кВт</span></div>
+      </div>
+      <div class="field">
+        <label for="w">Техника берёт <span class="nw">вместе <button type="button" class="tip" aria-label="Как узнать" data-tip="Сумма мощностей того, что работает одновременно. Котел с холодильником и светом это 300–400 Вт, с электрочайником ещё 2 000 Вт. Посчитать свой набор можно в калькуляторе мощности инвертора.">i</button></span></label>
+        <div class="unit"><input id="w" type="text" autocomplete="off" inputmode="numeric" min="0" max="20000" step="1" value="1000"><span>Вт</span></div>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="group">
+    <legend>Сколько работает и почём топливо</legend>
+    <div class="grid">
+      <div class="field">
+        <label for="h">Часов в сутки</label>
+        <div class="unit"><input id="h" type="text" autocomplete="off" inputmode="decimal" min="0.5" max="24" value="6"><span>ч</span></div>
+      </div>
+      <div class="field">
+        <label for="price">Цена топлива</label>
+        <div class="unit"><input id="price" type="text" autocomplete="off" inputmode="decimal" min="0" max="500" value="" placeholder="средняя"><span>грн/л</span></div>
+        <div class="hint" id="price-hint"></div>
+      </div>
+    </div>
+  </fieldset>
+
+  <details class="group more" id="mine">
+    <summary>Мой генератор: бак и расход из паспорта</summary>
+    <div class="grid" style="margin-top:14px">
+      <div class="field">
+        <label for="tank">Объём бака</label>
+        <div class="unit"><input id="tank" type="text" autocomplete="off" inputmode="decimal" min="0" max="500" value=""><span>л</span></div>
+      </div>
+      <div class="field">
+        <label for="myl">Расход по <span class="nw">паспорту <button type="button" class="tip" aria-label="Где взять" data-tip="Из паспорта или собственного замера: заправьте полный бак, поработайте несколько часов с той же техникой и долейте до того же уровня. Долитые литры разделите на часы.">i</button></span></label>
+        <div class="unit"><input id="myl" type="text" autocomplete="off" inputmode="decimal" min="0" max="50" value=""><span>л/ч</span></div>
+      </div>
+      <div class="field">
+        <label for="myw">При <span class="nw">нагрузке <button type="button" class="tip" aria-label="Какая нагрузка" data-tip="При какой мощности измерен этот расход. В паспорте его обычно пишут рядом. Пусто: такая же, как выше.">i</button></span></label>
+        <div class="unit"><input id="myw" type="text" autocomplete="off" inputmode="numeric" min="0" max="20000" step="1" value=""><span>Вт</span></div>
+      </div>
+    </div>
+  </details>
+</form>
+
+<aside>
+  <div class="result lcd" data-nosnippet aria-live="polite">
+    <div class="label">Генератор сжигает примерно</div>
+    <div class="big" id="r-big">—</div>
+    <div class="sub" id="r-sub"></div>
+    <div class="ctx" id="r-ctx"></div>
+    <dl>
+      <dt>Нагрузка</dt><dd id="r-load">—</dd>
+      <dt>За 30 дней</dt><dd id="r-month">—</dd>
+      <dt>1 кВт·ч от <span class="nw">генератора <button type="button" class="tip" aria-label="Пояснение" data-tip="Цена топлива за час работы, делённая на киловатт-часы, которые за этот час взяла техника.">i</button></span></dt><dd id="r-kwh">—</dd>
+      <dt>1 кВт·ч из сети</dt><dd id="r-grid">—</dd>
+      <dt id="r-tank-l" hidden>Бака хватит</dt><dd id="r-tank" hidden>—</dd>
+    </dl>
+  </div>
+  <div class="whatif" id="r-whatif" hidden>
+    <p class="whatif-title">Для сравнения</p>
+    <ul></ul>
+  </div>
+  <div class="notes" id="r-note"></div>
+<nav class="nextsteps" aria-label="Что посчитать дальше"><p class="next-title">Дальше</p><ul><li><a href="../potuzhnist-invertora/"><small>Сколько ватт тянет ваша техника одновременно, вместе с пусковыми токами</small><b>Мощность инвертора</b></a></li><li><a href="../akumulyator-invertor/"><small>Сравнить с аккумулятором и инвертором: сколько продержит без топлива</small><b>Сколько проработает аккумулятор</b></a></li></ul></nav>
+</aside>
+</div>
+
+<div class="secs">
+<details class="sec"><summary><h2 id="tablytsia">Сколько бензина ест генератор в час: таблица</h2></summary>
+<div class="sec-body">
+<p id="tbl-note">Обычный бензиновый генератор, литров в час. Нажмите на мощность, чтобы открыть её в калькуляторе.</p>
+<div class="panel table-panel scroll" tabindex="0" role="region" aria-label="Таблица: Сколько бензина ест генератор в час: таблица">
+<table class="data" id="ref-table">
+  <tr><th>Генератор</th><th>25%</th><th>50%</th><th>75%</th><th>Полная</th></tr>
+</table>
+</div>
+<p>Проценты это нагрузка от номинальной мощности: 50% у генератора на 3 кВт означает 1,5 кВт техники. У конкретной модели расход может отличаться на 30% в обе стороны.</p>
+
+</div></details>
+<details class="sec"><summary><h2 id="yak-rakhuiemo">Как считаем расход топлива генератора</h2></summary>
+<div class="sec-body">
+<p>Расход топлива генератора растёт с нагрузкой по прямой, но не с нуля: часть топлива двигатель сжигает, чтобы просто крутиться. Так считают и инженерные программы для энергосистем, например HOMER. Формула:</p>
+<p><code>расход, л/ч = a × мощность генератора, кВт + b × нагрузка, кВт</code></p>
+<div class="panel table-panel scroll" tabindex="0" role="region" aria-label="Таблица: Как считаем расход топлива генератора">
+<table class="data">
+  <tr><th>Тип</th><th>a, л/ч на кВт генератора</th><th>b, л на кВт·ч техники</th></tr>
+  <tr><td>Обычный бензиновый</td><td>0,20</td><td>0,44</td></tr>
+  <tr><td>Инверторный бензиновый</td><td>0,10</td><td>0,48</td></tr>
+  <tr><td>Дизельный</td><td>0,11</td><td>0,26</td></tr>
+</table>
+</div>
+<p>Пример: обычный генератор на 3 кВт под нагрузкой 1 кВт. 0,20 × 3 + 0,44 × 1 = 1,04 л/ч. За 6 часов это 6,2 л.</p>
+<p>Коэффициенты мы подобрали по паспортам 14 генераторов: производители пишут, сколько часов модель работает на полном баке при определённой нагрузке. Объём бака, делённый на эти часы, даёт реальный расход. Сравнение с нашей формулой:</p>
+<div class="panel table-panel scroll" tabindex="0" role="region" aria-label="Таблица: Как считаем расход топлива генератора">
+<table class="data">
+  <tr><th>Модель</th><th>Тип и мощность</th><th>Нагрузка</th><th>По паспорту, л/ч</th><th>По формуле</th></tr>
+  <tr><td>Honda EU2200i</td><td>инверторный, 1,8 кВт</td><td>полная</td><td>3,6 л ÷ 3,2 ч = 1,13</td><td>1,04</td></tr>
+  <tr><td>Honda EU2200i</td><td>инверторный, 1,8 кВт</td><td>25%</td><td>3,6 л ÷ 8,1 ч = 0,44</td><td>0,40</td></tr>
+  <tr><td>Honda EU32i</td><td>инверторный, 2,6 кВт</td><td>полная</td><td>4,7 л ÷ 3,3 ч = 1,42</td><td>1,51</td></tr>
+  <tr><td>Honda EU32i</td><td>инверторный, 2,6 кВт</td><td>25%</td><td>4,7 л ÷ 8,6 ч = 0,55</td><td>0,57</td></tr>
+  <tr><td>Honda EU7000is</td><td>инверторный, 5,5 кВт</td><td>полная</td><td>19,3 л ÷ 6 ч = 3,22</td><td>3,19</td></tr>
+  <tr><td>Honda EU7000is</td><td>инверторный, 5,5 кВт</td><td>25%</td><td>19,3 л ÷ 18 ч = 1,07</td><td>1,21</td></tr>
+  <tr><td>Generac GP3500iO</td><td>инверторный, 3 кВт</td><td>50%</td><td>9,0 л ÷ 8 ч = 1,12</td><td>1,02</td></tr>
+  <tr><td>Generac GP3500iO</td><td>инверторный, 3 кВт</td><td>25%</td><td>9,0 л ÷ 11 ч = 0,82</td><td>0,66</td></tr>
+  <tr><td>Honda EM5000SX</td><td>обычный, 4,5 кВт</td><td>полная</td><td>23,5 л ÷ 7,1 ч = 3,31</td><td>2,88</td></tr>
+  <tr><td>Honda EM5000SX</td><td>обычный, 4,5 кВт</td><td>50%</td><td>23,5 л ÷ 10,5 ч = 2,24</td><td>1,89</td></tr>
+  <tr><td>Honda EG5000</td><td>обычный, 4,5 кВт</td><td>полная</td><td>23,8 л ÷ 7,5 ч = 3,18</td><td>2,88</td></tr>
+  <tr><td>Honda EG5000</td><td>обычный, 4,5 кВт</td><td>50%</td><td>23,8 л ÷ 11 ч = 2,17</td><td>1,89</td></tr>
+  <tr><td>Generac GP5500</td><td>обычный, 5,5 кВт</td><td>50%</td><td>20,4 л ÷ 10,5 ч = 1,95</td><td>2,31</td></tr>
+  <tr><td>Generac GP5500</td><td>обычный, 5,5 кВт</td><td>25%</td><td>20,4 л ÷ 13,4 ч = 1,53</td><td>1,71</td></tr>
+  <tr><td>Westinghouse WGen5300</td><td>обычный, 5,3 кВт</td><td>50%</td><td>17,8 л ÷ 11 ч = 1,62</td><td>2,23</td></tr>
+  <tr><td>Westinghouse WGen5300</td><td>обычный, 5,3 кВт</td><td>25%</td><td>17,8 л ÷ 14,5 ч = 1,23</td><td>1,64</td></tr>
+  <tr><td>Westinghouse WGen5500</td><td>обычный, 5,5 кВт</td><td>50%</td><td>25,0 л ÷ 13 ч = 1,92</td><td>2,31</td></tr>
+  <tr><td>Champion 3500</td><td>обычный, 3,5 кВт</td><td>50%</td><td>17,8 л ÷ 14 ч = 1,27</td><td>1,47</td></tr>
+  <tr><td>Könner &amp; Söhnen KS 6100HDE</td><td>дизель, 5 кВт</td><td>50%</td><td>11 л ÷ 8,5 ч = 1,29</td><td>1,20</td></tr>
+  <tr><td>Hyundai DHY8500SE</td><td>дизель, 6,4 кВт</td><td>75%</td><td>13 л ÷ 7 ч = 1,86</td><td>1,95</td></tr>
+  <tr><td>Hyundai DHY8700SE-LRS</td><td>дизель, 6,4 кВт</td><td>75%</td><td>25 л ÷ 13,5 ч = 1,85</td><td>1,95</td></tr>
+  <tr><td>Hyundai DHY10000SE-LRS</td><td>дизель, 7,25 кВт</td><td>75%</td><td>25 л ÷ 7 ч = 3,57</td><td>2,21</td></tr>
+</table>
+</div>
+<p>21 из 22 паспортных значений лежат в пределах ±30% от формулы. Поэтому калькулятор показывает и диапазон. Американские галлоны переведены в литры (1 галлон = 3,785 л), мощность в ВА приравнена к ваттам.</p>
+<p>Разница между моделями большая: обычные Honda на 4,5 кВт едят на 10–19% больше формулы, Westinghouse WGen5300 на четверть меньше. Самый точный ответ будет с расходом вашего генератора: впишите его в «Мой генератор», и калькулятор пересчитает всё от него.</p>
+
+</div></details>
+<details class="sec"><summary><h2 id="svii">Как узнать расход своего генератора</h2></summary>
+<div class="sec-body">
+<p><strong>Замером.</strong> Заправьте полный бак, поработайте 3–4 часа с той техникой, что обычно, и долейте до того же уровня. Долитые литры разделите на часы. Впишите результат и нагрузку в «Мой генератор».</p>
+<p><strong>Из паспорта.</strong> Если расход указан в л/ч, ищите рядом, при какой нагрузке. Если в г/кВт·ч, переведите: <code>л/ч = г/кВт·ч × нагрузка, кВт ÷ 1000 ÷ плотность</code>. Литр бензина весит около 0,74 кг, дизеля около 0,84 кг. Например, 400 г/кВт·ч при 2 кВт: 400 × 2 ÷ 1000 ÷ 0,74 = 1,08 л/ч.</p>
+<p><strong>По времени работы на баке.</strong> Объём бака разделите на часы, которые обещает производитель. Так мы и считали таблицу выше.</p>
+
+</div></details>
+<details class="sec"><summary><h2 id="invertornyi">Инверторный или обычный генератор: какой экономичнее</h2></summary>
+<div class="sec-body">
+<p>При малой нагрузке инверторный. Он сбрасывает обороты, когда техника берёт мало: Honda EU7000is на четверти мощности работает 18 часов на баке, втрое дольше, чем на полной. Обычный двигатель крутится на одних оборотах всегда, и на холостом ходу генератор на 3 кВт сжигает около 0,6 л/ч.</p>
+<p>Больше всего топлива на каждый киловатт теряется, когда генератор слишком большой. Обычный генератор на 8 кВт под 1 кВт техники берёт 2,0 л/ч, а на 2 кВт только 0,84 л/ч. Берите генератор с запасом на пусковой ток холодильника или насоса, но не в несколько раз больше. Сколько ватт тянет ваша техника при старте, покажет <a href="../potuzhnist-invertora/">калькулятор мощности инвертора</a>.</p>
+
+</div></details>
+<details class="sec"><summary><h2 id="tsina">Сколько стоит электричество от генератора</h2></summary>
+<div class="sec-body">
+<p>Киловатт-час от бензинового генератора стоит 46–99 грн, от дизельного 35–65 грн, если генератор загружен от четверти до полной мощности. У слишком большого генератора ещё дороже. Из сети для населения 4,32 грн. Поэтому генератор выгоден для техники, которая должна работать во время отключений: котел, насос, холодильник, инструмент. Для роутера и света дешевле аккумулятор, который заряжается от сети между отключениями: сколько он продержит, считает <a href="../akumulyator-invertor/">калькулятор аккумулятора с инвертором</a>.</p>
+<p>Генератор ставят только на улице, подальше от окон и дверей. Не в гараже, не на балконе и не в подъезде: в выхлопе угарный газ, у которого нет запаха.</p>
+
+</div></details>
+<details class="sec"><summary><h2 id="dzherela">Источники</h2></summary>
+<div class="sec-body">
+<p>Время работы на баке и мощности взяты из паспортов производителей: <a href="https://powerequipment.honda.com/Generators/models/eu2200i" rel="noopener">Honda EU2200i</a>, <a href="https://powerequipment.honda.com.au/models/generators/eu32/specifications" rel="noopener">Honda EU32i</a>, <a href="https://cdn.shopify.com/s/files/1/0558/0072/5555/files/EU7000is_spec.pdf" rel="noopener">Honda EU7000is</a>, <a href="https://powerequipment.honda.com/generators/models/em5000" rel="noopener">Honda EM5000SX</a>, <a href="https://www.sloans.adpearance.com/catalog/products-for-mowing/honda-mowing-equipment/honda-generators/eg5000" rel="noopener">Honda EG5000</a>, <a href="https://apelectric.com/content/PDF/Generac/7128_brochure.pdf" rel="noopener">Generac GP3500iO</a>, <a href="https://www.globalindustrial.com/p/gp5500e-50st-portable-generator-with-electricrecoil-start-gasoline-5500-rated-watts" rel="noopener">Generac GP5500</a>, <a href="https://westinghouse.com/products/wgen5300-generator" rel="noopener">Westinghouse WGen5300</a>, <a href="https://powerequipmentdirect.com/Westinghouse-WGEN5500-Portable-Generator/p77625.html" rel="noopener">Westinghouse WGen5500</a>, <a href="https://argo.webstaurantstore.com/documents/pdf/200963-sellsheet.pdf" rel="noopener">Champion 3500</a>, <a href="https://vencon.ua/ua/products/konner-sohnen-ks-6100hde" rel="noopener">Könner &amp; Söhnen KS 6100HDE</a>, <a href="https://mygenerator.com.au/assets/files/Hyundai_DHY8500SE_Product_Card.pdf" rel="noopener">Hyundai DHY8500SE</a>, <a href="https://www.mygenerator.com.au/assets/images/resource/pdf/Hyundai_DHY8700SE-LRS_8.5kVA_Product_Card.pdf" rel="noopener">Hyundai DHY8700SE-LRS</a>, <a href="https://www.mygenerator.com.au/assets/files/Hyundai-DHY10000SE-LRS-Product-Card.pdf" rel="noopener">Hyundai DHY10000SE-LRS</a>. Прямая линия расхода: <a href="https://support.ul-renewables.com/homer-manual-pro/fuel_curve.html" rel="noopener">справка HOMER Pro, «Fuel Curve»</a>.</p>
+<p id="fuel-src"></p>
+<p>Цена света для населения 4,32 грн за кВт·ч: <a href="https://zakon.rada.gov.ua/laws/show/483-2019-п" rel="noopener">постановление КМУ № 483</a>. Проверено 12 декабря 2026 года.</p></div></details>
+</div>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const form = $("calc");
+  const T = window.TARIFFS || {};
+  const FUEL = T.fuel || {};
+  const GRID = T.power?.household?.price || 4.32;
+  // Straight fuel line (as in HOMER): L/h = a × rated kW + b × load kW. a and b fitted to run-time-per-tank figures of
+  // 14 makers' generators (table on the page); 21 of 22 points lie within ±30% of the line, hence the range.
+  const K = { conv: [0.20, 0.44], inv: [0.10, 0.48], dsl: [0.11, 0.26] };
+  const NAME = { conv: "Обычный", inv: "Инверторный", dsl: "Дизельный" };
+  const NAME_OF = { conv: "обычного", inv: "инверторного", dsl: "дизельного" }; // «больше типичного …» (Russian case)
+  const fuelOf = (t) => (t === "dsl" ? FUEL.dp : FUEL.a95) || { price: t === "dsl" ? 93.49 : 79.71 };
+  const lph = (t, kw, load) => K[t][0] * kw + K[t][1] * load;
+  const SIZES = [1, 2, 2.5, 3, 3.5, 4, 5, 5.5, 6, 7, 8, 10, 12, 15, 20];
+  const l1 = (x) => R.fmt(x, x < 10 ? 1 : 0);
+  const kwTxt = (x) => R.fmt(x, x % 1 ? 1 : 0) + " кВт";
+  const dmy = (d) => d ? d.split("-").reverse().join(".") : "";
+
+  function calc() {
+    const t = R.radio("t") || "conv";
+    const kw = R.num("kw"), w = R.num("w"), h = R.num("h");
+    const f = fuelOf(t);
+    const price = R.num("price") > 0 ? R.num("price") : f.price;
+    const tank = R.num("tank"), myl = R.num("myl"), myw = R.num("myw");
+    const loadKw = Math.min(w / 1000, kw);
+    const over = w / 1000 > kw;
+
+    // A passport or measured figure scales the whole line for this generator.
+    let k = 1;
+    if (myl > 0) {
+      const at = myw > 0 ? Math.min(myw / 1000, kw) : loadKw;
+      k = myl / lph(t, kw, at);
+    }
+    const L = lph(t, kw, loadKw) * k;
+    const fuelName = t === "dsl" ? "дизеля" : "бензина";
+
+    $("r-big").textContent = R.fmt(L, 2) + " л/ч";
+    $("r-sub").textContent = myl > 0
+      ? `По вашему расходу: это ${k >= 1 ? "на " + R.fmt(Math.round((k - 1) * 100)) + "% больше" : "на " + R.fmt(Math.round((1 - k) * 100)) + "% меньше"} типичного ${NAME_OF[t]} генератора`
+      : `У разных моделей от ${R.fmt(L * 0.7, 2)} до ${R.fmt(L * 1.3, 2)} л/ч`;
+    const day = L * h, dayCost = day * price;
+    $("r-ctx").textContent = `За ${R.hours(h)}: ${l1(day)} л ${fuelName}, ≈ ${R.fmt(dayCost)} грн`;
+    $("r-load").textContent = `${R.fmt(w)} Вт (${R.fmt(Math.round(w / 10 / kw))}%)`;
+    const month = day * 30;
+    $("r-month").textContent = `${R.fmt(month)} л · ${R.fmt(month * price)} грн`;
+    $("r-kwh").textContent = loadKw > 0 ? `${R.fmt(L * price / loadKw, 2)} грн` : "—";
+    $("r-grid").textContent = `${R.fmt(GRID, 2)} грн`;
+    const showTank = tank > 0;
+    $("r-tank-l").hidden = $("r-tank").hidden = !showTank;
+    if (showTank) $("r-tank").textContent = R.hours(tank / L);
+    $("price-hint").textContent = R.num("price") > 0 ? "" :
+      `Пусто: средняя цена ${t === "dsl" ? "ДТ" : "А-95"} ${R.fmt(f.price, 2)} грн${f.date ? " на " + dmy(f.date) : ""}`;
+
+    // What-if: the other two kinds at the same power; a smaller generator that still has 25% headroom.
+    const wi = [];
+    const per30 = (x) => x * h * 30 * price;
+    ["conv", "inv", "dsl"].filter((x) => x !== t).forEach((x) => {
+      const y = lph(x, kw, loadKw) * k, p2 = R.num("price") > 0 && (x === "dsl") === (t === "dsl") ? price : fuelOf(x).price;
+      const d = y * h * 30 * p2 - per30(L);
+      wi.push([`${NAME[x]} ${kwTxt(kw)}`, `${R.fmt(y, 2)} л/ч, ${d < 0 ? "на " + R.fmt(-d) + " грн меньше" : "на " + R.fmt(d) + " грн больше"} за 30 дней`, { t: x }]);
+    });
+    const small = SIZES.find((s) => s < kw && loadKw > 0 && loadKw <= s * 0.75 && s >= 1);
+    if (small) {
+      const y = lph(t, small, loadKw) * k;
+      wi.push([`Генератор ${kwTxt(small)}`, `${R.fmt(y, 2)} л/ч, на ${R.fmt(per30(L) - per30(y))} грн меньше за 30 дней`, { kw: small }]);
+    }
+    const wbox = $("r-whatif");
+    wbox.hidden = !wi.length;
+    wbox.querySelector("ul").innerHTML = wi.map(([label, txt], i) =>
+      `<li><button type="button" class="linkish" data-k="${i}">${label}</button><span>${txt}</span></li>`).join("");
+    wbox.onclick = (e) => {
+      const b = e.target.closest("button[data-k]");
+      if (!b) return;
+      const set = wi[b.dataset.k][2];
+      if (set.t) document.querySelector(`input[name="t"][value="${set.t}"]`).checked = true;
+      if (set.kw) $("kw").value = String(set.kw).replace(".", ",");
+      form.dispatchEvent(new Event("change"));
+    };
+
+    const notes = [];
+    if (over) notes.push({ t: `Техника берёт ${R.fmt(w)} Вт, а генератор длительно выдаёт ${kwTxt(kw)}. Он выключится от перегрузки. Расход считаем для полной мощности.` });
+    else if (loadKw > 0 && loadKw < kw * 0.25) notes.push({ info: true, t: `Генератор загружен меньше чем на четверть: ${R.fmt(Math.round(K[t][0] * kw / lph(t, kw, loadKw) * 100))}% топлива уходит на то, чтобы двигатель просто крутился. Меньший генератор под эту нагрузку расходовал бы меньше.` });
+    if (w === 0) notes.push({ info: true, t: `Без нагрузки генератор всё равно сжигает около ${R.fmt(K[t][0] * kw * k, 2)} л/ч.` });
+    $("r-note").innerHTML = notes.map((n) => `<div class="note${n.info ? " info" : ""}">${n.t}</div>`).join("");
+
+    // chips show the chosen size
+    $("sizes").querySelectorAll(".chip").forEach((b) => b.classList.toggle("on", +b.dataset.kw === kw));
+
+    // Reference table for the chosen kind (the typical line, without the passport correction).
+    $("tbl-note").textContent = `${t === "conv" ? "Обычный бензиновый" : t === "inv" ? "Инверторный бензиновый" : "Дизельный"} генератор, литров в час. Нажмите на мощность, чтобы открыть её в калькуляторе.`;
+    const tbl = $("ref-table");
+    tbl.querySelectorAll("tr:not(:first-child)").forEach((tr) => tr.remove());
+    [2, 2.5, 3, 3.5, 5, 5.5, 7, 8, 10].forEach((s) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td><a href="#t=${t}&kw=${s}&w=${s * 500}" data-load>${kwTxt(s)}</a></td>` +
+        [0.25, 0.5, 0.75, 1].map((q) => `<td>${R.fmt(lph(t, s, s * q), 2)}</td>`).join("");
+      tbl.appendChild(tr);
+    });
+  }
+
+  // Fuel price sources under «Источники», from the same data the calculator uses. The data has the source name in
+  // Ukrainian; sourceRu is used when present, otherwise the Ukrainian name is marked lang="uk".
+  const fs = [FUEL.a95 && ["А-95", FUEL.a95], FUEL.dp && ["ДТ", FUEL.dp]].filter(Boolean);
+  if (fs.length) $("fuel-src").innerHTML = "Цены топлива по умолчанию: " + fs.map(([n, x]) =>
+    `${n} ${R.fmt(x.price, 2)} грн/л на ${dmy(x.date)}, <a href="${x.url}" rel="noopener"${x.sourceRu ? "" : ' lang="uk"'}>${x.sourceRu || x.source}</a>`).join("; ") + ". Цены на АЗС разные, поэтому вписывайте свою.";
+
+  $("sizes").addEventListener("click", (e) => {
+    const b = e.target.closest(".chip");
+    if (!b) return;
+    $("kw").value = b.dataset.kw;
+    form.dispatchEvent(new Event("change"));
+  });
+  $("ref-table").addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-load]");
+    if (!a) return;
+    e.preventDefault();
+    history.replaceState(null, "", a.getAttribute("href"));
+    R.restore(form);
+    form.dispatchEvent(new Event("input"));
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  R.bind(form, calc);
+})();
+</script>
+
+<div class="page-meta" id="perevirka"><p>Проверено и обновлено 12 дек 2026.</p><details><summary>Что изменилось</summary><ul class="changes"><li><time datetime="2026-12-12">12 дек 2026</time><span>Калькулятор опубликован.</span></li></ul></details></div>
+<section class="faq"><h2>Частые вопросы</h2>
+<details><summary>Сколько бензина ест генератор 3 кВт в час?</summary><p>Около 1,3 л на половине мощности (1,5 кВт) и 1,9 л на полной, если генератор обычный. Инверторный на 3 кВт: 1,0 и 1,7 л. У конкретной модели может быть на 30% больше или меньше.</p></details>
+<details><summary>Какой расход топлива у генератора 5 кВт?</summary><p>2,1 л/ч на половине мощности и 3,2 л/ч на полной для обычного бензинового. Дизельный на 5 кВт берёт 1,2 и 1,85 л/ч. Honda EM5000SX на 4,5 кВт по паспорту сжигает 3,3 л/ч на полной мощности.</p></details>
+<details><summary>Какой расход топлива у дизельного генератора?</summary><p>Дизель на 5–6 кВт под половиной мощности берёт 1,2–1,4 л/ч. Könner &amp; Söhnen KS 6100HDE по паспорту работает 8,5 ч на 11 л при нагрузке 50%, то есть 1,3 л/ч. Дизель расходует меньше литров, чем бензиновый той же мощности, но литр дизеля дороже.</p></details>
+<details><summary>Сколько стоит 1 кВт·ч от генератора?</summary><p>67–83 грн от обычного бензинового генератора на 3 кВт под нагрузкой 1–1,5 кВт, при цене А-95 79,71 грн. Из сети киловатт-час стоит 4,32 грн, в 15–19 раз дешевле.</p></details>
+<details><summary>Почему генератор ест бензин даже без нагрузки?</summary><p>Двигатель должен крутиться, даже когда техника ничего не берёт. Обычный генератор на 3 кВт без нагрузки сжигает около 0,6 л/ч. Поэтому генератор, загруженный на 10–20%, даёт самое дорогое электричество: меньший генератор под ту же нагрузку расходовал бы меньше.</p></details>
+</section>
+<section class="more-calcs"><h2>Другие калькуляторы</h2>
+<ul class="mini-list">
+  <li><a href="../akumulyator-invertor/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="16.5" height="10" rx="2.2"/><path d="M21.5 10.5v3"/><path d="M11.6 8.8 9 12.2h3.6L10 15.6"/></svg></span><span>Сколько проработает аккумулятор</span></a></li>
+  <li><a href="../potuzhnist-invertora/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.4"/><path d="M6.5 12c1-2.6 2.2-2.6 3.2 0s2.2 2.6 3.2 0"/><path d="M15.8 9.8h2.4M15.8 14.2h2.4"/></svg></span><span>Мощность инвертора</span></a></li>
+  <li><a href="../router-vid-poverbanka/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M6.5 13V9M17.5 13V9"/><path d="M7 16.5h.01M10 16.5h.01"/><path d="M9.8 7.2a3.2 3.2 0 0 1 4.4 0"/><path d="M8 5a6 6 0 0 1 8 0"/></svg></span><span>Роутер от повербанка</span></a></li>
+  <li><a href="../kalkulyator-komunalnykh-posluh/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span><span>Калькулятор коммунальных услуг</span></a></li>
+  <li><a href="../spozhyvannia-elektroenerhii/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v5M15 3v5"/><path d="M6.5 8h11v3a5.5 5.5 0 0 1-11 0z"/><path d="M12 16.5V21"/></svg></span><span>Сколько потребляет техника</span></a></li>
+  <li><a href="../kredyt-rozstrochka/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.4"/><path d="M2.5 9.5h19"/><path d="M6.5 15h4"/><path d="M15 15.5l3-3"/><circle cx="15.2" cy="12.7" r=".6"/><circle cx="17.8" cy="15.3" r=".6"/></svg></span><span>Кредитный калькулятор и рассрочка</span></a></li>
+  <li><a href="../zarplata-na-ruky/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h14.5a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H5.5A2.5 2.5 0 0 1 3 17.5V6.5A2.5 2.5 0 0 1 5.5 4H16v3.5"/><path d="M20.5 11.5h-4a1.75 1.75 0 0 0 0 3.5h4"/></svg></span><span>Калькулятор зарплаты на руки</span></a></li>
+  <li><a href="../kalkulyator-fop/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h5"/></svg></span><span>Калькулятор ФОП 2026</span></a></li>
+  <li><a href="../kalkulyator-pdv/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 5.5l-13 13"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><span>Калькулятор НДС</span></a></li>
+</ul>
+</section>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>Расчёты справочные и не являются финансовой, юридической или налоговой консультацией. Важные цифры проверяйте в первоисточниках.</p>
+    <p>Калькуляторы для отключений работают и без интернета, если вы уже открывали сайт на этом устройстве.</p>
+    <ul>
+      <li><a href="../">Все калькуляторы</a></li>
+      <li><a href="../pro-sait/">О сайте и контакты</a></li>
+      <li><a href="https://t.me/rahuy_calc" rel="noopener">Telegram-канал</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../../site.js?v=01d56e9e" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4e161ef88b8a418581b6c8c56044ae80", "spa": false}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -442,7 +442,7 @@
     $("r-total").textContent = rows.length ? money(total) : "оберіть послуги";
     $("r-sub").textContent = `${MONTHS[monthNum - 1]} ${month.slice(0, 4)}, ${city ? city.name : "інше місто"}, ${biz ? "бізнес" : "квартира або будинок"}`;
     const top = rows.filter((r) => r[1] > 0).sort((a, b) => b[1] - a[1])[0];
-    $("r-ctx").textContent = top && total > 0 ? `Найбільше йде на ${top[0].toLowerCase()}: ${Math.round(top[1] / total * 100)}%` : "";
+    $("r-ctx").textContent = top && total > 0 ? `Найбільше йде на ${({ "Вода": "воду", "Гаряча вода": "гарячу воду" })[top[0]] || top[0].toLowerCase()}: ${Math.round(top[1] / total * 100)}%` : "";
     const part = (names) => rows.filter((r) => names.includes(r[0])).reduce((a, r) => a + r[1], 0);
     R.split("r-split", [{ l: "Світло", v: part(["Світло"]) }, { l: "Газ", v: part(["Газ", "Розподіл газу"]) }, { l: "Вода", v: part(["Вода", "Водовідведення", "Гаряча вода"]) }, { l: "Інше", v: part(["Інше"]) }]);
     $("r-list").innerHTML = rows.map(([n, v, d]) => `<dt>${n}<small>${d}</small></dt><dd>${money(v)}</dd>`).join("");

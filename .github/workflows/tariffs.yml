@@ -34,6 +34,7 @@ jobs:
           npm install -g playwright@1.63
           playwright install --with-deps chromium
           node scripts/test.mjs
+          node scripts/ru-parity.mjs
       - name: Commit
         run: |
           git config user.name "rahuy-bot"

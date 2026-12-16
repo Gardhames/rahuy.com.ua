@@ -44,7 +44,7 @@ content, SEO, promotion, paid ads — is Claude's job.
    (zakon.rada.gov.ua, tax.gov.ua, bank.gov.ua, nerc.gov.ua, customs.gov.ua), put the date in `meta.updated`
    and cite the source on the page. Wrong numbers kill trust — when unsure, don't publish.
 4. Verify math with node before publishing; render the page with Playwright (390px viewport) and check console errors.
-   Before every push: `node build.mjs && node scripts/test.mjs` must say OK (known answers per calculator, worked out by hand,
+   Before every push: `node build.mjs && node scripts/test.mjs && node scripts/ru-parity.mjs` must say OK (known answers per calculator, worked out by hand,
    + no JS errors / no sideways scroll / teasers match defaults / 404 / menu). New calculator → add 2–4 cases with the
    arithmetic in a comment. A case changes only together with the page, for a stated reason (law, tariff).
    The daily tariffs workflow runs the same tests and commits nothing if they fail: check `gh run list -w tariffs.yml -L 2`.
@@ -162,6 +162,27 @@ content, SEO, promotion, paid ads — is Claude's job.
   Every one needs sensible `min` and `max` (+ `step="1"` for counts). R.num parses comma/spaces and keeps the value
   within min/max; R.check shows the message under the field («Не більше 500 Вт, рахуємо з 500»; too small / whole
   number / empty on leaving the field). Cross-field problems: R.mark(el, msg, true) from the page. maxlength 15 is auto.
+
+## Russian version /ru/ (owner 2026-12-16: «локализация всего сайта на русский + видная кнопка»)
+- src/ru/pages/<slug>.html = full Russian translation of src/pages/<slug>.html (same ids, fields, scripts, numbers);
+  build.mjs builds it to /ru/<slug>/ with lang="ru", hreflang uk/ru/x-default and the UA | RU switch in the header
+  (site.js carries the calculation hash over). Builder texts: L.ru in build.mjs; shared JS: R.t(uk, ru) / R.ru in calc.js.
+- Language law (ст. 27 Закону № 2704-VIII): Ukrainian is the default (no redirect by browser language, x-default = uk)
+  and the Russian page never has MORE content than the Ukrainian one. Official names (laws, companies, decisions)
+  stay Ukrainian, marked lang="uk". Amount in words for invoices stays Ukrainian.
+- EVERY change to a Ukrainian page (text, numbers, FAQ, teaser, changelog, scripts) is made in the Russian page in the
+  same commit; a new page gets its Russian translation before release. Data with words shown to people needs a Russian
+  field too (rates.json note_ru, tariffs.json fuel sourceRu, CITY_RU in build.mjs for water cities).
+- Before every push also: `node scripts/ru-parity.mjs` must say OK (same results as the Ukrainian page on defaults,
+  presets and every test.mjs case; JS errors; 390 px; leftover Ukrainian letters; teasers; text volume).
+  The tariffs workflow runs it too. Russian search phrasing: autocomplete with hl=ru&gl=ua.
+
+## Security (checked 2026-12-16)
+- Content-Security-Policy meta in layout (self + inline, Cloudflare beacon, bank.gov.ua for NBU rates). A new outside
+  request (API, script) must be added there or it is blocked. No inline event handlers other than onsubmit="return false".
+- Never put text from the address (#hash), localStorage or the form into innerHTML without esc(); the recent list keeps
+  only plain site paths. Number fields: letters are stopped at the key, a paste keeps one number (calc.js bind).
+- GitHub Pages can't send HSTS / frame-ancestors / nosniff headers: add them as headers after the move to Cloudflare Pages.
 
 ## Human quality & retention rules (research 2026-12-06: NN/g, Stanford credibility, AI-tell studies)
 - First 10 seconds decide stay/leave: H1 + one-sentence lead + a working answer visible at once (prefilled defaults,

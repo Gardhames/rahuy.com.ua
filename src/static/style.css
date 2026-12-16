@@ -499,6 +499,19 @@ details.menu[open] > summary::after { transform: rotate(-135deg); vertical-align
 .menu-empty { font-size: 14px; color: var(--muted); margin: 10px 4px; }
 .tg-link { white-space: nowrap; }
 @media (max-width: 420px) { .tg-link { display: none; } }
+/* Language switch UA | RU (2026-12-16): two keys in one pill, the current language filled */
+.lang-switch { display: inline-flex; flex: none; padding: 3px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line);
+  box-shadow: inset 0 -2px 0 var(--line); font-size: 14px; font-weight: 700; line-height: 1; }
+.lang-switch > * { display: grid; place-items: center; min-width: 38px; min-height: 34px; padding: 0 8px; border-radius: 7px; }
+.top nav .lang-switch a { color: var(--muted); font-weight: 700; font-size: 14px; }
+.top nav .lang-switch a:hover { color: var(--cobalt); background: var(--cobalt-soft); }
+.lang-cur { background: var(--cobalt); color: #fff; }
+details.menu > summary { white-space: nowrap; }
+@media (max-width: 420px) {
+  .top .wrap { gap: 8px; padding: 0 16px; } .top nav { gap: 8px; }
+  details.menu > summary { padding: 9px 10px; font-size: 14px; } details.menu > summary::after { margin-left: 7px; }
+  .lang-switch > * { min-width: 34px; padding: 0 6px; }
+}
 [hidden]:not(.bar) { display: none !important; }
 
 /* Breadcrumbs with situation and journey step; trust byline under H1 */

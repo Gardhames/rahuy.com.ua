@@ -1,0 +1,468 @@
+<!--meta
+{
+  "title": "Сколько проработает аккумулятор с инвертором — калькулятор",
+  "description": "На сколько хватит аккумулятора 60, 100 или 200 А·ч через инвертор: калькулятор времени работы для роутера, котла, холодильника. AGM, гель, LiFePO4.",
+  "order": 1,
+  "icon": "battery",
+  "updated": "2026-12-10",
+  "scripts": [
+    "calc.js"
+  ],
+  "card": {
+    "title": "Сколько проработает аккумулятор",
+    "text": "На сколько хватит аккумулятора с инвертором во время отключения света"
+  },
+  "faq": [
+    {
+      "q": "На сколько хватит аккумулятора 100 А·ч через инвертор?",
+      "a": "Роутер с ONU проработает около 22 часов, ноутбук с роутером примерно 6 часов, газовый котёл около 4 часов 20 минут. Это для AGM или гелевого аккумулятора на 100 А·ч (в быту говорят «на 100 ампер»). LiFePO4 такой же ёмкости держит почти вдвое дольше, потому что его можно разряжать на 90%, а свинцовый только на 50%."
+    },
+    {
+      "q": "Сколько проработает холодильник от аккумулятора?",
+      "a": "Примерно 7 часов от AGM на 100 А·ч через инвертор и около 15 часов от 200 А·ч. Холодильник в среднем берёт 40–80 Вт, потому что компрессор включается циклами. Инвертор нужен с запасом: на старте компрессор тянет в 3–5 раз больше."
+    },
+    {
+      "q": "На сколько хватит аккумулятора для котла?",
+      "a": "Около 4 часов 20 минут от AGM на 100 А·ч и почти 10 часов от 200 А·ч, если котёл берёт 100 Вт. Автоматика и насос газового котла обычно потребляют 60–150 Вт. Котлу нужен инвертор с чистой синусоидой."
+    },
+    {
+      "q": "Как рассчитать ёмкость аккумулятора для инвертора?",
+      "a": "Умножьте нужное время работы на мощность техники и разделите на КПД инвертора (около 0,88) и на 12 В. Получатся нужные ампер-часы. Свинцовую батарею разряжают только наполовину, поэтому для неё результат удвойте. Или укажите часы в калькуляторе выше, в блоке «Сколько ёмкости нужно»."
+    },
+    {
+      "q": "Сколько заряжается аккумулятор 100 ампер?",
+      "a": "Около 6 часов, если AGM на 100 А·ч разряжен наполовину, а зарядный ток 10 А: 50 А·ч × 1,2 (потери при зарядке) ÷ 10 А. Последние 10–20% свинцовый аккумулятор добирает медленнее. LiFePO4 заряжается быстрее и почти без потерь. Успеет ли аккумулятор зарядиться по вашему графику отключений, покажет блок под результатом."
+    },
+    {
+      "q": "Можно ли использовать автомобильный стартерный аккумулятор?",
+      "a": "Как временное решение да. Стартерные батареи рассчитаны на короткие сильные токи. Если регулярно разряжать их больше чем на 30–50%, за несколько десятков циклов они заметно потеряют ёмкость. Для постоянного использования берите AGM, гель или LiFePO4."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "text": "Тексты сокращены: пояснения к полям перенесены в подсказки «i». Цифры и формулы не менялись."
+    },
+    {
+      "date": "2026-12-10",
+      "text": "Поля проверяют введённое: запятая или точка в дробях, границы для каждого числа, подсказка под полем, если что-то не так."
+    },
+    {
+      "date": "2026-12-10",
+      "text": "Новый блок «Успеет ли зарядиться между отключениями»: укажите свой график и зарядный ток. Техника теперь переносится из калькулятора инвертора и обратно."
+    },
+    {
+      "date": "2026-12-06",
+      "text": "Можно считать и наоборот: укажите, сколько часов нужно продержаться, и увидите нужную ёмкость."
+    },
+    {
+      "date": "2026-12-06",
+      "text": "Добавили подсказки «а если»: второй аккумулятор, LiFePO4, без самого мощного прибора. И раздел о типичных ошибках."
+    },
+    {
+      "date": "2026-12-06",
+      "text": "Добавили готовые сценарии (котёл, холодильник, работа из дома) и таблицу для 60, 100 и 200 А·ч."
+    },
+    {
+      "date": "2026-12-06",
+      "text": "Калькулятор опубликован."
+    }
+  ],
+  "task": "light",
+  "keywords": "аккумулятор акб инвертор отключения свет блэкаут ампер час зарядная станция агм lifepo4 акумулятор",
+  "teaser": "100 А·ч, роутер и свет: 11 ч 17 мин"
+}
+-->
+<h1>Сколько проработает аккумулятор с инвертором</h1>
+<p class="lead">Выберите технику и свой аккумулятор. Расчёт учитывает потери инвертора и то, насколько батарею можно разряжать.</p>
+
+<div class="calc-layout">
+<form id="calc" class="panel" onsubmit="return false">
+  <fieldset class="group">
+    <legend>Что будете питать</legend>
+    <div class="chips" id="presets" aria-label="Готовые сценарии">
+      <button type="button" class="chip" data-p="0">Только интернет</button>
+      <button type="button" class="chip" data-p="1">Работа из дома</button>
+      <button type="button" class="chip" data-p="2">Котёл</button>
+      <button type="button" class="chip" data-p="3">Холодильник</button>
+      <button type="button" class="chip" data-p="4">Вечер дома</button>
+    </div>
+    <div class="loads" id="loads">
+      <div class="load-row load-head"><span>Прибор</span><span>Мощность</span><span>Сколько</span></div>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label for="extra">Что-то ещё, суммарно</label>
+      <div class="unit"><input id="extra" type="text" autocomplete="off" inputmode="decimal" max="20000" min="0" value="0"><span>Вт</span></div>
+    </div>
+  </fieldset>
+
+  <fieldset class="group">
+    <legend>Аккумулятор</legend>
+    <div class="seg" role="radiogroup" aria-label="Тип аккумулятора">
+      <label><input type="radio" name="type" value="starter"><span>Стартерный (авто)</span></label>
+      <label><input type="radio" name="type" value="agm" checked><span>AGM / гель</span></label>
+      <label><input type="radio" name="type" value="lfp"><span>LiFePO4</span></label>
+    </div>
+    <div class="grid" style="margin-top:14px">
+      <div class="field">
+        <label for="ah">Ёмкость одного <span class="nw">аккумулятора <button type="button" class="tip" aria-label="Пояснение" data-tip="Число с наклейки на корпусе, в А·ч. «Аккумулятор на 100 ампер» означает 100 А·ч.">i</button></span></label>
+        <div class="unit"><input id="ah" type="text" autocomplete="off" inputmode="decimal" max="2000" min="1" value="100"><span>А·ч</span></div>
+      </div>
+      <div class="field">
+        <label for="count">Сколько аккумуляторов по 12 В</label>
+        <div class="unit"><input id="count" type="text" autocomplete="off" inputmode="numeric" max="50" min="1" step="1" value="1"><span>шт</span></div>
+      </div>
+    </div>
+  </fieldset>
+
+  <details class="group more">
+    <summary>Точные настройки</summary>
+    <div class="grid" style="margin-top:14px">
+      <div class="field">
+        <label for="dod">Допустимый <span class="nw">разряд <button type="button" class="tip" aria-label="Пояснение" data-tip="Какую часть заряда можно взять без вреда. Свинцовые (AGM, гель, стартерные) до 50%, LiFePO4 до 90%.">i</button></span></label>
+        <div class="unit"><input id="dod" type="text" autocomplete="off" inputmode="decimal" min="10" max="100" value="50"><span>%</span></div>
+      </div>
+      <div class="field">
+        <label for="inv">Мощность инвертора</label>
+        <div class="unit"><input id="inv" type="text" autocomplete="off" inputmode="decimal" max="30000" min="0" value="1000"><span>Вт</span></div>
+      </div>
+      <div class="field">
+        <label for="eff">КПД инвертора</label>
+        <div class="unit"><input id="eff" type="text" autocomplete="off" inputmode="decimal" min="50" max="100" value="88"><span>%</span></div>
+      </div>
+      <div class="field">
+        <label for="idle">Инвертор сам <span class="nw">потребляет <button type="button" class="tip" aria-label="Пояснение" data-tip="Холостой ход: сколько инвертор берёт, даже когда ничего не подключено. Обычно 5–20 Вт, ищите в характеристиках.">i</button></span></label>
+        <div class="unit"><input id="idle" type="text" autocomplete="off" inputmode="decimal" max="200" min="0" value="10"><span>Вт</span></div>
+      </div>
+    </div>
+  </details>
+</form>
+
+<aside>
+  <div class="result lcd" aria-live="polite">
+    <div class="label">Техника проработает примерно</div>
+    <div class="big" id="r-time">—</div>
+    <div class="sub" id="r-load"></div>
+    <div class="ctx" id="r-ctx"></div>
+    <dl>
+      <dt>Энергия в аккумуляторах</dt><dd id="r-wh">—</dd>
+      <dt>Можно <span class="nw">использовать <button type="button" class="tip" aria-label="Пояснение" data-tip="Свинцовые аккумуляторы (AGM, гель, автомобильные) разряжают только наполовину, иначе они быстро портятся. LiFePO4 можно разряжать на 90%.">i</button></span></dt><dd id="r-usable">—</dd>
+      <dt>Ток <span class="nw">разряда <button type="button" class="tip" aria-label="Пояснение" data-tip="Чем больше ток, тем меньше энергии реально отдаёт свинцовый аккумулятор. Поэтому два аккумулятора продержат дольше, чем вдвое.">i</button></span></dt><dd id="r-amps">—</dd>
+      <dt>Зарядка обратно</dt><dd id="r-charge">—</dd>
+    </dl>
+  </div>
+  <div class="whatif need">
+    <label class="whatif-title" for="need">Сколько ёмкости нужно, чтобы продержалось</label>
+    <div class="need-row">
+      <div class="unit"><input id="need" type="text" autocomplete="off" inputmode="decimal" min="1" max="200" value="8"><span>ч</span></div>
+    </div>
+    <ul id="r-need"></ul>
+  </div>
+  <details class="whatif cycle" id="cycle">
+    <summary>Успеет ли зарядиться между отключениями</summary>
+    <div class="cycle-row">
+      <div class="field"><label for="off">Без света</label><div class="unit"><input id="off" form="calc" type="text" autocomplete="off" inputmode="decimal" min="0" max="48" step="0.5" value="4"><span>ч</span></div></div>
+      <div class="field"><label for="on">Со светом</label><div class="unit"><input id="on" form="calc" type="text" autocomplete="off" inputmode="decimal" min="0" max="48" step="0.5" value="4"><span>ч</span></div></div>
+      <div class="field"><label for="charge">Зарядный ток</label><div class="unit"><input id="charge" form="calc" type="text" autocomplete="off" inputmode="decimal" max="500" min="0" value="10"><span>А</span></div></div>
+    </div>
+    <p class="cycle-out" id="r-cycle" aria-live="polite"></p>
+  </details>
+  <div class="whatif" id="r-whatif" hidden>
+    <p class="whatif-title">А если поменять одну вещь</p>
+    <ul></ul>
+  </div>
+  <div class="notes" id="r-note"></div>
+</aside>
+</div>
+
+<nav class="jump" aria-label="На этой странице">
+  <span>На этой странице:</span>
+  <a href="#tablytsia">таблица для 60, 100 и 200 А·ч</a>
+  <a href="#pomylky">типичные ошибки</a>
+  <a href="#yak-rakhuiemo">как считаем</a>
+  <a href="#spozhyvannia">сколько потребляет техника</a>
+</nav>
+
+<h2 id="tablytsia">На сколько хватит аккумулятора 60, 100 и 200 А·ч</h2>
+<p>Инвертор на 1 кВт с КПД 88%, который сам берёт 10 Вт. AGM и гель разряжаем до 50%, LiFePO4 до 90%. Нажмите на время, чтобы открыть этот случай в калькуляторе.</p>
+<div class="panel table-panel scroll">
+<table class="data" id="ref-table">
+  <tr><th>Что питаем</th><th>AGM<br>60 А·ч</th><th>AGM<br>100 А·ч</th><th>AGM<br>200 А·ч</th><th>LiFePO4<br>100 А·ч</th></tr>
+</table>
+</div>
+<p>В быту ёмкость часто называют «амперами»: «аккумулятор на 100 ампер» означает 100 А·ч.</p>
+
+<h2 id="pomylky">Три ошибки, из-за которых аккумулятор садится раньше</h2>
+<ol>
+  <li><strong>Делить ёмкость на мощность инвертора.</strong> Инвертор на 1000 Вт не означает, что техника берёт 1000 Вт. Считайте то, что реально подключено: роутер с ONU берёт 15 Вт.</li>
+  <li><strong>Забыть, что инвертор ест сам.</strong> Даже без нагрузки он берёт 5–20 Вт. Для роутера на 15 Вт это от трети до половины всех затрат, поэтому роутер лучше питать напрямую от 12 В. На короткое отключение хватит и повербанка: <a href="../router-vid-poverbanka/">сколько работает роутер от повербанка</a>.</li>
+  <li><strong>Брать мощность холодильника с наклейки.</strong> Там указано, сколько он берёт, пока работает компрессор. А компрессор включается циклами, поэтому в среднем выходит в 2–3 раза меньше. Точнее всего замерить ваттметром-розеткой.</li>
+</ol>
+
+<h2 id="yak-rakhuiemo">Как рассчитать, сколько проработает аккумулятор</h2>
+<p>Энергия батареи равна напряжению, умноженному на ёмкость: 12 В × 100 А·ч = 1200 Вт·ч. До техники доходит меньше, вот что забирает часть:</p>
+<ol>
+  <li><strong>Глубина разряда.</strong> Свинцовые батареи (стартерные, AGM, гель) служат дольше, если разряжать их не больше чем наполовину. LiFePO4 спокойно отдают 80–90%.</li>
+  <li><strong>Потери инвертора.</strong> Преобразование 12 В в 230 В съедает 8–15% энергии. Ещё несколько ватт инвертор берёт сам, даже когда ничего не подключено.</li>
+  <li><strong>Эффект Пейкерта.</strong> Чем больше ток, тем меньше реальная ёмкость свинцовой батареи. Ёмкость на наклейке указывают для разряда за 20 часов. Если разрядить батарею за 2–3 часа, она отдаст на 25–40% меньше.</li>
+</ol>
+<figure class="chain-fig"><figcaption>Куда девается энергия в вашем расчёте</figcaption><div id="r-chain"></div></figure>
+<p>Калькулятор считает по формуле <code>t = H × (C / (I × H))<sup>k</sup> × разряд%</code>. Здесь C это ёмкость, I ток разряда, H номинальное время разряда (20 ч для свинца), k коэффициент Пейкерта: 1,1–1,25 для свинца и около 1,05 для LiFePO4.</p>
+<p><strong>Успеет ли зарядиться между отключениями.</strong> Отключение забирает долю заряда: часы без света ÷ время работы. Зарядное устройство за часы со светом возвращает свою долю. Полное восстановление длится ёмкость × разряд% × 1,2 ÷ ток (1,2 это потери на зарядку свинца, для LiFePO4 1,05). Если возвращается меньше, чем забирается, нехватка растёт с каждым отключением, и техника выключается всё раньше. Последние 10–20% свинцовый аккумулятор добирает медленнее, поэтому берите ток с запасом.</p>
+
+<h2 id="spozhyvannia">Сколько потребляет техника от инвертора</h2>
+<p>Точную мощность ищите на наклейке или в инструкции. Если её нет, берите типичные значения:</p>
+<div class="panel table-panel scroll">
+<table class="data">
+  <tr><th>Прибор</th><th>Обычно, Вт</th></tr>
+  <tr><td>Wi-Fi роутер</td><td>6–12</td></tr>
+  <tr><td>Роутер + ONU (оптика)</td><td>12–20</td></tr>
+  <tr><td>Ноутбук</td><td>30–90</td></tr>
+  <tr><td>Игровой ПК под нагрузкой</td><td>300–600</td></tr>
+  <tr><td>Монитор</td><td>20–40</td></tr>
+  <tr><td>Телевизор LED 43–55″</td><td>60–120</td></tr>
+  <tr><td>LED-лампа</td><td>7–12</td></tr>
+  <tr><td>Холодильник (в среднем)</td><td>40–80</td></tr>
+  <tr><td>Газовый котёл (автоматика + насос)</td><td>60–150</td></tr>
+  <tr><td>Зарядка телефона</td><td>5–20</td></tr>
+</table>
+</div>
+<p>Инвертор подбирают по пиковой мощности: холодильник и насосы на старте берут в несколько раз больше, чем в работе. Сколько ватт нужно под вашу технику, посчитайте в калькуляторе <a href="../potuzhnist-invertora/">какая мощность инвертора нужна</a>.</p>
+
+<script>
+(function () {
+  const devices = [
+    ["Wi-Fi роутер", 10, 1],
+    ["Роутер + ONU (оптика)", 15, 0],
+    ["Ноутбук", 60, 0],
+    ["Стационарный ПК", 250, 0],
+    ["Монитор", 30, 0],
+    ["Телевизор", 80, 0],
+    ["LED-лампа", 9, 2],
+    ["Холодильник", 60, 0],
+    ["Газовый котёл", 100, 0],
+    ["Зарядка телефона", 10, 1],
+  ];
+  // q-index -> count; everything else 0
+  const presets = [
+    ["Только интернет", { 1: 1 }],
+    ["Работа из дома", { 1: 1, 2: 1, 6: 1, 9: 1 }],
+    ["Котёл", { 1: 1, 8: 1 }],
+    ["Холодильник", { 7: 1 }],
+    ["Вечер дома", { 0: 1, 5: 1, 6: 2, 9: 1 }],
+  ];
+  const TYPES = {
+    starter: { k: 1.25, H: 20, v: 12, dod: 50, chargeFactor: 1.2 },
+    agm:     { k: 1.15, H: 20, v: 12, dod: 50, chargeFactor: 1.2 },
+    lfp:     { k: 1.05, H: 5,  v: 12.8, dod: 90, chargeFactor: 1.05 },
+  };
+  function runtime(type, ah, n, dodPct, effPct, idle, load) {
+    const T = TYPES[type];
+    const pdc = load > 0 ? load / (effPct / 100) + idle : 0;
+    const I = pdc / T.v, C = ah * n;
+    if (I <= 0) return { t: 0, pdc, I };
+    let full = T.H * Math.pow(C / (I * T.H), T.k);
+    full = Math.min(full, C / I);
+    return { t: full * dodPct / 100, pdc, I };
+  }
+
+  const form = document.getElementById("calc");
+  const box = document.getElementById("loads");
+  devices.forEach(([name, w, q], i) => {
+    const row = document.createElement("div");
+    row.className = "load-row";
+    row.innerHTML = `<span class="name">${name}</span>
+      <div class="unit"><input type="text" autocomplete="off" inputmode="decimal" max="5000" min="0" value="${w}" id="w${i}" aria-label="${name}, мощность в ваттах"><span>Вт</span></div>
+      <div class="stepper"><button type="button" data-step="-1" data-i="${i}" aria-label="Меньше">−</button><input type="text" autocomplete="off" inputmode="numeric" max="50" min="0" step="1" value="${q}" id="q${i}" aria-label="${name}, количество"><button type="button" data-step="1" data-i="${i}" aria-label="Больше">+</button></div>`;
+    box.appendChild(row);
+  });
+  const devRows = R.devices(box, devices.map((d) => d[0]));
+  box.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-step]");
+    if (!b) return;
+    const inp = document.getElementById("q" + b.dataset.i);
+    inp.value = Math.min(+inp.max || Infinity, Math.max(0, (parseInt(inp.value, 10) || 0) + Number(b.dataset.step)));
+    inp.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+
+  const chips = document.getElementById("presets");
+  chips.addEventListener("click", (e) => {
+    const b = e.target.closest(".chip");
+    if (!b) return;
+    const set = presets[b.dataset.p][1];
+    devices.forEach((d, i) => { document.getElementById("q" + i).value = set[i] || 0; });
+    document.getElementById("extra").value = 0;
+    form.dispatchEvent(new Event("input"));
+    devRows.collapse();
+  });
+
+  // Reference table rows are generated from the same formula and open in the calculator.
+  const ref = [["Роутер + ONU, 15 Вт", { 1: 1 }, 15], ["Холодильник, ≈60 Вт", { 7: 1 }, 60], ["Ноутбук + роутер, 75 Вт", { 2: 1, 1: 1 }, 75],
+    ["Газовый котёл, 100 Вт", { 8: 1 }, 100], ["Телевизор, роутер и 2 лампы, ≈110 Вт", { 5: 1, 1: 1, 6: 2 }, 113], ["ПК с монитором, ≈280 Вт", { 3: 1, 4: 1 }, 280]];
+  const cols = [["agm", 60], ["agm", 100], ["agm", 200], ["lfp", 100]];
+  const tbl = document.getElementById("ref-table");
+  ref.forEach(([name, set, w]) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${name}</td>` + cols.map(([ty, ah]) => {
+      const r = runtime(ty, ah, 1, TYPES[ty].dod, 88, 10, w);
+      const q = devices.map((d, i) => `q${i}=${set[i] || 0}`).join("&");
+      return `<td><a href="#type=${ty}&ah=${ah}&count=1&dod=${TYPES[ty].dod}&extra=0&${q}" data-load>${R.hours(Math.round(r.t * 12) / 12)}</a></td>`;
+    }).join("");
+    tbl.appendChild(tr);
+  });
+  tbl.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-load]");
+    if (!a) return;
+    e.preventDefault();
+    history.replaceState(null, "", a.getAttribute("href"));
+    R.restore(form);
+    lastType = R.radio("type");
+    form.dispatchEvent(new Event("input"));
+    devRows.collapse();
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  let lastType = null;
+  function calc() {
+    const type = R.radio("type");
+    const T = TYPES[type];
+    if (lastType !== null && type !== lastType) document.getElementById("dod").value = T.dod;
+    lastType = type;
+    const ah = R.num("ah");
+    const n = Math.max(1, Math.round(R.num("count")));
+    const dod = Math.min(100, Math.max(1, R.num("dod")));
+    const eff = Math.min(100, Math.max(1, R.num("eff")));
+    const idle = R.num("idle"), inv = R.num("inv"), charge = R.num("charge");
+
+    let load = R.num("extra"), fridge = false;
+    const q = devices.map((d, i) => R.num("q" + i));
+    devRows.show();
+    devices.forEach((d, i) => { load += R.num("w" + i) * q[i]; if (i === 7 && q[i] > 0) fridge = true; });
+    chips.querySelectorAll(".chip").forEach((b) => {
+      const set = presets[b.dataset.p][1];
+      b.classList.toggle("on", R.num("extra") === 0 && q.every((v, i) => v === (set[i] || 0)));
+    });
+
+    // Step 1 (inverter size) opens with the same equipment; there the fridge counts with its compressor start.
+    if (load > 0) {
+      const INV = { 0: 0, 1: 0, 2: 1, 3: 2, 5: 3, 6: 4, 7: 5, 8: 6 }; // this row → inverter row
+      const iq = Array(12).fill(0);
+      q.forEach((v, j) => { if (INV[j] !== undefined) iq[INV[j]] += v; });
+      // A monitor is part of "PC with monitor" there when a PC is chosen; otherwise, like phone charging, plain watts.
+      const ex = R.num("extra") + (q[3] > 0 ? 0 : R.num("w4") * q[4]) + R.num("w9") * q[9];
+      const iw = [[1, 0], [2, 1], [5, 3], [6, 4], [8, 6]].filter(([j]) => q[j] > 0 && R.num("w" + j) !== devices[j][1]).map(([j, i]) => `&w${i}=${R.num("w" + j)}`).join("");
+      R.handoff("potuzhnist-invertora", "from=bat&" + iq.map((v, i) => `q${i}=${v}`).join("&") + iw + `&extra=${Math.round(ex)}`);
+    } else R.handoff("potuzhnist-invertora", "");
+
+    const { t, pdc, I } = runtime(type, ah, n, dod, eff, idle, load);
+    const wh = n * T.v * ah;
+    document.getElementById("r-time").textContent = load > 0 ? R.hours(t) : "выберите технику";
+    document.getElementById("r-load").textContent = load > 0 ? `при нагрузке ${R.fmt(load)} Вт (из батареи берётся около ${R.fmt(pdc)} Вт)` : "";
+    let ctx = "";
+    if (load > 0) {
+      const k = Math.floor(t / 4);
+      ctx = k >= 1 ? `Хватит на ${k} ${R.plural(k, "отключение", "отключения", "отключений")} по 4 часа` : "Меньше, чем одно отключение на 4 часа";
+    }
+    document.getElementById("r-ctx").textContent = ctx;
+    document.getElementById("r-wh").textContent = R.fmt(wh) + " Вт·ч";
+    document.getElementById("r-usable").textContent = R.fmt(wh * dod / 100) + " Вт·ч";
+    document.getElementById("r-amps").textContent = I > 0 ? R.fmt(I, 1) + " А (12 В)" : "—";
+    // "Where the energy goes" diagram: stored → usable → idle draw and conversion losses → what the devices get.
+    if (load > 0) {
+      const usable = wh * dod / 100, drawn = t * pdc, idleWh = t * idle, convWh = t * (load / (eff / 100) - load), got = t * load;
+      const wht = (v) => R.fmt(v) + " Вт·ч";
+      R.chain("r-chain", [
+        { l: "Энергия в аккумуляторах", v: wh, t: wht(wh) },
+        { l: `Можно взять (разряд до ${R.fmt(dod)}%)`, v: usable, t: wht(usable) },
+        ...(usable - drawn > usable * 0.01 ? [{ l: "Минус эффект Пейкерта (большой ток)", v: usable - drawn, x: drawn, t: "−" + wht(usable - drawn), k: "loss" }] : []),
+        { l: `Минус холостой ход инвертора (${R.fmt(idle)} Вт)`, v: idleWh, x: drawn - idleWh, t: "−" + wht(idleWh), k: "loss" },
+        { l: `Минус потери на преобразование (КПД ${R.fmt(eff)}%)`, v: convWh, x: got, t: "−" + wht(convWh), k: "loss" },
+        { l: "Дойдёт до техники", v: got, t: wht(got), k: "left" },
+      ], `${wht(got)} ÷ ${R.fmt(load)} Вт = <b>${R.hours(t)}</b>.${idleWh > convWh && idleWh > got * 0.15 ? " Холостой ход здесь съедает больше, чем само преобразование: для малой нагрузки берите инвертор с малым собственным потреблением или питайте роутер напрямую от 12 В." : ""}`);
+    } else document.getElementById("r-chain").innerHTML = "<p class=\"chain-note\">Выберите технику выше, и здесь появится расчёт.</p>";
+
+    const tc = charge > 0 ? ah * n * dod / 100 * T.chargeFactor / charge : 0; // hours to put back the usable part
+    document.getElementById("r-charge").textContent = charge > 0 ? "≈ " + R.hours(tc) : "—";
+
+    // Will it recharge between outages (a repeating schedule): one outage uses off/t of the usable charge, one window
+    // with power puts back on/tc of it. If less comes back than goes out, the gap adds up from one cycle to the next.
+    const off = Math.max(0, R.num("off")), on = Math.max(0, R.num("on"));
+    let cyc;
+    if (load <= 0) cyc = "Выберите технику, и здесь будет ответ.";
+    else if (!(off > 0 && on > 0)) cyc = "Укажите, сколько часов обычно нет света и сколько он есть.";
+    else if (!(charge > 0)) cyc = "Укажите ток зарядного устройства: он написан на зарядке или в настройках инвертора.";
+    else if (off >= t) cyc = `<b>Нет.</b> Техника проработает ${R.hours(t)}, а света нет ${R.hours(off)}: аккумулятор сядет ещё до конца отключения.`;
+    else {
+      const use = off / t, back = on / tc;
+      if (back >= use) cyc = `<b>Да, успевает.</b> То, что техника потратит за ${R.hours(off)} без света, зарядный ток ${R.fmt(charge)} А вернёт примерно за ${R.hours(use * tc)}.`;
+      else {
+        const k = Math.floor((1 - use) / (use - back)) + 1;  // outages in a row that still last fully, starting from full
+        const needA = Math.ceil(ah * n * dod / 100 * T.chargeFactor * off / (t * on));
+        const C = ah * n, lead = type !== "lfp";
+        const kk = `${k} ${R.plural(k, "отключение", "отключения", "отключений")}`;
+        cyc = (k >= 10
+          ? `<b>Почти.</b> За ${R.hours(on)} со светом заряда добавляется на ${R.hours(back * t)} работы, а отключение длится ${R.hours(off)}. Разница небольшая: с полного заряда хватит на ${kk} подряд. Чтобы успевал полностью, нужен зарядный ток от ${R.fmt(needA)} А.`
+          : `<b>Нет, не успевает.</b> За ${R.hours(on)} со светом заряда добавляется лишь на ${R.hours(back * t)} работы, а отключение длится ${R.hours(off)}. ` +
+            `С полного заряда хватит на ${kk} подряд, дальше техника будет выключаться раньше. Чтобы успевал, нужен зарядный ток от ${R.fmt(needA)} А.`) +
+          (lead && needA > C * 0.25 ? ` Для свинцовых аккумуляторов это слишком много: их заряжают током до четверти ёмкости (${R.fmt(C * 0.25)} А). Поможет ещё один аккумулятор, LiFePO4 или меньше техники во время отключений.` : "") +
+          (!lead && needA > C * 0.5 ? " Это больше половины ёмкости: проверьте в паспорте аккумулятора, какой ток заряда разрешён." : "");
+      }
+    }
+    document.getElementById("r-cycle").innerHTML = cyc;
+
+    // Backward mode: required capacity for a target runtime (bisection on the same model)
+    const need = Math.max(0, R.num("need"));
+    const reqAh = (ty, dodPct) => {
+      if (load <= 0 || need <= 0) return 0;
+      let lo = 1, hi = 20000;
+      for (let k = 0; k < 60; k++) { const mid = (lo + hi) / 2; if (runtime(ty, mid, 1, dodPct, eff, idle, load).t < need) lo = mid; else hi = mid; }
+      return hi;
+    };
+    const lead = type === "lfp" ? "agm" : type;
+    const a1 = reqAh(lead, TYPES[lead].dod), a2 = reqAh("lfp", 90);
+    const packs = (a) => { const k = Math.ceil(a / 100); return `${k} ${R.plural(k, "аккумулятор", "аккумулятора", "аккумуляторов")} по 100 А·ч`; };
+    document.getElementById("r-need").innerHTML = load > 0 && need > 0 ? [
+      `<li><span>${lead === "starter" ? "Стартерный" : "AGM / гель"}</span><span>≈ ${R.fmt(Math.ceil(a1 / 5) * 5)} А·ч (${packs(a1)})</span></li>`,
+      `<li><span>LiFePO4</span><span>≈ ${R.fmt(Math.ceil(a2 / 5) * 5)} А·ч (${packs(a2)})</span></li>`].join("") : "";
+
+    // What-if: one change at a time, clickable to apply
+    const wi = [];
+    if (load > 0) {
+      wi.push(["Два таких аккумулятора", runtime(type, ah, n + 1, dod, eff, idle, load).t, { count: n + 1 }]);
+      if (type !== "lfp") wi.push(["LiFePO4 такой же ёмкости", runtime("lfp", ah, n, 90, eff, idle, load).t, { type: "lfp", dod: 90 }]);
+      const top = devices.map((d, i) => [i, R.num("w" + i) * q[i]]).filter((x) => x[1] > 0).sort((a, b) => b[1] - a[1])[0];
+      if (top && q.filter((v) => v > 0).length > 1)
+        wi.push([`Выключить: ${devices[top[0]][0]}`, runtime(type, ah, n, dod, eff, idle, load - top[1]).t, { ["q" + top[0]]: 0 }]);
+    }
+    const wbox = document.getElementById("r-whatif");
+    wbox.hidden = !wi.length;
+    wbox.querySelector("ul").innerHTML = wi.map(([label, tt, set], k) =>
+      `<li><button type="button" class="linkish" data-k="${k}">${label}</button><span>${R.hours(tt)}</span></li>`).join("");
+    wbox.onclick = (e) => {
+      const b = e.target.closest("button[data-k]");
+      if (!b) return;
+      const set = wi[b.dataset.k][2];
+      for (const k in set) {
+        if (k === "type") { form.querySelector(`input[name=type][value=${set[k]}]`).checked = true; lastType = set[k]; }
+        else document.getElementById(k).value = set[k];
+      }
+      form.dispatchEvent(new Event("input"));
+    };
+
+    const notes = [];
+    if (R.arrival?.get("from") === "inv" && !R.touched) notes.push(`<div class="note info">Технику перенесли из калькулятора инвертора.${fridge ? " Холодильник здесь считаем по среднему потреблению: компрессор работает не всё время." : ""}${R.arrival.get("left") ? " Чайник, микроволновку, стиральную машину и насосную станцию не учли: они работают минутами." : ""}</div>`);
+    if (inv > 0 && load > inv) notes.push(`Техника берёт ${R.fmt(load)} Вт, а инвертор рассчитан на ${R.fmt(inv)} Вт. Он выключится или не запустится.`);
+    else if (inv > 0 && load > inv * 0.8) notes.push("Инвертор работает почти на пределе. Лучше иметь запас мощности 20–30%.");
+    if (fridge) notes.push("Холодильник на старте компрессора берёт в 3–5 раз больше, чем в среднем. Проверьте пиковую мощность инвертора.");
+    if (type === "starter") notes.push("Стартерный аккумулятор плохо переносит глубокие разряды. Для регулярного использования не разряжайте его больше чем на 30–50%.");
+    if (type !== "lfp" && I > (ah * n) / 5) notes.push("Для такой ёмкости ток слишком большой: свинцовая батарея отдаст заметно меньше и будет греться. Добавьте ещё один аккумулятор или уменьшите нагрузку.");
+    document.getElementById("r-note").innerHTML = notes.map((x) => x.startsWith("<div") ? x : `<div class="note">${x}</div>`).join("");
+  }
+  { // a shared link with someone's own schedule opens the block
+    const h = new URLSearchParams(location.hash.slice(1));
+    if (["off", "on"].some((k) => h.has(k) && h.get(k) !== "4")) document.getElementById("cycle").open = true;
+  }
+  R.bind(form, calc);
+  devRows.collapse();
+})();
+</script>

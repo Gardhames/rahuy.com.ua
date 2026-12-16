@@ -1,0 +1,285 @@
+<!--meta
+{
+  "title": "Калькулятор НДС онлайн: выделить или начислить 20%, 7%, 14%",
+  "description": "Калькулятор НДС: выделить НДС из суммы или начислить 20%, 14%, 7%. В 12 000 грн с НДС налога 2 000 грн. Сумма прописью для счёта.",
+  "order": 4.5,
+  "icon": "percent",
+  "updated": "2026-12-11",
+  "scripts": [
+    "calc.js"
+  ],
+  "category": "FinanceApplication",
+  "card": {
+    "title": "Калькулятор НДС",
+    "text": "Выделить НДС из суммы или начислить сверху: 20%, 14%, 7%, сумма прописью для счёта"
+  },
+  "faq": [
+    {
+      "q": "Как выделить НДС 20% из суммы?",
+      "a": "Разделите сумму с НДС на 6. В 12 000 грн с НДС налога 2 000 грн, сумма без НДС 10 000 грн. То же даёт формула сумма × 20 ÷ 120."
+    },
+    {
+      "q": "Сколько НДС в 100 грн?",
+      "a": "16,67 грн при ставке 20%, если 100 грн это цена с НДС. При ставке 7% в 100 грн 6,54 грн НДС, при ставке 14% 12,28 грн."
+    },
+    {
+      "q": "Как начислить НДС на сумму?",
+      "a": "Умножьте сумму без НДС на 0,2, и получится НДС 20%. Сумма с НДС равна сумме без НДС × 1,2: на 10 000 грн НДС 2 000 грн, вместе 12 000 грн."
+    },
+    {
+      "q": "Как выделить НДС 7% и 14% из суммы?",
+      "a": "НДС 7% = сумма × 7 ÷ 107, НДС 14% = сумма × 14 ÷ 114. В 10 700 грн с НДС 7% налога 700 грн, в 11 400 грн с НДС 14% налога 1 400 грн."
+    },
+    {
+      "q": "Почему НДС в сумме не равен 20% от неё?",
+      "a": "Потому что 20% считают от суммы без НДС. В 12 000 грн с НДС налог 2 000 грн, а 20% от 12 000 это 2 400 грн, на 400 грн больше, чем есть на самом деле."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-11",
+      "text": "Калькулятор опубликован."
+    }
+  ],
+  "task": "money",
+  "keywords": "ндс налог на добавленную стоимость выделить начислить сумма без ндс с ндс прописью счёт 20% 14% 7% пдв",
+  "next": [
+    {
+      "slug": "kalkulyator-fop",
+      "why": "Сколько налогов платит ФОП, в том числе 3 группа с НДС"
+    }
+  ],
+  "teaser": "12 000 грн с НДС: НДС 2 000 грн"
+}
+-->
+<h1>Калькулятор НДС: выделить НДС из суммы или начислить</h1>
+<p class="lead">Введите сумму и укажите, есть ли в ней уже НДС. Калькулятор покажет налог, сумму без НДС и с НДС до копейки, а для счёта напишет сумму прописью.</p>
+
+<div class="calc-layout">
+<form id="calc" class="panel" onsubmit="return false">
+  <fieldset class="group">
+    <legend>Сумма</legend>
+    <div class="seg" role="radiogroup" aria-label="Какая у вас сумма">
+      <label><input type="radio" name="dir" value="vyd" checked><span>Уже с НДС</span></label>
+      <label><input type="radio" name="dir" value="nar"><span>Без НДС</span></label>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label for="amount"><span id="amount-label">Сумма с НДС</span> <button type="button" class="tip" id="amount-tip" aria-label="Какую сумму вводить" data-tip="Цена или сумма в счёте, где НДС уже учтён. Калькулятор выделит из неё налог.">i</button></label>
+      <div class="unit"><input id="amount" type="text" autocomplete="off" inputmode="decimal" max="100000000000" min="0" step="0.01" value="12000"><span>грн</span></div>
+    </div>
+  </fieldset>
+  <fieldset class="group">
+    <legend>Ставка <span class="nw">НДС <button type="button" class="tip" aria-label="Какую ставку выбрать" data-tip="20% для большинства товаров и услуг. 14% для отдельной сельхозпродукции: пшеница, ячмень, кукуруза, соя, рапс, подсолнечник. 7% для лекарств и медицинских изделий, гостиниц, спектаклей и концертов.">i</button></span></legend>
+    <div class="seg" role="radiogroup" aria-label="Ставка НДС">
+      <label><input type="radio" name="rate" value="20" checked><span>20%</span></label>
+      <label><input type="radio" name="rate" value="14"><span>14%</span></label>
+      <label><input type="radio" name="rate" value="7"><span>7%</span></label>
+    </div>
+  </fieldset>
+</form>
+
+<aside>
+  <div class="result lcd" aria-live="polite">
+    <div class="label" id="r-label">НДС 20% в сумме</div>
+    <div class="big" id="r-vat">—</div>
+    <div class="ctx" id="r-ctx"></div>
+    <div class="split" id="r-split" hidden></div>
+    <dl>
+      <dt>Сумма без НДС</dt><dd id="r-base">—</dd>
+      <dt>Сумма с НДС</dt><dd id="r-total">—</dd>
+    </dl>
+  </div>
+  <div class="whatif" id="r-whatif" hidden>
+    <p class="whatif-title">Для сравнения</p>
+    <ul></ul>
+  </div>
+  <details class="whatif" id="words-box">
+    <summary>Сумма прописью на украинском, для документов</summary>
+    <p class="cycle-out" id="r-words" lang="uk"></p>
+    <button type="button" class="linkish" id="copy-words">Скопировать</button>
+  </details>
+  <div class="notes" id="r-note"></div>
+</aside>
+</div>
+
+<h2 id="yak-rakhuiemo">Как выделить НДС из суммы: формула</h2>
+<p>НДС начисляют на цену без налога. Поэтому в сумме с НДС 20% лежит 120 частей: 100 частей цены и 20 частей налога. Отсюда формула: <code>НДС = сумма с НДС × 20 ÷ 120</code>, то есть <code>сумма ÷ 6</code>.</p>
+<p>Пример: 12 000 грн с НДС. НДС = 12 000 ÷ 6 = 2 000 грн. Сумма без НДС = 12 000 − 2 000 = 10 000 грн, или 12 000 ÷ 1,2.</p>
+<p>Для других ставок так же: <code>НДС 14% = сумма × 14 ÷ 114</code>, <code>НДС 7% = сумма × 7 ÷ 107</code>.</p>
+<p>НДС округляем до копейки, а сумму без НДС считаем как разницу. Так сумма без НДС и налог вместе дают ровно ту сумму, которую вы ввели.</p>
+
+<h2 id="narakhuvaty">Как начислить НДС на сумму</h2>
+<p>Если у вас цена без НДС, налог считают от неё: <code>НДС = сумма × 0,2</code>, а <code>сумма с НДС = сумма × 1,2</code>. На 10 000 грн НДС 2 000 грн, вместе 12 000 грн.</p>
+<p>Для 14% множитель 1,14, для 7% множитель 1,07. На 10 000 грн НДС 14% это 1 400 грн, НДС 7% это 700 грн.</p>
+
+<h2 id="pomylka">Почему НДС в сумме не равен 20% от неё</h2>
+<p>Самая частая ошибка: взять 20% от суммы, где НДС уже есть. С 12 000 грн получится 2 400 грн, хотя налога там 2 000 грн. Разница 400 грн, и она растёт вместе с суммой.</p>
+<p>20% считают от цены без НДС. Если же НДС уже в сумме, его доля 20 из 120, то есть 16,67% от суммы с НДС. Для ставки 7% это 6,54%, для 14% это 12,28%.</p>
+
+<h2 id="tablytsia">Сколько НДС в сумме: таблица</h2>
+<p id="tbl-note">Ставка 20%. Нажмите на сумму, чтобы открыть её в калькуляторе.</p>
+<div class="panel table-panel scroll">
+<table class="data" id="ref-table">
+  <tr><th>Сумма</th><th>НДС, если сумма с НДС</th><th>НДС, если сумма без НДС</th><th>Сумма + НДС</th></tr>
+</table>
+</div>
+
+<h2 id="excel">Формулы НДС для Excel и Google Таблиц</h2>
+<p>Сумма в ячейке A1. Ставка 20%:</p>
+<div class="panel table-panel scroll">
+<table class="data">
+  <tr><th>Что нужно</th><th>Формула</th></tr>
+  <tr><td>Выделить НДС из суммы</td><td><code>=ROUND(A1/6;2)</code></td></tr>
+  <tr><td>Сумма без НДС</td><td><code>=A1-ROUND(A1/6;2)</code></td></tr>
+  <tr><td>Начислить НДС</td><td><code>=ROUND(A1*0,2;2)</code></td></tr>
+  <tr><td>Сумма с НДС</td><td><code>=A1+ROUND(A1*0,2;2)</code></td></tr>
+  <tr><td>Выделить НДС 14%</td><td><code>=ROUND(A1*14/114;2)</code></td></tr>
+  <tr><td>Выделить НДС 7%</td><td><code>=ROUND(A1*7/107;2)</code></td></tr>
+</table>
+</div>
+<p>ROUND округляет до копейки. Если таблица настроена на английский язык, пишите запятую вместо точки с запятой: <code>=ROUND(A1/6,2)</code>, и точку в дробях: <code>0.2</code>.</p>
+
+<h2 id="dzherela">Ставки НДС в Украине в 2026 году</h2>
+<p>Ставки устанавливает <a href="https://zakon.rada.gov.ua/laws/show/2755-17" rel="noopener">статья 193 Налогового кодекса</a>. Перечень ниже по разъяснениям Государственной налоговой службы: <a href="https://tax.gov.ua/baneryi/onlayn-navchannya/zagalni-polojennya/print-748792.html" rel="noopener" lang="uk">«Ставки оподаткування»</a> и <a href="https://zir.tax.gov.ua/docs/stavki/pdv.pdf" rel="noopener">справка ГНС о ставках НДС</a>. Проверено 11 декабря 2026 года.</p>
+<div class="panel table-panel scroll">
+<table class="data">
+  <tr><th>Ставка</th><th>На что</th></tr>
+  <tr><td>20%</td><td>Большинство товаров и услуг, импорт</td></tr>
+  <tr><td>14%</td><td>Отдельная сельхозпродукция: пшеница, ячмень, кукуруза, соя, рапс, семена подсолнечника (коды УКТ ВЭД 1001, 1003, 1005, 1201, 1205, 1206 00)</td></tr>
+  <tr><td>7%</td><td>Зарегистрированные лекарства и медицинские изделия; спектакли, концерты, цирк; музеи и зоопарки; проживание в гостиницах; билеты на спортивные соревнования</td></tr>
+  <tr><td>0%</td><td>Экспорт товаров, международные перевозки</td></tr>
+</table>
+</div>
+<p>Точный перечень товаров для 7% и 14% и исключения смотрите в самой статье 193. Калькулятор считает только сумму: какую ставку применить к вашей операции, решает бухгалтер.</p>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const form = $("calc");
+
+  // VAT in kopecks, so rounding never drifts. "vyd": the amount already includes VAT, VAT = amount × rate ÷ (100 + rate);
+  // "nar": VAT is added on top, VAT = amount × rate ÷ 100. VAT is rounded to a kopeck, the other part is the difference.
+  function vat(amount, rate, dir) {
+    const c = Math.round(amount * 100);
+    if (dir === "vyd") { const v = Math.round(c * rate / (100 + rate)); return { vat: v / 100, base: (c - v) / 100, total: c / 100 }; }
+    const v = Math.round(c * rate / 100);
+    return { vat: v / 100, base: c / 100, total: (c + v) / 100 };
+  }
+
+  // Amount in words, Ukrainian, for invoices: «Дванадцять тисяч гривень 00 копійок».
+  // Stays Ukrainian on the Russian page: documents in Ukraine are written in Ukrainian (#r-words has lang="uk").
+  const ONES_M = ["", "один", "два", "три", "чотири", "п'ять", "шість", "сім", "вісім", "дев'ять"];
+  const ONES_F = ["", "одна", "дві", "три", "чотири", "п'ять", "шість", "сім", "вісім", "дев'ять"];
+  const TEENS = ["десять", "одинадцять", "дванадцять", "тринадцять", "чотирнадцять", "п'ятнадцять", "шістнадцять", "сімнадцять", "вісімнадцять", "дев'ятнадцять"];
+  const TENS = ["", "", "двадцять", "тридцять", "сорок", "п'ятдесят", "шістдесят", "сімдесят", "вісімдесят", "дев'яносто"];
+  const HUND = ["", "сто", "двісті", "триста", "чотириста", "п'ятсот", "шістсот", "сімсот", "вісімсот", "дев'ятсот"];
+  const form3 = (n, fem) => {
+    const w = [HUND[Math.floor(n / 100)]], t = n % 100;
+    if (t >= 10 && t < 20) w.push(TEENS[t - 10]);
+    else { w.push(TENS[Math.floor(t / 10)]); w.push((fem ? ONES_F : ONES_M)[t % 10]); }
+    return w.filter(Boolean).join(" ");
+  };
+  const GROUPS = [["гривня", "гривні", "гривень", true], ["тисяча", "тисячі", "тисяч", true], ["мільйон", "мільйони", "мільйонів", false], ["мільярд", "мільярди", "мільярдів", false]];
+  function words(sum) {
+    const c = Math.round(sum * 100);
+    let h = Math.floor(c / 100);
+    const k = c % 100;
+    const parts = [];
+    for (let g = 0; g < GROUPS.length && (h > 0 || g === 0); g++) {
+      const n = h % 1000; h = Math.floor(h / 1000);
+      const [one, few, many, fem] = GROUPS[g];
+      if (g === 0) parts.unshift((n ? form3(n, fem) + " " : "") + R.plural(n, one, few, many));
+      else if (n) parts.unshift(form3(n, fem) + " " + R.plural(n, one, few, many));
+    }
+    let s = parts.join(" ");
+    if (Math.floor(c / 100) === 0) s = "нуль гривень";
+    s = s.replace(/\s+/g, " ").trim();
+    return s.charAt(0).toUpperCase() + s.slice(1) + " " + String(k).padStart(2, "0") + " " + R.plural(k, "копійка", "копійки", "копійок");
+  }
+
+  let lastDir = R.radio("dir");
+  function labels(dir) {
+    $("amount-label").textContent = dir === "vyd" ? "Сумма с НДС" : "Сумма без НДС";
+    $("amount-tip").dataset.tip = dir === "vyd" ? "Цена или сумма в счёте, где НДС уже учтён. Калькулятор выделит из неё налог."
+      : "Цена до налога. Калькулятор начислит НДС сверху.";
+  }
+
+  function calc() {
+    const amount = R.num("amount");
+    const rate = Number(R.radio("rate")) || 20;
+    const dir = R.radio("dir");
+    if (dir !== lastDir) { lastDir = dir; labels(dir); }
+    const x = vat(amount, rate, dir);
+    $("r-label").textContent = `НДС ${rate}% ${dir === "vyd" ? "в сумме" : "сверху"}`;
+    $("r-vat").textContent = R.money(x.vat);
+    $("r-base").textContent = R.money(x.base);
+    $("r-total").textContent = R.money(x.total);
+    R.split("r-split", [{ l: "Без НДС", v: x.base }, { l: "НДС", v: x.vat }]);
+    const naive = Math.round(amount * rate) / 100;
+    $("r-ctx").textContent = amount <= 0 ? "Введите сумму" : dir === "vyd"
+      ? (rate === 20 ? `Это сумма ÷ 6. Не 20% от суммы: так получилось бы ${R.money(naive)}` : `Это сумма × ${rate} ÷ ${100 + rate}. Не ${rate}% от суммы: так получилось бы ${R.money(naive)}`)
+      : `Сумма с НДС = сумма × ${R.fmt(1 + rate / 100, 2)}`;
+
+    // What-if: the same number read the other way, and the other rates.
+    const wi = [];
+    if (amount > 0) {
+      const other = dir === "vyd" ? "nar" : "vyd", y = vat(amount, rate, other);
+      wi.push([other === "nar" ? `Если ${R.fmt(amount, amount % 1 ? 2 : 0)} грн без НДС` : `Если ${R.fmt(amount, amount % 1 ? 2 : 0)} грн уже с НДС`,
+        other === "nar" ? `НДС ${R.money(y.vat)}, вместе ${R.money(y.total)}` : `НДС ${R.money(y.vat)}, без НДС ${R.money(y.base)}`, { dir: other }]);
+      [20, 14, 7].filter((r) => r !== rate).forEach((r) => {
+        const z = vat(amount, r, dir);
+        wi.push([`По ставке ${r}%`, `НДС ${R.money(z.vat)}`, { rate: r }]);
+      });
+    }
+    const wbox = $("r-whatif");
+    wbox.hidden = !wi.length;
+    wbox.querySelector("ul").innerHTML = wi.map(([label, txt], k) =>
+      `<li><button type="button" class="linkish" data-k="${k}">${label}</button><span>${txt}</span></li>`).join("");
+    wbox.onclick = (e) => {
+      const b = e.target.closest("button[data-k]");
+      if (!b) return;
+      const set = wi[b.dataset.k][2];
+      for (const k in set) document.querySelector(`input[name="${k}"][value="${set[k]}"]`).checked = true;
+      form.dispatchEvent(new Event("change"));
+    };
+
+    // Invoice line in words (Ukrainian, as in the document).
+    $("r-words").innerHTML = amount > 0
+      ? `Усього з ПДВ: ${words(x.total)}. <br>У тому числі ПДВ ${rate}%: ${words(x.vat).toLowerCase()}.` : "";
+
+    const notes = [];
+    if (rate === 14) notes.push("14% действует только для отдельной сельхозпродукции: зерно (пшеница, ячмень, кукуруза), соя, рапс, семена подсолнечника. Для остальных товаров ставка 20%.");
+    if (rate === 7) notes.push("7% действует для лекарств и медицинских изделий, гостиниц, спектаклей, концертов, музеев и билетов на спортивные соревнования. Для остальных товаров и услуг ставка 20%.");
+    $("r-note").innerHTML = notes.map((t) => `<div class="note info">${t}</div>`).join("");
+
+    // Reference table for the chosen rate.
+    $("tbl-note").textContent = `Ставка ${rate}%. Нажмите на сумму, чтобы открыть её в калькуляторе.`;
+    const tbl = $("ref-table");
+    tbl.querySelectorAll("tr:not(:first-child)").forEach((tr) => tr.remove());
+    [100, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000].forEach((s) => {
+      const a = vat(s, rate, "vyd"), b = vat(s, rate, "nar");
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td><a href="#dir=vyd&amount=${s}&rate=${rate}" data-load>${R.fmt(s)} грн</a></td><td>${R.fmt(a.vat, 2)}</td><td>${R.fmt(b.vat, 2)}</td><td>${R.fmt(b.total, 2)}</td>`;
+      tbl.appendChild(tr);
+    });
+  }
+
+  $("ref-table").addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-load]");
+    if (!a) return;
+    e.preventDefault();
+    history.replaceState(null, "", a.getAttribute("href"));
+    R.restore(form);
+    form.dispatchEvent(new Event("input"));
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  $("copy-words").addEventListener("click", async () => {
+    const b = $("copy-words"), t = $("r-words").innerText.trim();
+    try { await navigator.clipboard.writeText(t); b.textContent = "Скопировано"; setTimeout(() => { b.textContent = "Скопировать"; }, 2200); }
+    catch (e) { prompt("Скопируйте текст:", t); }
+  });
+  labels(lastDir);
+  R.bind(form, calc);
+  labels(R.radio("dir")); lastDir = R.radio("dir");
+})();
+</script>

@@ -151,6 +151,19 @@ for (const p of pages) {
   await type("#ah", "12,5"); await type("#w0", "1 000"); await page.click("h1"); await page.waitForTimeout(200);
   const u = norm(await page.textContent("#r-usable")), l = norm(await page.textContent("#r-load"));
   if (u !== "75 Вт·год" || !l.includes("1 028 Вт")) fails.push(`validation: "12,5" / "1 000" read as ${u} / ${l}`);   // 12 × 12,5 × 50%; 1000 + 2×9 + 10
+  // Desktop keyboard (2026-12-16): letters never get into a number field, the field says why; a pasted «30 000 грн»
+  // keeps the number; fullwidth digits from another layout become plain ones.
+  await open("/zarplata-na-ruky/");
+  await type("#amount", "12abc");
+  const k = await page.evaluate(() => ({ v: document.getElementById("amount").value, e: document.getElementById("err-amount")?.textContent || "" }));
+  if (k.v !== "12" || !/лише цифри/.test(k.e)) fails.push(`validation: typing "12abc" left "${k.v}", message "${k.e}"`);
+  await page.fill("#amount", ""); await page.focus("#amount");
+  await page.evaluate(() => { const dt = new DataTransfer(); dt.setData("text/plain", "Зарплата: 30 000 грн"); document.getElementById("amount").dispatchEvent(new ClipboardEvent("paste", { clipboardData: dt, bubbles: true, cancelable: true })); });
+  await page.waitForTimeout(150);
+  const pv = await page.evaluate(() => [document.getElementById("amount").value, document.getElementById("r-big").textContent]);
+  if (pv[0] !== "30 000" || norm(pv[1]) !== "23 100,00 грн") fails.push(`validation: pasted "Зарплата: 30 000 грн" gave "${pv[0]}" → ${pv[1]}`);   // 30 000 × 77%
+  await type("#amount", "２００００");
+  if (norm(await page.textContent("#r-big")) !== "15 400,00 грн") fails.push("validation: fullwidth digits not read as 20 000");
 }
 
 // 2c. Folded sections: the byline link «як рахуємо і джерела» opens its section and keeps the calculator's address

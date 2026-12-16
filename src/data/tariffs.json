@@ -108,7 +108,7 @@
   },
   "fuel": {
     "_note": "Average pump prices for the generator calculator (vytrata-palyva-heneratora). Update monthly by hand.",
-    "a95": { "price": 79.71, "date": "2026-12-11", "source": "Мінфін.Індекс, середня ціна А-95 на АЗС України", "url": "https://index.minfin.com.ua/ua/markets/fuel/a95/" },
-    "dp": { "price": 93.49, "date": "2026-12-09", "source": "Мінфін.Індекс, середня ціна ДП (огляд UAPress 10.12.2026)", "url": "https://uapress.info/2026/12/10/tsiny-na-palne/" }
+    "a95": { "price": 79.71, "date": "2026-12-11", "source": "Мінфін.Індекс, середня ціна А-95 на АЗС України", "sourceRu": "Минфин.Индекс, средняя цена А-95 на АЗС Украины", "url": "https://index.minfin.com.ua/ua/markets/fuel/a95/" },
+    "dp": { "price": 93.49, "date": "2026-12-09", "source": "Мінфін.Індекс, середня ціна ДП (огляд UAPress 10.12.2026)", "sourceRu": "Минфин.Индекс, средняя цена ДТ (обзор UAPress 10.12.2026)", "url": "https://uapress.info/2026/12/10/tsiny-na-palne/" }
   }
 }

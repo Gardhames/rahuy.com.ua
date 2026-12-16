@@ -1,0 +1,343 @@
+<!--meta
+{
+  "title": "Кредитный калькулятор и рассрочка: реальная годовая ставка",
+  "description": "Расчёт кредита онлайн: ежемесячный платёж, переплата и реальная годовая процентная ставка с комиссиями. Калькулятор рассрочки и оплаты частями, график.",
+  "order": 2,
+  "icon": "credit",
+  "updated": "2026-12-10",
+  "scripts": [
+    "calc.js"
+  ],
+  "category": "FinanceApplication",
+  "card": {
+    "title": "Кредитный калькулятор и рассрочка",
+    "text": "Платёж, переплата и реальная годовая ставка с комиссиями, даже если пишут «0%»"
+  },
+  "faq": [
+    {
+      "q": "Что такое реальная годовая процентная ставка?",
+      "a": "Полная стоимость кредита за год: проценты плюс все комиссии и обязательные платежи. Банки обязаны указывать её в договоре и паспорте потребительского кредита. Именно по ней сравнивайте предложения банков и магазинов."
+    },
+    {
+      "q": "Как посчитать рассрочку с комиссией?",
+      "a": "Укажите сумму покупки, количество месяцев и ежемесячную комиссию в процентах от суммы, а ставку оставьте 0%. Калькулятор покажет ежемесячный платёж, переплату и реальную годовую ставку. Так же считается «оплата частями» или «покупка частями», если за неё берут комиссию."
+    },
+    {
+      "q": "Почему «рассрочка 0%» может стоить десятки процентов годовых?",
+      "a": "Комиссия 2,5% в месяц даёт около 65% годовых, хотя процентов формально нет. Комиссию берут с начальной суммы весь срок, а долг тем временем уменьшается. Поэтому реальная ставка выходит более чем вдвое выше простого «комиссия × 12»."
+    },
+    {
+      "q": "Что выгоднее: аннуитет или классическая схема погашения?",
+      "a": "При классической (дифференцированной) схеме переплата меньше, потому что тело кредита гасится равными частями и проценты быстрее уменьшаются, но первые платежи выше. Аннуитет даёт одинаковый платёж каждый месяц. Так удобнее планировать бюджет, но переплата больше."
+    },
+    {
+      "q": "Учитывает ли калькулятор страховку?",
+      "a": "Если страховка оплачивается один раз в начале, добавьте её процент в поле «Разовая комиссия». Тогда она учтётся в реальной годовой ставке."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "text": "Тексты сокращены: пояснения к полям перенесены в подсказки «i». Цифры и формулы не менялись. Уточнили ответ про «рассрочку 0%»: реальная ставка более чем вдвое выше «комиссия × 12»."
+    },
+    {
+      "date": "2026-12-10",
+      "text": "Поля проверяют введённое: запятая или точка в дробях, пределы для каждого числа, подсказка под полем, если что-то не так."
+    },
+    {
+      "date": "2026-12-10",
+      "text": "Можно сравнить до четырёх предложений рядом: платёж, переплата и реальная ставка каждого."
+    },
+    {
+      "date": "2026-12-06",
+      "text": "Добавили подсказки «а если»: другой срок и вариант без комиссии."
+    },
+    {
+      "date": "2026-12-06",
+      "text": "Добавили готовые примеры, формулу реальной годовой ставки по правилам НБУ и формулу аннуитета."
+    },
+    {
+      "date": "2026-12-06",
+      "text": "Калькулятор опубликован."
+    }
+  ],
+  "task": "money",
+  "keywords": "кредит рассрочка оплата частями проценты ставка заём займ переплата розстрочка",
+  "next": [
+    {
+      "slug": "zarplata-na-ruky",
+      "why": "Сколько остаётся от зарплаты на платежи"
+    }
+  ],
+  "teaser": "«0% + 2,5% в месяц» = 65,5% годовых"
+}
+-->
+<h1>Кредитный калькулятор и рассрочка с реальной ставкой</h1>
+<p class="lead">Расчёт кредита онлайн: ежемесячный платёж, переплата и реальная годовая ставка со всеми комиссиями. Для кредита наличными, рассрочки и оплаты частями.</p>
+
+<div class="calc-layout">
+<form id="calc" class="panel" onsubmit="return false">
+  <fieldset class="group">
+    <legend>Условия</legend>
+    <div class="chips" id="presets" aria-label="Примеры условий">
+      <button type="button" class="chip" data-set='{"rate":0,"mfee":2.5,"ofee":0}'>0% + комиссия 2,5% в месяц</button>
+      <button type="button" class="chip" data-set='{"rate":30,"mfee":0,"ofee":0}'>30% годовых без комиссий</button>
+      <button type="button" class="chip" data-set='{"rate":0,"mfee":0,"ofee":0}'>Без процентов и комиссий</button>
+    </div>
+    <div class="grid">
+      <div class="field">
+        <label for="sum">Сумма</label>
+        <div class="unit"><input id="sum" type="text" autocomplete="off" inputmode="decimal" max="100000000" min="0" value="30000"><span>грн</span></div>
+      </div>
+      <div class="field">
+        <label for="months">Срок</label>
+        <div class="unit"><input id="months" type="text" autocomplete="off" inputmode="numeric" min="1" max="360" step="1" value="12"><span>мес.</span></div>
+      </div>
+      <div class="field">
+        <label for="rate">Процентная ставка</label>
+        <div class="unit"><input id="rate" type="text" autocomplete="off" inputmode="decimal" max="1000" min="0" value="0"><span>% годовых</span></div>
+      </div>
+      <div class="field">
+        <label for="mfee">Ежемесячная <span class="nw">комиссия <button type="button" class="tip" aria-label="Пояснение" data-tip="Часто её называют «комиссией за обслуживание». Укажите в процентах от суммы кредита.">i</button></span></label>
+        <div class="unit"><input id="mfee" type="text" autocomplete="off" inputmode="decimal" max="30" min="0" step="0.01" value="2.5"><span>% суммы</span></div>
+      </div>
+    </div>
+  </fieldset>
+  <details class="group more">
+    <summary>Схема погашения и разовые платежи</summary>
+    <div class="field" style="margin-top:14px">
+      <span class="flabel">Как гасится долг</span>
+      <div class="seg" role="radiogroup" aria-label="Схема погашения">
+        <label><input type="radio" name="scheme" value="ann" checked><span>Равные платежи</span></label>
+        <label><input type="radio" name="scheme" value="diff"><span>Тело равными частями</span></label>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:14px">
+      <div class="field">
+        <label for="ofee">Разовая <span class="nw">комиссия <button type="button" class="tip" aria-label="Пояснение" data-tip="Комиссия за выдачу, страховка и другие разовые платежи, в процентах от суммы.">i</button></span></label>
+        <div class="unit"><input id="ofee" type="text" autocomplete="off" inputmode="decimal" max="50" min="0" step="0.01" value="0"><span>% суммы</span></div>
+      </div>
+    </div>
+  </details>
+  <input type="hidden" id="cmp" value="">
+</form>
+
+<aside>
+  <div class="result lcd" aria-live="polite">
+    <div class="label" id="r-paylabel">Ежемесячный платёж</div>
+    <div class="big" id="r-pay">—</div>
+    <div class="ctx" id="r-ctx"></div>
+    <div class="split" id="r-split" hidden></div>
+    <dl>
+      <dt>Всего заплатите</dt><dd id="r-total">—</dd>
+      <dt><span class="nw">Переплата <button type="button" class="tip" aria-label="Пояснение" data-tip="Всё, что вы отдадите сверх взятой в долг суммы: проценты и все комиссии.">i</button></span></dt><dd id="r-over">—</dd>
+      <dt>Реальная годовая <span class="nw">ставка <button type="button" class="tip" aria-label="Пояснение" data-tip="Сколько кредит стоит на самом деле за год со всеми комиссиями. Считается по методике НБУ, поэтому её можно сравнивать между банками и магазинами.">i</button></span></dt><dd id="r-apr">—</dd>
+    </dl>
+  </div>
+  <div class="whatif" id="r-whatif" hidden>
+    <p class="whatif-title">А если изменить одну вещь</p>
+    <ul></ul>
+  </div>
+  <details class="whatif compare" id="compare">
+    <summary>Сравнить с другим предложением</summary>
+    <p class="hint">Введите сверху условия другого предложения: сравнение обновляется сразу.</p>
+    <ul class="offers" id="r-offers"></ul>
+    <p class="cycle-out" id="r-cmp" aria-live="polite"></p>
+  </details>
+  <div class="notes" id="r-note"></div>
+</aside>
+</div>
+
+<nav class="jump" aria-label="На этой странице">
+  <span>На этой странице:</span>
+  <a href="#hrafik">график платежей</a>
+  <a href="#rrps">реальная годовая ставка</a>
+  <a href="#anuitet">формула аннуитета</a>
+  <a href="#rozstrochka">как посчитать рассрочку</a>
+</nav>
+
+<h2 id="hrafik">График платежей</h2>
+<div class="panel table-panel scroll"><table class="data" id="sched"></table></div>
+
+<h2 id="rrps">Реальная годовая процентная ставка: формула</h2>
+<p>Реальная годовая процентная ставка показывает полную стоимость кредита со всеми комиссиями. Банки считают её по <a href="https://bank.gov.ua/admin_uploads/law/08062017_49.pdf" rel="noopener">Правилам НБУ (постановление № 49 от 08.06.2017)</a> как эффективную годовую ставку.</p>
+<p>Калькулятор считает так же. Берём сумму, которую вы получили на руки (кредит минус разовые комиссии), и все ежемесячные платежи с телом, процентами и комиссиями. Затем ищем месячную ставку <em>r</em>, при которой сегодняшняя стоимость этих платежей равна полученной сумме. Годовая ставка: <code>(1 + r)<sup>12</sup> − 1</code>.</p>
+<p>Результат можно сравнивать с реальной годовой процентной ставкой в паспорте потребительского кредита. Небольшие расхождения возможны из-за округления и точных дат платежей.</p>
+
+<h2 id="anuitet">Аннуитетный платёж: формула</h2>
+<p>Аннуитет означает одинаковый платёж каждый месяц. Его считают по формуле <code>A = S × r / (1 − (1 + r)<sup>−n</sup>)</code>. Здесь S это сумма кредита, r месячная ставка (годовая ÷ 12 ÷ 100), n количество месяцев. При классической схеме тело кредита делится на равные части, а проценты начисляются на остаток долга, поэтому платежи каждый месяц уменьшаются.</p>
+
+<h2 id="rozstrochka">Как посчитать рассрочку или оплату частями</h2>
+<p>Рассрочку «0%» часто оформляют с ежемесячной комиссией от суммы покупки. Введите сумму, количество платежей и комиссию, а ставку оставьте 0%. Калькулятор покажет, сколько вы реально переплатите. Если комиссии нет, реальная ставка будет 0%, и такая рассрочка действительно бесплатная.</p>
+
+<script>
+(function () {
+  function schedule(sum, n, rateY, mfee, scheme) {
+    const r = rateY / 100 / 12;
+    const fee = sum * mfee / 100;
+    const rows = [];
+    let debt = sum;
+    const ann = r > 0 ? sum * r / (1 - Math.pow(1 + r, -n)) : sum / n;
+    for (let m = 1; m <= n; m++) {
+      const interest = debt * r;
+      let principal = scheme === "ann" ? ann - interest : sum / n;
+      if (m === n) principal = debt;           // close rounding residue
+      debt -= principal;
+      rows.push({ m, principal, interest, fee, pay: principal + interest + fee, debt: Math.max(0, debt) });
+    }
+    return rows;
+  }
+
+  function irrMonthly(received, pays) {
+    const npv = (r) => pays.reduce((s, p, i) => s + p / Math.pow(1 + r, i + 1), 0) - received;
+    let lo = -0.99, hi = 1;
+    if (npv(0) <= 0) return 0;
+    for (let i = 0; i < 200; i++) {
+      const mid = (lo + hi) / 2;
+      if (npv(mid) > 0) lo = mid; else hi = mid;
+    }
+    return (lo + hi) / 2;
+  }
+
+  // One offer → monthly payment (first and last), total paid, overpayment, real annual rate (NBU method: effective IRR).
+  function offer(o) {
+    const rows = schedule(o.sum, o.n, o.rate, o.mfee, o.scheme);
+    const oneTime = o.sum * o.ofee / 100;
+    const total = rows.reduce((a, x) => a + x.pay, 0) + oneTime;
+    const apr = (Math.pow(1 + irrMonthly(o.sum - oneTime, rows.map((x) => x.pay)), 12) - 1) * 100;
+    return { rows, oneTime, total, over: total - o.sum, apr, pay: rows[0].pay, last: rows[rows.length - 1].pay };
+  }
+  // Saved offers for comparison live in the hidden #cmp field (so they are in the shareable link):
+  // "sum-months-rate-mfee-ofee-scheme" joined by "_".
+  const KEYS = ["sum", "n", "rate", "mfee", "ofee", "scheme"];
+  const readSaved = () => (document.getElementById("cmp").value || "").split("_").filter(Boolean).map((t) => {
+    const v = t.split("-"); const o = {};
+    KEYS.forEach((k, i) => { o[k] = k === "scheme" ? (v[i] === "diff" ? "diff" : "ann") : Number(v[i]) || 0; });
+    return o;
+  }).filter((o) => o.sum > 0 && o.n >= 1);
+  const writeSaved = (list) => { document.getElementById("cmp").value = list.map((o) => KEYS.map((k) => o[k]).join("-")).join("_"); };
+  const same = (a, b) => KEYS.every((k) => a[k] === b[k]);
+  const pc = (x) => R.fmt(x, Number.isInteger(x) ? 0 : Number.isInteger(Math.round(x * 1000) / 100) ? 1 : 2);
+  const terms = (o, cur) => (o.sum !== cur.sum ? `${R.fmt(o.sum)} грн, ` : "") + `${o.n} мес., ${pc(o.rate)}% годовых` +
+    (o.mfee ? ` + ${pc(o.mfee)}% в месяц` : "") + (o.ofee ? ` + ${pc(o.ofee)}% разово` : "") + (o.scheme === "diff" ? ", тело равными частями" : "");
+
+  function compare(cur) {
+    const box = document.getElementById("compare");
+    if (!box.open) return;
+    let saved = readSaved();
+    const live = !saved.some((o) => same(o, cur));
+    const all = saved.map((o, i) => ({ o, name: `Предложение ${i + 1}`, i })).concat(live ? [{ o: cur, name: "Текущее предложение", i: -1 }] : []);
+    all.forEach((x) => { x.r = offer(x.o); });
+    const pay = (x) => x.o.scheme === "diff" ? `${R.fmt(x.r.pay)} → ${R.fmt(x.r.last)} грн/мес.` : `${R.fmt(x.r.pay)} грн/мес.`;
+    document.getElementById("r-offers").innerHTML = all.map((x) => `<li><div><b>${x.name}</b><small>${terms(x.o, cur)}</small>` +
+      `<span><i class="nw">${pay(x)}</i> · <i class="nw">переплата ${R.fmt(x.r.over)} грн</i> · <i class="nw"><b>${R.fmt(x.r.apr, 1)}%</b> годовых</i></span></div>` +
+      (x.i >= 0 ? `<button type="button" class="linkish" data-del="${x.i}" aria-label="Убрать ${x.name}">Убрать</button>`
+        : saved.length < 3 ? `<button type="button" class="linkish" data-add>Запомнить</button>` : "") + `</li>`).join("");
+    let v = "";
+    if (all.length < 2) v = "Измените условия сверху на другое предложение, и здесь появится сравнение.";
+    else {
+      const min = Math.min(...all.map((x) => x.r.apr)), max = Math.max(...all.map((x) => x.r.apr));
+      const best = all.filter((x) => x.r.apr - min < 0.05);
+      const low = [...all].sort((a, b) => a.r.over - b.r.over)[0];
+      const nm = (x) => x.name.toLowerCase();
+      if (max - min < 0.05) v = `По стоимости одинаковые: ${R.fmt(min, 1)}% годовых.`;
+      else v = (best.length > 1 ? `<b>Самые дешёвые: ${best.map(nm).join(" и ")}</b>, по ${R.fmt(min, 1)}% годовых` : `<b>Самое дешёвое: ${nm(best[0])}</b>, ${R.fmt(min, 1)}% годовых`) +
+        ` против ${R.fmt(max, 1)}% у самого дорогого.`;
+      if (!best.includes(low) && low.r.over < best[0].r.over - 0.5)
+        v += ` Самая маленькая переплата у «${low.name}» (${R.fmt(low.r.over)} грн): там короче срок или меньше сумма, хотя ставка выше.`;
+    }
+    document.getElementById("r-cmp").innerHTML = v;
+  }
+
+  function calc() {
+    const sum = R.num("sum");
+    const n = Math.max(1, Math.round(R.num("months")));
+    const rate = R.num("rate"), mfee = R.num("mfee"), ofee = R.num("ofee");
+    const scheme = R.radio("scheme");
+    if (sum <= 0) return;
+    const rows = schedule(sum, n, rate, mfee, scheme);
+    const oneTime = sum * ofee / 100;
+    const total = rows.reduce((s, x) => s + x.pay, 0) + oneTime;
+    const received = sum - oneTime;
+    const rm = irrMonthly(received, rows.map((x) => x.pay));
+    const apr = (Math.pow(1 + rm, 12) - 1) * 100;
+
+    if (scheme === "ann") {
+      document.getElementById("r-paylabel").textContent = "Ежемесячный платёж";
+      document.getElementById("r-pay").textContent = R.money(rows[0].pay);
+    } else {
+      document.getElementById("r-paylabel").textContent = "Платёж: первый → последний";
+      document.getElementById("r-pay").textContent = `${R.fmt(rows[0].pay)} → ${R.fmt(rows[n - 1].pay)} грн`;
+    }
+    document.getElementById("r-total").textContent = R.money(total);
+    document.getElementById("r-over").textContent = R.money(total - sum) + ` (${R.fmt((total - sum) / sum * 100, 1)}%)`;
+    document.getElementById("r-apr").textContent = R.fmt(apr, 1) + "%";
+    R.split("r-split", [{ l: "Взятая в долг сумма", v: sum }, { l: "Проценты", v: rows.reduce((a, x) => a + x.interest, 0) }, { l: "Комиссии", v: rows.reduce((a, x) => a + x.fee, 0) + oneTime }]);
+    document.getElementById("r-ctx").textContent = total - sum > 0.5
+      ? `Каждая взятая в долг 1 000 грн обойдётся в ${R.fmt(1000 * total / sum)} грн` : "Переплаты нет";
+    document.querySelectorAll("#presets .chip").forEach((b) => {
+      const set = JSON.parse(b.dataset.set);
+      b.classList.toggle("on", rate === set.rate && mfee === set.mfee && ofee === set.ofee);
+    });
+
+    const summary = (nn, rr, mf) => {
+      const rws = schedule(sum, nn, rr, mf, scheme);
+      const tot = rws.reduce((a, x) => a + x.pay, 0) + oneTime;
+      return `${R.fmt(rws[0].pay)} грн/мес, переплата ${R.fmt(tot - sum)} грн`;
+    };
+    const wi = [];
+    if (n !== 6) wi.push(["На 6 месяцев", summary(6, rate, mfee), { months: 6 }]);
+    if (n !== 24) wi.push(["На 24 месяца", summary(24, rate, mfee), { months: 24 }]);
+    if (mfee > 0) wi.push(["Без ежемесячной комиссии", summary(n, rate, 0), { mfee: 0 }]);
+    const wbox = document.getElementById("r-whatif");
+    wbox.hidden = !wi.length;
+    wbox.querySelector("ul").innerHTML = wi.map(([label, txt], k) =>
+      `<li><button type="button" class="linkish" data-k="${k}">${label}</button><span>${txt}</span></li>`).join("");
+    wbox.onclick = (e) => {
+      const b = e.target.closest("button[data-k]");
+      if (!b) return;
+      const set = wi[b.dataset.k][2];
+      for (const k in set) document.getElementById(k).value = set[k];
+      document.getElementById("calc").dispatchEvent(new Event("input"));
+    };
+
+    const notes = [];
+    if (rate === 0 && (mfee > 0 || ofee > 0) && apr > 0.5)
+      notes.push(`Процентов нет, но с комиссиями кредит стоит ${R.fmt(apr, 1)}% годовых.`);
+    if (mfee > 0) notes.push(`Ежемесячная комиссия ${R.fmt(mfee, 2)}% × 12 = ${R.fmt(mfee * 12, 1)}% в год, но начисляется на начальную сумму, поэтому реальная ставка выше.`);
+    document.getElementById("r-note").innerHTML = notes.map((x) => `<div class="note info">${x}</div>`).join("");
+    compare({ sum, n, rate, mfee, ofee, scheme });
+
+    const show = rows.length <= 60 ? rows : rows.slice(0, 24).concat([null], rows.slice(-12));
+    document.getElementById("sched").innerHTML =
+      "<tr><th>Мес.</th><th>Тело</th><th>Проценты</th><th>Комиссия</th><th>Платёж</th><th>Остаток</th></tr>" +
+      show.map((x) => x ? `<tr><td>${x.m}</td><td>${R.fmt(x.principal, 2)}</td><td>${R.fmt(x.interest, 2)}</td><td>${R.fmt(x.fee, 2)}</td><td>${R.fmt(x.pay, 2)}</td><td>${R.fmt(x.debt, 2)}</td></tr>`
+        : `<tr><td colspan="6">…</td></tr>`).join("");
+  }
+  const form = document.getElementById("calc");
+  document.getElementById("presets").addEventListener("click", (e) => {
+    const b = e.target.closest(".chip");
+    if (!b) return;
+    const set = JSON.parse(b.dataset.set);
+    for (const k in set) document.getElementById(k).value = set[k];
+    form.dispatchEvent(new Event("input"));
+  });
+  const cbox = document.getElementById("compare");
+  const current = () => ({ sum: R.num("sum"), n: Math.max(1, Math.round(R.num("months"))), rate: R.num("rate"), mfee: R.num("mfee"), ofee: R.num("ofee"), scheme: R.radio("scheme") });
+  const changed = () => form.dispatchEvent(new Event("change"));
+  cbox.addEventListener("toggle", () => {
+    // Opening the block starts a comparison with the terms already entered as offer 1.
+    if (cbox.open && !readSaved().length) { writeSaved([current()]); changed(); } else calc();
+  });
+  cbox.addEventListener("click", (e) => {
+    const del = e.target.closest("[data-del]"), add = e.target.closest("[data-add]");
+    if (!del && !add) return;
+    const list = readSaved();
+    if (del) list.splice(Number(del.dataset.del), 1); else list.push(current());
+    writeSaved(list.slice(0, 3));
+    changed();
+  });
+  R.bind(form, calc);
+  if (readSaved().length) cbox.open = true;
+})();
+</script>

@@ -3,19 +3,22 @@
 (function () {
   const KEY = "rahuy-recent";
   const recent = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; } };
-  const root = (document.querySelector(".logo")?.getAttribute("href") || "./").replace(/\/?$/, "/");
+  const RU = document.documentElement.lang === "ru";
+  const T = (uk, ru) => (RU ? ru : uk);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const ago = (t) => {
     const m = Math.round((Date.now() - t) / 60000);
-    if (m < 2) return "щойно";
-    if (m < 60) return `${m} хв тому`;
+    if (m < 2) return T("щойно", "только что");
+    if (m < 60) return T(`${m} хв тому`, `${m} мин назад`);
     const h = Math.round(m / 60);
-    if (h < 24) return `${h} год тому`;
+    if (h < 24) return T(`${h} год тому`, `${h} ч назад`);
     const d = Math.round(h / 24);
-    return d === 1 ? "вчора" : `${d} дн. тому`;
+    return d === 1 ? T("вчора", "вчера") : T(`${d} дн. тому`, `${d} дн. назад`);
   };
-  const recentItems = () => recent().map((r) =>
-    `<li><a href="${esc(root + r.path.replace(/^\//, "") + (r.hash || ""))}"><span><b>${esc(r.tool)}</b>${r.label ? `<small>${esc(r.label)}</small>` : ""}<em>${esc(r.value)}</em></span><time>${ago(r.t)}</time></a></li>`).join("");
+  // Saved by calc.js as an absolute path of this site (/router-vid-poverbanka/ or /ru/…); only the current language
+  // is listed, and anything that is not a plain path of ours is skipped.
+  const recentItems = () => recent().filter((r) => /^\/[\w\-\/]*$/.test(r.path || "") && r.path.startsWith("/ru/") === RU).map((r) =>
+    `<li><a href="${esc(r.path + (/^#[\w\-=&.,%+]*$/.test(r.hash || "") ? r.hash : ""))}"><span><b>${esc(r.tool)}</b>${r.label ? `<small>${esc(r.label)}</small>` : ""}<em>${esc(r.value)}</em></span><time>${ago(r.t)}</time></a></li>`).join("");
 
   // Filter items marked data-s inside groups marked data-group; hide empty groups; show the "nothing found" note.
   function filterer(input, scope, empty) {
@@ -70,6 +73,12 @@
     }
   }
 })();
+
+// Language switch (UA | RU in the header): the other language opens with the same calculation (the address keeps
+// the calculator's fields after #). Ukrainian is the default; nothing switches by itself.
+document.querySelectorAll("a.lang-alt").forEach((a) => a.addEventListener("click", () => {
+  if (location.hash.length > 1 && /[=&]/.test(location.hash)) a.href = a.href.split("#")[0] + location.hash;
+}));
 
 // Offline: the service worker saves the outage calculators after the first visit (see src/sw.js).
 if ("serviceWorker" in navigator && window.isSecureContext) {

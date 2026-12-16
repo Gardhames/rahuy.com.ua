@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://bank.gov.ua https://cloudflareinsights.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор мощности инвертора: какой нужен для дома</title>
+<meta name="description" content="Какой мощности инвертор нужен для квартиры, газового котла или холодильника. Учитывает пусковые токи, разницу ВА и Вт и напряжение 12, 24 или 48 В.">
+<link rel="canonical" href="https://rahuy.com.ua/ru/potuzhnist-invertora/">
+<link rel="alternate" hreflang="uk" href="https://rahuy.com.ua/potuzhnist-invertora/">
+<link rel="alternate" hreflang="ru" href="https://rahuy.com.ua/ru/potuzhnist-invertora/">
+<link rel="alternate" hreflang="x-default" href="https://rahuy.com.ua/potuzhnist-invertora/">
+<meta property="og:title" content="Калькулятор мощности инвертора: какой нужен для дома">
+<meta property="og:description" content="Какой мощности инвертор нужен для квартиры, газового котла или холодильника. Учитывает пусковые токи, разницу ВА и Вт и напряжение 12, 24 или 48 В.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rahuy.com.ua/ru/potuzhnist-invertora/">
+<meta property="og:locale" content="ru_UA">
+<meta property="og:site_name" content="Рахуй">
+<meta property="og:image" content="https://rahuy.com.ua/ru/potuzhnist-invertora/og.png?v=5b24bdee">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#eef1f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f131a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="preload" href="../../unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../golos-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=274c0cfb">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Мощность инвертора","url":"https://rahuy.com.ua/ru/potuzhnist-invertora/","description":"Какой мощности инвертор нужен для квартиры, газового котла или холодильника. Учитывает пусковые токи, разницу ВА и Вт и напряжение 12, 24 или 48 В.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ru","offers":{"@type":"Offer","price":"0","priceCurrency":"UAH"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Какой мощности инвертор нужен для газового котла?","acceptedAnswer":{"@type":"Answer","text":"300 Вт (или 500 ВА), если вместе с котлом работают роутер и две лампы. Если будет работать ещё и холодильник, берите 800 Вт. Автоматика и насос котла берут около 120 Вт, а при старте насоса до 360 Вт. Котлу нужна чистая синусоида."}},{"@type":"Question","name":"Какой инвертор нужен для холодильника?","acceptedAnswer":{"@type":"Answer","text":"Не меньше 600 Вт с чистой синусоидой для холодильника с роутером и светом. Компрессор работает на 100–200 Вт, но при старте берёт в несколько раз больше: в замерах ITC.ua холодильник с наклейкой 120 Вт тянул 740–750 Вт."}},{"@type":"Question","name":"Какой мощности инвертор нужен для квартиры?","acceptedAnswer":{"@type":"Answer","text":"800 Вт хватит для холодильника, котла, телевизора, роутера и света. С микроволновкой нужно уже 2,5 кВт, с электрочайником или стиральной машиной с нагревом воды 2,5–3 кВт. Важно только то, что работает одновременно: посчитайте свой набор в калькуляторе выше."}},{"@type":"Question","name":"Чем отличаются ВА и Вт на инверторе?","acceptedAnswer":{"@type":"Answer","text":"У инверторов Вт обычно около 80% от ВА: Victron на 1600 ВА выдаёт 1300 Вт. ВА (вольт-амперы) это полная мощность, а Вт та, которую реально может взять техника. У ИБП для компьютеров разница больше: APC Back-UPS на 1000 ВА рассчитан только на 600 Вт. Сравнивайте нагрузку именно с ваттами."}},{"@type":"Question","name":"Какой инвертор брать: 12, 24 или 48 В?","acceptedAnswer":{"@type":"Answer","text":"12 В для инверторов до 3000 ВА, 24 В до 5000 ВА и 48 В для более мощных, так советует Victron. Чем больше мощность, тем выше должно быть напряжение, иначе ток и кабели становятся слишком большими. Уже при 1,5 кВт на 12 В ток достигает около 140 А, поэтому для таких систем удобнее 24 В."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Калькуляторы","item":"https://rahuy.com.ua/ru/"},{"@type":"ListItem","position":2,"name":"Мощность инвертора","item":"https://rahuy.com.ua/ru/potuzhnist-invertora/"}]}</script>
+</head>
+<body data-tool="Мощность инвертора">
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../"><span class="logo-key" aria-hidden="true">=</span>Рахуй</a>
+    <nav><details class="menu"><summary>Калькуляторы</summary><div class="menu-panel">
+<label class="menu-search"><span class="eq-key" aria-hidden="true">=</span><input type="search" placeholder="что считаем?" aria-label="Найти калькулятор" autocomplete="off"></label>
+<div class="menu-recent" hidden><p class="menu-h">Вы считали</p><ul></ul></div>
+<div class="menu-group" data-group><p class="menu-h">Когда отключают свет</p><ul><li data-s="сколько проработает аккумулятор на сколько хватит аккумулятора с инвертором во время отключения света аккумулятор акб инвертор отключения свет блэкаут ампер час зарядная станция агм lifepo4 акумулятор"><a href="../akumulyator-invertor/"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="16.5" height="10" rx="2.2"/><path d="M21.5 10.5v3"/><path d="M11.6 8.8 9 12.2h3.6L10 15.6"/></svg></span><span><b>Сколько проработает аккумулятор</b><small>На сколько хватит аккумулятора с инвертором во время отключения света</small></span></a></li><li data-s="мощность инвертора какой инвертор нужен для котла, холодильника или квартиры инвертор мощность ватт котел холодильник ибп генератор зарядная станция інвертор потужність"><a href="../potuzhnist-invertora/"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.4"/><path d="M6.5 12c1-2.6 2.2-2.6 3.2 0s2.2 2.6 3.2 0"/><path d="M15.8 9.8h2.4M15.8 14.2h2.4"/></svg></span><span><b>Мощность инвертора</b><small>Какой инвертор нужен для котла, холодильника или квартиры</small></span></a></li><li data-s="роутер от повербанка на сколько хватит повербанка для роутера и оптики роутер повербанк интернет оптика onu wifi отключения свет starlink старлинк"><a href="../router-vid-poverbanka/"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M6.5 13V9M17.5 13V9"/><path d="M7 16.5h.01M10 16.5h.01"/><path d="M9.8 7.2a3.2 3.2 0 0 1 4.4 0"/><path d="M8 5a6 6 0 0 1 8 0"/></svg></span><span><b>Роутер от повербанка</b><small>На сколько хватит повербанка для роутера и оптики</small></span></a></li><li data-s="расход топлива генератора сколько бензина или дизеля ест генератор за час и сколько это стоит генератор бензин дизель топливо расход литров в час канистра отключения света витрата паливо"><a href="../vytrata-palyva-heneratora/"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 20.5V5A1.5 1.5 0 0 1 6 3.5h6A1.5 1.5 0 0 1 13.5 5v15.5"/><path d="M3 20.5h12"/><path d="M7 7h4v3.5H7z"/><path d="M13.5 9.5h1.5a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 0 3 0V8.5l-2.5-2.5"/></svg></span><span><b>Расход топлива генератора</b><small>Сколько бензина или дизеля ест генератор за час и сколько это стоит</small></span></a></li></ul></div><div class="menu-group" data-group><p class="menu-h">Деньги и налоги</p><ul><li data-s="кредитный калькулятор и рассрочка платёж, переплата и реальная годовая ставка с комиссиями, даже если пишут «0%» кредит рассрочка оплата частями проценты ставка заём займ переплата розстрочка"><a href="../kredyt-rozstrochka/"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.4"/><path d="M2.5 9.5h19"/><path d="M6.5 15h4"/><path d="M15 15.5l3-3"/><circle cx="15.2" cy="12.7" r=".6"/><circle cx="17.8" cy="15.3" r=".6"/></svg></span><span><b>Кредитный калькулятор и рассрочка</b><small>Платёж, переплата и реальная годовая ставка с комиссиями, даже если пишут «0%»</small></span></a></li><li data-s="калькулятор зарплаты на руки сколько останется после ндфл и военного сбора. или наоборот: сколько начислить, чтобы получить нужную сумму зарплата на руки ндфл налоги оклад минималка военный сбор пдфо зарплати"><a href="../zarplata-na-ruky/"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h14.5a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H5.5A2.5 2.5 0 0 1 3 17.5V6.5A2.5 2.5 0 0 1 5.5 4H16v3.5"/><path d="M20.5 11.5h-4a1.75 1.75 0 0 0 0 3.5h4"/></svg></span><span><b>Калькулятор зарплаты на руки</b><small>Сколько останется после НДФЛ и военного сбора. Или наоборот: сколько начислить, чтобы получить нужную сумму</small></span></a></li><li data-s="калькулятор фоп 2026 единый налог, военный сбор и есв для 1, 2 и 3 группы. доход в долларах или евро по курсу нбу фоп налоги единый налог есв военный сбор группа предприниматель декларация податки єсв"><a href="../kalkulyator-fop/"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h5"/></svg></span><span><b>Калькулятор ФОП 2026</b><small>Единый налог, военный сбор и ЕСВ для 1, 2 и 3 группы. Доход в долларах или евро по курсу НБУ</small></span></a></li><li data-s="калькулятор ндс выделить ндс из суммы или начислить сверху: 20%, 14%, 7%, сумма прописью для счёта ндс налог на добавленную стоимость выделить начислить сумма без ндс с ндс прописью счёт 20% 14% 7% пдв"><a href="../kalkulyator-pdv/"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 5.5l-13 13"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><span><b>Калькулятор НДС</b><small>Выделить НДС из суммы или начислить сверху: 20%, 14%, 7%, сумма прописью для счёта</small></span></a></li></ul></div><div class="menu-group" data-group><p class="menu-h">Дом и коммуналка</p><ul><li data-s="калькулятор коммунальных услуг свет день/ночь, газ и вода за месяц по тарифам вашего города коммуналка свет газ вода тарифы платёжка платежка счет счетчик комуналка світло"><a href="../kalkulyator-komunalnykh-posluh/"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span><span><b>Калькулятор коммунальных услуг</b><small>Свет день/ночь, газ и вода за месяц по тарифам вашего города</small></span></a></li><li data-s="сколько потребляет техника сколько квт·ч и гривен в месяц берёт каждый прибор дома потребление электроэнергии расход приборы техника холодильник бойлер обогреватель кондиционер стиральная машина телевизор компьютер чайник квт киловатт свет сколько мотает споживання"><a href="../spozhyvannia-elektroenerhii/"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v5M15 3v5"/><path d="M6.5 8h11v3a5.5 5.5 0 0 1-11 0z"/><path d="M12 16.5V21"/></svg></span><span><b>Сколько потребляет техника</b><small>Сколько кВт·ч и гривен в месяц берёт каждый прибор дома</small></span></a></li><li data-s="тарифы на коммунальные услуги свет, газ и вода по городам: что действует сейчас и что изменится тарифы цена свет газ вода коммуналка жкх жкп тарифи світло"><a href="../taryfy-komunalni-posluhy/"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9z"/><circle cx="8.5" cy="8.5" r="1.4"/><path d="M11 14.5l3-3"/></svg></span><span><b>Тарифы на коммунальные услуги</b><small>Свет, газ и вода по городам: что действует сейчас и что изменится</small></span></a></li></ul></div><p class="menu-empty" hidden>Такого калькулятора пока нет. <a href="mailto:rahuy.com.ua@gmail.com?subject=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D0%B0%D0%BB%D1%8C%D0%BA%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80">Напишите, что посчитать</a>, мы сделаем.</p>
+</div></details><span class="lang-switch" role="group" aria-label="Язык сайта"><a class="lang-alt" href="../../potuzhnist-invertora/" hreflang="uk" lang="uk" title="Українською">UA</a><span class="lang-cur" aria-current="true" lang="ru">RU</span></span><a class="tg-link" href="https://t.me/rahuy_calc" rel="noopener">Telegram</a></nav>
+  </div>
+</header>
+<div class="bar" hidden data-nosnippet role="region" aria-label="Краткий ответ"><div><small></small><b></b></div><button type="button">Подробнее</button></div>
+<main class="wrap">
+<nav class="crumbs" aria-label="Вы здесь"><a href="../">Калькуляторы</a> › <a href="../#svitlo">Когда отключают свет</a> <span class="step">шаг 1 из 3</span></nav>
+<script src="../../calc.js?v=af06ccc6"></script>
+<h1>Какой мощности инвертор нужен: калькулятор</h1>
+<p class="byline">Проверено и обновлено <time datetime="2026-12-10">10 декабря 2026</time> · <a href="#yak-rakhuiemo">как считаем и источники</a></p>
+<p class="lead">Отметьте технику, которая будет работать одновременно. Калькулятор добавит пусковой ток и запас 25% и подскажет, что искать на коробке.</p>
+
+<div class="calc-layout">
+<form id="calc" class="panel" onsubmit="return false">
+  <fieldset class="group">
+    <legend>Что будет работать одновременно</legend>
+    <div class="chips" id="presets" aria-label="Готовые сценарии">
+      <button type="button" class="chip" data-p="0">Котел</button>
+      <button type="button" class="chip" data-p="1">Холодильник</button>
+      <button type="button" class="chip" data-p="2">Котел и холодильник</button>
+      <button type="button" class="chip" data-p="3">Квартира с микроволновкой</button>
+      <button type="button" class="chip" data-p="4">Дом с насосом</button>
+    </div>
+    <div class="loads" id="loads">
+      <div class="load-row load-head"><span>Прибор</span><span>Мощность</span><span>Сколько</span></div>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label for="extra">Что-то ещё, <span class="nw">суммарно <button type="button" class="tip" aria-label="Пояснение" data-tip="Суммарная мощность другой техники без мотора: лампы, зарядки, обогреватель.">i</button></span></label>
+      <div class="unit"><input id="extra" type="text" autocomplete="off" inputmode="decimal" max="30000" min="0" value="0"><span>Вт</span></div>
+    </div>
+  </fieldset>
+
+  <fieldset class="group">
+    <legend>Проверить свой инвертор</legend>
+    <div class="field">
+      <label for="have">Мощность инвертора, который уже есть или <span class="nw">присматриваете <button type="button" class="tip" aria-label="Пояснение" data-tip="Оставьте 0, если ещё не выбрали. Если на коробке только ВА, умножьте их на 0,8.">i</button></span></label>
+      <div class="unit"><input id="have" type="text" autocomplete="off" inputmode="decimal" max="30000" min="0" value="0"><span>Вт</span></div>
+    </div>
+  </fieldset>
+
+  <details class="group more">
+    <summary>Точные настройки</summary>
+    <div class="grid" style="margin-top:14px">
+      <div class="field">
+        <label for="margin">Запас <span class="nw">мощности <button type="button" class="tip" aria-label="Пояснение" data-tip="Производители советуют 20–25% сверх суммы нагрузки: в жару и на пределе инвертор отдаёт меньше.">i</button></span></label>
+        <div class="unit"><input id="margin" type="text" autocomplete="off" inputmode="decimal" min="0" max="100" value="25"><span>%</span></div>
+      </div>
+      <div class="field">
+        <label for="surge">Пик инвертора от номинала <button type="button" class="tip" aria-label="Что это" data-tip="Во сколько раз инвертор может превысить свою номинальную мощность на несколько секунд, пока запускается мотор. У хороших моделей пишут 2 и больше (Victron на 1300 Вт держит 3000 Вт), но дешёвые держат пик лишь доли секунды. Берём 1,5 с запасом. Если в характеристиках вашего инвертора указана пиковая мощность, разделите её на номинальную.">i</button></label>
+        <div class="unit"><input id="surge" type="text" autocomplete="off" inputmode="decimal" min="1" max="4" step="0.1" value="1.5"><span>×</span></div>
+      </div>
+    </div>
+  </details>
+</form>
+
+<aside>
+  <div class="result lcd" data-nosnippet aria-live="polite">
+    <div class="label">Нужен инвертор на</div>
+    <div class="big" id="r-big">—</div>
+    <div class="sub" id="r-sub"></div>
+    <div class="ctx" id="r-ctx"></div>
+    <dl>
+      <dt>Работает одновременно</dt><dd id="r-run">—</dd>
+      <dt>Пик при <span class="nw">старте <button type="button" class="tip" aria-label="Пояснение" data-tip="Холодильник, насос или котел при старте берут в несколько раз больше, чем в работе. Инвертор должен выдержать этот короткий пик.">i</button></span></dt><dd id="r-peak">—</dd>
+      <dt>Если на коробке <span class="nw">ВА <button type="button" class="tip" aria-label="Пояснение" data-tip="Некоторые инверторы и ИБП пишут мощность в вольт-амперах. Для инвертора делим ватты на 0,8, для ИБП на 0,6.">i</button></span></dt><dd id="r-va">—</dd>
+      <dt>Если это ИБП для ПК</dt><dd id="r-ups">—</dd>
+      <dt>Напряжение аккумуляторов</dt><dd id="r-volt">—</dd>
+      <dt>Ток из аккумулятора</dt><dd id="r-amps">—</dd>
+    </dl>
+  </div>
+  <div class="whatif" id="r-have" hidden>
+    <p class="whatif-title">Ваш инвертор</p>
+    <ul></ul>
+  </div>
+  <div class="whatif" id="r-whatif" hidden>
+    <p class="whatif-title">А если не включать вместе</p>
+    <ul></ul>
+  </div>
+  <div class="notes" id="r-note"></div>
+<nav class="nextsteps" aria-label="Что посчитать дальше"><p class="next-title">Дальше</p><ul><li><a href="../akumulyator-invertor/"><small>Подготовка к отключениям, шаг 2 из 3</small><b>Сколько проработает аккумулятор</b></a></li><li><a href="../router-vid-poverbanka/"><small>Подготовка к отключениям, шаг 3 из 3</small><b>Роутер от повербанка</b></a></li></ul></nav>
+</aside>
+</div>
+
+<div class="secs">
+<details class="sec"><summary><h2 id="pryklady">Какой мощности инвертор нужен для котла, холодильника и квартиры</h2></summary>
+<div class="sec-body">
+<p>Запас 25%, при старте инвертор выдерживает полтора номинала. Нажмите на строку, чтобы открыть её в калькуляторе.</p>
+<div class="panel table-panel scroll" tabindex="0" role="region" aria-label="Таблица: Какой мощности инвертор нужен для котла, холодильника и квартиры">
+<table class="data" id="ref-table">
+  <tr><th>Что работает одновременно</th><th>Всего</th><th>Пик</th><th>Инвертор</th></tr>
+</table>
+</div>
+<p>Главное правило видно из таблицы: размер инвертора задают самый мощный прибор и самый большой пусковой ток, а количество мелкой техники почти не важно. Холодильнику на 150 Вт нужен больший инвертор, чем ноутбуку, роутеру и свету вместе.</p>
+
+</div></details>
+<details class="sec"><summary><h2 id="puskova">Пусковая мощность холодильника, насоса и котла</h2></summary>
+<div class="sec-body">
+<p>Моторы и компрессоры в момент запуска берут в несколько раз больше, чем во время работы. Это длится меньше секунды, но если инвертор не выдержит пика, он выключится от перегрузки. Калькулятор берёт такие значения:</p>
+<div class="panel table-panel scroll" tabindex="0" role="region" aria-label="Таблица: Пусковая мощность холодильника, насоса и котла">
+<table class="data" id="start-table">
+  <tr><th>Прибор</th><th>Работает, Вт</th><th>При старте, Вт</th><th>Синусоида</th></tr>
+</table>
+</div>
+<p>Для холодильника в таблице взята мощность работающего компрессора: для размера инвертора важна именно она. В <a href="https://itc.ua/ua/articles/yak-rozrahuvaty-potuzhnist-pobutovyh-pryladiv-pered-kupivleyu-generatora/" rel="noopener">замерах ITC.ua</a> холодильник с наклейкой 120 Вт при старте брал 740–750 Вт, а микроволновка с надписью 700 Вт больше 1100 Вт. У микроволновки на коробке пишут мощность микроволн, а из розетки она берёт больше: Beko MGF20210X с микроволнами 800 Вт имеет <a href="https://www.beko.com/ua-uk/produkcia/nastilni-mikrohvilovi-peci/mikrohvilova-pic-z-grilem-20-l-800-vt-mgf20210x" rel="noopener">общую мощность 1270 Вт</a>.</p>
+<p>Котлу, холодильнику и насосам нужна чистая синусоида. Инвертор с «модифицированной» синусоидой подходит для ламп, зарядок и ноутбука, но моторы от него греются и гудят, а автоматика котла может выдавать ошибку.</p>
+
+</div></details>
+<details class="sec"><summary><h2 id="va-vt">ВА и Вт: что смотреть на коробке</h2></summary>
+<div class="sec-body">
+<p>Часто на инверторе крупными цифрами пишут вольт-амперы (ВА, VA), а техника потребляет ватты (Вт, W). Ватты всегда меньше:</p>
+<ul>
+  <li><strong>Инверторы:</strong> Вт примерно 80% от ВА. Например, <a href="https://www.victronenergy.com/upload/documents/Datasheet-Inverter-Smart-1600VA-5000VA-EN-.pdf" rel="noopener">Victron Inverter Smart</a> на 1600 ВА выдаёт 1300 Вт, на 3000 ВА выдаёт 2400 Вт.</li>
+  <li><strong>ИБП для компьютеров:</strong> часто только 60%. <a href="https://www.se.com/in/en/product/BX1000UXI" rel="noopener">APC Back-UPS на 1000 ВА</a> рассчитан на 600 Вт.</li>
+</ul>
+<p>Если в характеристиках есть и ВА, и Вт, сравнивайте нагрузку с ваттами. Если есть только ВА, калькулятор показывает, сколько ВА искать для обоих случаев.</p>
+
+</div></details>
+<details class="sec"><summary><h2 id="napruga">Аккумулятор на 12, 24 или 48 В</h2></summary>
+<div class="sec-body">
+<p>Инвертор берёт из аккумулятора ток, равный мощности, делённой на напряжение. Киловатт на 12 В это уже больше 90 А, и для такого тока нужны толстые короткие кабели. Victron в <a href="https://www.victronenergy.com/media/pg/The_Wiring_Unlimited_book/en/dc-wiring.html" rel="noopener">руководстве по подключению</a> советует такие пределы:</p>
+<div class="panel table-panel scroll" tabindex="0" role="region" aria-label="Таблица: Аккумулятор на 12, 24 или 48 В">
+<table class="data">
+  <tr><th>Напряжение аккумуляторов</th><th>Инвертор</th></tr>
+  <tr><td>12 В</td><td>до 3000 ВА</td></tr>
+  <tr><td>24 В</td><td>до 5000 ВА</td></tr>
+  <tr><td>48 В</td><td>от 5000 ВА</td></tr>
+</table>
+</div>
+<p>Там же правило для кабеля длиной до 5 метров: сечение в мм² примерно равно току, делённому на 3. Для 200 А выходит около 66 мм². Поэтому для нагрузки от 1,5 кВт удобнее брать систему на 24 В: ток вдвое меньше, кабели тоньше. Сколько продержит такая система, посчитайте в калькуляторе <a href="../akumulyator-invertor/">сколько проработает аккумулятор с инвертором</a>.</p>
+
+</div></details>
+<details class="sec"><summary><h2 id="yak-rakhuiemo">Как считает калькулятор</h2></summary>
+<div class="sec-body">
+<ol>
+  <li><strong>Рабочая мощность:</strong> сумма всего, что работает одновременно. Пример: роутер 15 Вт, котел 120 Вт, холодильник 150 Вт, телевизор 80 Вт и 3 лампы по 9 Вт дают 392 Вт.</li>
+  <li><strong>Пик при старте:</strong> к рабочей мощности добавляем самый большой пусковой скачок одного прибора. Моторы редко запускаются в одно и то же мгновение, поэтому считаем один. В примере это холодильник: 150 × 5 − 150 = 600 Вт, всего 992 Вт.</li>
+  <li><strong>Размер инвертора:</strong> большее из двух чисел. Рабочая мощность плюс запас 25% (392 × 1,25 = 490 Вт) или пик, делённый на то, что инвертор держит при старте (992 ÷ 1,5 = 661 Вт). Округляем вверх до типового размера: 800 Вт.</li>
+  <li><strong>ВА:</strong> делим ватты на 0,8 для инвертора и на 0,6 для ИБП, тоже с округлением до типовых моделей.</li>
+  <li><strong>Ток из аккумулятора:</strong> рабочая мощность ÷ (напряжение × 0,9), где 0,9 это КПД инвертора.</li>
+</ol>
+<p>Запас 20–25% сверх суммы нагрузки советуют производители, например <a href="https://energy.ecoflow.com/us/blog/what-size-inverter-do-i-need-simple-guide" rel="noopener">EcoFlow</a>. Он нужен, потому что инвертор в жару или при долгой работе на пределе отдаёт меньше: тот же Victron на 1300 Вт при 40 °C держит только 1200 Вт. Данные производителей проверены 10 декабря 2026 года.</p></div></details>
+</div>
+
+<script>
+(function () {
+  // [name, running W, start multiplier, needs pure sine]
+  const devices = [
+    ["Роутер + ONU (оптика)", 15, 1, 0],
+    ["Ноутбук", 60, 1, 0],
+    ["ПК с монитором", 300, 1, 0],
+    ["Телевизор", 80, 1, 0],
+    ["LED-лампа", 9, 1, 0],
+    ["Холодильник (компрессор)", 150, 5, 1],
+    ["Газовый котел", 120, 3, 1],
+    ["Насос отопления", 60, 3, 1],
+    ["Насосная станция", 800, 3, 1],
+    ["Стиральная машина с нагревом", 2000, 1, 1],
+    ["Микроволновка", 1300, 1.5, 0],
+    ["Электрочайник", 2000, 1, 0],
+  ];
+  const presets = [
+    ["Котел", { 0: 1, 6: 1, 4: 2 }],
+    ["Холодильник", { 0: 1, 5: 1, 4: 2 }],
+    ["Котел и холодильник", { 0: 1, 3: 1, 4: 3, 5: 1, 6: 1 }],
+    ["Квартира с микроволновкой", { 0: 1, 1: 1, 3: 1, 4: 4, 5: 1, 10: 1 }],
+    ["Дом с насосом", { 0: 1, 3: 1, 4: 4, 5: 1, 6: 1, 8: 1 }],
+  ];
+  const SIZES = [300, 500, 600, 800, 1000, 1200, 1500, 2000, 2500, 3000, 3500, 4000, 5000, 6000, 8000, 10000, 12000, 15000];
+  const up = (x) => SIZES.find((v) => v >= x - 1e-9) || Math.ceil(x / 1000) * 1000;
+  const kw = (w) => w >= 1000 ? R.fmt(w / 1000, w % 1000 ? 1 : 0) + " кВт" : R.fmt(w) + " Вт";
+
+  function size(watts, qty, extra, margin, surge) {
+    let run = extra, jump = 0, top = -1, sine = false;
+    watts.forEach((w, i) => {
+      const q = qty[i] || 0;
+      if (q <= 0) return;
+      run += w * q;
+      const j = w * (devices[i][2] - 1);
+      if (j > jump) { jump = j; top = i; }
+      if (devices[i][3]) sine = true;
+    });
+    const peak = run + jump;
+    const need = Math.max(run * (1 + margin / 100), peak / surge);
+    return { run, peak, need, rec: run > 0 ? up(need) : 0, top, sine };
+  }
+
+  const form = document.getElementById("calc");
+  const box = document.getElementById("loads");
+  devices.forEach(([name, w], i) => {
+    const row = document.createElement("div");
+    row.className = "load-row";
+    row.innerHTML = `<span class="name">${name}</span>
+      <div class="unit"><input type="text" autocomplete="off" inputmode="decimal" max="10000" min="0" value="${w}" id="w${i}" aria-label="${name}, мощность в ваттах"><span>Вт</span></div>
+      <div class="stepper"><button type="button" data-step="-1" data-i="${i}" aria-label="Меньше">−</button><input type="text" autocomplete="off" inputmode="numeric" max="50" min="0" step="1" value="${presets[2][1][i] || 0}" id="q${i}" aria-label="${name}, количество"><button type="button" data-step="1" data-i="${i}" aria-label="Больше">+</button></div>`;
+    box.appendChild(row);
+  });
+  const devRows = R.devices(box, devices.map((d) => d[0]));
+  box.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-step]");
+    if (!b) return;
+    const inp = document.getElementById("q" + b.dataset.i);
+    inp.value = Math.min(+inp.max || Infinity, Math.max(0, (parseInt(inp.value, 10) || 0) + Number(b.dataset.step)));
+    inp.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+
+  const chips = document.getElementById("presets");
+  chips.addEventListener("click", (e) => {
+    const b = e.target.closest(".chip");
+    if (!b) return;
+    const set = presets[b.dataset.p][1];
+    devices.forEach((d, i) => { document.getElementById("q" + i).value = set[i] || 0; });
+    document.getElementById("extra").value = 0;
+    form.dispatchEvent(new Event("input"));
+    devRows.collapse();
+  });
+
+  // Start-power table and example table come from the same numbers and formula.
+  const st = document.getElementById("start-table");
+  devices.forEach(([name, w, f, s]) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${name}</td><td>${R.fmt(w)}</td><td>${f > 1 ? "≈ " + R.fmt(w * f) : "как в работе"}</td><td>${s ? "чистая" : "не обязательно"}</td>`;
+    st.appendChild(tr);
+  });
+  const ref = [["Роутер, ноутбук и 2 лампы", { 0: 1, 1: 1, 4: 2 }], ...presets.map(([n, s]) => [n, s]),
+    ["Электрочайник отдельно", { 11: 1 }], ["Стиральная машина, холодильник, роутер, 2 лампы", { 0: 1, 4: 2, 5: 1, 9: 1 }]];
+  const names = { "Котел": "Котел, роутер, 2 лампы", "Холодильник": "Холодильник, роутер, 2 лампы",
+    "Котел и холодильник": "Котел, холодильник, ТВ, роутер, 3 лампы", "Квартира с микроволновкой": "Холодильник, микроволновка, ноутбук, ТВ, роутер, 4 лампы",
+    "Дом с насосом": "Котел, холодильник, насосная станция, ТВ, роутер, 4 лампы" };
+  const tbl = document.getElementById("ref-table");
+  ref.forEach(([name, set]) => {
+    const r = size(devices.map((d) => d[1]), devices.map((d, i) => set[i] || 0), 0, 25, 1.5);
+    const q = devices.map((d, i) => `q${i}=${set[i] || 0}&w${i}=${d[1]}`).join("&");
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><a href="#${q}&extra=0&have=0&margin=25&surge=1.5" data-load>${names[name] || name}</a></td><td>${R.fmt(r.run)} Вт</td><td>${R.fmt(r.peak)} Вт</td><td><strong>${kw(r.rec)}</strong></td>`;
+    tbl.appendChild(tr);
+  });
+  tbl.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-load]");
+    if (!a) return;
+    e.preventDefault();
+    history.replaceState(null, "", a.getAttribute("href"));
+    R.restore(form);
+    form.dispatchEvent(new Event("input"));
+    devRows.collapse();
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  function calc() {
+    const watts = devices.map((d, i) => Math.max(0, R.num("w" + i)));
+    const qty = devices.map((d, i) => Math.max(0, Math.round(R.num("q" + i))));
+    devRows.show();
+    const extra = Math.max(0, R.num("extra"));
+    const margin = Math.min(100, Math.max(0, R.num("margin")));
+    const surge = Math.min(4, Math.max(1, R.num("surge") || 1));
+    const have = Math.max(0, R.num("have"));
+    chips.querySelectorAll(".chip").forEach((b) => {
+      const set = presets[b.dataset.p][1];
+      b.classList.toggle("on", extra === 0 && qty.every((v, i) => v === (set[i] || 0)));
+    });
+
+    const r = size(watts, qty, extra, margin, surge);
+    // Step 2 (battery) opens with the same equipment. The battery calculator counts average power: a fridge there is
+    // 60 W on average (the compressor is off most of the time), so for it only the count is carried. Devices that run
+    // for minutes (pump station, washer, microwave, kettle) barely change the runtime and are left out; the heating
+    // pump runs nonstop, so its watts go to "other".
+    if (r.run > 0) {
+      const BAT = { 0: [1], 1: [2], 2: [3, 4], 3: [5], 4: [6], 5: [7], 6: [8] }; // this row → battery rows
+      const bq = Array(10).fill(0);
+      Object.entries(BAT).forEach(([i, js]) => js.forEach((j) => { bq[j] += qty[i]; }));
+      const bw = [[0, 1], [1, 2], [3, 5], [4, 6], [6, 8]].filter(([i]) => qty[i] > 0 && watts[i] !== devices[i][1]).map(([i, j]) => `&w${j}=${watts[i]}`).join("");
+      const left = [8, 9, 10, 11].some((i) => qty[i] > 0);
+      R.handoff("akumulyator-invertor", "from=inv&" + bq.map((v, j) => `q${j}=${v}`).join("&") + bw +
+        `&extra=${Math.round(extra + watts[7] * qty[7])}&inv=${r.rec}` + (left ? "&left=1" : ""));
+    } else R.handoff("akumulyator-invertor", "");
+    const set = (id, t) => { document.getElementById(id).textContent = t; };
+    if (r.run <= 0) {
+      set("r-big", "выберите технику");
+      ["r-sub", "r-ctx"].forEach((id) => set(id, ""));
+      ["r-run", "r-peak", "r-va", "r-ups", "r-volt", "r-amps"].forEach((id) => set(id, "—"));
+      document.getElementById("r-have").hidden = true;
+      document.getElementById("r-whatif").hidden = true;
+      document.getElementById("r-note").innerHTML = "";
+      return;
+    }
+    const va = up(r.rec / 0.8), ups = up(r.rec / 0.6);
+    set("r-big", kw(r.rec));
+    set("r-sub", `по расчёту ${R.fmt(Math.ceil(r.need / 10) * 10)} Вт, округлено до типового размера`);
+    set("r-ctx", r.sine ? "С чистой синусоидой: есть котел, насос или холодильник" : "Подойдёт и модифицированная синусоида, но чистая лучше");
+    set("r-run", R.fmt(r.run) + " Вт");
+    set("r-peak", r.top >= 0 ? `${R.fmt(r.peak)} Вт` : "как рабочая");
+    set("r-va", "от " + R.fmt(va) + " ВА");
+    set("r-ups", "от " + R.fmt(ups) + " ВА");
+    const volt = va <= 3000 ? (r.run > 1500 ? 24 : 12) : va <= 5000 ? 24 : 48;
+    set("r-volt", va <= 3000 && r.run <= 1500 ? "12 В подойдёт" : `${volt} В или больше`);
+    const amps = r.run / (volt * 0.9);
+    set("r-amps", `≈ ${R.fmt(amps, amps < 20 ? 1 : 0)} А (${volt} В)`);
+
+    // Check an inverter the user already has
+    const hb = document.getElementById("r-have");
+    hb.hidden = have <= 0;
+    if (have > 0) {
+      const okRun = r.run <= have, okPeak = r.peak <= have * surge;
+      const load = Math.round(r.run / have * 100);
+      const rows = [["Нагрузка", `${load}% от номинала`],
+        ["Запуск мотора", r.top < 0 ? "моторов нет" : okPeak ? "выдержит" : `не выдержит (нужно ${R.fmt(r.peak)} Вт пика)`],
+        ["Вердикт", !okRun ? "слишком мал" : !okPeak ? "слишком мал для запуска" : load > 80 ? "на пределе, без запаса" : "подходит"]];
+      if (okRun && okPeak) rows.splice(1, 0, ["Можно включить ещё", `${R.fmt(Math.max(0, Math.floor(have * 0.8 - r.run)))} Вт`]);
+      hb.querySelector("ul").innerHTML = rows.map(([a, b]) => `<li>${a}<span>${b}</span></li>`).join("");
+    }
+
+    // What-if: switch off the device that drives the size
+    const wi = [];
+    const cand = qty.map((q, i) => [i, q > 0 ? Math.max(watts[i] * q, watts[i] * devices[i][2]) : 0]).filter((x) => x[1] > 0).sort((a, b) => b[1] - a[1]);
+    if (cand.length > 1) {
+      for (const [i] of cand.slice(0, 2)) {
+        const q2 = qty.slice(); q2[i] = 0;
+        const r2 = size(watts, q2, extra, margin, surge);
+        if (r2.rec < r.rec) wi.push([devices[i][0], r2.rec, i]);
+      }
+    }
+    const wbox = document.getElementById("r-whatif");
+    wbox.hidden = !wi.length;
+    wbox.querySelector("ul").innerHTML = wi.map(([label, w, i]) =>
+      `<li><button type="button" class="linkish" data-i="${i}">Без: ${label.toLowerCase()}</button><span>${kw(w)}</span></li>`).join("");
+    wbox.onclick = (e) => {
+      const b = e.target.closest("button[data-i]");
+      if (!b) return;
+      document.getElementById("q" + b.dataset.i).value = 0;
+      form.dispatchEvent(new Event("input"));
+    };
+
+    const notes = [];
+    if (R.arrival?.get("from") === "bat" && !R.touched) notes.push(`<div class="note info">Технику перенесли из калькулятора аккумулятора.${qty[5] > 0 ? " Холодильник здесь считаем с пусковым током компрессора, поэтому инвертор нужен с запасом." : ""}</div>`);
+    if (have > 0 && (r.run > have || r.peak > have * surge)) notes.push(`Инвертор на ${R.fmt(have)} Вт выключится от перегрузки. Не включайте самый мощный прибор вместе с другими или возьмите инвертор на ${kw(r.rec)}.`);
+    if (qty[10] > 0 || qty[11] > 0 || qty[9] > 0) notes.push("Чайник, микроволновка и стиральная машина с нагревом разряжают аккумулятор очень быстро. Часто выгоднее взять инвертор поменьше и просто не включать их во время отключения.");
+    if (r.run > 1500 && volt === 24) notes.push(`На 12 В ток был бы ≈ ${R.fmt(r.run / (12 * 0.9))} А. Для такой мощности берите инвертор и аккумуляторы на 24 В.`);
+    if (va > 5000) notes.push("Для такой нагрузки обычно ставят гибридный инвертор на 48 В. Подключение лучше доверить электрику.");
+    document.getElementById("r-note").innerHTML = notes.map((x) => x.startsWith("<div") ? x : `<div class="note">${x}</div>`).join("");
+  }
+  R.bind(form, calc);
+  devRows.collapse();
+})();
+</script>
+
+<div class="page-meta" id="perevirka"><p>Проверено и обновлено 10 дек 2026.</p><details><summary>Что изменилось</summary><ul class="changes"><li><time datetime="2026-12-10">10 дек 2026</time><span>Тексты сокращены: пояснения к полям перенесены в подсказки «i». Цифры и формулы не менялись.</span></li><li><time datetime="2026-12-10">10 дек 2026</time><span>Поля проверяют введённое: запятая или точка в дробях, пределы для каждого числа, подсказка под полем, если что-то не так.</span></li><li><time datetime="2026-12-10">10 дек 2026</time><span>Выбранная техника переносится в калькулятор аккумулятора: там сразу видно, сколько она проработает.</span></li><li><time datetime="2026-12-10">10 дек 2026</time><span>Калькулятор опубликован.</span></li></ul></details></div>
+<section class="faq"><h2>Частые вопросы</h2>
+<details><summary>Какой мощности инвертор нужен для газового котла?</summary><p>300 Вт (или 500 ВА), если вместе с котлом работают роутер и две лампы. Если будет работать ещё и холодильник, берите 800 Вт. Автоматика и насос котла берут около 120 Вт, а при старте насоса до 360 Вт. Котлу нужна чистая синусоида.</p></details>
+<details><summary>Какой инвертор нужен для холодильника?</summary><p>Не меньше 600 Вт с чистой синусоидой для холодильника с роутером и светом. Компрессор работает на 100–200 Вт, но при старте берёт в несколько раз больше: в замерах ITC.ua холодильник с наклейкой 120 Вт тянул 740–750 Вт.</p></details>
+<details><summary>Какой мощности инвертор нужен для квартиры?</summary><p>800 Вт хватит для холодильника, котла, телевизора, роутера и света. С микроволновкой нужно уже 2,5 кВт, с электрочайником или стиральной машиной с нагревом воды 2,5–3 кВт. Важно только то, что работает одновременно: посчитайте свой набор в калькуляторе выше.</p></details>
+<details><summary>Чем отличаются ВА и Вт на инверторе?</summary><p>У инверторов Вт обычно около 80% от ВА: Victron на 1600 ВА выдаёт 1300 Вт. ВА (вольт-амперы) это полная мощность, а Вт та, которую реально может взять техника. У ИБП для компьютеров разница больше: APC Back-UPS на 1000 ВА рассчитан только на 600 Вт. Сравнивайте нагрузку именно с ваттами.</p></details>
+<details><summary>Какой инвертор брать: 12, 24 или 48 В?</summary><p>12 В для инверторов до 3000 ВА, 24 В до 5000 ВА и 48 В для более мощных, так советует Victron. Чем больше мощность, тем выше должно быть напряжение, иначе ток и кабели становятся слишком большими. Уже при 1,5 кВт на 12 В ток достигает около 140 А, поэтому для таких систем удобнее 24 В.</p></details>
+</section>
+<section class="more-calcs"><h2>Другие калькуляторы</h2>
+<ul class="mini-list">
+  <li><a href="../akumulyator-invertor/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="16.5" height="10" rx="2.2"/><path d="M21.5 10.5v3"/><path d="M11.6 8.8 9 12.2h3.6L10 15.6"/></svg></span><span>Сколько проработает аккумулятор</span></a></li>
+  <li><a href="../router-vid-poverbanka/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M6.5 13V9M17.5 13V9"/><path d="M7 16.5h.01M10 16.5h.01"/><path d="M9.8 7.2a3.2 3.2 0 0 1 4.4 0"/><path d="M8 5a6 6 0 0 1 8 0"/></svg></span><span>Роутер от повербанка</span></a></li>
+  <li><a href="../vytrata-palyva-heneratora/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 20.5V5A1.5 1.5 0 0 1 6 3.5h6A1.5 1.5 0 0 1 13.5 5v15.5"/><path d="M3 20.5h12"/><path d="M7 7h4v3.5H7z"/><path d="M13.5 9.5h1.5a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 0 3 0V8.5l-2.5-2.5"/></svg></span><span>Расход топлива генератора</span></a></li>
+  <li><a href="../kalkulyator-komunalnykh-posluh/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span><span>Калькулятор коммунальных услуг</span></a></li>
+  <li><a href="../spozhyvannia-elektroenerhii/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v5M15 3v5"/><path d="M6.5 8h11v3a5.5 5.5 0 0 1-11 0z"/><path d="M12 16.5V21"/></svg></span><span>Сколько потребляет техника</span></a></li>
+  <li><a href="../kredyt-rozstrochka/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.4"/><path d="M2.5 9.5h19"/><path d="M6.5 15h4"/><path d="M15 15.5l3-3"/><circle cx="15.2" cy="12.7" r=".6"/><circle cx="17.8" cy="15.3" r=".6"/></svg></span><span>Кредитный калькулятор и рассрочка</span></a></li>
+  <li><a href="../zarplata-na-ruky/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h14.5a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H5.5A2.5 2.5 0 0 1 3 17.5V6.5A2.5 2.5 0 0 1 5.5 4H16v3.5"/><path d="M20.5 11.5h-4a1.75 1.75 0 0 0 0 3.5h4"/></svg></span><span>Калькулятор зарплаты на руки</span></a></li>
+  <li><a href="../kalkulyator-fop/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h5"/></svg></span><span>Калькулятор ФОП 2026</span></a></li>
+  <li><a href="../kalkulyator-pdv/"><span class="icon-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 5.5l-13 13"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><span>Калькулятор НДС</span></a></li>
+</ul>
+</section>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>Расчёты справочные и не являются финансовой, юридической или налоговой консультацией. Важные цифры проверяйте в первоисточниках.</p>
+    <p>Калькуляторы для отключений работают и без интернета, если вы уже открывали сайт на этом устройстве.</p>
+    <ul>
+      <li><a href="../">Все калькуляторы</a></li>
+      <li><a href="../pro-sait/">О сайте и контакты</a></li>
+      <li><a href="https://t.me/rahuy_calc" rel="noopener">Telegram-канал</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../../site.js?v=01d56e9e" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4e161ef88b8a418581b6c8c56044ae80", "spa": false}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

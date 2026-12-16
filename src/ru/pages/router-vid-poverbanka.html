@@ -1,0 +1,404 @@
+<!--meta
+{
+  "title": "Сколько работает роутер от повербанка: калькулятор",
+  "description": "На сколько хватит повербанка 10000, 20000 или 30000 мА·ч для роутера и оптического терминала. Какой кабель на 9 или 12 В и почему роутер не включается.",
+  "order": 1.5,
+  "icon": "router",
+  "og": {
+    "hash": "q0=1&q1=1&q2=0&q3=0&extra=0&mah=20000&count=1&conn=out12&eff=85&vcell=3.7"
+  },
+  "updated": "2026-12-16",
+  "scripts": [
+    "calc.js"
+  ],
+  "card": {
+    "title": "Роутер от повербанка",
+    "text": "На сколько хватит повербанка для роутера и оптики"
+  },
+  "faq": [
+    {
+      "q": "На сколько хватит повербанка 20000 мА·ч для роутера?",
+      "a": "Примерно 10,5 часа, если это обычный Wi-Fi роутер на 6 Вт. Вместе с оптическим терминалом (ONU) нагрузка вырастает до 10 Вт, и выходит чуть больше 6 часов. Расчёт для повербанка, который сам выдаёт 12 В."
+    },
+    {
+      "q": "Сколько работает роутер от повербанка 10000 мА·ч?",
+      "a": "Около 5 часов для роутера на 6 Вт и примерно 3 часа для роутера с оптическим терминалом. Через повышающий кабель 5→12 В время сокращается ещё примерно на 12%: часть энергии уходит на второе преобразование."
+    },
+    {
+      "q": "Сколько потребляет роутер?",
+      "a": "Большинство домашних Wi-Fi роутеров берут 5–8 Вт, мощные двухдиапазонные и Wi-Fi 6 модели до 10–12 Вт. Оптический терминал (ONU) добавляет ещё 3–5 Вт. Надпись на блоке питания (например, 12 В 1 А, то есть 12 Вт) показывает максимум, а реальное потребление обычно заметно меньше."
+    },
+    {
+      "q": "Почему роутер не работает от повербанка, хотя кабель правильный?",
+      "a": "Чаще всего повербанк не выдаёт нужные 9 или 12 В: обычный USB даёт только 5 В. Вторая причина: когда к повербанку подключено два устройства, многие модели переключают все выходы на 5 В, и роутер на 12 В выключается. Тогда питайте роутер и терминал от двух отдельных повербанков или возьмите модель с отдельным DC-выходом."
+    },
+    {
+      "q": "Сколько работает Starlink Mini от повербанка?",
+      "a": "Повербанк на 20000 мА·ч держит Starlink Mini примерно 2 часа, на 40000 мА·ч около 4 часов. Starlink пишет, что Mini в среднем берёт 25–40 Вт, а повербанк должен выдавать USB-C Power Delivery не меньше 100 Вт (20 В, 5 А). От обычного USB на 5 В антенна не запустится."
+    },
+    {
+      "q": "Какой повербанк лучше для роутера?",
+      "a": "Смотрите на три вещи: ёмкость от 20000 мА·ч, чтобы пережить отключение на 4 часа с запасом; выход 9 или 12 В (через Power Delivery с триггер-кабелем или отдельный DC-разъём); ток на этом напряжении не меньше, чем написано на блоке питания роутера. Посчитать нужную ёмкость под своё время можно в калькуляторе выше."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "text": "Добавлен Starlink Mini: потребление 25–40 Вт и требование USB-C PD 100 Вт по спецификации Starlink, строка в таблице, раздел и вопрос о нём."
+    },
+    {
+      "date": "2026-12-10",
+      "text": "Тексты сокращены: пояснения к полям перенесены в подсказки «i». Цифры и формулы не менялись."
+    },
+    {
+      "date": "2026-12-10",
+      "text": "Поля проверяют введённое: запятая или точка в дробях, границы для каждого числа, подсказка под полем, если что-то не так."
+    },
+    {
+      "date": "2026-12-09",
+      "text": "Калькулятор опубликован."
+    }
+  ],
+  "task": "light",
+  "keywords": "роутер повербанк интернет оптика onu wifi отключения свет starlink старлинк",
+  "teaser": "Повербанк 20 000 мА·ч: 10 ч 29 мин"
+}
+-->
+<h1>Сколько работает роутер от повербанка</h1>
+<p class="lead">Выберите, что питаете, и укажите ёмкость повербанка с корпуса. Калькулятор учитывает потери на преобразование напряжения, поэтому время получится реальное.</p>
+
+<div class="calc-layout">
+<form id="calc" class="panel" onsubmit="return false">
+  <fieldset class="group">
+    <legend>Что питаете от повербанка</legend>
+    <div class="chips" id="presets" aria-label="Готовые сценарии">
+      <button type="button" class="chip" data-p="0">Только роутер</button>
+      <button type="button" class="chip" data-p="1">Роутер + оптика</button>
+      <button type="button" class="chip" data-p="2">Mesh + оптика</button>
+      <button type="button" class="chip" data-p="3">DSL или кабельный модем</button>
+      <button type="button" class="chip" data-p="4">Starlink Mini</button>
+    </div>
+    <div class="loads" id="loads">
+      <div class="load-row load-head"><span>Устройство</span><span>Мощность</span><span>Сколько</span></div>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label for="extra">Что-то ещё, суммарно</label>
+      <div class="unit"><input id="extra" type="text" autocomplete="off" inputmode="decimal" max="500" min="0" value="0"><span>Вт</span></div>
+    </div>
+  </fieldset>
+
+  <fieldset class="group">
+    <legend>Повербанк</legend>
+    <div class="chips" id="caps" aria-label="Типичная ёмкость">
+      <button type="button" class="chip" data-c="10000">10 000</button>
+      <button type="button" class="chip" data-c="20000">20 000</button>
+      <button type="button" class="chip" data-c="30000">30 000</button>
+      <button type="button" class="chip" data-c="40000">40 000</button>
+      <button type="button" class="chip" data-c="60000">60 000</button>
+    </div>
+    <div class="grid" style="margin-top:14px">
+      <div class="field">
+        <label for="mah">Ёмкость одного <span class="nw">повербанка <button type="button" class="tip" aria-label="Пояснение" data-tip="Самое большое число на корпусе, в мА·ч.">i</button></span></label>
+        <div class="unit"><input id="mah" type="text" autocomplete="off" inputmode="numeric" max="500000" min="1000" step="1000" value="20000"><span>мА·ч</span></div>
+      </div>
+      <div class="field">
+        <label for="count">Сколько повербанков</label>
+        <div class="unit"><input id="count" type="text" autocomplete="off" inputmode="numeric" max="50" min="1" step="1" value="1"><span>шт</span></div>
+      </div>
+    </div>
+    <span class="flabel" id="conn-l">Как подключён <span class="nw">роутер <button type="button" class="tip" aria-label="Пояснение" data-tip="Первый вариант: триггер-кабель USB-C (Power Delivery) или отдельный DC-выход на повербанке.">i</button></span></span>
+    <div class="seg seg-col" role="radiogroup" aria-labelledby="conn-l">
+      <label><input type="radio" name="conn" value="out12" checked><span>Повербанк сам даёт 9, 12 или 20 В</span></label>
+      <label><input type="radio" name="conn" value="boost"><span>USB 5 В + повышающий кабель</span></label>
+      <label><input type="radio" name="conn" value="usb5"><span>Роутер питается от 5 В</span></label>
+    </div>
+  </fieldset>
+
+  <details class="group more">
+    <summary>Точные настройки</summary>
+    <div class="grid" style="margin-top:14px">
+      <div class="field">
+        <label for="eff">Сколько энергии доходит до роутера <button type="button" class="tip" aria-label="Откуда цифра" data-tip="Повербанк преобразует 3,7 В элементов в 5, 9 или 12 В и теряет на этом часть энергии. Xiaomi для модели на 20000 мА·ч обещает 88–91% в лабораторных условиях. Мы берём 85% с запасом на кабель и износ, а для повышающего кабеля 75%, потому что там второе преобразование. Старый повербанк или холод: ставьте меньше.">i</button></label>
+        <div class="unit"><input id="eff" type="text" autocomplete="off" inputmode="decimal" min="30" max="100" value="85"><span>%</span></div>
+      </div>
+      <div class="field">
+        <label for="vcell">Напряжение <span class="nw">элементов <button type="button" class="tip" aria-label="Пояснение" data-tip="Пишут на корпусе: 3,6 В, 3,7 В или 3,85 В.">i</button></span></label>
+        <div class="unit"><input id="vcell" type="text" autocomplete="off" inputmode="decimal" min="3" max="12" step="0.05" value="3.7"><span>В</span></div>
+      </div>
+      <div class="field">
+        <label for="pin">Мощность зарядки <span class="nw">повербанка <button type="button" class="tip" aria-label="Пояснение" data-tip="Мощность зарядного устройства, от которого заряжаете повербанк. Нужна, чтобы оценить время зарядки.">i</button></span></label>
+        <div class="unit"><input id="pin" type="text" autocomplete="off" inputmode="decimal" max="300" min="0" value="18"><span>Вт</span></div>
+      </div>
+    </div>
+  </details>
+</form>
+
+<aside>
+  <div class="result lcd" aria-live="polite">
+    <div class="label">Интернет проработает примерно</div>
+    <div class="big" id="r-time">—</div>
+    <div class="sub" id="r-load"></div>
+    <div class="ctx" id="r-ctx"></div>
+    <dl>
+      <dt>Энергия в повербанках</dt><dd id="r-wh">—</dd>
+      <dt>Дойдёт до <span class="nw">техники <button type="button" class="tip" aria-label="Пояснение" data-tip="Часть энергии теряется, когда повербанк преобразует напряжение для роутера. Сколько именно, задаёт параметр КПД в точных настройках.">i</button></span></dt><dd id="r-usable">—</dd>
+      <dt>Ток на выходе</dt><dd id="r-amps">—</dd>
+      <dt>Зарядить обратно</dt><dd id="r-charge">—</dd>
+    </dl>
+  </div>
+  <div class="whatif need">
+    <label class="whatif-title" for="need">Какая ёмкость нужна, чтобы продержаться</label>
+    <div class="need-row">
+      <div class="unit"><input id="need" type="text" autocomplete="off" inputmode="decimal" min="1" max="200" value="8"><span>ч</span></div>
+    </div>
+    <ul id="r-need"></ul>
+  </div>
+  <div class="whatif" id="r-whatif" hidden>
+    <p class="whatif-title">А если поменять одну вещь</p>
+    <ul></ul>
+  </div>
+  <div class="notes" id="r-note"></div>
+</aside>
+</div>
+
+<nav class="jump" aria-label="На этой странице">
+  <span>На этой странице:</span>
+  <a href="#tablytsia">таблица 10000–40000 мА·ч</a>
+  <a href="#spozhyvannia">сколько потребляет роутер</a>
+  <a href="#pidkliuchennia">как подключить</a>
+  <a href="#ne-pratsiuie">почему не работает</a>
+  <a href="#starlink">Starlink Mini</a>
+</nav>
+
+<h2 id="tablytsia">На сколько хватит повербанка для роутера</h2>
+<p>Повербанк сам выдаёт 9 или 12 В, до техники доходит 85% энергии. Нажмите на число, чтобы открыть этот случай в калькуляторе.</p>
+<div class="panel table-panel scroll">
+<table class="data" id="ref-table">
+  <tr><th>Что питаем</th><th>10 000<br>мА·ч</th><th>20 000<br>мА·ч</th><th>30 000<br>мА·ч</th><th>40 000<br>мА·ч</th></tr>
+</table>
+</div>
+<p>Через повышающий кабель 5→12 В время будет примерно на 12% меньше. Для отключений по 4 часа на роутер с оптикой нужен повербанк минимум на 20000 мА·ч.</p>
+
+<h2 id="spozhyvannia">Сколько потребляет роутер и оптический терминал</h2>
+<p>На блоке питания роутера пишут максимум, например «12 V 1 A», то есть 12 Вт. На самом деле роутер берёт заметно меньше, а время работы зависит именно от реального потребления.</p>
+<div class="panel table-panel scroll">
+<table class="data">
+  <tr><th>Устройство</th><th>Обычно, Вт</th></tr>
+  <tr><td>Простой Wi-Fi роутер</td><td>3–6</td></tr>
+  <tr><td>Двухдиапазонный или Wi-Fi 6 роутер</td><td>6–10</td></tr>
+  <tr><td>Оптический терминал (ONU, ONT)</td><td>3–5</td></tr>
+  <tr><td>Один модуль mesh-системы</td><td>6–9</td></tr>
+  <tr><td>Модем-роутер DSL или кабельный</td><td>9–13</td></tr>
+</table>
+</div>
+<p>Цифры взяты из замеров в <a href="https://www.prysmian.com/staticres/energy-consumption-whitepaper/18/" rel="noopener">отчёте Prysmian об энергопотреблении сетей доступа</a>: простой роутер 3–4 Вт, DSL-роутер 9–11 Вт, кабельный модем 11–13 Вт, <a href="https://www.prysmian.com/staticres/energy-consumption-whitepaper/26/" rel="noopener">оптический терминал около 3,5 Вт</a>. Точнее всего замерить свой роутер ваттметром-розеткой.</p>
+
+<h2 id="pidkliuchennia">Как подключить роутер к повербанку</h2>
+<ol>
+  <li><strong>Посмотрите напряжение на блоке питания роутера.</strong> Обычно там 9 или 12 В, реже 5 В. Подавать нужно ровно столько: при меньшем роутер не запустится, большее может его повредить.</li>
+  <li><strong>Выберите кабель под свой повербанк.</strong> Если повербанк поддерживает быструю зарядку USB-C Power Delivery на 9 и 12 В, нужен триггер-кабель USB-C → штекер 5,5 мм на нужное напряжение. Если повербанк даёт только 5 В, подойдёт повышающий кабель USB → 9 или 12 В. У некоторых повербанков есть отдельный круглый DC-выход, тогда хватит обычного кабеля.</li>
+  <li><strong>Проверьте штекер.</strong> У большинства роутеров штекер 5,5 мм с внутренним диаметром 2,1 или 2,5 мм, плюс внутри.</li>
+  <li><strong>Оптический терминал питайте отдельно.</strong> Проще всего от второго повербанка или от другого выхода того же, если он держит нужное напряжение на двух выходах одновременно (см. ниже).</li>
+</ol>
+<p>Если свет выключают надолго, повербанка может не хватить. Тогда смотрите, <a href="../akumulyator-invertor/">сколько проработает аккумулятор с инвертором</a>: от 12-вольтовой батареи роутер можно питать напрямую, без потерь на инверторе.</p>
+
+<h2 id="ne-pratsiuie">Почему роутер не работает от повербанка</h2>
+<ul>
+  <li><strong>Повербанк даёт 5 В, а роутеру нужно 9 или 12.</strong> Обычный USB-A выдаёт только 5 В. Нужен триггер-кабель и повербанк с Power Delivery, или повышающий кабель.</li>
+  <li><strong>Подключено два устройства.</strong> Многие повербанки с быстрой зарядкой переходят на 5 В на всех выходах, как только используются два порта. Например, у Xiaomi Power Bank 20000 при нескольких подключённых устройствах остаётся только 5 В, 3 А (<a href="https://www.mi.com/global/product/xiaomi-power-bank-20000/specs/" rel="noopener">характеристики производителя</a>). Роутер на 12 В тогда выключается.</li>
+  <li><strong>Слишком малый ток на 12 В.</strong> Повербанк на 12 В часто отдаёт лишь 1,5–2,5 А. Если блок питания роутера рассчитан на 2 А и роутер действительно столько берёт, защита отключает выход.</li>
+  <li><strong>Повербанк сам выключается.</strong> Некоторые модели считают малый ток законченной зарядкой и через несколько минут гаснут. В характеристиках ищите режим «малого тока» или «для мелких устройств».</li>
+</ul>
+
+<h2 id="starlink">Сколько работает Starlink Mini от повербанка</h2>
+<p>Starlink Mini в среднем берёт 25–40 Вт, то есть в 3–5 раз больше, чем роутер с оптикой. Калькулятор берёт 30 Вт: если антенна часто ищет спутники или греется зимой, ставьте 40.</p>
+<ul>
+  <li><strong>Какой повербанк нужен.</strong> USB-C Power Delivery не меньше 100 Вт (20 В, 5 А) и кабель USB-C → штекер Starlink. Повербанки на 20–65 Вт антенну не запустят.</li>
+  <li><strong>Сколько продержит.</strong> 20000 мА·ч хватит примерно на 2 часа, 40000 мА·ч на 4 часа. На отключения по 4 часа нужен повербанк на 40000 мА·ч или два по 20000.</li>
+  <li><strong>Если света нет дольше.</strong> У Mini есть вход постоянного тока 12–48 В на 60 Вт, так что её можно питать от аккумулятора 12 В. Сколько часов выйдет, покажет <a href="../akumulyator-invertor/">калькулятор аккумулятора</a>.</li>
+</ul>
+<p>Цифры из <a href="https://starlink.com/public-files/specification_sheet_mini.pdf" rel="noopener">официальной спецификации Starlink Mini</a> (проверено 16 декабря 2026 года). Wi-Fi роутер в Mini встроен, так что отдельный роутер от повербанка питать не нужно.</p>
+
+<h2 id="yak-rakhuiemo">Как считает калькулятор</h2>
+<p>На корпусе повербанка указывают ёмкость элементов в мА·ч при их напряжении, обычно 3,7 В. Энергия равна ёмкости, умноженной на напряжение: 20000 мА·ч × 3,7 В = 74 Вт·ч. Эту же цифру пишет и производитель, например Xiaomi для модели на 20000 мА·ч.</p>
+<p>Часть энергии уходит на преобразование 3,7 В в 5, 9 или 12 В. Xiaomi для той же модели указывает, что на выходе 5 В можно получить 13000 мА·ч, то есть 65 Вт·ч, или 88% от 74. Калькулятор берёт 85%, потому что в реальных условиях добавляются потери в кабеле и износ элементов. Повышающий кабель 5→12 В делает ещё одно преобразование, поэтому для него 75%.</p>
+<p>Формула: <code>время = мА·ч × напряжение элементов ÷ 1000 × доля, которая доходит ÷ мощность техники</code>. Для 20000 мА·ч и роутера с терминалом на 10 Вт: 74 × 0,85 ÷ 10 ≈ 6,3 часа.</p>
+<p>Характеристики Xiaomi Power Bank 20000 проверены на <a href="https://www.mi.com/global/product/xiaomi-power-bank-20000/specs/" rel="noopener">сайте производителя</a> 9 декабря 2026 года.</p>
+
+<script>
+(function () {
+  const devices = [
+    ["Wi-Fi роутер", 6, 1],
+    ["Оптический терминал (ONU)", 4, 0],
+    ["Mesh-модуль", 8, 0],
+    ["Модем-роутер DSL / кабельный", 10, 0],
+    ["Starlink Mini", 30, 0],
+  ];
+  const SL = 4; // Starlink Mini: needs USB-C PD 100 W (20 V / 5 A), spec sheet
+  const presets = [
+    { 0: 1 },
+    { 0: 1, 1: 1 },
+    { 1: 1, 2: 2 },
+    { 3: 1 },
+    { 4: 1 },
+  ];
+  const CONN = {
+    out12: { eff: 85, v: 12 },
+    boost: { eff: 75, v: 12 },
+    usb5:  { eff: 85, v: 5 },
+  };
+  const SIZES = [10000, 20000, 30000, 40000, 50000, 60000];
+  const runtime = (mah, n, vcell, eff, load) => load > 0 ? mah * n * vcell / 1000 * eff / 100 / load : 0;
+
+  const form = document.getElementById("calc");
+  const box = document.getElementById("loads");
+  devices.forEach(([name, w, q], i) => {
+    const row = document.createElement("div");
+    row.className = "load-row";
+    row.innerHTML = `<span class="name">${name}</span>
+      <div class="unit"><input type="text" autocomplete="off" inputmode="decimal" max="200" min="0" step="0.5" value="${w}" id="w${i}" aria-label="${name}, мощность в ваттах"><span>Вт</span></div>
+      <div class="stepper"><button type="button" data-step="-1" data-i="${i}" aria-label="Меньше">−</button><input type="text" autocomplete="off" inputmode="numeric" max="20" min="0" step="1" value="${q}" id="q${i}" aria-label="${name}, количество"><button type="button" data-step="1" data-i="${i}" aria-label="Больше">+</button></div>`;
+    box.appendChild(row);
+  });
+  const devRows = R.devices(box, devices.map((d) => d[0]));
+  box.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-step]");
+    if (!b) return;
+    const inp = document.getElementById("q" + b.dataset.i);
+    inp.value = Math.min(+inp.max || Infinity, Math.max(0, (parseInt(inp.value, 10) || 0) + Number(b.dataset.step)));
+    inp.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+
+  const chips = document.getElementById("presets");
+  chips.addEventListener("click", (e) => {
+    const b = e.target.closest(".chip");
+    if (!b) return;
+    const set = presets[b.dataset.p];
+    devices.forEach((d, i) => { document.getElementById("q" + i).value = set[i] || 0; });
+    document.getElementById("extra").value = 0;
+    form.dispatchEvent(new Event("input"));
+    devRows.collapse();
+  });
+  const caps = document.getElementById("caps");
+  caps.addEventListener("click", (e) => {
+    const b = e.target.closest(".chip");
+    if (!b) return;
+    document.getElementById("mah").value = b.dataset.c;
+    form.dispatchEvent(new Event("input"));
+  });
+
+  // Reference table: same formula, each cell opens the case in the calculator.
+  const ref = [["Роутер, 6 Вт", { 0: 1 }, 6], ["Роутер + оптический терминал, 10 Вт", { 0: 1, 1: 1 }, 10],
+    ["DSL или кабельный модем, 10 Вт", { 3: 1 }, 10], ["Mesh из 2 модулей + терминал, 20 Вт", { 1: 1, 2: 2 }, 20],
+    ["Starlink Mini, 30 Вт", { 4: 1 }, 30]];
+  const tbl = document.getElementById("ref-table");
+  ref.forEach(([name, set, w]) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${name}</td>` + [10000, 20000, 30000, 40000].map((c) => {
+      const q = devices.map((d, i) => `w${i}=${d[1]}&q${i}=${set[i] || 0}`).join("&");
+      return `<td><a href="#mah=${c}&count=1&conn=out12&eff=85&vcell=3.7&extra=0&${q}" data-load>${R.hours(Math.round(runtime(c, 1, 3.7, 85, w) * 12) / 12)}</a></td>`;
+    }).join("");
+    tbl.appendChild(tr);
+  });
+  tbl.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-load]");
+    if (!a) return;
+    e.preventDefault();
+    history.replaceState(null, "", a.getAttribute("href"));
+    R.restore(form);
+    lastConn = R.radio("conn");
+    form.dispatchEvent(new Event("input"));
+    devRows.collapse();
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  let lastConn = null;
+  function calc() {
+    const conn = R.radio("conn");
+    const C = CONN[conn];
+    if (lastConn !== null && conn !== lastConn) document.getElementById("eff").value = C.eff;
+    lastConn = conn;
+    const mah = Math.max(0, R.num("mah"));
+    const n = Math.max(1, Math.round(R.num("count")));
+    const eff = Math.min(100, Math.max(1, R.num("eff")));
+    const vcell = R.num("vcell") > 0 ? R.num("vcell") : 3.7;
+    const pin = R.num("pin");
+
+    let load = R.num("extra");
+    const q = devices.map((d, i) => R.num("q" + i));
+    devices.forEach((d, i) => { load += R.num("w" + i) * q[i]; });
+    devRows.show();
+    chips.querySelectorAll(".chip").forEach((b) => {
+      const set = presets[b.dataset.p];
+      b.classList.toggle("on", R.num("extra") === 0 && q.every((v, i) => v === (set[i] || 0)));
+    });
+    caps.querySelectorAll(".chip").forEach((b) => b.classList.toggle("on", Number(b.dataset.c) === mah));
+
+    const t = runtime(mah, n, vcell, eff, load);
+    const wh = mah * n * vcell / 1000;
+    document.getElementById("r-time").textContent = load > 0 && mah > 0 ? R.hours(t) : "выберите технику";
+    document.getElementById("r-load").textContent = load > 0 ? `при нагрузке ${R.fmt(load, load % 1 ? 1 : 0)} Вт` : "";
+    let ctx = "";
+    if (load > 0 && mah > 0) {
+      const k = Math.floor(t / 4);
+      ctx = k >= 1 ? `Хватит на ${k} ${R.plural(k, "отключение", "отключения", "отключений")} по 4 часа` : "Меньше, чем одно отключение на 4 часа";
+    }
+    document.getElementById("r-ctx").textContent = ctx;
+    document.getElementById("r-wh").textContent = R.fmt(wh, wh < 100 && wh % 1 ? 1 : 0) + " Вт·ч";
+    document.getElementById("r-usable").textContent = R.fmt(wh * eff / 100, 1) + " Вт·ч";
+    const star = q[SL] > 0;
+    const volts = star && conn === "out12" ? 20 : C.v;
+    const amps = load / volts;
+    document.getElementById("r-amps").textContent = load > 0 ? `${R.fmt(amps, amps < 1 ? 2 : 1)} А на ${volts} В` : "—";
+    document.getElementById("r-charge").textContent = pin > 0 && mah > 0 ? "≈ " + R.hours(wh / n / (pin * 0.85)) + (n > 1 ? " каждый" : "") : "—";
+
+    // Backward mode: capacity needed for the target hours
+    const need = Math.max(0, R.num("need"));
+    let needHtml = "";
+    if (load > 0 && need > 0) {
+      const req = need * load / (eff / 100) / vcell * 1000;
+      const one = SIZES.find((s) => s >= req);
+      const k20 = Math.ceil(req / 20000);
+      needHtml = `<li><span>Нужно</span><span>≈ ${R.fmt(Math.ceil(req / 500) * 500)} мА·ч</span></li>` +
+        (one ? `<li><span>Один повербанк</span><span>на ${R.fmt(one)} мА·ч</span></li>` : "") +
+        `<li><span>Или</span><span>${k20} ${R.plural(k20, "повербанк", "повербанка", "повербанков")} по 20 000</span></li>`;
+    }
+    document.getElementById("r-need").innerHTML = needHtml;
+
+    // What-if: one change at a time, clickable
+    const wi = [];
+    if (load > 0 && mah > 0) {
+      wi.push(["Ещё один такой повербанк", runtime(mah, n + 1, vcell, eff, load), { count: n + 1 }]);
+      if (conn === "boost") wi.push(["Повербанк с выходом 12 В вместо кабеля", runtime(mah, n, vcell, 85, load), { conn: "out12", eff: 85 }]);
+      const bigger = SIZES.find((s) => s > mah);
+      if (bigger) wi.push([`Повербанк на ${R.fmt(bigger)} мА·ч`, runtime(bigger, n, vcell, eff, load), { mah: bigger }]);
+    }
+    const wbox = document.getElementById("r-whatif");
+    wbox.hidden = !wi.length;
+    wbox.querySelector("ul").innerHTML = wi.map(([label, tt], k) =>
+      `<li><button type="button" class="linkish" data-k="${k}">${label}</button><span>${R.hours(tt)}</span></li>`).join("");
+    wbox.onclick = (e) => {
+      const b = e.target.closest("button[data-k]");
+      if (!b) return;
+      const set = wi[b.dataset.k][2];
+      for (const k in set) {
+        if (k === "conn") { form.querySelector(`input[name=conn][value=${set[k]}]`).checked = true; lastConn = set[k]; }
+        else document.getElementById(k).value = set[k];
+      }
+      form.dispatchEvent(new Event("input"));
+    };
+
+    const notes = [];
+    const devCount = q.reduce((a, b) => a + b, 0);
+    if (conn === "usb5") notes.push({ info: true, t: "От 5 В работают лишь некоторые роутеры: посмотрите напряжение на их блоке питания. Большинству домашних моделей нужно 9 или 12 В." });
+    if (devCount > 1 && n === 1 && conn !== "usb5") notes.push({ t: "Два устройства от одного повербанка: многие модели тогда переключают все выходы на 5 В, и роутер на 12 В выключится. Надёжнее питать терминал от отдельного повербанка." });
+    if (star && conn !== "out12") notes.push({ t: "Starlink Mini не запустится от USB 5 В или повышающего кабеля. Нужен повербанк с USB-C Power Delivery не меньше 100 Вт (20 В, 5 А) и кабель USB-C → штекер Starlink." });
+    else if (star) notes.push({ info: true, t: "Для Starlink Mini повербанк должен выдавать USB-C Power Delivery не меньше 100 Вт (20 В, 5 А): так пишет Starlink в спецификации. Повербанк на 65 Вт антенну не потянет." });
+    if (!star && conn !== "usb5" && amps > 1.5) notes.push({ t: `На 12 В повербанк должен выдавать не меньше ${R.fmt(amps, 1)} А. У многих моделей на этом напряжении только 1,5–2,5 А, проверьте характеристики.` });
+    if (load > 0 && load > 30) notes.push({ t: "Для такой нагрузки повербанк сядет быстро. Посмотрите вариант с аккумулятором 12 В в калькуляторе аккумулятора с инвертором." });
+    document.getElementById("r-note").innerHTML = notes.map((x) => `<div class="note${x.info ? " info" : ""}">${x.t}</div>`).join("");
+  }
+  R.bind(form, calc);
+  devRows.collapse();
+})();
+</script>

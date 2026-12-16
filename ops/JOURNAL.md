@@ -294,3 +294,23 @@
 ## 2026-12-16 — owner actions
 - Owner re-added the custom domain: www + http now 301 → https://rahuy.com.ua/ (cert covers www, Enforce HTTPS on).
 - Owner requested indexing for /kalkulyator-pdv/ and re-submitted the sitemap in Search Console (sitemap showed «Временная ошибка при обработке»; our sitemap.xml checked: valid, 13 URLs). Do not ask him again; just check the index status later.
+## 2026-12-16 (owner request) — Russian version of the whole site, desktop input checks, security
+- Owner: «локализация всего сайта на русский, видная кнопка переключения; проверь валидацию и безопасность, особенно ввод
+  символов с ПК». Language law checked (ст. 27 Закону № 2704-VIII, kodeksy.com.ua; language ombudsman 13.03.2026 via
+  dtkt): other language versions allowed if Ukrainian opens by default and has no less content → no auto-redirect,
+  x-default = uk, Russian pages are 1:1 translations.
+- /ru/: all 14 pages translated (src/ru/pages, six parallel workers, Russian titles from hl=ru autocomplete), builder
+  texts in L.ru, calc.js/site.js via R.t, hreflang uk/ru/x-default, sitemap 26 URLs, UA | RU switch in the header (keeps
+  the calculation when switching), Russian city names for tariffs (CITY_RU / nameRu), rates.json note_ru, fuel sourceRu,
+  official names marked lang="uk". scripts/ru-parity.mjs: every result on every ru page equals the uk page (defaults,
+  presets, all 41 test cases), no JS errors / sideways scroll, teasers, leftover Ukrainian letters; added to the
+  tariffs workflow. Fixed on the uk utilities page: «Найбільше йде на вода» → «на воду».
+- Validation on a computer keyboard: it already showed a message, but letters could be typed and the answer turned into
+  «—»/0. Now letters are stopped at the key with «Тут лише цифри, кома або крапка»; a paste keeps one number
+  («Зарплата: 30 000 грн» → 30 000); fullwidth/Arabic digits and the typographic minus are read. Probed every number field
+  on every page (uk + ru) with 12 bad inputs: no broken results, no JS errors. New test cases in test.mjs.
+- Security: injection probe through share links (#hash, every field, 5 payloads, uk + ru) and poisoned saved history:
+  nothing ran. Recent list now accepts only plain site paths (fixes broken links from /ru/ too). Content-Security-Policy
+  meta (self + inline, Cloudflare beacon, bank.gov.ua) + referrer policy; no violations on any page, NBU rate fetch works.
+  Workflows have no pull_request triggers. Not possible on GitHub Pages: HSTS / frame-ancestors headers (after Cloudflare).
+- Checks: test.mjs OK (41 + new validation), ru-parity OK (14 pages), ui-audit: only +1 tap target (the switch), saved.

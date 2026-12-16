@@ -1,0 +1,101 @@
+<!--meta
+{
+  "title": "Онлайн-калькуляторы для жизни в Украине — Рахуй",
+  "description": "Бесплатные онлайн-калькуляторы: сколько проработает аккумулятор с инвертором, кредит и рассрочка с реальной ставкой, зарплата на руки 2026.",
+  "updated": "2026-12-07"
+}
+-->
+<section class="home-hero">
+  <h1>Онлайн-калькуляторы для жизни в Украине</h1>
+  <p class="lead">Свет во время отключений, налоги, зарплата, кредиты и коммуналка. Вводите свои цифры и видите ответ и откуда он взялся. Бесплатно и без регистрации.</p>
+  <form class="finder" role="search" onsubmit="return false">
+    <label for="home-q">Что нужно посчитать?</label>
+    <div class="row"><span class="eq-key" aria-hidden="true">=</span><input id="home-q" type="search" placeholder="что считаем?" autocomplete="off"></div>
+    <div class="chips" aria-label="Частые ситуации">
+      <button type="button" class="chip" data-find="свет">Отключили свет</button>
+      <button type="button" class="chip" data-find="налоги">Налоги ФОП</button>
+      <button type="button" class="chip" data-find="зарплата">Зарплата</button>
+      <button type="button" class="chip" data-find="рассрочка">Кредит</button>
+      <button type="button" class="chip" data-find="коммуналка">Коммуналка</button>
+    </div>
+  </form>
+  <p class="home-empty" id="home-empty" hidden>Такого калькулятора пока нет. <a href="mailto:rahuy.com.ua@gmail.com?subject=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D0%B0%D0%BB%D1%8C%D0%BA%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80">Напишите, что посчитать</a>, и мы его сделаем.</p>
+</section>
+
+<section class="recent-box" id="home-recent" hidden>
+  <h2>Вы считали</h2>
+  <ul></ul>
+  <button type="button" class="linkish">Очистить. Эти расчёты хранятся только на этом устройстве</button>
+</section>
+
+<span id="kalkuliatory"></span>
+<div id="situations">
+{{situations}}
+</div>
+
+<!--extra:light-->
+<div class="quick">
+  <p class="journey-h">Быстрая оценка</p>
+  <div class="lcd hero-calc" aria-live="polite">
+    <div class="label">Сколько продержится, если питать</div>
+    <div class="chips" id="h-load">
+      <button type="button" class="chip on" data-w="15" data-q="1">Роутер с оптикой</button>
+      <button type="button" class="chip" data-w="100" data-q="8">Газовый котёл</button>
+      <button type="button" class="chip" data-w="60" data-q="7">Холодильник</button>
+      <button type="button" class="chip" data-w="75" data-q="1,2">Ноутбук и роутер</button>
+    </div>
+    <div class="label">от аккумулятора AGM на</div>
+    <div class="chips" id="h-ah">
+      <button type="button" class="chip" data-ah="60">60 А·ч</button>
+      <button type="button" class="chip on" data-ah="100">100 А·ч</button>
+      <button type="button" class="chip" data-ah="200">200 А·ч</button>
+    </div>
+    <div class="big"><span class="eq-key" aria-hidden="true">=</span><span id="h-res">22 ч 10 мин</span></div>
+    <a class="hero-link" id="h-link" href="./akumulyator-invertor/">Посчитать для своей техники</a>
+  </div>
+</div>
+<!--/extra-->
+
+<section class="tg-box">
+  <div><h2>Telegram-канал «Рахуй»</h2><p>Разборы примеров и новые калькуляторы несколько раз в неделю. Когда меняются тарифы, ставки или лимиты ФОП, пишем, что это значит для ваших расчётов.</p></div>
+  <a class="btn" href="https://t.me/rahuy_calc" rel="noopener">Подписаться</a>
+</section>
+
+<h2>Последние изменения на сайте</h2>
+{{changes}}
+
+<h2>Откуда берутся цифры</h2>
+<p>На каждой странице под калькулятором есть формула и объяснение, какие допущения мы сделали. Если расчёт зависит от законов, тарифов или ставок, там же ссылка на официальный источник и дата проверки. Введённые числа никуда не отправляются: всё считается в вашем браузере.</p>
+
+<script>
+(function () {
+  // Same model as the battery calculator: AGM, k=1.15, 20 h rating, 50% depth, inverter 88% + 10 W idle.
+  function hours(ah, w) {
+    const I = (w / 0.88 + 10) / 12;
+    let full = 20 * Math.pow(ah / (I * 20), 1.15);
+    full = Math.min(full, ah / I);
+    return full * 0.5;
+  }
+  function fmt(h) {
+    const m = Math.round(h * 60 / 5) * 5, H = Math.floor(m / 60), M = m % 60;
+    return H ? `${H} ч${M ? ` ${M} мин` : ""}` : `${M} мин`;
+  }
+  const loadBox = document.getElementById("h-load"), ahBox = document.getElementById("h-ah");
+  function update() {
+    const l = loadBox.querySelector(".on"), a = ahBox.querySelector(".on");
+    const ah = +a.dataset.ah, on = l.dataset.q.split(",");
+    document.getElementById("h-res").textContent = fmt(hours(ah, +l.dataset.w));
+    const qs = Array.from({ length: 10 }, (_, i) => `q${i}=${on.includes(String(i)) ? 1 : 0}`).join("&");
+    document.getElementById("h-link").href = `./akumulyator-invertor/#type=agm&ah=${ah}&count=1&dod=50&extra=0&${qs}`;
+  }
+  for (const box of [loadBox, ahBox]) {
+    box.addEventListener("click", (e) => {
+      const b = e.target.closest(".chip");
+      if (!b) return;
+      box.querySelectorAll(".chip").forEach((x) => x.classList.toggle("on", x === b));
+      update();
+    });
+  }
+  update();
+})();
+</script>
