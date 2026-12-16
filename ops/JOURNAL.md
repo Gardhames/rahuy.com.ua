@@ -290,3 +290,7 @@
 - Telegram: queue 12-16 generator (gated by indexable), 12-17 appliances, 12-18 two-zone, NEW 12-20 Starlink Mini; 12-14
   «2027» waits for the law.
 - Next: build the vacation pay calculator from its research file; hot water figures from official decisions.
+
+## 2026-12-16 — owner actions
+- Owner re-added the custom domain: www + http now 301 → https://rahuy.com.ua/ (cert covers www, Enforce HTTPS on).
+- Owner requested indexing for /kalkulyator-pdv/ and re-submitted the sitemap in Search Console (sitemap showed «Временная ошибка при обработке»; our sitemap.xml checked: valid, 13 URLs). Do not ask him again; just check the index status later.
