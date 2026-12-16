@@ -60,6 +60,9 @@ const CASES = [
   // Power bank: 20 000 мА·год × 3,7 V = 74 Вт·год × 85% = 62,9 ÷ 6 Вт = 10,48 год.
   ["router-vid-poverbanka", "", { "r-time": "10 год 29 хв", "r-wh": "74 Вт·год" }],
   ["router-vid-poverbanka", "mah=10000", { "r-time": "5 год 15 хв" }],
+  // Starlink Mini 30 W (spec 25–40 W): 62,9 ÷ 30 = 2,097 год = 125,8 хв → 2 год 6 хв; current 30 ÷ 20 V = 1,5 А (USB-C PD).
+  ["router-vid-poverbanka", "q0=0&q4=1", { "r-time": "2 год 6 хв", "r-amps": "1,5 А на 20 В", "r-note": "~100 Вт (20 В, 5 А)" }],
+  ["router-vid-poverbanka", "q0=0&q4=1&conn=boost", { "r-note": "~не запуститься" }],
   // Inverter sizing, default preset (boiler + fridge): running 392 W, start peak 992 W → 800 W model.
   ["potuzhnist-invertora", "", { "r-big": "800 Вт", "r-run": "392 Вт", "r-peak": "992 Вт" }],
   // Generator fuel: L/h = a × rated kW + b × load kW; conventional a 0,20 b 0,44, inverter 0,10/0,48, diesel 0,11/0,26.

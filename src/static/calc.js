@@ -123,7 +123,7 @@ window.R = {
   devices(box, names) {
     const rows = [...box.querySelectorAll(".load-row:not(.load-head)")];
     const on = (i) => R.num("q" + i) > 0;
-    const low = (n) => (/[A-ZА-ЯІЇЄҐ]/.test(n.split(" ")[0].slice(1)) ? n : n[0].toLowerCase() + n.slice(1));
+    const low = (n) => (/^[A-Za-z]/.test(n) || /[A-ZА-ЯІЇЄҐ]/.test(n.split(" ")[0].slice(1)) ? n : n[0].toLowerCase() + n.slice(1)); // keep brands and Latin names (Starlink, Wi-Fi)
     const btn = document.createElement("button");
     btn.type = "button"; btn.className = "rows-more"; btn.setAttribute("aria-controls", box.id);
     box.after(btn);

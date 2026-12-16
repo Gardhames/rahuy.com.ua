@@ -272,3 +272,21 @@
 - Telegram: queue 12-13 FOP 2 vs 3, 12-14 2027 (gated), 12-15 VAT, 12-16 generator, NEW 12-17 appliances, 12-18 two-zone.
 - www.rahuy.com.ua: TLS still fails → owner action repeated.
 - Next: 2027 law signature; next calculator (відпускні or аліменти after the law); battery page fridge default review (PLAN).
+
+## 2026-12-16 — daily run: Starlink Mini on the router page, research files
+- No metrics (statistics are Claude Duet's job from today).
+- Search-demand audit: snapshot ops/data/suggest/2026-12-16.json, 0 changes vs 12-13 on all seeds; no title changes.
+  SC query list used as keyword input: «тарифи жкг 2026» → «ЖКГ» added to the tariffs page lead/keywords.
+- 2027 budget (16000): still not signed (news search: only the Rada vote) → rates.json inForce stays false.
+- Router page: Starlink Mini (30 W, spec sheet 25–40 W; USB-C PD 100 W 20 V/5 A; DC input 12–48 V 60 W; starlink.com
+  specification_sheet_mini.pdf checked today). Preset chip, device row, table row, h2 #starlink, FAQ, notes (PD 100 W
+  needed; won't start from 5 V/boost cable), current shown at 20 V. Device rows now collapse to the ones in use (R.devices):
+  phone answer 76 px higher, 6 fewer tap targets. calc.js: «Ще техніка» keeps Latin names capitalised (Starlink, Wi-Fi).
+  2 new test cases (41 OK), ui-audit reference saved, og card regenerated, no console errors at 390 px.
+- Research (step 2a): ops/research/kalkulyator-vidpusknykh.md READY (intent cluster, rules of Порядок № 100 under martial
+  law, КСУ № 3-р/2026 on the 24-day limit, 6 node-checked examples matching dtkt); ops/research/tsina-hariachoi-vody.md
+  researching (demand + SC signal, Kyiv 97,89 martial-law rate per minfin, bankchart list unverified, moratorium law to check).
+  zakon.rada.gov.ua is closed to our fetcher (robots), so law texts were read via professional sources.
+- Telegram: queue 12-16 generator (gated by indexable), 12-17 appliances, 12-18 two-zone, NEW 12-20 Starlink Mini; 12-14
+  «2027» waits for the law.
+- Next: build the vacation pay calculator from its research file; hot water figures from official decisions.

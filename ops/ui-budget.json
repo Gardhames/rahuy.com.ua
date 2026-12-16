@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-13",
+ "saved": "2026-12-16",
  "pages": {
   "akumulyator-invertor": {
    "phone": {
@@ -24,18 +24,18 @@
   "/": {
    "phone": {
     "first": 18,
-    "total": 43,
+    "total": 44,
     "firstWords": 80,
-    "words": 521,
+    "words": 527,
     "answerY": null,
     "answerSeen": null,
-    "height": 4846
+    "height": 4869
    },
    "laptop": {
     "first": 21,
-    "total": 44,
+    "total": 45,
     "firstWords": 130,
-    "words": 521,
+    "words": 527,
     "answerY": null,
     "answerSeen": null,
     "height": 3137
@@ -163,22 +163,22 @@
   },
   "router-vid-poverbanka": {
    "phone": {
-    "first": 31,
-    "total": 109,
-    "firstWords": 78,
-    "words": 1281,
-    "answerY": 1744,
+    "first": 25,
+    "total": 107,
+    "firstWords": 82,
+    "words": 1523,
+    "answerY": 1668,
     "answerSeen": true,
-    "height": 4700
+    "height": 4780
    },
    "laptop": {
-    "first": 41,
-    "total": 109,
-    "firstWords": 142,
-    "words": 1281,
+    "first": 31,
+    "total": 107,
+    "firstWords": 140,
+    "words": 1523,
     "answerY": 399,
     "answerSeen": true,
-    "height": 2627
+    "height": 2739
    }
   },
   "spozhyvannia-elektroenerhii": {
