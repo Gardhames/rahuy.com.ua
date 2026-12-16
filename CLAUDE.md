@@ -14,15 +14,11 @@ content, SEO, promotion, paid ads — is Claude's job.
 - No spam, no fake reviews, no posting in other people's groups, no scraping sites against their ToS.
 
 ## Daily run checklist
-1. Read `ops/PLAN.md`, the last ~5 entries of `ops/JOURNAL.md`, and `ops/data/metrics-latest.json`
-   (collected daily at ~08:07 Kyiv by .github/workflows/metrics.yml: Search Console queries/pages/daily,
-   Cloudflare visits/pages/referrers/countries/devices, Telegram subscribers; history in metrics-history.jsonl).
-   If a source shows "error", fix the collector or tell the owner what access is broken. If metrics-latest.json is not from today,
-   dispatch it (`gh api -X POST repos/Gardhames/rahuy.com.ua/actions/workflows/metrics.yml/dispatches -f ref=main`), wait ~1 min, pull.
-   Access (all read-only, set up 2026-12-06): GSC via service account rahuy-metrics@starlit-verve-516919-u0
-   (secret GSC_SA_KEY, property sc-domain:rahuy.com.ua); Cloudflare token "rahuy metrics" (secret CF_API_TOKEN,
-   siteTag fed15360…, account 338e63…); Telegram via bot. Cloudflare raw counts include bots — US traffic early on
-   is mostly crawlers; judge real users by UA visits and referrers. GSC data lags ~2–3 days.
+1. Read `ops/PLAN.md`, the last ~5 entries of `ops/JOURNAL.md` and `ops/research/` (status of each file).
+   **Statistics are not our job any more (owner, 2026-12-16): Claude Duet handles them.** Don't dispatch or fix the
+   metrics collector, don't analyse traffic, don't put metrics in the report. .github/workflows/metrics.yml keeps running
+   (others may use its data). The only use left: the Search Console query list in `ops/data/metrics-latest.json`
+   (as it is, no dispatch) may be read as input for keyword decisions in step 1a. The time saved goes to step 2a.
 1a. **Search-demand audit of ALL existing pages (owner's standing request, every run):** for each page in
    `ops/keywords.json`, fetch Google autocomplete for its seeds; compare with the registry; append what changed
    to `ops/keywords-log.md` (date, page, new/vanished phrasings). Re-read each page's title/H1/description/card
@@ -32,6 +28,18 @@ content, SEO, promotion, paid ads — is Claude's job.
    understanding of the page. Smaller fixes (adding a phrasing to an h2/FAQ/lead) are fine any day.
    Update `last_check` / `last_title_change` in the registry. Add every new page to the registry when published.
 2. Do the next most valuable item from the plan (usually: one new calculator OR improve an existing page).
+2a. **Extra research for articles and calculators (owner, 2026-12-16; replaces the time spent on statistics), every run:**
+   take 1–2 items next in line (backlog in ops/KNOWLEDGE.md / PLAN.md, or a new idea from autocomplete) and prepare them
+   so a later run can build them fast and right. One file per item: `ops/research/<slug>.md` with a status line at the top
+   (`status: idea | researching | ready | built`, date). Content: (1) search intent: full autocomplete cluster
+   (head phrase, colloquial forms, sub-intents) → proposed title/H1/description/h2/FAQ; (2) who ranks in the top 5 and what
+   they lack (our angle); (3) every figure/formula with its official or primary source (zakon.rada.gov.ua, tax.gov.ua,
+   bank.gov.ua, nerc.gov.ua, makers' spec sheets…), link + date checked, and what is still unverified; (4) inputs,
+   defaults, edge cases, what-ifs, table ideas; (5) 2–4 worked examples with the arithmetic done in node (future test cases);
+   (6) a Telegram post idea. Articles count too: an informational query where a short guide with numbers + a link to a
+   calculator answers better than the current results (e.g. «чи вигідний двозонний лічильник»); same people-first rules,
+   no thin or near-duplicate pages. When building a page, start from its research file and set it to `built`.
+   Research for an existing page (new sub-intent, missing data such as hot water tariffs) goes to `ops/research/<slug>.md` too.
 3. Facts that depend on law/tariffs/rates: verify with WebSearch against official sources
    (zakon.rada.gov.ua, tax.gov.ua, bank.gov.ua, nerc.gov.ua, customs.gov.ua), put the date in `meta.updated`
    and cite the source on the page. Wrong numbers kill trust — when unsure, don't publish.

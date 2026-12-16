@@ -81,6 +81,9 @@ Everything is prepared; one data change turns it on. EVERY daily run until done:
    «як було у 2026» line. Mind the title cooldown in ops/keywords.json; teasers (meta.teaser) must match the new defaults
    (scripts/test.mjs checks it).
 
+## Owner 2026-12-16: statistics → Claude Duet
+No more metrics collection/analysis/reporting in daily runs; that time goes to research files in ops/research/ (CLAUDE.md step 2a).
+
 ## Owner's list 2026-12-10 («делаем все кроме клаудфлейр»)
 Done 2026-12-10: 404 page; automatic checks (scripts/test.mjs, also in the tariffs workflow); interface budget
 (scripts/ui-audit.mjs + ops/ui-budget.json); save/print PDF; devices carried inverter ⇄ battery; «Чи встигне зарядитись між
