@@ -1,0 +1,311 @@
+<!--meta
+{
+  "title": "Калькулятор отпускных 2026 Украина: на руки и при увольнении",
+  "description": "Сколько отпускных начислят и сколько дадут на руки: средняя за 12 месяцев, отпуск без сохранения, меньше года работы, компенсация при увольнении.",
+  "order": 3.2,
+  "icon": "sun",
+  "updated": "2026-12-17",
+  "scripts": [
+    "rates.js",
+    "calc.js"
+  ],
+  "category": "FinanceApplication",
+  "card": {
+    "title": "Калькулятор отпускных",
+    "text": "Сколько начислят и сколько дадут на руки. И компенсация за неиспользованный отпуск при увольнении"
+  },
+  "faq": [
+    {
+      "q": "Как рассчитать отпускные в 2026 году?",
+      "a": "Сложите зарплату за 12 календарных месяцев перед месяцем отпуска и разделите на количество дней в них (365). Получится средняя за день. Умножьте её на количество дней отпуска. Во время военного положения праздники из расчёта не вычитают. С суммы удерживают НДФЛ 18% и военный сбор 5%."
+    },
+    {
+      "q": "Сколько отпускных за 24 дня с зарплаты 20 000 грн?",
+      "a": "Начислят 15 780,72 грн, на руки 12 151,15 грн. Расчёт: 20 000 × 12 = 240 000 грн, делим на 365 дней, это 657,53 грн за день. 657,53 × 24 = 15 780,72 грн. Минус НДФЛ 2 840,53 грн и военный сбор 789,04 грн."
+    },
+    {
+      "q": "Учитываются ли больничные при расчёте отпускных?",
+      "a": "Да. Дни больничного из расчёта не исключают, а больничные выплаты добавляют к заработку периода. Исключают дни отпуска без сохранения зарплаты, простоя не по вине работника, отпуска по уходу за ребёнком и вместе с ними деньги за эти дни, если они были."
+    },
+    {
+      "q": "Когда должны выплатить отпускные?",
+      "a": "До начала отпуска, если иное не установлено законом, трудовым или коллективным договором. Раньше действовало правило «не позднее чем за 3 дня», его отменили с 19 июля 2022 года (Закон № 2352-IX)."
+    },
+    {
+      "q": "Как считают компенсацию за неиспользованный отпуск при увольнении?",
+      "a": "Так же, как отпускные: средняя за день за 12 месяцев перед месяцем увольнения × количество неиспользованных дней. Выплачивают в день увольнения. Дни, заработанные до 31 декабря 2023 года, считают отдельно, из средней за полные месяцы 2023 года."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-17",
+      "text": "Калькулятор опубликован. Правила сверены с Порядком исчисления средней зарплаты № 100 и разъяснениями для военного положения."
+    }
+  ],
+  "task": "money",
+  "keywords": "отпускные отпуск компенсация неиспользованный отпуск увольнение средний заработок среднедневная",
+  "next": [
+    {
+      "slug": "zarplata-na-ruky",
+      "why": "Сколько на руки с обычной зарплаты"
+    }
+  ],
+  "teaser": "Зарплата 20 000 грн, 24 дня: 12 151,15 грн на руки"
+}
+-->
+<h1>Калькулятор отпускных 2026</h1>
+<p class="lead">Введите зарплату и количество дней отпуска. Калькулятор посчитает среднюю за 12 месяцев, сколько начислят и сколько придёт на карту после налогов.</p>
+
+<div class="calc-layout">
+<form id="calc" class="panel" onsubmit="return false">
+  <fieldset class="group">
+    <legend>Отпуск</legend>
+    <div class="seg" role="radiogroup" aria-label="Что считаем">
+      <label><input type="radio" name="mode" value="vac" checked><span>Отпускные</span></label>
+      <label><input type="radio" name="mode" value="dis"><span>При увольнении</span></label>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label for="salary">Зарплата за месяц, начислено <button type="button" class="tip" aria-label="Какую сумму вводить" data-tip="Сумма до удержания налогов: оклад плюс ежемесячные доплаты и премии. Если зарплата менялась, откройте «Меньше года, отпуск без сохранения, премии».">i</button></label>
+      <div class="unit"><input id="salary" type="text" autocomplete="off" inputmode="decimal" min="0" max="10000000" step="0.01" value="20000"><span>грн</span></div>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label for="days" id="days-label">Дней отпуска</label>
+      <div class="unit"><input id="days" type="text" autocomplete="off" inputmode="numeric" min="1" max="365" step="1" value="24"><span>дней</span></div>
+    </div>
+    <div class="chips" id="presets" aria-label="Типичное количество дней" style="margin:14px 0 0">
+      <button type="button" class="chip" data-v="7">7</button>
+      <button type="button" class="chip" data-v="14">14</button>
+      <button type="button" class="chip" data-v="24">24</button>
+      <button type="button" class="chip" data-v="28">28</button>
+    </div>
+  </fieldset>
+
+  <details class="group more" id="more">
+    <summary>Меньше года, отпуск без сохранения, премии</summary>
+    <div class="field" style="margin-top:14px">
+      <label for="start" id="start-label">Месяц, когда начинается отпуск</label>
+      <select id="start"></select>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label for="months">Полных месяцев работы перед ним <button type="button" class="tip" aria-label="Что такое расчётный период" data-tip="Берут 12 календарных месяцев перед месяцем отпуска. Если вы работаете меньше, то столько полных месяцев, сколько отработали. Месяц приёма считают полным, если вы вышли в первый рабочий день месяца.">i</button></label>
+      <div class="unit"><input id="months" type="text" autocomplete="off" inputmode="numeric" min="1" max="12" step="1" value="12"><span>мес.</span></div>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label for="unpaid">Дней без сохранения зарплаты <button type="button" class="tip" aria-label="Какие дни вписать" data-tip="Календарные дни отпуска за свой счёт, простоя не по вашей вине, отпуска по уходу за ребёнком. Их убирают из расчёта. Больничные сюда не входят: их учитывают как обычные дни.">i</button></label>
+      <div class="unit"><input id="unpaid" type="text" autocomplete="off" inputmode="numeric" min="0" max="365" step="1" value="0"><span>дней</span></div>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label for="total">Всего начислено за эти месяцы <button type="button" class="tip" aria-label="Когда заполнять" data-tip="Сумма из расчётных листов за эти месяцы: зарплата, больничные, ежемесячные и квартальные премии. Без разовой матпомощи и компенсаций. Пусто: считаем зарплату × количество месяцев.">i</button></label>
+      <div class="unit"><input id="total" type="text" autocomplete="off" inputmode="decimal" min="0" max="100000000" step="0.01" value="" placeholder="240 000"><span>грн</span></div>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label for="bonus">Премии за эти месяцы, если не в сумме выше</label>
+      <div class="unit"><input id="bonus" type="text" autocomplete="off" inputmode="decimal" min="0" max="100000000" step="0.01" value="0"><span>грн</span></div>
+    </div>
+  </details>
+</form>
+
+<aside>
+  <div class="result lcd" aria-live="polite">
+    <div class="label" id="r-label">Отпускные на руки</div>
+    <div class="big" id="r-big">—</div>
+    <div class="ctx" id="r-ctx"></div>
+    <div class="split" id="r-split" hidden></div>
+    <dl>
+      <dt>Начислено</dt><dd id="r-gross">—</dd>
+      <dt>Средняя за день</dt><dd id="r-daily">—</dd>
+      <dt>Дней в расчёте <button type="button" class="tip" aria-label="Пояснение" data-tip="Календарные дни расчётного периода без дней, когда зарплату не платили. Праздники во время военного положения не вычитают.">i</button></dt><dd id="r-period">—</dd>
+      <dt>НДФЛ 18%</dt><dd id="r-pdfo">—</dd>
+      <dt>Военный сбор 5%</dt><dd id="r-vz">—</dd>
+    </dl>
+  </div>
+  <div class="whatif" id="r-whatif" hidden>
+    <p class="whatif-title">Для сравнения</p>
+    <ul></ul>
+  </div>
+  <div class="notes" id="r-note"></div>
+</aside>
+</div>
+
+<h2 id="yak-rakhuiemo">Как рассчитать отпускные: формула и пример</h2>
+<p>Отпускные считают из средней зарплаты за день. Берут 12 календарных месяцев перед месяцем, в котором начинается отпуск. Если отпуск с 1 мая 2026 года, это май 2025 – апрель 2026.</p>
+<p>Формула: <code>средняя за день = заработок за 12 месяцев ÷ календарные дни этих месяцев</code>, <code>отпускные = средняя за день × дни отпуска</code>.</p>
+<p>Пример: зарплата 20 000 грн, отпуск 24 дня. За 12 месяцев 240 000 грн. 240 000 ÷ 365 = 657,53 грн за день. 657,53 × 24 = 15 780,72 грн начислено. Минус НДФЛ 18% (2 840,53 грн) и военный сбор 5% (789,04 грн), на руки 12 151,15 грн.</p>
+<p>Почему за 24 дня выходит меньше месячной зарплаты? Заработок делят на все 365 дней года, вместе с выходными. Поэтому 24 дня отпуска дают примерно 79% месячной зарплаты (24 ÷ 30,4). Среднюю за день округляем до копейки, налоги считаем отдельно и тоже округляем, как в расчётном листе.</p>
+<figure class="chain-fig"><figcaption>Ваш расчёт</figcaption><div id="r-chain"></div></figure>
+
+<h2 id="tablytsia">Отпускные 2026: таблица на руки</h2>
+<p>12 полных месяцев с одинаковой зарплатой, без дней за свой счёт. Нажмите на зарплату, чтобы открыть расчёт в калькуляторе.</p>
+<div class="panel table-panel scroll">
+<table class="data" id="ref-table">
+  <tr><th>Зарплата</th><th>14 дней, на руки</th><th>24 дня, начислено</th><th>24 дня, на руки</th></tr>
+</table>
+</div>
+
+<h2 id="menshe-roku">Если проработали меньше года</h2>
+<p>Тогда берут полные месяцы, которые вы отработали перед месяцем отпуска, и календарные дни именно этих месяцев. Пример: приняли 1 декабря 2025 года, отпуск с 10 августа 2026 года. Период декабрь – июль, 8 месяцев, 243 дня. При зарплате 20 000 грн: 160 000 ÷ 243 = 658,44 грн за день.</p>
+<p>В калькуляторе откройте «Меньше года, отпуск без сохранения, премии», выберите месяц отпуска и впишите количество полных месяцев. Месяц приёма считают полным, только если вы вышли на работу в первый рабочий день месяца.</p>
+
+<h2 id="bez-zberezhennia">Если был отпуск без сохранения зарплаты или больничный</h2>
+<p>Дни отпуска за свой счёт, простоя не по вашей вине и отпуска по уходу за ребёнком убирают из расчёта вместе с деньгами за них. Пример: зарплата 30 000 грн, январь – март за свой счёт (90 дней). За 9 месяцев начислено 270 000 грн, дней 365 − 90 = 275. Средняя 981,82 грн за день, отпускные за 10 дней 9 818,20 грн.</p>
+<p>С больничным иначе: его дни остаются в расчёте, а больничные выплаты добавляют к заработку. Поэтому в поле «Всего начислено» впишите сумму из расчётных листов вместе с больничными.</p>
+<p>Что ещё не входит в заработок: разовая материальная помощь, компенсация за неиспользованный отпуск, выходное пособие, премии к праздникам и юбилеям. Ежемесячные премии входят в свой месяц, квартальные и годовые распределяют на месяцы, за которые их начислили.</p>
+
+<h2 id="kompensatsiia">Компенсация за неиспользованный отпуск при увольнении</h2>
+<p>Считают так же: средняя за день за 12 месяцев перед месяцем увольнения × количество неиспользованных дней. Пример: зарплата 30 000 грн, осталось 14 дней. 360 000 ÷ 365 = 986,30 грн, компенсация 13 808,20 грн, на руки 10 632,31 грн. Выплачивают в день увольнения вместе с остальным расчётом.</p>
+<p>Дни отпуска, заработанные до 31 декабря 2023 года, считают отдельно: среднюю берут только за полные месяцы 2023 года и выплаты того года. Калькулятор считает все дни из текущей средней. Чтобы посчитать старые дни отдельно, в «Меньше года, отпуск без сохранения, премии» выберите январь 2024, впишите полные месяцы 2023 года и заработок за них во «Всего начислено».</p>
+
+<h2 id="voiennyi-stan">Отпуск во время военного положения: 24 дня и праздники</h2>
+<ul>
+  <li><b>Праздники.</b> Во время военного положения праздничных и нерабочих дней нет. Поэтому их не вычитают из календарных дней периода, и праздник внутри отпуска его не продлевает.</li>
+  <li><b>24 дня.</b> Работодатель может ограничить ежегодный основной отпуск 24 календарными днями за текущий рабочий год. Остальные дни не сгорают: их переносят. Для работников до 18 лет и людей с инвалидностью такое ограничение Конституционный Суд признал неконституционным (решение № 3-р/2026 от 19 мая 2026 года).</li>
+  <li><b>Срок выплаты.</b> Отпускные должны выплатить до начала отпуска, если договор не устанавливает иного. Правила «за 3 дня» больше нет.</li>
+</ul>
+
+<h2 id="dzherela">Источники и на чём основан расчёт</h2>
+<ul>
+  <li><a href="https://zakon.rada.gov.ua/laws/show/100-95-%D0%BF" rel="noopener" lang="uk">Порядок обчислення середньої заробітної плати</a>, постановление КМУ № 100 от 08.02.1995: расчётный период (п. 2), что входит в заработок (п. 3–4), средняя за календарные дни (п. 7).</li>
+  <li><a href="https://zakon.rada.gov.ua/laws/show/2136-20" rel="noopener">Закон № 2136-IX</a> о трудовых отношениях в условиях военного положения: без праздничных дней (ч. 6 ст. 6), ограничение отпуска до 24 дней (ст. 12).</li>
+  <li><a href="https://zakon.rada.gov.ua/laws/show/504/96-%D0%B2%D1%80" rel="noopener">Закон <span lang="uk">«Про відпустки»</span></a>, ст. 21: оплата до начала отпуска (в редакции Закона № 2352-IX с 19.07.2022).</li>
+  <li><a href="https://zakon.rada.gov.ua/laws/show/2755-17" rel="noopener">Налоговый кодекс</a>: НДФЛ 18% (ст. 167), военный сбор 5% (п. 16¹ подраздела 10 раздела XX).</li>
+  <li>Примеры и разъяснения для 2026 года: <a href="https://news.dtkt.ua/labor/compensation/98166-rozraxunok-serednyoyi-zarplati-dlia-oplati-vidpustki-u-2026-roci-prakticni-prikladi-vid-redakciyi" rel="noopener" lang="uk">«Дебет-Кредит», 21.04.2026</a>, <a href="https://buhplatforma.com.ua/article/8656-rozrahunok-seredno-zarplati-po-novomu-zmni-do-poryadku-100" rel="noopener" lang="uk">«Бухгалтер.UA», 09.03.2026</a>, <a href="https://kadroland.com/news/7201-koli-zaraz-viplacuyut-vidpuskni-do-vidpustki-ci-mozna-v-den" rel="noopener">Kadroland о сроке выплаты</a>.</li>
+</ul>
+<p>Проверено 17 декабря 2026 года. Калькулятор не считает повышение оклада по закону или коллективному договору внутри периода (его корректируют отдельно, п. 10 Порядка), отпуска военнослужащих и особые правила для отдельных профессий. Для учителей формула та же, отличается только количество дней (56).</p>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const form = $("calc");
+  const r2 = (x) => Math.round((x + Number.EPSILON) * 100) / 100;
+  const MONTHS = R.t(
+    ["січень", "лютий", "березень", "квітень", "травень", "червень", "липень", "серпень", "вересень", "жовтень", "листопад", "грудень"],
+    ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"]);
+  const MZP = R.rates().mzp;
+
+  // Month list for the start of the vacation (or the month of dismissal): from January 2024 (so the 2023 average for
+  // old unused days can be counted) to 12 months ahead, plus the month from a shared link outside that range.
+  // Default = the current month.
+  const key = (y, m) => `${y}-${String(m + 1).padStart(2, "0")}`;
+  const now = new Date();
+  const keys = [];
+  for (let d = new Date(2024, 0, 1); d <= new Date(now.getFullYear(), now.getMonth() + 12, 1); d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) keys.push(key(d.getFullYear(), d.getMonth()));
+  keys.reverse();
+  const asked = new URLSearchParams(location.hash.slice(1)).get("start");
+  if (asked && /^20\d\d-(0[1-9]|1[0-2])$/.test(asked) && !keys.includes(asked)) { keys.push(asked); keys.sort().reverse(); }
+  const cur = key(now.getFullYear(), now.getMonth());
+  keys.forEach((k) => {
+    const o = document.createElement("option");
+    o.value = k; o.textContent = `${MONTHS[+k.slice(5) - 1]} ${k.slice(0, 4)}`;
+    if (k === cur) { o.selected = true; o.defaultSelected = true; }
+    $("start").appendChild(o);
+  });
+
+  // Calendar days of the n full months before the month "start" (Порядок № 100, п. 2 and 7; no holidays are
+  // subtracted under martial law, ч. 6 ст. 6 Закону № 2136-IX).
+  function periodDays(start, n) {
+    const [y, m] = start.split("-").map(Number);
+    let d = 0;
+    for (let i = 1; i <= n; i++) d += new Date(y, m - 1 - i + 1, 0).getDate();
+    return d;
+  }
+
+  // Vacation pay: average daily pay rounded to a kopeck × days; ПДФО 18% and ВЗ 5% each rounded to a kopeck.
+  function vacation({ salary, days, months, unpaid, total, bonus, start }) {
+    const all = periodDays(start, months);
+    const counted = Math.max(0, all - unpaid);
+    // no actual sum: salary × months, minus the unpaid days' share by calendar days (an estimate, said in a note)
+    const est = total === null;
+    const earn = (est ? salary * months * (all ? counted / all : 0) : total) + bonus;
+    const daily = counted > 0 ? r2(earn / counted) : 0;
+    const gross = r2(daily * days);
+    const pdfo = r2(gross * 0.18), vz = r2(gross * 0.05);
+    return { all, counted, earn, daily, gross, pdfo, vz, net: r2(gross - pdfo - vz), est: est && unpaid > 0 };
+  }
+  window.__vac = { vacation, periodDays };
+
+  // Reference table: 12 full months, same salary, no unpaid days (365 days in 2025–2027 periods).
+  const tbl = $("ref-table");
+  [8647, 10000, 15000, 20000, 25000, 30000, 40000, 60000].forEach((s) => {
+    const base = { salary: s, months: 12, unpaid: 0, total: null, bonus: 0, start: "2026-06" };
+    const a = vacation({ ...base, days: 14 }), b = vacation({ ...base, days: 24 });
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><a href="#salary=${s}&days=24" data-load>${R.fmt(s)} грн</a></td><td>${R.fmt(a.net, 2)}</td><td>${R.fmt(b.gross, 2)}</td><td><b>${R.fmt(b.net, 2)}</b></td>`;
+    tbl.appendChild(tr);
+  });
+  tbl.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-load]");
+    if (!a) return;
+    e.preventDefault();
+    history.replaceState(null, "", a.getAttribute("href"));
+    R.restore(form);
+    form.dispatchEvent(new Event("input"));
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  $("presets").addEventListener("click", (e) => {
+    const b = e.target.closest(".chip");
+    if (!b) return;
+    $("days").value = b.dataset.v;
+    form.dispatchEvent(new Event("input"));
+  });
+
+  function calc() {
+    const dis = R.radio("mode") === "dis";
+    const salary = R.num("salary"), days = R.num("days"), months = R.num("months") || 12;
+    const unpaid = R.num("unpaid"), bonus = R.num("bonus");
+    const total = $("total").value.trim() === "" ? null : R.num("total");
+    const start = $("start").value || cur;
+    $("days-label").textContent = dis ? R.t("Днів невикористаної відпустки", "Дней неиспользованного отпуска") : R.t("Днів відпустки", "Дней отпуска");
+    $("start-label").textContent = dis ? R.t("Місяць звільнення", "Месяц увольнения") : R.t("Місяць, коли починається відпустка", "Месяц, когда начинается отпуск");
+    $("total").placeholder = R.fmt(salary * months);
+    document.querySelectorAll("#presets .chip").forEach((b) => b.classList.toggle("on", days === +b.dataset.v));
+    if (months < 12 || unpaid > 0 || total !== null || bonus > 0) $("more").open = true;
+
+    const x = vacation({ salary, days, months, unpaid, total, bonus, start });
+    const ids = ["r-big", "r-gross", "r-daily", "r-period", "r-pdfo", "r-vz"];
+    const notes = [];
+    if (unpaid >= x.all) R.mark($("unpaid"), R.t(`Днів без збереження не може бути ${x.all} або більше: це весь період`, `Дней без сохранения не может быть ${x.all} или больше: это весь период`), true);
+    else R.mark($("unpaid"), "", true);
+    if (x.earn <= 0 || x.counted <= 0 || days <= 0) {
+      ids.forEach((id) => { $(id).textContent = "—"; });
+      $("r-ctx").textContent = ""; $("r-split").hidden = true; $("r-whatif").hidden = true; $("r-chain").innerHTML = "";
+      if (x.earn <= 0 && x.counted > 0) notes.push(`<div class="note">${R.t(`Якщо заробітку в періоді не було, відпускні рахують з окладу, але не менше за мінімальну зарплату ${R.fmt(MZP)} грн на повну ставку. Впишіть оклад у поле зарплати.`, `Если заработка в периоде не было, отпускные считают из оклада, но не меньше минимальной зарплаты ${R.fmt(MZP)} грн на полную ставку. Впишите оклад в поле зарплаты.`)}</div>`);
+      $("r-note").innerHTML = notes.join("");
+      return;
+    }
+    $("r-label").textContent = dis ? R.t("Компенсація на руки", "Компенсация на руки") : R.t("Відпускні на руки", "Отпускные на руки");
+    $("r-big").textContent = R.money(x.net);
+    $("r-gross").textContent = R.money(x.gross);
+    $("r-daily").textContent = R.money(x.daily);
+    $("r-period").textContent = `${x.counted} ${R.plural(x.counted, R.t("день", "день"), R.t("дні", "дня"), R.t("днів", "дней"))}`;
+    $("r-pdfo").textContent = "−" + R.money(x.pdfo);
+    $("r-vz").textContent = "−" + R.money(x.vz);
+    $("r-ctx").textContent = dis
+      ? R.t("Виплачують у день звільнення разом з рештою розрахунку.", "Выплачивают в день увольнения вместе с остальным расчётом.")
+      : R.t(`Мають виплатити до початку відпустки. Один день відпустки: ${R.fmt(r2(x.net / days), 2)} грн на руки.`, `Должны выплатить до начала отпуска. Один день отпуска: ${R.fmt(r2(x.net / days), 2)} грн на руки.`);
+    R.split("r-split", [{ l: R.t("На руки", "На руки"), v: x.net }, { l: R.t("ПДФО", "НДФЛ"), v: x.pdfo }, { l: R.t("Військовий збір", "Военный сбор"), v: x.vz }]);
+    R.chain("r-chain", [
+      { l: R.t("Нараховано", "Начислено"), v: x.gross, t: R.money(x.gross) },
+      { l: R.t("ПДФО 18%", "НДФЛ 18%"), v: x.pdfo, x: x.gross - x.pdfo, t: "−" + R.money(x.pdfo), k: "loss" },
+      { l: R.t("Військовий збір 5%", "Военный сбор 5%"), v: x.vz, x: x.net, t: "−" + R.money(x.vz), k: "loss" },
+      { l: R.t("На руки", "На руки"), v: x.net, t: R.money(x.net), k: "left" },
+    ], R.t(`${R.fmt(x.earn, 2)} грн за ${months} міс. ÷ ${x.counted} днів = <b>${R.fmt(x.daily, 2)} грн</b> за день. × ${days} днів = ${R.fmt(x.gross, 2)} грн.`, `${R.fmt(x.earn, 2)} грн за ${months} мес. ÷ ${x.counted} дней = <b>${R.fmt(x.daily, 2)} грн</b> за день. × ${days} дней = ${R.fmt(x.gross, 2)} грн.`));
+
+    const wi = [];
+    const monthNet = r2(salary - r2(salary * 0.18) - r2(salary * 0.05));
+    if (salary > 0) wi.push([R.t("Зарплата за місяць на руки", "Зарплата за месяц на руки"), R.fmt(monthNet, 2)]);
+    if (!dis && days > 24) {
+      const y = vacation({ salary, days: 24, months, unpaid, total, bonus, start });
+      wi.push([R.t("Якщо відпустку обмежать до 24 днів", "Если отпуск ограничат до 24 дней"), R.t(`${R.fmt(y.net, 2)} на руки, решту днів перенесуть`, `${R.fmt(y.net, 2)} на руки, остальные дни перенесут`)]);
+    }
+    $("r-whatif").hidden = !wi.length;
+    $("r-whatif").querySelector("ul").innerHTML = wi.map(([a, b]) => `<li>${a}<span>${b}</span></li>`).join("");
+
+    if (x.est) notes.push(`<div class="note">${R.t("Без фактичної суми рахуємо приблизно: зарплату за дні без збереження віднімаємо пропорційно до днів. Для точної суми впишіть «Усього нараховано» з розрахункових листів.", "Без фактической суммы считаем приблизительно: зарплату за дни без сохранения вычитаем пропорционально дням. Для точной суммы впишите «Всего начислено» из расчётных листов.")}</div>`);
+    if (total === null && months === 12 && unpaid === 0 && salary > 0 && salary < MZP) notes.push(`<div class="note">${R.t(`Це менше за мінімальну зарплату ${R.fmt(MZP)} грн. Так буває лише при неповному робочому часі.`, `Это меньше минимальной зарплаты ${R.fmt(MZP)} грн. Так бывает только при неполном рабочем времени.`)}</div>`);
+    if (!dis && days > 56) notes.push(`<div class="note">${R.t("Щорічна відпустка зазвичай 24 дні, у вчителів і деяких інших професій до 56. Перевірте кількість днів.", "Ежегодный отпуск обычно 24 дня, у учителей и некоторых других профессий до 56. Проверьте количество дней.")}</div>`);
+    if (dis) notes.push(`<div class="note info">${R.t("Дні, зароблені до 31.12.2023, рахують окремо, із середньої за 2023 рік. Калькулятор рахує всі дні з поточної середньої.", "Дни, заработанные до 31.12.2023, считают отдельно, из средней за 2023 год. Калькулятор считает все дни из текущей средней.")}</div>`);
+    $("r-note").innerHTML = notes.join("");
+  }
+  R.bind(form, calc);
+})();
+</script>

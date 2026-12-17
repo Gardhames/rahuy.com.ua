@@ -81,6 +81,16 @@ const CASES = [
   ["spozhyvannia-elektroenerhii", "q0=0&q1=0&q2=0&q3=0&q4=0&q5=0&q6=0&q7=1,25", { "r-big": "324 грн", "r-hour": "8,64 грн" }],
   // Heater 2 kW × 8 h = 16 kWh a day × 30 = 480 kWh at 5 грн = 2 400 грн (own price, no two-zone line).
   ["spozhyvannia-elektroenerhii", "q0=0&q1=0&q2=0&q3=0&q4=0&q5=0&q6=0&q8=8&price=5", { "r-big": "2 400 грн", "r-sub": "480 кВт·год за 30 днів" }],
+  // Vacation pay (Порядок № 100: earnings of the period ÷ its calendar days, no holidays subtracted under martial law),
+  // daily rounded to a kopeck × days; ПДФО 18% + ВЗ 5% each rounded. Examples as in dtkt 21.04.2026.
+  // 20 000 × 12 = 240 000 ÷ 365 = 657,53 × 24 = 15 780,72; −2 840,53 −789,04 = 12 151,15.
+  ["kalkulyator-vidpusknykh", "start=2026-06", { "r-big": "12 151,15 грн", "r-gross": "15 780,72 грн", "r-daily": "657,53 грн", "r-period": "365 днів" }],
+  // hired 01.12.2025, vacation from August 2026: 8 months Dec–Jul = 243 days; 160 000 ÷ 243 = 658,44 × 10 = 6 584,40.
+  ["kalkulyator-vidpusknykh", "start=2026-08&months=8&days=10", { "r-gross": "6 584,40 грн", "r-big": "5 069,99 грн", "r-period": "243 дні" }],
+  // 30 000, Jan–Mar unpaid (90 days): 270 000 actually earned ÷ 275 = 981,82 × 10 = 9 818,20.
+  ["kalkulyator-vidpusknykh", "start=2026-06&salary=30000&unpaid=90&total=270000&days=10", { "r-gross": "9 818,20 грн", "r-daily": "981,82 грн" }],
+  // dismissal, 30 000, 14 unused days: 360 000 ÷ 365 = 986,30 × 14 = 13 808,20 → 10 632,31 on hand.
+  ["kalkulyator-vidpusknykh", "start=2026-06&mode=dis&salary=30000&days=14", { "r-big": "10 632,31 грн", "r-gross": "13 808,20 грн" }],
 ];
 // Utilities: household power price from tariffs.json (hand-verified; КМУ № 483), night zone × 0,5 on two-zone meters.
 if (today >= H.from && today <= H.to) {

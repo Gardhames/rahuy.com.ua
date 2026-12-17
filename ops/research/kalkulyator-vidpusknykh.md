@@ -1,4 +1,4 @@
-status: ready — 2026-12-16 (build next; re-check the 2027 budget status for МЗП only if the min-wage note is used)
+status: built — 2026-12-17 (released as /kalkulyator-vidpusknykh/ + /ru/; 2023-days rule shown as a note, not a separate field)
 
 # Калькулятор відпускних 2026 (+ компенсація при звільненні)
 

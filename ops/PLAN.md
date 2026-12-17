@@ -73,7 +73,7 @@ Everything is prepared; one data change turns it on. EVERY daily run until done:
    gated by requireIndexable and goes out by itself after the release.
    BEFORE releasing: check other 2027 tax changes for FOP (e.g. any adopted bill on VAT for single-tax FOP, IMF benchmark);
    if adopted, add a section with sources, otherwise keep the page's scope sentence (only changes from МЗП/ПМ).
-   Status 2026-12-16: still not signed (news only about the Rada vote 12-10). Status 2026-12-11: FOP mandatory VAT = only a Minfin draft (published 24.11.2026: 85 000 EUR, from 1 Jan 2028, 7eminar 16882);
+   Status 2026-12-17: still not signed (KMU news only «Парламент ухвалив», 10.12). Status 2026-12-16: still not signed (news only about the Rada vote 12-10). Status 2026-12-11: FOP mandatory VAT = only a Minfin draft (published 24.11.2026: 85 000 EUR, from 1 Jan 2028, 7eminar 16882);
    bill 16037-д (VAT administration: monthly/quarterly periods, VIN/IMEI in invoices from 2027) adopted 11.11.2026, signature
    not confirmed; it does not move single-tax FOP to VAT. Budget 16000: not signed as of 12-11, 12-12 and 12-13 (news search: only «Рада ухвалила» articles).
 4. January (content, after the switch): salary + FOP pages still say «2026» in titles, H1, tables, FAQ and text
@@ -90,8 +90,12 @@ Done 2026-12-10: 404 page; automatic checks (scripts/test.mjs, also in the tarif
 відключеннями»; credit offers comparison; offline (service worker + manifest + offline page); waterfall diagrams (battery
 energy, salary money path); 2027 preparation (above).
 Next, one per daily run, each only after an autocomplete demand check and with sources (CLAUDE.md SEO rules):
-- [ ] відпускні (калькулятор відпускних 2026: середня зарплата за 12 міс., календарні дні) — research READY 2026-12-16: ops/research/kalkulyator-vidpusknykh.md → build next run
-- [ ] лікарняні / декретні (стаж → %, ліміт бази, перші 5 днів роботодавець)
+- [x] відпускні — `kalkulyator-vidpusknykh`, released 2026-12-17 (+ /ru/): vacation pay and unused-leave compensation, salary × 12 ÷ 365
+      (no holidays subtracted under martial law), fewer months / unpaid days / actual total / bonuses in a folded block, month
+      select from 2024-01 (2023 average for old days), table 8 647–60 000 × 14/24 days, 4 test cases. TG posts 12-19, 12-22.
+      MUST-DO: when the 2027 law is in force nothing changes in the formula (МЗП only in a note via R.rates()); title says 2026 → 2027 in January.
+- [ ] лікарняні (стаж → %, ліміт бази, перші 5 днів роботодавець) — research READY 2026-12-17: ops/research/kalkulyator-likarnianykh.md → build next run.
+      Декретні = a separate page later (100%, 126 days, not taxed).
 - [x] ПДВ: виділити / нарахувати 20% (і 7%, 14%) — `kalkulyator-pdv`, released 2026-12-11 (amount in words, table, Excel formulas, TG post 12-15)
 - [ ] депозит з податками (ПДФО 18% + ВЗ 5% на відсотки, капіталізація)
 - [ ] розмитнення авто (НБУ EUR API; мито, акциз за об'єм і вік, ПДВ; електромобілі) — verify on customs.gov.ua
@@ -108,7 +112,9 @@ Next, one per daily run, each only after an autocomplete demand check and with s
       29–37 W for new fridges — old fridges are higher; consider a note or a lower default with a source.
 - [x] Starlink Mini on the router page (2026-12-16): 30 W default (spec 25–40 W), USB-C PD 100 W note, table row, h2, FAQ, TG post 12-20.
       Next small ones: Starlink rows on the battery calculator (DC 12–48 V input, 60 W rating); «ДБЖ для котла» phrasing on the inverter page.
-- [ ] Hot water tariffs by city (SC already shows hot water queries): ops/research/tsina-hariachoi-vody.md (researching).
+- [ ] Hot water tariffs by city (SC already shows hot water queries): ops/research/tsina-hariachoi-vody.md (researching; 12-17: moratorium
+      law 2479-IX, Kyiv 97,89, Kharkiv 93,22/86,32 verified from primary sources; Lviv/Poltava partial; Lutsk/Khmelnytskyi open.
+      Watch: lb.ua 28.09.2026 says the govt promised the IMF to cancel the moratorium by end-2026 — re-check before publishing).
 Owner decisions pending: name/contacts on /pro-sait/ (asked 2026-12-10); affiliate block «що підійде під ваш розрахунок»
 waits for the move to Cloudflare Pages (GitHub Pages ToS) and the owner's affiliate sign-ups.
 

@@ -314,3 +314,25 @@
   meta (self + inline, Cloudflare beacon, bank.gov.ua) + referrer policy; no violations on any page, NBU rate fetch works.
   Workflows have no pull_request triggers. Not possible on GitHub Pages: HSTS / frame-ancestors headers (after Cloudflare).
 - Checks: test.mjs OK (41 + new validation), ru-parity OK (14 pages), ui-audit: only +1 tap target (the switch), saved.
+
+## 2026-12-17 — daily run: vacation pay calculator, research (sick pay, hot water)
+- No metrics (Claude Duet's job).
+- Search-demand audit: snapshot ops/data/suggest/2026-12-17.json; tail churn only (keywords-log); no title changes.
+- 2027 budget (16000): still not signed (KMU news «Парламент ухвалив» 10.12, signature pending) → rates.json inForce stays false.
+- NEW: /kalkulyator-vidpusknykh/ «Калькулятор відпускних 2026: на руки і при звільненні» + /ru/ translation. Modes
+  «Відпускні | При звільненні»; salary + days on the first screen (chips 7/14/24/28); folded block: month of vacation /
+  dismissal (select from 2024-01, so the 2023 average for old days can be counted), full months (1–12), unpaid days, actual
+  total, bonuses. Average = earnings ÷ calendar days of the period (Порядок № 100 п. 2, 7; no holidays subtracted under
+  martial law, ч. 6 ст. 6 Закону 2136-IX), daily rounded to kopecks, ПДФО 18% + ВЗ 5%. Result: on hand, gross, daily,
+  days counted, split bar, waterfall, what-if (month's salary on hand, cap to 24 days), notes (estimate without the actual
+  total, below МЗП, > 56 days, old 2023 days on dismissal). Table 8 647–60 000 × 14/24. Payment deadline «до початку
+  відпустки» (Закон 2352-IX, fakty 10.07.2026 + kadroland), 2023-days rule (buhplatforma 8656, п. 2 Порядку), КСУ 3-р/2026.
+  4 test cases (45 OK, dtkt examples), ru-parity OK (15 pages), ui-audit reference saved, PDF one page, og card, no console
+  errors, no sideways scroll at 390 px. New icon «sun».
+- Research (step 2a): ops/research/kalkulyator-likarnianykh.md READY (стаж 50/60/70/100%, caps 284,07 / 5 681,34 per day
+  2026, employer days 1–5, PFU from day 6, child care rules, 7 node-checked examples; primary law texts not opened);
+  ops/research/tsina-hariachoi-vody.md still researching (verified: moratorium Закон 2479-IX, Kyiv 97,89, Kharkiv
+  93,22/86,32; Lviv/Poltava partial; Lutsk/Khmelnytskyi open; possible moratorium cancellation promised to IMF — watch).
+- Telegram: queue 12-17 appliances, 12-18 two-zone, NEW 12-19 vacation pay, 12-20 Starlink, NEW 12-22 unused-leave
+  compensation; 12-14 «2027» waits for the law.
+- Next: sick pay calculator from its research file; hot water figures (Lutsk, Khmelnytskyi, Lviv decision).
