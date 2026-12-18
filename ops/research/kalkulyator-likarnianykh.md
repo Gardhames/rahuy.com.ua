@@ -1,4 +1,4 @@
-status: ready — 2026-12-17 (all figures from ≥2 agreeing professional sources; primary law texts and the PFU page were not opened today, see «Unverified»)
+status: built — 2026-12-18 (released as /kalkulyator-likarnianykh/ + /ru/; donors dropped from the 100% list: kadroland 10.09.2026 says the donor privilege (ст. 20 Закону 931-IX) lost force on 26.01.2026)
 
 # Калькулятор лікарняних 2026 (на руки, хто платить, стаж)
 

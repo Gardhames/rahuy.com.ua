@@ -336,3 +336,26 @@
 - Telegram: queue 12-17 appliances, 12-18 two-zone, NEW 12-19 vacation pay, 12-20 Starlink, NEW 12-22 unused-leave
   compensation; 12-14 «2027» waits for the law.
 - Next: sick pay calculator from its research file; hot water figures (Lutsk, Khmelnytskyi, Lviv decision).
+
+## 2026-12-18 — daily run: sick pay calculator, research (maternity, hot water)
+- No metrics (Claude Duet's job).
+- Search-demand audit: snapshot ops/data/suggest/2026-12-18.json; tail churn only (keywords-log); no title changes.
+- 2027 budget (16000): Rada card — Speaker signed, «направлено на підпис Президенту» 17.12.2026; President has not signed →
+  rates.json inForce stays false.
+- NEW: /kalkulyator-likarnianykh/ «Калькулятор лікарняних 2026: скільки на руки за стажем» + /ru/. First screen: salary, days
+  (chips 5/7/10/14), insurance стаж seg (до 3 / 3–5 / 5–8 / понад 8 → 50/60/70/100%). Folded: own illness / child care,
+  «стаж < 6 місяців за останній рік» (cap МЗП ÷ 30,44 = 284,07), «право на 100%» (УБД, ЧАЕС…; donors dropped: privilege lost
+  force 26.01.2026 per kadroland), month of illness (rates of that year; note while a year's law is not in force), full months,
+  excluded days, actual total. Earnings capped at 20 МЗП a month, max 5 681,34 a day. Result: on hand, gross, daily average,
+  pay per day, employer days 1–5 / Пенсійний фонд, ПДФО, ВЗ; split bar, waterfall, what-if (стаж понад 8 років, month's salary).
+  Sections: formula + example, % by стаж table, table on hand (8 647–40 000 × 4 стаж bands), < 6 months, child care, who pays,
+  maternity pointer, sources. 5 test cases (50 OK, dtkt/kodeksy examples), ru-parity OK (16 pages), ui-audit OK (saved),
+  PDF one page, og card, no console errors, no sideways scroll at 390 px. New icon «med».
+- Research (step 2a): ops/research/kalkulyator-dekretnykh.md READY (126/140 days, min 284,07 → 35 792,82, max 5 681,34,
+  < 6 months 568,13, not taxed, FOP from ЄСВ × 100 ÷ 22, 7eminar examples reproduced in node; open: FOP ЄСВ during the leave,
+  180 days for ЧАЕС). ops/research/tsina-hariachoi-vody.md READY: Lviv 95,26/87,86 (NERC № 1755), Khmelnytskyi 87,59
+  (ВК № 1422 від 09.10.2025; bankchart wrong again), Poltava 118,66 (обл. рада № 1048), Ternopil 80,58 partial; Lutsk sites
+  closed to automated reading; no bill cancelling the moratorium as of today.
+- Telegram: queue 12-18 two-zone, 12-19 vacation pay, 12-20 Starlink, NEW 12-21 sick pay, 12-22 compensation, NEW 12-24
+  child care sick leave; 12-14 «2027» waits for the law.
+- Next: maternity calculator from its research file (then link from the sick pay page); hot water section on tariffs + auto-fill.

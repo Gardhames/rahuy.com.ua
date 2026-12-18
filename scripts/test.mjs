@@ -91,6 +91,19 @@ const CASES = [
   ["kalkulyator-vidpusknykh", "start=2026-06&salary=30000&unpaid=90&total=270000&days=10", { "r-gross": "9 818,20 грн", "r-daily": "981,82 грн" }],
   // dismissal, 30 000, 14 unused days: 360 000 ÷ 365 = 986,30 × 14 = 13 808,20 → 10 632,31 on hand.
   ["kalkulyator-vidpusknykh", "start=2026-06&mode=dis&salary=30000&days=14", { "r-big": "10 632,31 грн", "r-gross": "13 808,20 грн" }],
+  // Sick pay (Закон № 1105-XIV ст. 17; Порядок № 1266): earnings ÷ calendar days → daily to a kopeck, × % by стаж to a
+  // kopeck, × days; employer days 1–5, ПФУ the rest (child care: ПФУ from day 1); max 172 940 ÷ 30,44 = 5 681,34 a day;
+  // стаж < 6 months: max 8 647 ÷ 30,44 = 284,07 a day. ПДФО 18% + ВЗ 5% each rounded. Examples as in dtkt 106174.
+  // 240 000 ÷ 365 = 657,53 × 7 = 4 602,71; employer 5 × 657,53 = 3 287,65, ПФУ 1 315,06; −828,49 −230,14 = 3 544,08.
+  ["kalkulyator-likarnianykh", "start=2026-06", { "r-big": "3 544,08 грн", "r-gross": "4 602,71 грн", "r-emp": "3 287,65 грн", "r-pfu": "1 315,06 грн" }],
+  // стаж 3–5 years (60%), 15 000, 10 days: 180 000 ÷ 365 = 493,15 × 0,6 = 295,89 × 10 = 2 958,90 → 2 278,35 on hand.
+  ["kalkulyator-likarnianykh", "start=2026-06&st=60&salary=15000&days=10", { "r-gross": "2 958,90 грн", "r-big": "2 278,35 грн", "r-per": "295,89 грн" }],
+  // child care, 70%: 657,53 × 0,7 = 460,27 × 7 = 3 221,89, all from ПФУ.
+  ["kalkulyator-likarnianykh", "start=2026-06&st=70&kind=child", { "r-gross": "3 221,89 грн", "r-emp": "0,00 грн", "r-pfu": "3 221,89 грн" }],
+  // стаж < 6 months, 15 000, 70%, 8 days: 345,21 > 284,07 → 284,07 × 8 = 2 272,56 (kodeksy example); employer 1 420,35.
+  ["kalkulyator-likarnianykh", "start=2026-06&st=70&short=1&salary=15000&days=8", { "r-gross": "2 272,56 грн", "r-emp": "1 420,35 грн", "r-pfu": "852,21 грн" }],
+  // salary 200 000: base capped at 172 940 → 5 685,70 a day > max 5 681,34 → × 7 = 39 769,38.
+  ["kalkulyator-likarnianykh", "start=2026-06&salary=200000", { "r-gross": "39 769,38 грн", "r-per": "5 681,34 грн" }],
 ];
 // Utilities: household power price from tariffs.json (hand-verified; КМУ № 483), night zone × 0,5 on two-zone meters.
 if (today >= H.from && today <= H.to) {

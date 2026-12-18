@@ -1,0 +1,354 @@
+<!--meta
+{
+  "title": "Калькулятор лікарняних 2026: скільки на руки за стажем",
+  "description": "Скільки заплатять за лікарняний: середня за 12 місяців, відсоток за стажем (50–100%), стаж менше 6 місяців, догляд за дитиною. На руки і хто платить.",
+  "order": 3.3,
+  "icon": "med",
+  "updated": "2026-12-18",
+  "scripts": [
+    "rates.js",
+    "calc.js"
+  ],
+  "category": "FinanceApplication",
+  "card": {
+    "title": "Калькулятор лікарняних",
+    "text": "Скільки заплатять за дні хвороби залежно від стажу і скільки дадуть на руки"
+  },
+  "faq": [
+    {
+      "q": "Скільки відсотків оплачується лікарняний?",
+      "a": "Залежить від страхового стажу: до 3 років 50% середньої зарплати, від 3 до 5 років 60%, від 5 до 8 років 70%, понад 8 років 100%. Учасники бойових дій, постраждалі від аварії на ЧАЕС та деякі інші категорії отримують 100% незалежно від стажу."
+    },
+    {
+      "q": "Скільки заплатять за 7 днів лікарняного із зарплати 20 000 грн?",
+      "a": "При стажі понад 8 років нарахують 4 602,71 грн, на руки 3 544,08 грн. Розрахунок: 20 000 × 12 = 240 000 грн, ділимо на 365 днів, це 657,53 грн за день. 657,53 × 7 = 4 602,71 грн. Перші 5 днів (3 287,65 грн) платить роботодавець, решту (1 315,06 грн) Пенсійний фонд. При стажі до 3 років буде вдвічі менше: 2 301,39 грн."
+    },
+    {
+      "q": "Як розрахувати лікарняні, якщо відпрацьовано менше 6 місяців?",
+      "a": "Середню рахують за повні місяці, які ви відпрацювали. Якщо ж за останні 12 місяців у вас менше 6 місяців страхового стажу (разом з іншими роботами), оплата за день не може бути більшою за 284,07 грн у 2026 році: це мінімальна зарплата 8 647 грн ÷ 30,44."
+    },
+    {
+      "q": "До якого віку дитини дають лікарняний по догляду і скільки днів?",
+      "a": "По догляду за хворою дитиною до 14 років. Якщо дитина лікується вдома, лікарняний дають до 14 календарних днів. Якщо в лікарні разом з батьком чи матір'ю, то на весь час лікування. Такий лікарняний з першого дня оплачує Пенсійний фонд, відсоток залежить від стажу того, хто доглядає."
+    },
+    {
+      "q": "Чи оподатковуються лікарняні?",
+      "a": "Так. З лікарняних утримують ПДФО 18% і військовий збір 5%, як із зарплати. Ще 22% ЄСВ роботодавець платить зверху, з вашої суми його не віднімають. Без податків виплачують лише декретні."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-18",
+      "text": "Калькулятор опубліковано. Правила звірені із Законом № 1105-XIV, Порядком № 1266 і роз'ясненнями Пенсійного фонду для 2026 року."
+    }
+  ],
+  "task": "money",
+  "keywords": "лікарняні лікарняний хвороба тимчасова непрацездатність стаж догляд за дитиною пенсійний фонд середній заробіток",
+  "next": [
+    {
+      "slug": "zarplata-na-ruky",
+      "why": "Скільки на руки зі звичайної зарплати"
+    },
+    {
+      "slug": "kalkulyator-vidpusknykh",
+      "why": "Скільки дадуть за відпустку"
+    }
+  ],
+  "teaser": "Зарплата 20 000 грн, 7 днів: 3 544,08 грн на руки"
+}
+-->
+<h1>Калькулятор лікарняних 2026</h1>
+<p class="lead">Введіть зарплату, кількість днів лікарняного і стаж. Калькулятор порахує, скільки нарахують, скільки прийде на картку і яку частину платить роботодавець, а яку Пенсійний фонд.</p>
+
+<div class="calc-layout">
+<form id="calc" class="panel" onsubmit="return false">
+  <fieldset class="group">
+    <legend>Лікарняний</legend>
+    <div class="field">
+      <label for="salary">Зарплата за місяць, нараховано <button type="button" class="tip" aria-label="Яку суму вводити" data-tip="Сума до утримання податків: оклад плюс щомісячні доплати і премії. Якщо зарплата змінювалась або були дні без зарплати, відкрийте блок нижче і впишіть фактичну суму.">i</button></label>
+      <div class="unit"><input id="salary" type="text" autocomplete="off" inputmode="decimal" min="0" max="10000000" step="0.01" value="20000"><span>грн</span></div>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label for="days">Днів лікарняного</label>
+      <div class="unit"><input id="days" type="text" autocomplete="off" inputmode="numeric" min="1" max="365" step="1" value="7"><span>днів</span></div>
+    </div>
+    <div class="chips" id="presets" aria-label="Типова кількість днів" style="margin:14px 0 0">
+      <button type="button" class="chip" data-v="5">5</button>
+      <button type="button" class="chip" data-v="7">7</button>
+      <button type="button" class="chip" data-v="10">10</button>
+      <button type="button" class="chip" data-v="14">14</button>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <span class="flabel">Страховий стаж, <span class="nw">років <button type="button" class="tip" aria-label="Що таке страховий стаж" data-tip="Усі роки, за які за вас сплачували ЄСВ, на всіх роботах разом. Його видно в особистому кабінеті на порталі Пенсійного фонду.">i</button></span></span>
+      <div class="seg" role="radiogroup" aria-label="Страховий стаж">
+        <label><input type="radio" name="st" value="50"><span>до 3</span></label>
+        <label><input type="radio" name="st" value="60"><span>3–5</span></label>
+        <label><input type="radio" name="st" value="70"><span>5–8</span></label>
+        <label><input type="radio" name="st" value="100" checked><span>понад 8</span></label>
+      </div>
+    </div>
+  </fieldset>
+
+  <details class="group more" id="more">
+    <summary>Догляд за дитиною, стаж менше 6 місяців, інша зарплата</summary>
+    <div class="seg" role="radiogroup" aria-label="Причина лікарняного" style="margin-top:14px">
+      <label><input type="radio" name="kind" value="own" checked><span>Власна хвороба</span></label>
+      <label><input type="radio" name="kind" value="child"><span>Догляд за дитиною</span></label>
+    </div>
+    <label class="check" style="margin-top:14px"><input type="checkbox" id="short"><span>За останні 12 місяців стажу менше 6 місяців</span></label>
+    <label class="check" style="margin-top:14px"><input type="checkbox" id="full"><span>Маю право на 100% незалежно від стажу <button type="button" class="tip" aria-label="Хто має це право" data-tip="Учасники бойових дій та інші ветерани війни, постраждалі від аварії на ЧАЕС (категорії 1–3), учасники Революції Гідності, члени сімей загиблих Захисників, жертви нацистських переслідувань, реабілітовані особи.">i</button></span></label>
+    <div class="field" style="margin-top:14px">
+      <label for="start">Місяць, коли почався лікарняний</label>
+      <select id="start"></select>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label for="months">Повних місяців роботи перед ним <button type="button" class="tip" aria-label="Що таке розрахунковий період" data-tip="Беруть 12 календарних місяців перед місяцем, у якому почалась хвороба. Якщо ви працюєте менше, то стільки повних місяців, скільки відпрацювали.">i</button></label>
+      <div class="unit"><input id="months" type="text" autocomplete="off" inputmode="numeric" min="1" max="12" step="1" value="12"><span>міс.</span></div>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label for="unpaid">Днів, які не рахуються <button type="button" class="tip" aria-label="Які дні вписати" data-tip="Календарні дні попередніх лікарняних, відпустки без збереження зарплати, по догляду за дитиною чи декретної в цих місяцях. Їх викидають з розрахунку разом із грошима за них.">i</button></label>
+      <div class="unit"><input id="unpaid" type="text" autocomplete="off" inputmode="numeric" min="0" max="365" step="1" value="0"><span>днів</span></div>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label for="total">Усього нараховано за ці місяці <button type="button" class="tip" aria-label="Коли заповнювати" data-tip="Зарплата з розрахункових листів за ці місяці без лікарняних, декретних і разових виплат. Порожньо: рахуємо зарплату × кількість місяців.">i</button></label>
+      <div class="unit"><input id="total" type="text" autocomplete="off" inputmode="decimal" min="0" max="100000000" step="0.01" value="" placeholder="240 000"><span>грн</span></div>
+    </div>
+  </details>
+</form>
+
+<aside>
+  <div class="result lcd" aria-live="polite">
+    <div class="label">Лікарняні на руки</div>
+    <div class="big" id="r-big">—</div>
+    <div class="ctx" id="r-ctx"></div>
+    <div class="split" id="r-split" hidden></div>
+    <dl>
+      <dt>Нараховано</dt><dd id="r-gross">—</dd>
+      <dt>Середня за день</dt><dd id="r-daily">—</dd>
+      <dt id="r-per-label">Оплата за день</dt><dd id="r-per">—</dd>
+      <dt>Роботодавець, дні 1–5</dt><dd id="r-emp">—</dd>
+      <dt>Пенсійний фонд</dt><dd id="r-pfu">—</dd>
+      <dt>ПДФО 18%</dt><dd id="r-pdfo">—</dd>
+      <dt>Військовий збір 5%</dt><dd id="r-vz">—</dd>
+    </dl>
+  </div>
+  <div class="whatif" id="r-whatif" hidden>
+    <p class="whatif-title">Для порівняння</p>
+    <ul></ul>
+  </div>
+  <div class="notes" id="r-note"></div>
+</aside>
+</div>
+
+<h2 id="yak-rakhuiemo">Як розрахувати лікарняні: формула і приклад</h2>
+<p>Беруть 12 календарних місяців перед місяцем, у якому ви захворіли. Зарплату за них ділять на кількість календарних днів, виходить середня за день. Її множать на відсоток за стажем і на кількість днів лікарняного.</p>
+<p>Формула: <code>лікарняні = заробіток за 12 місяців ÷ календарні дні × відсоток за стажем × дні хвороби</code>.</p>
+<p>Приклад: зарплата 20 000 грн, лікарняний 7 днів, стаж 10 років. 240 000 ÷ 365 = 657,53 грн за день, стаж понад 8 років дає 100%. 657,53 × 7 = 4 602,71 грн нараховано. Мінус ПДФО 18% (828,49 грн) і військовий збір 5% (230,14 грн), на руки 3 544,08 грн.</p>
+<p>Середню за день і оплату за день округлюємо до копійки, податки рахуємо окремо і теж округлюємо, як у розрахунковому листі.</p>
+<figure class="chain-fig"><figcaption>Ваш розрахунок</figcaption><div id="r-chain"></div></figure>
+
+<h2 id="stazh">Скільки відсотків оплачується лікарняний за стажем</h2>
+<div class="panel table-panel scroll">
+<table class="data">
+  <tr><th>Страховий стаж</th><th>Від середньої зарплати</th></tr>
+  <tr><td>до 3 років</td><td>50%</td></tr>
+  <tr><td>від 3 до 5 років</td><td>60%</td></tr>
+  <tr><td>від 5 до 8 років</td><td>70%</td></tr>
+  <tr><td>понад 8 років</td><td>100%</td></tr>
+</table>
+</div>
+<p>Рахують увесь страховий стаж, на всіх роботах. 100% незалежно від стажу отримують учасники бойових дій та інші ветерани війни, постраждалі від аварії на ЧАЕС категорій 1–3, батьки дитини до 14 років, яка постраждала від аварії, учасники Революції Гідності, члени сімей загиблих Захисників, жертви нацистських переслідувань і реабілітовані особи.</p>
+
+<h2 id="tablytsia">Лікарняні 2026: таблиця на руки</h2>
+<p>7 днів власної хвороби, 12 повних місяців з однаковою зарплатою. Суми на руки після ПДФО і військового збору. Натисніть на зарплату, щоб відкрити розрахунок у калькуляторі.</p>
+<div class="panel table-panel scroll">
+<table class="data" id="ref-table">
+  <tr><th>Зарплата</th><th>до 3 р., 50%</th><th>3–5 р., 60%</th><th>5–8 р., 70%</th><th>понад 8 р., 100%</th></tr>
+</table>
+</div>
+
+<h2 id="menshe-6">Якщо стаж менше 6 місяців або ви новий працівник</h2>
+<p>Якщо ви працюєте менше року, середню рахують за повні місяці, які відпрацювали перед місяцем хвороби, і календарні дні саме цих місяців. Якщо не відпрацювали жодного повного місяця, беруть фактичні дні, а якщо і їх немає, то оклад ÷ 30,44.</p>
+<p>Окреме обмеження: якщо за останні 12 місяців у вас менше 6 місяців страхового стажу (разом з іншими роботами), за день заплатять не більше ніж 284,07 грн. Це мінімальна зарплата 8 647 грн ÷ 30,44. Приклад: зарплата 15 000 грн, стаж 70%, лікарняний 8 днів. Без обмеження вийшло б 345,21 грн за день, з ним 284,07 × 8 = 2 272,56 грн. Якщо стажу рівно 6 місяців або більше, обмеження немає.</p>
+
+<h2 id="dytyna">Лікарняний по догляду за дитиною: скільки днів і скільки платять</h2>
+<ul>
+  <li><b>Вік.</b> По догляду за хворою дитиною до 14 років.</li>
+  <li><b>Днів.</b> Якщо дитина лікується вдома, до 14 календарних днів. Якщо в лікарні разом з вами, на весь час лікування.</li>
+  <li><b>Скільки.</b> Відсоток за вашим стажем, як і при власній хворобі. Обмеження 284,07 грн для стажу менше 6 місяців теж діє.</li>
+  <li><b>Хто платить.</b> Пенсійний фонд, з першого дня. Роботодавець за ці дні нічого не доплачує.</li>
+</ul>
+<p>Приклад: зарплата 20 000 грн, стаж 6 років (70%), 7 днів. 657,53 × 70% = 460,27 грн за день, 460,27 × 7 = 3 221,89 грн, на руки 2 480,86 грн.</p>
+
+<h2 id="khto-platyt">Хто платить лікарняні: роботодавець і Пенсійний фонд</h2>
+<p>При власній хворобі перші 5 календарних днів оплачує роботодавець зі своїх грошей, з 6-го дня Пенсійний фонд. Лікарняний по догляду за дитиною чи хворим членом сім'ї, на час карантину або переведення на легшу роботу Пенсійний фонд оплачує з першого дня. Лікарняний через нещасний випадок на виробництві рахують за іншими правилами, калькулятор його не рахує.</p>
+<p>Найбільше, що можуть заплатити за день у 2026 році, 5 681,34 грн: це найбільша база ЄСВ 172 940 грн ÷ 30,44. Зарплату понад 172 940 грн на місяць у середню не включають. Мінімуму для лікарняних немає: при неповній ставці вони можуть бути меншими за мінімалку.</p>
+
+<h2 id="dekretni">А декретні?</h2>
+<p>Декретні рахують інакше: 100% середньої незалежно від стажу, з першого дня їх оплачує Пенсійний фонд, зазвичай 126 календарних днів (70 до пологів і 56 після), і з них не утримують податків. Цей калькулятор їх не рахує.</p>
+
+<h2 id="dzherela">Джерела і на чому ґрунтується розрахунок</h2>
+<ul>
+  <li><a href="https://zakon.rada.gov.ua/laws/show/1105-14" rel="noopener">Закон № 1105-XIV</a> «Про загальнообов'язкове державне соціальне страхування»: відсоток за стажем (ст. 17), обмеження оплати, догляд за дитиною.</li>
+  <li><a href="https://zakon.rada.gov.ua/laws/show/1266-2001-%D0%BF" rel="noopener">Порядок обчислення середньої заробітної плати для страхових виплат</a>, постанова КМУ № 1266 від 26.09.2001 (зі змінами постанови № 837 від 14.07.2025).</li>
+  <li><a href="https://zakon.rada.gov.ua/laws/show/2755-17" rel="noopener">Податковий кодекс</a>: ПДФО 18% (ст. 167), військовий збір 5% (п. 16¹ підрозділу 10 розділу XX).</li>
+  <li>Роз'яснення і приклади для 2026 року: <a href="https://news.dtkt.ua/labor/social-protection/106174-likarniani-i-dekretni-u-2026-roci-prakticni-poradi-pokrokovii-algoritm-ta-11-prikladiv-rozraxunku" rel="noopener">«Дебет-Кредит», 02.01.2026</a>, <a href="https://news.dtkt.ua/labor/social-protection/114551-vpliv-straxovogo-stazu-na-rozmir-likarnianix-u-2026-roci-roziasnennia-pfu" rel="noopener">роз'яснення ПФУ про стаж, 11.09.2026</a>, <a href="https://news.dtkt.ua/labor/labor-relations/116386-oplata-likarnianogo-po-dogliadu-za-ditinoiu-u-2026-roci-pravila-stroki-ta-rozmir-dopomogi-vid-pfu" rel="noopener">догляд за дитиною, 13.11.2026</a>, <a href="https://7eminar.ua/news/12358-obmezennya-rozmiru-likarnyanix-ta-dekretnix-u-2026-roci" rel="noopener">обмеження 2026 року («7eminar»)</a>, <a href="https://kadroland.com/news/11831-50-60-70-ci-100-yak-robotodavcyu-viznaciti-rozmir-likarnyanix" rel="noopener">Kadroland, 10.09.2026</a>.</li>
+</ul>
+<p>Перевірено 18 грудня 2026 року. Калькулятор не рахує лікарняні військовослужбовців, ФОП, лікарняні через травму на виробництві і декретні.</p>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const form = $("calc");
+  const r2 = (x) => Math.round((x + Number.EPSILON) * 100) / 100;
+  const MONTHS = R.t(
+    ["січень", "лютий", "березень", "квітень", "травень", "червень", "липень", "серпень", "вересень", "жовтень", "листопад", "грудень"],
+    ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"]);
+
+  // Month the illness starts: 24 months back to 6 ahead, plus the month from a shared link. Default = current month.
+  const key = (y, m) => `${y}-${String(m + 1).padStart(2, "0")}`;
+  const now = new Date();
+  const keys = [];
+  for (let d = new Date(now.getFullYear(), now.getMonth() - 24, 1); d <= new Date(now.getFullYear(), now.getMonth() + 6, 1); d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) keys.push(key(d.getFullYear(), d.getMonth()));
+  keys.reverse();
+  const asked = new URLSearchParams(location.hash.slice(1)).get("start");
+  if (asked && /^20\d\d-(0[1-9]|1[0-2])$/.test(asked) && !keys.includes(asked)) { keys.push(asked); keys.sort().reverse(); }
+  const cur = key(now.getFullYear(), now.getMonth());
+  keys.forEach((k) => {
+    const o = document.createElement("option");
+    o.value = k; o.textContent = `${MONTHS[+k.slice(5) - 1]} ${k.slice(0, 4)}`;
+    if (k === cur) { o.selected = true; o.defaultSelected = true; }
+    $("start").appendChild(o);
+  });
+
+  // Calendar days of the n full months before the month "start" (Порядок № 1266: the 12 calendar months before the
+  // month of the illness).
+  function periodDays(start, n) {
+    const [y, m] = start.split("-").map(Number);
+    let d = 0;
+    for (let i = 1; i <= n; i++) d += new Date(y, m - i, 0).getDate();
+    return d;
+  }
+  // Rates of the year the illness starts (МЗП "на час настання страхового випадку"); a year whose budget law is not in
+  // force yet is used with a note.
+  const ratesFor = (start) => (window.RATES || {})[+start.slice(0, 4)] || R.rates();
+
+  // Sick pay (Закон № 1105-XIV ст. 17, 19, 24; Порядок № 1266): earnings (each month up to the ЄСВ max base 20 МЗП)
+  // ÷ calendar days of the period without excluded days → daily average to a kopeck; × % by стаж to a kopeck; not more
+  // than max base ÷ 30,44 a day, and with < 6 months of стаж in the last 12 months not more than МЗП ÷ 30,44;
+  // × days. Own illness: days 1–5 the employer, from day 6 the Pension Fund; child care: the Pension Fund from day 1.
+  // ПДФО 18% and ВЗ 5% each rounded to a kopeck.
+  function sick({ salary, days, pct, months, unpaid, total, start, short, child }) {
+    const rt = ratesFor(start);
+    const maxBase = 20 * rt.mzp;
+    const maxDay = r2(maxBase / 30.44), capShort = r2(rt.mzp / 30.44);
+    const all = periodDays(start, months);
+    const counted = Math.max(0, all - unpaid);
+    const est = total === null;
+    const earn = est ? Math.min(salary, maxBase) * months * (all ? counted / all : 0) : Math.min(total, maxBase * months);
+    const daily = counted > 0 ? r2(earn / counted) : 0;
+    const raw = r2(daily * pct / 100);
+    let per = Math.min(raw, maxDay);
+    if (short) per = Math.min(per, capShort);
+    const gross = r2(per * days);
+    const emp = child ? 0 : r2(per * Math.min(days, 5));
+    const pfu = r2(gross - emp);
+    const pdfo = r2(gross * 0.18), vz = r2(gross * 0.05);
+    return { rt, maxBase, maxDay, capShort, all, counted, earn, daily, raw, per, gross, emp, pfu, pdfo, vz,
+      net: r2(gross - pdfo - vz), est: est && unpaid > 0, overBase: (est ? salary : total / months) > maxBase };
+  }
+  window.__sick = { sick, periodDays };
+
+  // Reference table: 7 days of own illness, 12 full months with the same salary (365 days), 2026 rates.
+  const tbl = $("ref-table");
+  [8647, 10000, 15000, 20000, 25000, 30000, 40000].forEach((s) => {
+    const cell = (pct) => sick({ salary: s, days: 7, pct, months: 12, unpaid: 0, total: null, start: "2026-06", short: false, child: false });
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><a href="#salary=${s}&days=7" data-load>${R.fmt(s)} грн</a></td>` + [50, 60, 70, 100].map((p) => `<td>${p === 100 ? "<b>" : ""}${R.fmt(cell(p).net, 2)}${p === 100 ? "</b>" : ""}</td>`).join("");
+    tbl.appendChild(tr);
+  });
+  tbl.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-load]");
+    if (!a) return;
+    e.preventDefault();
+    history.replaceState(null, "", a.getAttribute("href"));
+    R.restore(form);
+    form.dispatchEvent(new Event("input"));
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  $("presets").addEventListener("click", (e) => {
+    const b = e.target.closest(".chip");
+    if (!b) return;
+    $("days").value = b.dataset.v;
+    form.dispatchEvent(new Event("input"));
+  });
+
+  function calc() {
+    const salary = R.num("salary"), days = R.num("days"), months = R.num("months") || 12, unpaid = R.num("unpaid");
+    const total = $("total").value.trim() === "" ? null : R.num("total");
+    const start = $("start").value || cur;
+    const child = R.radio("kind") === "child", short = $("short").checked, full = $("full").checked;
+    const st = +(R.radio("st") || 100);
+    const pct = full ? 100 : st;
+    $("total").placeholder = R.fmt(salary * months);
+    document.querySelectorAll("#presets .chip").forEach((b) => b.classList.toggle("on", days === +b.dataset.v));
+    if (child || short || full || months < 12 || unpaid > 0 || total !== null) $("more").open = true;
+
+    const x = sick({ salary, days, pct, months, unpaid, total, start, short, child });
+    const ids = ["r-big", "r-gross", "r-daily", "r-per", "r-emp", "r-pfu", "r-pdfo", "r-vz"];
+    const notes = [];
+    if (unpaid >= x.all) R.mark($("unpaid"), R.t(`Днів, які не рахуються, не може бути ${x.all} або більше: це весь період`, `Дней, которые не учитываются, не может быть ${x.all} или больше: это весь период`), true);
+    else R.mark($("unpaid"), "", true);
+    if (x.earn <= 0 || x.counted <= 0 || days <= 0) {
+      ids.forEach((id) => { $(id).textContent = "—"; });
+      $("r-ctx").textContent = ""; $("r-split").hidden = true; $("r-whatif").hidden = true; $("r-chain").innerHTML = "";
+      if (x.earn <= 0 && x.counted > 0) notes.push(`<div class="note">${R.t("Якщо заробітку в періоді не було, середню рахують з окладу: оклад ÷ 30,44. Впишіть оклад у поле зарплати.", "Если заработка в периоде не было, среднюю считают из оклада: оклад ÷ 30,44. Впишите оклад в поле зарплаты.")}</div>`);
+      $("r-note").innerHTML = notes.join("");
+      return;
+    }
+    const D = (n) => `${n} ${R.plural(n, R.t("день", "день"), R.t("дні", "дня"), R.t("днів", "дней"))}`;
+    $("r-big").textContent = R.money(x.net);
+    $("r-gross").textContent = R.money(x.gross);
+    $("r-daily").textContent = R.money(x.daily);
+    $("r-per-label").textContent = R.t(`Оплата за день, ${pct}%`, `Оплата за день, ${pct}%`);
+    $("r-per").textContent = R.money(x.per);
+    $("r-emp").textContent = R.money(x.emp);
+    $("r-pfu").textContent = R.money(x.pfu);
+    $("r-pdfo").textContent = "−" + R.money(x.pdfo);
+    $("r-vz").textContent = "−" + R.money(x.vz);
+    $("r-ctx").textContent = child
+      ? R.t("Усі дні оплачує Пенсійний фонд.", "Все дни оплачивает Пенсионный фонд.")
+      : days > 5
+        ? R.t(`Дні 1–5 оплачує роботодавець, ще ${D(days - 5)} Пенсійний фонд.`, `Дни 1–5 оплачивает работодатель, ещё ${D(days - 5)} Пенсионный фонд.`)
+        : R.t("Усі дні оплачує роботодавець: Пенсійний фонд платить з 6-го дня.", "Все дни оплачивает работодатель: Пенсионный фонд платит с 6-го дня.");
+    R.split("r-split", [{ l: R.t("На руки", "На руки"), v: x.net }, { l: R.t("ПДФО", "НДФЛ"), v: x.pdfo }, { l: R.t("Військовий збір", "Военный сбор"), v: x.vz }]);
+    R.chain("r-chain", [
+      { l: R.t("Нараховано", "Начислено"), v: x.gross, t: R.money(x.gross) },
+      { l: R.t("ПДФО 18%", "НДФЛ 18%"), v: x.pdfo, x: x.gross - x.pdfo, t: "−" + R.money(x.pdfo), k: "loss" },
+      { l: R.t("Військовий збір 5%", "Военный сбор 5%"), v: x.vz, x: x.net, t: "−" + R.money(x.vz), k: "loss" },
+      { l: R.t("На руки", "На руки"), v: x.net, t: R.money(x.net), k: "left" },
+    ], R.t(`${R.fmt(x.earn, 2)} грн ÷ ${x.counted} днів = <b>${R.fmt(x.daily, 2)} грн</b> за день. × ${pct}% = ${R.fmt(x.raw, 2)} грн${x.per < x.raw ? `, обмежено до ${R.fmt(x.per, 2)} грн` : ""}. × ${days} днів = ${R.fmt(x.gross, 2)} грн.`, `${R.fmt(x.earn, 2)} грн ÷ ${x.counted} дней = <b>${R.fmt(x.daily, 2)} грн</b> за день. × ${pct}% = ${R.fmt(x.raw, 2)} грн${x.per < x.raw ? `, ограничено до ${R.fmt(x.per, 2)} грн` : ""}. × ${days} дней = ${R.fmt(x.gross, 2)} грн.`));
+
+    const wi = [];
+    if (pct < 100) {
+      const y = sick({ salary, days, pct: 100, months, unpaid, total, start, short, child });
+      wi.push([R.t("Якби стаж був понад 8 років", "Если бы стаж был больше 8 лет"), R.t(`${R.fmt(y.net, 2)} на руки`, `${R.fmt(y.net, 2)} на руки`)]);
+    }
+    if (salary > 0) wi.push([R.t("Зарплата за місяць на руки", "Зарплата за месяц на руки"), R.fmt(r2(salary - r2(salary * 0.18) - r2(salary * 0.05)), 2)]);
+    $("r-whatif").hidden = !wi.length;
+    $("r-whatif").querySelector("ul").innerHTML = wi.map(([a, b]) => `<li>${a}<span>${b}</span></li>`).join("");
+
+    const yr = x.rt.year;
+    if (!x.rt.inForce) notes.push(`<div class="note info">${R.t(`Для ${yr} року рахуємо з мінімальної зарплати ${R.fmt(x.rt.mzp)} грн з ухваленого бюджету: закон ще не набув чинності.`, `Для ${yr} года считаем из минимальной зарплаты ${R.fmt(x.rt.mzp)} грн из принятого бюджета: закон ещё не вступил в силу.`)}</div>`);
+    if (short && x.per < Math.min(x.raw, x.maxDay)) notes.push(`<div class="note info">${R.t(`Стаж менше 6 місяців за останній рік: за день не більше ${R.fmt(x.capShort, 2)} грн (мінімальна зарплата ${R.fmt(x.rt.mzp)} ÷ 30,44).`, `Стаж меньше 6 месяцев за последний год: за день не больше ${R.fmt(x.capShort, 2)} грн (минимальная зарплата ${R.fmt(x.rt.mzp)} ÷ 30,44).`)}</div>`);
+    if (x.raw > x.maxDay) notes.push(`<div class="note info">${R.t(`Більше ${R.fmt(x.maxDay, 2)} грн за день не платять: це найбільша база ЄСВ ${R.fmt(x.maxBase)} грн ÷ 30,44.`, `Больше ${R.fmt(x.maxDay, 2)} грн за день не платят: это наибольшая база ЕСВ ${R.fmt(x.maxBase)} грн ÷ 30,44.`)}</div>`);
+    else if (x.overBase) notes.push(`<div class="note info">${R.t(`Зарплату понад ${R.fmt(x.maxBase)} грн на місяць у середню не включають.`, `Зарплату больше ${R.fmt(x.maxBase)} грн в месяц в среднюю не включают.`)}</div>`);
+    if (!short && months < 6) notes.push(`<div class="note info">${R.t("Якщо за останні 12 місяців у вас менше 6 місяців стажу разом з іншими роботами, відмітьте це вище: тоді оплата за день обмежена.", "Если за последние 12 месяцев у вас меньше 6 месяцев стажа вместе с другими работами, отметьте это выше: тогда оплата за день ограничена.")}</div>`);
+    if (child && days > 14) notes.push(`<div class="note">${R.t("Якщо дитина лікується вдома, лікарняний по догляду дають не більше ніж на 14 днів. Довше лише в лікарні.", "Если ребёнок лечится дома, больничный по уходу дают не больше чем на 14 дней. Дольше только в больнице.")}</div>`);
+    if (x.est) notes.push(`<div class="note">${R.t("Без фактичної суми рахуємо приблизно: зарплату за дні, які не рахуються, віднімаємо пропорційно до днів. Для точної суми впишіть «Усього нараховано» з розрахункових листів.", "Без фактической суммы считаем приблизительно: зарплату за дни, которые не учитываются, вычитаем пропорционально дням. Для точной суммы впишите «Всего начислено» из расчётных листов.")}</div>`);
+    if (total === null && months === 12 && unpaid === 0 && salary > 0 && salary < x.rt.mzp) notes.push(`<div class="note">${R.t(`Це менше за мінімальну зарплату ${R.fmt(x.rt.mzp)} грн. Мінімуму для лікарняних немає, тож вони теж будуть меншими.`, `Это меньше минимальной зарплаты ${R.fmt(x.rt.mzp)} грн. Минимума для больничных нет, поэтому они тоже будут меньше.`)}</div>`);
+    $("r-note").innerHTML = notes.join("");
+  }
+  R.bind(form, calc);
+})();
+</script>
