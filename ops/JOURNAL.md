@@ -359,3 +359,24 @@
 - Telegram: queue 12-18 two-zone, 12-19 vacation pay, 12-20 Starlink, NEW 12-21 sick pay, 12-22 compensation, NEW 12-24
   child care sick leave; 12-14 «2027» waits for the law.
 - Next: maternity calculator from its research file (then link from the sick pay page); hot water section on tariffs + auto-fill.
+
+## 2026-12-19 — daily run: maternity calculator, research (deposit)
+- No metrics (Claude Duet's job).
+- Search-demand audit: snapshot ops/data/suggest/2026-12-19.json; only a city rotation on taryfy; sick pay seeds saved for the
+  first time (they show «лікарняний по вагітності та пологах» → the new page). No title changes.
+- 2027 budget (16000): still not signed (news: only «Рада ухвалила» 10.12) → rates.json inForce stays false.
+- NEW: /kalkulyator-dekretnykh/ «Калькулятор декретних 2026: для працюючих і ФОП» + /ru/. First screen: «Працюю за наймом | ФОП»,
+  salary or monthly ЄСВ, days (chips 126/140/180). Folded: стаж < 6 months, month the sick note opens (rates of that year,
+  note while 2027 is not in force), full months, excluded days, actual total / total ЄСВ paid. Formula: earnings (FOP: ЄСВ
+  × 100 ÷ 22) ÷ calendar days, daily to a kopeck, min 284,07 / max 5 681,34 / < 6 months 568,13, × days, no taxes. Result:
+  on hand, daily average, pay per day, days, before/after birth (split bar), taxes 0; waterfall; what-if (126 ↔ 140, min ЄСВ
+  for FOP, month's salary on hand). Sections: formula, FOP (incl. min-ЄСВ nuance 35 819,28 vs 35 792,82, neutral line on
+  ЄСВ during the leave), min/max table, 126/140/180 days (ЧАЕС 180 confirmed by 3 sources), < 6 months example (7eminar ex. 3),
+  table 8 647–60 000 × 126/140, taxes + who pays, sources. 5 test cases (55 OK), ru-parity OK (17 pages), ui-audit saved,
+  PDF one page, og card, no console errors, no sideways scroll at 390 px. Sick pay page «А декретні?» now links to it (uk + ru).
+- Research (step 2a): ops/research/kalkulyator-depozytu.md (researching): demand map (bank-branded head, neutral angle),
+  23% tax and bank-as-agent from 3 sources of 07–08.12.2026 (DPS note), ВЗ 5% since 01.12.2024 (Закон 4015-IX), 4 node
+  examples; open: ОВДП exemption, FX deposits, day count, deposit guarantee.
+- Telegram: queue 12-19 vacation pay, 12-20 Starlink, 12-21 sick pay, 12-22 compensation, 12-24 child care, NEW 12-26 maternity;
+  12-14 «2027» waits for the law.
+- Next: hot water section on tariffs + auto-fill in komunalni (research ready); deposit research → ready (ОВДП, FX).

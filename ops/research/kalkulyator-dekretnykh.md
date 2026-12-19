@@ -1,4 +1,4 @@
-status: ready — 2026-12-18 (core 2026 figures verbatim in ≥2 professional sources; open points below: FOP ЄСВ during the leave, 180 days for ЧАЕС)
+status: built — 2026-12-19 (released as /kalkulyator-dekretnykh/ + /ru/; days input + chips 126/140/180, ЧАЕС 180 days confirmed: buhplatforma 7282 22.04.2026, ФСС via kmu.gov.ua 05.08.2022, ПФУ Вінниця via prokadry 29.02.2024; FOP ЄСВ during the leave left neutral)
 
 # Калькулятор декретних 2026 (працюючим і ФОП)
 

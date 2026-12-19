@@ -73,6 +73,7 @@ Everything is prepared; one data change turns it on. EVERY daily run until done:
    gated by requireIndexable and goes out by itself after the release.
    BEFORE releasing: check other 2027 tax changes for FOP (e.g. any adopted bill on VAT for single-tax FOP, IMF benchmark);
    if adopted, add a section with sources, otherwise keep the page's scope sentence (only changes from МЗП/ПМ).
+   Status 2026-12-19: still not signed (news search: only «Рада ухвалила» 10.12; KP «підписав» article = 2026 budget amendments, June).
    Status 2026-12-18: Rada card — signed by the Speaker and «направлено на підпис Президенту» 17.12.2026 (file label «№ 5119-ІХ»,
    not confirmed as the law number); not signed by the President yet. Status 2026-12-17: still not signed (KMU news only «Парламент ухвалив», 10.12). Status 2026-12-16: still not signed (news only about the Rada vote 12-10). Status 2026-12-11: FOP mandatory VAT = only a Minfin draft (published 24.11.2026: 85 000 EUR, from 1 Jan 2028, 7eminar 16882);
    bill 16037-д (VAT administration: monthly/quarterly periods, VIN/IMEI in invoices from 2027) adopted 11.11.2026, signature
@@ -98,10 +99,13 @@ Next, one per daily run, each only after an autocomplete demand check and with s
 - [x] лікарняні — `kalkulyator-likarnianykh`, released 2026-12-18 (+ /ru/): стаж seg 50/60/70/100%, employer days 1–5 / ПФУ, child care
       (ПФУ from day 1, > 14 days warning), < 6 months cap МЗП ÷ 30,44, max 20 МЗП ÷ 30,44 (rates of the start month's year, note if
       not in force), table 8 647–40 000 × стаж, 5 test cases. TG posts 12-21, 12-24. January: title «2026» → 2027 with the rest.
-- [ ] декретні — `kalkulyator-dekretnykh`: research READY 2026-12-18 (ops/research/kalkulyator-dekretnykh.md; employee + FOP from ЄСВ,
-      126/140 days, min 35 792,82, not taxed) → build next run; then link it from the sick pay page «А декретні?».
+- [x] декретні — `kalkulyator-dekretnykh`, released 2026-12-19 (+ /ru/): seg «Працюю за наймом | ФОП» (salary or ЄСВ × 100 ÷ 22),
+      days field + chips 126/140/180 (ЧАЕС 1–3, 3 sources), min 284,07 / max 5 681,34 / < 6 months 568,13 per day (rates of the
+      start month's year), not taxed, before/after birth split, FOP table by ЄСВ, salary table 126/140, 5 test cases. Sick pay
+      page «А декретні?» now links to it. TG post 12-26. January: title «2026» → 2027 with the rest.
 - [x] ПДВ: виділити / нарахувати 20% (і 7%, 14%) — `kalkulyator-pdv`, released 2026-12-11 (amount in words, table, Excel formulas, TG post 12-15)
 - [ ] депозит з податками (ПДФО 18% + ВЗ 5% на відсотки, капіталізація)
+      Research started 2026-12-19: ops/research/kalkulyator-depozytu.md (researching: ОВДП exemption, FX deposits, day count open).
 - [ ] розмитнення авто (НБУ EUR API; мито, акциз за об'єм і вік, ПДВ; електромобілі) — verify on customs.gov.ua
 - [ ] аліменти (мінімум 50% ПМ дитини за віком; частка від доходу)
 - [x] витрата пального генератора — `vytrata-palyva-heneratora`, released 2026-12-12 (fuel line a×rated + b×load fitted to 14 makers'

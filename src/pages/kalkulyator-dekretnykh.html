@@ -1,0 +1,378 @@
+<!--meta
+{
+  "title": "Калькулятор декретних 2026: для працюючих і ФОП",
+  "description": "Скільки декретних заплатять за 126 днів: середня за 12 місяців, мінімум 35 792,82 грн, для ФОП зі сплаченого ЄСВ, стаж менше 6 місяців. Без податків.",
+  "order": 3.4,
+  "icon": "med",
+  "updated": "2026-12-19",
+  "scripts": [
+    "rates.js",
+    "calc.js"
+  ],
+  "category": "FinanceApplication",
+  "card": {
+    "title": "Калькулятор декретних",
+    "text": "Скільки заплатять за 126 днів працюючій мамі і ФОП, без податків"
+  },
+  "faq": [
+    {
+      "q": "Скільки декретних із зарплати 20 000 грн?",
+      "a": "За 126 днів 82 848,78 грн, і це вся сума на руки: податки з декретних не утримують. Розрахунок: 20 000 × 12 = 240 000 грн, ділимо на 365 днів, це 657,53 грн за день. 657,53 × 126 = 82 848,78 грн. Якщо відпустка 140 днів (ускладнені пологи або двоє і більше дітей), 92 054,20 грн."
+    },
+    {
+      "q": "Які мінімальні декретні у 2026 році?",
+      "a": "За день не менше 284,07 грн: це мінімальна зарплата 8 647 грн ÷ 30,44. За 126 днів виходить 35 792,82 грн, за 140 днів 39 769,80 грн, за 180 днів 51 132,60 грн. Мінімум діє, якщо ваша середня за день менша, наприклад при неповній ставці."
+    },
+    {
+      "q": "Як рахують декретні для ФОП?",
+      "a": "З доходу, з якого ви сплатили ЄСВ: сплачений ЄСВ × 100 ÷ 22 за кожен місяць. ЄСВ 5 000 грн на місяць означає дохід 22 727,27 грн. За 12 місяців 272 727,24 грн ÷ 365 = 747,20 грн за день, × 126 = 94 147,20 грн. ЄСВ має бути сплачений за кожен місяць розрахункового періоду і за місяць, у якому відкрито лікарняний."
+    },
+    {
+      "q": "Скільки днів оплачують декретні?",
+      "a": "Зазвичай 126 календарних днів: 70 до пологів і 56 після. Якщо пологи ускладнені або народилося двоє і більше дітей, ще 14 днів, разом 140 (їх оплачують окремим лікарняним). Жінкам, які постраждали від аварії на ЧАЕС (категорії 1–3), 180 днів: 90 до і 90 після пологів."
+    },
+    {
+      "q": "Чи утримують податки з декретних?",
+      "a": "Ні. Декретні не оподатковуються ПДФО і військовим збором (пп. 165.1.1 Податкового кодексу), тому скільки нарахували, стільки й отримаєте. Цим вони відрізняються від лікарняних, з яких утримують 23%."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-19",
+      "text": "Калькулятор опубліковано. Правила звірені із Законом № 1105-XIV, Порядком № 1266 і роз'ясненнями для 2026 року."
+    }
+  ],
+  "task": "money",
+  "keywords": "декретні декрет вагітність пологи допомога по вагітності та пологах лікарняний по вагітності фоп єсв пенсійний фонд 126 днів",
+  "next": [
+    {
+      "slug": "kalkulyator-likarnianykh",
+      "why": "Скільки заплатять за звичайний лікарняний"
+    },
+    {
+      "slug": "kalkulyator-fop",
+      "why": "Скільки ФОП платить податків і ЄСВ"
+    }
+  ],
+  "teaser": "Зарплата 20 000 грн, 126 днів: 82 848,78 грн на руки"
+}
+-->
+<h1>Калькулятор декретних 2026</h1>
+<p class="lead">Введіть зарплату або сплачений ЄСВ, якщо ви ФОП. Податків з декретних не утримують, тож результат і є сума на руки.</p>
+
+<div class="calc-layout">
+<form id="calc" class="panel" onsubmit="return false">
+  <fieldset class="group">
+    <legend>Декретні</legend>
+    <div class="seg" role="radiogroup" aria-label="Хто отримує">
+      <label><input type="radio" name="who" value="emp" checked><span>Працюю за наймом</span></label>
+      <label><input type="radio" name="who" value="fop"><span>ФОП</span></label>
+    </div>
+    <div class="field" id="f-salary" style="margin-top:14px">
+      <label for="salary">Зарплата за місяць, нараховано <button type="button" class="tip" aria-label="Яку суму вводити" data-tip="Сума до утримання податків: оклад плюс щомісячні доплати і премії. Якщо зарплата змінювалась або були дні без зарплати, відкрийте блок нижче і впишіть фактичну суму.">i</button></label>
+      <div class="unit"><input id="salary" type="text" autocomplete="off" inputmode="decimal" min="0" max="10000000" step="0.01" value="20000"><span>грн</span></div>
+    </div>
+    <div class="field" id="f-esv" style="margin-top:14px" hidden>
+      <label for="esv">ЄСВ, який сплачую за місяць <button type="button" class="tip" aria-label="Де подивитися" data-tip="Сума ЄСВ за себе, яку ви сплачували щомісяця. Мінімальний у 2026 році 1 902,34 грн. Сплачені суми видно в Електронному кабінеті платника податків.">i</button></label>
+      <div class="unit"><input id="esv" type="text" autocomplete="off" inputmode="decimal" min="0" max="1000000" step="0.01" value="1902.34"><span>грн</span></div>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label for="days">Днів декретної відпустки</label>
+      <div class="unit"><input id="days" type="text" autocomplete="off" inputmode="numeric" min="1" max="180" step="1" value="126"><span>днів</span></div>
+    </div>
+    <div class="chips" id="presets" aria-label="Тривалість відпустки" style="margin:14px 0 0">
+      <button type="button" class="chip" data-v="126">126</button>
+      <button type="button" class="chip" data-v="140">140</button>
+      <button type="button" class="chip" data-v="180">180</button>
+    </div>
+  </fieldset>
+
+  <details class="group more" id="more">
+    <summary>Стаж менше 6 місяців, менше року роботи, інша сума</summary>
+    <label class="check" style="margin-top:14px"><input type="checkbox" id="short"><span>За останні 12 місяців стажу менше 6 місяців</span></label>
+    <div class="field" style="margin-top:14px">
+      <label for="start">Місяць, коли відкрито лікарняний</label>
+      <select id="start"></select>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label for="months">Повних місяців перед ним <button type="button" class="tip" aria-label="Що таке розрахунковий період" data-tip="Беруть 12 календарних місяців перед місяцем, у якому відкрито лікарняний по вагітності. Якщо ви працюєте або сплачуєте ЄСВ менше, то стільки повних місяців, скільки є.">i</button></label>
+      <div class="unit"><input id="months" type="text" autocomplete="off" inputmode="numeric" min="1" max="12" step="1" value="12"><span>міс.</span></div>
+    </div>
+    <div class="field" id="f-unpaid" style="margin-top:14px">
+      <label for="unpaid">Днів, які не рахуються <button type="button" class="tip" aria-label="Які дні вписати" data-tip="Календарні дні лікарняних, відпустки без збереження зарплати чи по догляду за дитиною в цих місяцях. Їх викидають з розрахунку разом із грошима за них.">i</button></label>
+      <div class="unit"><input id="unpaid" type="text" autocomplete="off" inputmode="numeric" min="0" max="365" step="1" value="0"><span>днів</span></div>
+    </div>
+    <div class="field" id="f-total" style="margin-top:14px">
+      <label for="total">Усього нараховано за ці місяці <button type="button" class="tip" aria-label="Коли заповнювати" data-tip="Зарплата з розрахункових листів за ці місяці без лікарняних, декретних і разових виплат. Порожньо: рахуємо зарплату × кількість місяців.">i</button></label>
+      <div class="unit"><input id="total" type="text" autocomplete="off" inputmode="decimal" min="0" max="100000000" step="0.01" value="" placeholder="240 000"><span>грн</span></div>
+    </div>
+    <div class="field" id="f-esvsum" style="margin-top:14px" hidden>
+      <label for="esvsum">Усього сплачено ЄСВ за ці місяці <button type="button" class="tip" aria-label="Коли заповнювати" data-tip="Якщо ЄСВ щомісяця був різний, впишіть суму за всі місяці періоду. Порожньо: рахуємо ЄСВ за місяць × кількість місяців.">i</button></label>
+      <div class="unit"><input id="esvsum" type="text" autocomplete="off" inputmode="decimal" min="0" max="10000000" step="0.01" value="" placeholder="22 828,08"><span>грн</span></div>
+    </div>
+  </details>
+</form>
+
+<aside>
+  <div class="result lcd" aria-live="polite">
+    <div class="label">Декретні на руки</div>
+    <div class="big" id="r-big">—</div>
+    <div class="ctx" id="r-ctx"></div>
+    <div class="split" id="r-split" hidden></div>
+    <dl>
+      <dt>Середня за день</dt><dd id="r-daily">—</dd>
+      <dt>Оплата за день</dt><dd id="r-per">—</dd>
+      <dt>Днів</dt><dd id="r-days">—</dd>
+      <dt>До пологів</dt><dd id="r-before">—</dd>
+      <dt>Після пологів</dt><dd id="r-after">—</dd>
+      <dt>Податки</dt><dd id="r-tax">—</dd>
+    </dl>
+  </div>
+  <div class="whatif" id="r-whatif" hidden>
+    <p class="whatif-title">Для порівняння</p>
+    <ul></ul>
+  </div>
+  <div class="notes" id="r-note"></div>
+</aside>
+</div>
+
+<h2 id="yak-rakhuiemo">Як розрахувати декретні: формула і приклад</h2>
+<p>Беруть 12 календарних місяців перед місяцем, у якому відкрито лікарняний по вагітності та пологах. Зарплату за них ділять на кількість календарних днів, виходить середня за день. Її множать на всі дні відпустки. Платять 100% середньої, страховий стаж на суму не впливає.</p>
+<p>Формула: <code>декретні = заробіток за 12 місяців ÷ календарні дні × дні відпустки</code>.</p>
+<p>Приклад: зарплата 20 000 грн, відпустка 126 днів. 240 000 ÷ 365 = 657,53 грн за день. 657,53 × 126 = 82 848,78 грн. Податків немає, тому на руки ті самі 82 848,78 грн.</p>
+<p>Середню за день округлюємо до копійки. Якщо вона менша за мінімум або більша за максимум, платять мінімум або максимум за день.</p>
+<figure class="chain-fig"><figcaption>Ваш розрахунок</figcaption><div id="r-chain"></div></figure>
+
+<h2 id="fop">Декретні для ФОП: рахуємо з ЄСВ</h2>
+<p>ФОП отримує декретні з доходу, з якого сплатив ЄСВ за себе. Дохід за місяць = сплачений ЄСВ × 100 ÷ 22. Далі так само: сума за 12 місяців ÷ календарні дні × дні відпустки.</p>
+<p>Приклад: ЄСВ 5 000 грн на місяць. 5 000 × 100 ÷ 22 = 22 727,27 грн. × 12 = 272 727,24 грн ÷ 365 = 747,20 грн за день. × 126 = 94 147,20 грн.</p>
+<ul>
+  <li><b>Умова.</b> ЄСВ має бути сплачений за кожен місяць розрахункового періоду і за місяць, у якому відкрито лікарняний.</li>
+  <li><b>Мінімальний ЄСВ.</b> 1 902,34 грн на місяць дає 8 647 грн доходу. Якщо всі 12 місяців у 2026 році, це 284,28 грн за день і 35 819,28 грн за 126 днів, трохи більше за мінімальні декретні. Якщо частина місяців у 2025 році, коли мінімальний ЄСВ був 1 760 грн, середня менша, і тоді платять мінімум 35 792,82 грн.</li>
+  <li><b>Місяці, коли ЄСВ за вас платив хтось інший</b> (наприклад, Пенсійний фонд під час попереднього декрету), з розрахунку виключають. Зменште кількість місяців у блоці вище.</li>
+</ul>
+<p>Чи платити ФОП ЄСВ за себе під час декретної відпустки, податкова і бухгалтерські видання пояснюють по-різному. Уточніть у своїй податковій.</p>
+<div class="panel table-panel scroll">
+<table class="data" id="fop-table">
+  <tr><th>ЄСВ за місяць</th><th>Дохід за місяць</th><th>126 днів</th></tr>
+</table>
+</div>
+
+<h2 id="min-max">Мінімальні і максимальні декретні 2026</h2>
+<div class="panel table-panel scroll">
+<table class="data">
+  <tr><th>Обмеження</th><th>За день</th><th>126 днів</th></tr>
+  <tr><td>Мінімум</td><td>284,07 грн</td><td>35 792,82 грн</td></tr>
+  <tr><td>Стаж менше 6 місяців, не більше</td><td>568,13 грн</td><td>71 584,38 грн</td></tr>
+  <tr><td>Максимум</td><td>5 681,34 грн</td><td>715 848,84 грн</td></tr>
+</table>
+</div>
+<p>Мінімум: мінімальна зарплата 8 647 грн ÷ 30,44. Максимум: найбільша база ЄСВ 172 940 грн (20 мінімальних зарплат) ÷ 30,44. Зарплату понад 172 940 грн на місяць у середню не включають.</p>
+
+<h2 id="dni">Скільки днів оплачують: 126, 140 або 180</h2>
+<ul>
+  <li><b>126 днів</b> (70 до пологів і 56 після): звичайний випадок. Оплачують усі дні, навіть якщо дитина народилася раніше.</li>
+  <li><b>140 днів</b>: якщо пологи ускладнені або народилося двоє і більше дітей. Додаткові 14 днів оплачують окремим лікарняним після пологів.</li>
+  <li><b>180 днів</b> (90 і 90): жінкам, які постраждали від аварії на ЧАЕС і належать до категорій 1–3.</li>
+</ul>
+
+<h2 id="menshe-6">Якщо стаж менше 6 місяців</h2>
+<p>Якщо за останні 12 місяців у вас менше 6 місяців страхового стажу, за день заплатять не більше ніж 568,13 грн (дві мінімальні зарплати ÷ 30,44), але й не менше мінімуму 284,07 грн. Приклад: ФОП зареєструвалася в середині лютого 2026 року, лікарняний відкрили в травні. За повні березень і квітень (61 день) вона сплатила по 7 040 грн ЄСВ. Дохід 32 000 грн на місяць, середня 1 049,18 грн за день, але виплатять 568,13 × 126 = 71 584,38 грн.</p>
+<p>Середню рахують за ті повні місяці, які ви встигли відпрацювати чи сплатити ЄСВ перед місяцем, у якому відкрито лікарняний.</p>
+
+<h2 id="tablytsia">Декретні 2026: таблиця</h2>
+<p>12 повних місяців з однаковою зарплатою, 365 днів. Натисніть на зарплату, щоб відкрити розрахунок у калькуляторі.</p>
+<div class="panel table-panel scroll">
+<table class="data" id="ref-table">
+  <tr><th>Зарплата</th><th>За день</th><th>126 днів</th><th>140 днів</th></tr>
+</table>
+</div>
+
+<h2 id="podatky">Чи оподатковуються декретні і хто їх платить</h2>
+<p>Декретні не оподатковуються: ні ПДФО, ні військового збору (пп. 165.1.1 Податкового кодексу). Усю суму з першого дня платить Пенсійний фонд, роботодавець зі своїх грошей нічого не доплачує. Якщо ви не працюєте і не маєте ФОП, допомогу по вагітності та пологах призначає орган соцзахисту за іншими правилами. Цей калькулятор її не рахує.</p>
+
+<h2 id="dzherela">Джерела і на чому ґрунтується розрахунок</h2>
+<ul>
+  <li><a href="https://zakon.rada.gov.ua/laws/show/1105-14" rel="noopener">Закон № 1105-XIV</a> «Про загальнообов'язкове державне соціальне страхування»: допомога по вагітності та пологах 100% середньої, мінімум і максимум, стаж менше 6 місяців, ФОП.</li>
+  <li><a href="https://zakon.rada.gov.ua/laws/show/1266-2001-%D0%BF" rel="noopener">Порядок обчислення середньої заробітної плати для страхових виплат</a>, постанова КМУ № 1266 від 26.09.2001: розрахунковий період, виключені дні, дохід ФОП з ЄСВ.</li>
+  <li><a href="https://zakon.rada.gov.ua/laws/show/2755-17" rel="noopener">Податковий кодекс</a>, пп. 165.1.1: декретні не оподатковуються.</li>
+  <li><a href="https://zakon.rada.gov.ua/laws/show/796-12" rel="noopener">Закон № 796-XII</a> про постраждалих від Чорнобильської катастрофи, ст. 30: 180 днів для категорій 1–3.</li>
+  <li>Роз'яснення і приклади для 2026 року: <a href="https://7eminar.ua/news/1926-dekretni-dlya-fop-prikladi-ta-umovi-naraxuvannya-dopomogi-vid-pfu" rel="noopener">декретні для ФОП («7eminar», 20.05.2026)</a>, <a href="https://news.dtkt.ua/labor/social-protection/107117-iakii-rozmir-rozmir-likarnianix-i-dekretnix-u-2026-roci" rel="noopener">розміри у 2026 році («Дебет-Кредит», 16.01.2026)</a>, <a href="https://buhplatforma.com.ua/article/7282-dekretna-vdpustka-trivalst-oplata" rel="noopener">тривалість відпустки («Бухгалтер 911», 22.04.2026)</a>, <a href="https://news.dtkt.ua/labor/social-protection/113091-ci-maje-fop-splacuvati-jesv-za-sebe-u-2026-roci-koli-ide-u-dekretnu-vidpustku-roziasnennia-vid-dps-komentar" rel="noopener">ЄСВ ФОП під час декрету («Дебет-Кредит», 27.07.2026)</a>.</li>
+</ul>
+<p>Перевірено 19 грудня 2026 року. Калькулятор не рахує допомогу непрацюючим, військовослужбовцям і допомогу при народженні дитини.</p>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const form = $("calc");
+  const r2 = (x) => Math.round((x + Number.EPSILON) * 100) / 100;
+  const MONTHS = R.t(
+    ["січень", "лютий", "березень", "квітень", "травень", "червень", "липень", "серпень", "вересень", "жовтень", "листопад", "грудень"],
+    ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"]);
+
+  // Month the sick note opens: 24 months back to 9 ahead, plus the month from a shared link. Default = current month.
+  const key = (y, m) => `${y}-${String(m + 1).padStart(2, "0")}`;
+  const now = new Date();
+  const keys = [];
+  for (let d = new Date(now.getFullYear(), now.getMonth() - 24, 1); d <= new Date(now.getFullYear(), now.getMonth() + 9, 1); d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) keys.push(key(d.getFullYear(), d.getMonth()));
+  keys.reverse();
+  const asked = new URLSearchParams(location.hash.slice(1)).get("start");
+  if (asked && /^20\d\d-(0[1-9]|1[0-2])$/.test(asked) && !keys.includes(asked)) { keys.push(asked); keys.sort().reverse(); }
+  const cur = key(now.getFullYear(), now.getMonth());
+  keys.forEach((k) => {
+    const o = document.createElement("option");
+    o.value = k; o.textContent = `${MONTHS[+k.slice(5) - 1]} ${k.slice(0, 4)}`;
+    if (k === cur) { o.selected = true; o.defaultSelected = true; }
+    $("start").appendChild(o);
+  });
+
+  // Calendar days of the n full months before the month "start" (Порядок № 1266: 12 calendar months before the month
+  // the sick note opens).
+  function periodDays(start, n) {
+    const [y, m] = start.split("-").map(Number);
+    let d = 0;
+    for (let i = 1; i <= n; i++) d += new Date(y, m - i, 0).getDate();
+    return d;
+  }
+  // Rates of the year the sick note opens; a year whose budget law is not in force yet is used with a note.
+  const ratesFor = (start) => (window.RATES || {})[+start.slice(0, 4)] || R.rates();
+
+  // Maternity benefit (Закон № 1105-XIV; Порядок № 1266; 7eminar 1926): 100% of the average regardless of стаж.
+  // Employee: earnings (each month up to the ЄСВ max base 20 МЗП) ÷ calendar days without excluded days.
+  // FOP: income = ЄСВ paid × 100 ÷ 22 per month (to a kopeck, up to the max base) ÷ calendar days of the period.
+  // Daily average to a kopeck; with < 6 months of стаж in the last 12 months not more than 2 МЗП ÷ 30,44; not more
+  // than max base ÷ 30,44 and not less than МЗП ÷ 30,44; × days. Not taxed (пп. 165.1.1 ПКУ); the ПФУ pays all of it.
+  function mat({ fop, salary, esv, days, months, unpaid, total, esvsum, start, short }) {
+    const rt = ratesFor(start);
+    const maxBase = 20 * rt.mzp;
+    const maxDay = r2(maxBase / 30.44), minDay = r2(rt.mzp / 30.44), capShort = r2(2 * rt.mzp / 30.44);
+    const all = periodDays(start, months);
+    const counted = Math.max(0, all - (fop ? 0 : unpaid));
+    let earn, monthInc = 0;
+    if (fop) {
+      monthInc = Math.min(r2(esv * 100 / 22), maxBase);
+      earn = esvsum === null ? monthInc * months : Math.min(r2(esvsum * 100 / 22), maxBase * months);
+    } else {
+      earn = total === null ? Math.min(salary, maxBase) * months * (all ? counted / all : 0) : Math.min(total, maxBase * months);
+    }
+    const daily = counted > 0 ? r2(earn / counted) : 0;
+    let per = daily, why = "";
+    if (short && per > capShort) { per = capShort; why = "short"; }
+    if (per > maxDay) { per = maxDay; why = "max"; }
+    if (per < minDay) { per = minDay; why = "min"; }
+    const gross = r2(per * days);
+    const pre = days >= 180 ? 90 : Math.min(70, days);
+    const before = r2(per * pre);
+    return { rt, maxBase, maxDay, minDay, capShort, all, counted, earn, monthInc, daily, per, why, gross, pre, before,
+      after: r2(gross - before), est: !fop && total === null && unpaid > 0,
+      overBase: fop ? r2(esv * 100 / 22) > maxBase : (total === null ? salary : total / months) > maxBase };
+  }
+  window.__mat = { mat, periodDays };
+
+  const load = (tbl) => tbl.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-load]");
+    if (!a) return;
+    e.preventDefault();
+    history.replaceState(null, "", a.getAttribute("href"));
+    R.restore(form);
+    form.dispatchEvent(new Event("input"));
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  // Reference tables: 12 full months, 365 days, 2026 rates.
+  const base = { months: 12, unpaid: 0, total: null, esvsum: null, start: "2026-06", short: false };
+  const tbl = $("ref-table");
+  [8647, 10000, 15000, 20000, 25000, 30000, 40000, 60000].forEach((s) => {
+    const c = (days) => mat({ ...base, fop: false, salary: s, days });
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><a href="#salary=${s}&days=126" data-load>${R.fmt(s)} грн</a></td><td>${R.fmt(c(126).per, 2)}</td><td><b>${R.fmt(c(126).gross, 2)}</b></td><td>${R.fmt(c(140).gross, 2)}</td>`;
+    tbl.appendChild(tr);
+  });
+  load(tbl);
+  const ft = $("fop-table");
+  [1902.34, 3000, 5000, 7000, 10000].forEach((e) => {
+    const c = mat({ ...base, fop: true, esv: e, days: 126 });
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><a href="#who=fop&esv=${e}&days=126" data-load>${R.fmt(e, e % 1 ? 2 : 0)} грн</a></td><td>${R.fmt(c.monthInc, 2)}</td><td><b>${R.fmt(c.gross, 2)}</b></td>`;
+    ft.appendChild(tr);
+  });
+  load(ft);
+  $("presets").addEventListener("click", (e) => {
+    const b = e.target.closest(".chip");
+    if (!b) return;
+    $("days").value = b.dataset.v;
+    form.dispatchEvent(new Event("input"));
+  });
+
+  function calc() {
+    const fop = R.radio("who") === "fop";
+    const salary = R.num("salary"), esv = R.num("esv"), days = R.num("days"), months = R.num("months") || 12, unpaid = R.num("unpaid");
+    const total = $("total").value.trim() === "" ? null : R.num("total");
+    const esvsum = $("esvsum").value.trim() === "" ? null : R.num("esvsum");
+    const start = $("start").value || cur;
+    const short = $("short").checked;
+    $("f-salary").hidden = fop; $("f-unpaid").hidden = fop; $("f-total").hidden = fop;
+    $("f-esv").hidden = !fop; $("f-esvsum").hidden = !fop;
+    $("total").placeholder = R.fmt(salary * months);
+    $("esvsum").placeholder = R.fmt(r2(esv * months), 2);
+    document.querySelectorAll("#presets .chip").forEach((b) => b.classList.toggle("on", days === +b.dataset.v));
+    if (short || months < 12 || (!fop && (unpaid > 0 || total !== null)) || (fop && esvsum !== null)) $("more").open = true;
+
+    const x = mat({ fop, salary, esv, days, months, unpaid, total, esvsum, start, short });
+    const ids = ["r-big", "r-daily", "r-per", "r-days", "r-before", "r-after", "r-tax"];
+    const notes = [];
+    if (!fop && unpaid >= x.all) R.mark($("unpaid"), R.t(`Днів, які не рахуються, не може бути ${x.all} або більше: це весь період`, `Дней, которые не учитываются, не может быть ${x.all} или больше: это весь период`), true);
+    else R.mark($("unpaid"), "", true);
+    if (x.counted <= 0 || days <= 0) {
+      ids.forEach((id) => { $(id).textContent = "—"; });
+      $("r-ctx").textContent = ""; $("r-split").hidden = true; $("r-whatif").hidden = true; $("r-chain").innerHTML = "";
+      $("r-note").innerHTML = "";
+      return;
+    }
+    const D = (n) => `${R.fmt(n)} ${R.plural(n, R.t("день", "день"), R.t("дні", "дня"), R.t("днів", "дней"))}`;
+    $("r-big").textContent = R.money(x.gross);
+    $("r-daily").textContent = R.money(x.daily);
+    $("r-per").textContent = R.money(x.per);
+    $("r-days").textContent = D(days);
+    $("r-before").textContent = R.money(x.before);
+    $("r-after").textContent = R.money(x.after);
+    $("r-tax").textContent = "0,00 грн";
+    $("r-ctx").textContent = R.t("Усю суму платить Пенсійний фонд, податки не утримують.", "Всю сумму платит Пенсионный фонд, налоги не удерживают.");
+    R.split("r-split", [{ l: R.t(`До пологів, ${D(x.pre)}`, `До родов, ${D(x.pre)}`), v: x.before }, { l: R.t(`Після пологів, ${D(days - x.pre)}`, `После родов, ${D(days - x.pre)}`), v: x.after }]);
+    const src = fop
+      ? R.t(`ЄСВ ${R.fmt(esv, 2)} × 100 ÷ 22 = ${R.fmt(x.monthInc, 2)} грн доходу за місяць. `, `ЕСВ ${R.fmt(esv, 2)} × 100 ÷ 22 = ${R.fmt(x.monthInc, 2)} грн дохода за месяц. `)
+      : "";
+    const lim = { min: R.t("піднято до мінімуму", "поднято до минимума"), max: R.t("обмежено максимумом", "ограничено максимумом"), short: R.t("обмежено (стаж менше 6 місяців)", "ограничено (стаж меньше 6 месяцев)") }[x.why];
+    R.chain("r-chain", [
+      { l: R.t(`До пологів, ${D(x.pre)}`, `До родов, ${D(x.pre)}`), v: x.before, t: R.money(x.before) },
+      { l: R.t(`Після пологів, ${D(days - x.pre)}`, `После родов, ${D(days - x.pre)}`), v: x.after, x: x.before, t: "+" + R.money(x.after) },
+      { l: R.t("Податки", "Налоги"), v: 0, x: x.gross, t: "0,00 грн", k: "loss" },
+      { l: R.t("На руки", "На руки"), v: x.gross, t: R.money(x.gross), k: "left" },
+    ], src + R.t(`${R.fmt(x.earn, 2)} грн ÷ ${x.counted} днів = <b>${R.fmt(x.daily, 2)} грн</b> за день${lim ? `, ${lim}: ${R.fmt(x.per, 2)} грн` : ""}. × ${days} днів = ${R.fmt(x.gross, 2)} грн.`, `${R.fmt(x.earn, 2)} грн ÷ ${x.counted} дней = <b>${R.fmt(x.daily, 2)} грн</b> за день${lim ? `, ${lim}: ${R.fmt(x.per, 2)} грн` : ""}. × ${days} дней = ${R.fmt(x.gross, 2)} грн.`));
+
+    const wi = [];
+    const alt = days === 140 ? 126 : 140;
+    if (days === 126 || days === 140) {
+      const y = mat({ fop, salary, esv, days: alt, months, unpaid, total, esvsum, start, short });
+      wi.push([R.t(`За ${alt} днів`, `За ${alt} дней`), R.fmt(y.gross, 2)]);
+    }
+    if (fop) {
+      const minEsv = r2(x.rt.mzp * 0.22);
+      if (esv > minEsv + 0.004) wi.push([R.t(`З мінімальним ЄСВ ${R.fmt(minEsv, 2)}`, `С минимальным ЕСВ ${R.fmt(minEsv, 2)}`), R.fmt(mat({ fop, salary, esv: minEsv, days, months, unpaid, total, esvsum: null, start, short }).gross, 2)]);
+    } else if (salary > 0) wi.push([R.t("Зарплата за місяць на руки", "Зарплата за месяц на руки"), R.fmt(r2(salary - r2(salary * 0.18) - r2(salary * 0.05)), 2)]);
+    $("r-whatif").hidden = !wi.length;
+    $("r-whatif").querySelector("ul").innerHTML = wi.map(([a, b]) => `<li>${a}<span>${b}</span></li>`).join("");
+
+    const yr = x.rt.year;
+    if (!x.rt.inForce) notes.push(`<div class="note info">${R.t(`Для ${yr} року рахуємо з мінімальної зарплати ${R.fmt(x.rt.mzp)} грн з ухваленого бюджету: закон ще не набув чинності.`, `Для ${yr} года считаем из минимальной зарплаты ${R.fmt(x.rt.mzp)} грн из принятого бюджета: закон ещё не вступил в силу.`)}</div>`);
+    if (x.why === "min") notes.push(`<div class="note info">${R.t(`Середня менша за мінімум, тому платять мінімальні декретні: ${R.fmt(x.minDay, 2)} грн за день (мінімальна зарплата ${R.fmt(x.rt.mzp)} ÷ 30,44).`, `Средняя меньше минимума, поэтому платят минимальные декретные: ${R.fmt(x.minDay, 2)} грн за день (минимальная зарплата ${R.fmt(x.rt.mzp)} ÷ 30,44).`)}</div>`);
+    if (x.why === "short") notes.push(`<div class="note info">${R.t(`Стаж менше 6 місяців за останній рік: за день не більше ${R.fmt(x.capShort, 2)} грн (дві мінімальні зарплати ÷ 30,44).`, `Стаж меньше 6 месяцев за последний год: за день не больше ${R.fmt(x.capShort, 2)} грн (две минимальные зарплаты ÷ 30,44).`)}</div>`);
+    if (x.why === "max") notes.push(`<div class="note info">${R.t(`Більше ${R.fmt(x.maxDay, 2)} грн за день не платять: це найбільша база ЄСВ ${R.fmt(x.maxBase)} грн ÷ 30,44.`, `Больше ${R.fmt(x.maxDay, 2)} грн за день не платят: это наибольшая база ЕСВ ${R.fmt(x.maxBase)} грн ÷ 30,44.`)}</div>`);
+    else if (x.overBase) notes.push(`<div class="note info">${R.t(`Дохід понад ${R.fmt(x.maxBase)} грн на місяць у середню не включають.`, `Доход больше ${R.fmt(x.maxBase)} грн в месяц в среднюю не включают.`)}</div>`);
+    if (!short && months < 6) notes.push(`<div class="note info">${R.t("Якщо за останні 12 місяців у вас менше 6 місяців стажу, відмітьте це вище: тоді оплата за день обмежена.", "Если за последние 12 месяцев у вас меньше 6 месяцев стажа, отметьте это выше: тогда оплата за день ограничена.")}</div>`);
+    if (fop) notes.push(`<div class="note info">${R.t("ЄСВ має бути сплачений за кожен місяць періоду і за місяць, у якому відкрито лікарняний.", "ЕСВ должен быть уплачен за каждый месяц периода и за месяц, в котором открыт больничный.")}</div>`);
+    if (x.est) notes.push(`<div class="note">${R.t("Без фактичної суми рахуємо приблизно: зарплату за дні, які не рахуються, віднімаємо пропорційно до днів. Для точної суми впишіть «Усього нараховано» з розрахункових листів.", "Без фактической суммы считаем приблизительно: зарплату за дни, которые не учитываются, вычитаем пропорционально дням. Для точной суммы впишите «Всего начислено» из расчётных листов.")}</div>`);
+    $("r-note").innerHTML = notes.join("");
+  }
+  R.bind(form, calc);
+})();
+</script>

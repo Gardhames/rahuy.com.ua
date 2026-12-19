@@ -104,6 +104,19 @@ const CASES = [
   ["kalkulyator-likarnianykh", "start=2026-06&st=70&short=1&salary=15000&days=8", { "r-gross": "2 272,56 грн", "r-emp": "1 420,35 грн", "r-pfu": "852,21 грн" }],
   // salary 200 000: base capped at 172 940 → 5 685,70 a day > max 5 681,34 → × 7 = 39 769,38.
   ["kalkulyator-likarnianykh", "start=2026-06&salary=200000", { "r-gross": "39 769,38 грн", "r-per": "5 681,34 грн" }],
+  // Maternity (Закон № 1105-XIV; Порядок № 1266): 100% of earnings ÷ calendar days (daily to a kopeck) × days, not taxed;
+  // per day not less than 8 647 ÷ 30,44 = 284,07, not more than 172 940 ÷ 30,44 = 5 681,34; стаж < 6 months: not more
+  // than 2 × 8 647 ÷ 30,44 = 568,13. FOP income = ЄСВ × 100 ÷ 22. Examples as in 7eminar 1926 (20.05.2026).
+  // 240 000 ÷ 365 = 657,53 × 126 = 82 848,78; before birth 70 × 657,53 = 46 027,10.
+  ["kalkulyator-dekretnykh", "start=2026-06", { "r-big": "82 848,78 грн", "r-daily": "657,53 грн", "r-before": "46 027,10 грн" }],
+  // FOP ЄСВ 5 000: 22 727,27 × 12 ÷ 365 = 747,20 × 126 = 94 147,20 (7eminar ex. 2).
+  ["kalkulyator-dekretnykh", "start=2026-06&who=fop&esv=5000", { "r-big": "94 147,20 грн", "r-per": "747,20 грн" }],
+  // FOP ЄСВ 7 040, 2 months (Mar–Apr 2026, 61 days), < 6 months: 32 000 × 2 ÷ 61 = 1 049,18 > 568,13 → × 126 = 71 584,38 (ex. 3).
+  ["kalkulyator-dekretnykh", "start=2026-05&who=fop&esv=7040&months=2&short=1", { "r-big": "71 584,38 грн", "r-daily": "1 049,18 грн", "r-per": "568,13 грн" }],
+  // salary 5 000: 164,38 a day < minimum 284,07 → 140 days × 284,07 = 39 769,80.
+  ["kalkulyator-dekretnykh", "start=2026-06&salary=5000&days=140", { "r-big": "39 769,80 грн", "r-per": "284,07 грн" }],
+  // salary 300 000: base capped at 172 940 → 5 685,70 > max 5 681,34 → × 126 = 715 848,84.
+  ["kalkulyator-dekretnykh", "start=2026-06&salary=300000", { "r-big": "715 848,84 грн", "r-per": "5 681,34 грн" }],
 ];
 // Utilities: household power price from tariffs.json (hand-verified; КМУ № 483), night zone × 0,5 on two-zone meters.
 if (today >= H.from && today <= H.to) {
