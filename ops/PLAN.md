@@ -73,6 +73,7 @@ Everything is prepared; one data change turns it on. EVERY daily run until done:
    gated by requireIndexable and goes out by itself after the release.
    BEFORE releasing: check other 2027 tax changes for FOP (e.g. any adopted bill on VAT for single-tax FOP, IMF benchmark);
    if adopted, add a section with sources, otherwise keep the page's scope sentence (only changes from МЗП/ПМ).
+   Status 2026-12-20: still not signed (news search: only «Рада ухвалила» 10.12, KMU «Парламент ухвалив»).
    Status 2026-12-19: still not signed (news search: only «Рада ухвалила» 10.12; KP «підписав» article = 2026 budget amendments, June).
    Status 2026-12-18: Rada card — signed by the Speaker and «направлено на підпис Президенту» 17.12.2026 (file label «№ 5119-ІХ»,
    not confirmed as the law number); not signed by the President yet. Status 2026-12-17: still not signed (KMU news only «Парламент ухвалив», 10.12). Status 2026-12-16: still not signed (news only about the Rada vote 12-10). Status 2026-12-11: FOP mandatory VAT = only a Minfin draft (published 24.11.2026: 85 000 EUR, from 1 Jan 2028, 7eminar 16882);
@@ -105,9 +106,12 @@ Next, one per daily run, each only after an autocomplete demand check and with s
       page «А декретні?» now links to it. TG post 12-26. January: title «2026» → 2027 with the rest.
 - [x] ПДВ: виділити / нарахувати 20% (і 7%, 14%) — `kalkulyator-pdv`, released 2026-12-11 (amount in words, table, Excel formulas, TG post 12-15)
 - [ ] депозит з податками (ПДФО 18% + ВЗ 5% на відсотки, капіталізація)
-      Research started 2026-12-19: ops/research/kalkulyator-depozytu.md (researching: ОВДП exemption, FX deposits, day count open).
+      Research READY 2026-12-20: ops/research/kalkulyator-depozytu.md (default 14%, months ÷ 12, UAH only, guarantee note, ОВДП what-if
+      only with sources; examples 100 000 × 14% × 12 → 10 780 / cap 11 328,89). → build next run.
 - [ ] розмитнення авто (НБУ EUR API; мито, акциз за об'єм і вік, ПДВ; електромобілі) — verify on customs.gov.ua
 - [ ] аліменти (мінімум 50% ПМ дитини за віком; частка від доходу)
+- [ ] калькулятор відсотків (відсоток від числа / яку частку / на скільки змінилось; demand «онлайн калькулятор відсотків» new 12-20):
+      ops/research/kalkulyator-vidsotkiv.md (idea; check competitors before deciding it beats the top results)
 - [x] витрата пального генератора — `vytrata-palyva-heneratora`, released 2026-12-12 (fuel line a×rated + b×load fitted to 14 makers'
       run-time-per-tank specs, ±30% range, own passport/measured figure rescales, what-if other type / smaller size, table 2–10 kW).
       Not in the light journey (alternative, not a step). MUST-DO monthly: fuel prices in src/data/tariffs.json "fuel" (A-95 / ДП
@@ -120,7 +124,11 @@ Next, one per daily run, each only after an autocomplete demand check and with s
       29–37 W for new fridges — old fridges are higher; consider a note or a lower default with a source.
 - [x] Starlink Mini on the router page (2026-12-16): 30 W default (spec 25–40 W), USB-C PD 100 W note, table row, h2, FAQ, TG post 12-20.
       Next small ones: Starlink rows on the battery calculator (DC 12–48 V input, 60 W rating); «ДБЖ для котла» phrasing on the inverter page.
-- [ ] Hot water tariffs by city (SC already shows hot water queries): ops/research/tsina-hariachoi-vody.md (READY 12-18: Kyiv 97,89,
+- [x] Hot water tariffs by city — DONE 2026-12-20: taryfy section «Тариф на гарячу воду 2026» ({{tariffs:hot}}, sources {{tariffs:hot-sources}}) +
+      auto-fill in komunalni (households only, towel-dryer checkbox for Kharkiv/Lviv), data src/data/tariffs.json "hotWater" (+ /ru/).
+      MUST-DO: when martial law ends (moratorium = + 6 months) or a cancellation law appears, re-check every hot water price.
+      Next cities only from primary acts: Lutsk (site blocked), Ternopil (80,58 partial), Dnipro, Odesa, Vinnytsia, Kyiv Євро-Реконструкція.
+      Research (was READY 12-18: Kyiv 97,89,
       Kharkiv 93,22/86,32, Lviv 95,26/87,86 NERC 1755, Khmelnytskyi 87,59 ВК № 1422, Poltava 118,66 обл. рада № 1048; Lutsk blocked;
       no bill cancelling the moratorium on 12-18) → build after the maternity calculator. Earlier notes (12-17: moratorium
       law 2479-IX, Kyiv 97,89, Kharkiv 93,22/86,32 verified from primary sources; Lviv/Poltava partial; Lutsk/Khmelnytskyi open.

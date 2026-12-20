@@ -428,6 +428,20 @@ ${rows.join("\n")}
     // Folded: 20+ city decisions were ~1 400 px of links on a phone (audit 2026-12-10). Still in the HTML for Google.
     return `<details class="more-inline sources-more"><summary>${tr("Вода: рішення по кожному місту", "Вода: решения по каждому городу")} (${T.water.cities.length})</summary><ul class="sources">${T.water.cities.map((c) => { const t = waterAt(c, today); return `<li>${esc(tr(c.name, CITY_RU[c.id] || c.name))}: <a href="${esc(t.actUrl || c.url)}" rel="noopener">${esc(t.act || c.act)}</a>${c.live ? tr(" (відкриті дані КМДА на data.gov.ua, оновлюються автоматично)", " (открытые данные КГГА на data.gov.ua, обновляются автоматически)") : ""}${t.next ? `; ${tr("з", "с")} ${fmtDate(t.next.from)}: ${t.next.url ? `<a href="${esc(t.next.url)}" rel="noopener">${esc(t.next.act)}</a>` : ukName(esc(t.next.act))}` : ""}</li>`; }).join("")}</ul></details>`;
   }
+  if (key === "hot" || key === "hot-sources") {
+    // Household hot water by city (frozen by the moratorium); the same data fills the utilities calculator.
+    const H = T.hotWater, cities = T.water.cities.filter((c) => H.cities[c.id]);
+    if (key === "hot-sources") return cities.map((c) => { const h = H.cities[c.id]; return `<li>${tr("Гаряча вода", "Горячая вода")}, ${esc(tr(c.name, CITY_RU[c.id] || c.name))} (${ukName(esc(h.op))}): <a href="${esc(h.url)}" rel="noopener">${ukName(esc(h.act))}</a></li>`; }).join("\n");
+    const rows = cities.map((c) => {
+      const h = H.cities[c.id];
+      const note = h.note ? `<br><small>${esc(tr(h.note, h.noteRu || h.note))}</small>` : "";
+      return `<tr><td><a href="${calc}#city=${c.id}&who=hh&wh=3">${esc(tr(c.name, CITY_RU[c.id] || c.name))}</a><br><small>${ukName(esc(h.op))}</small></td><td><strong>${n2(h.price)}</strong>${note}</td><td>${h.noDryer ? n2(h.noDryer) : tr("так само", "так же")}</td><td>${n2(Math.round(h.price * 3 * 100) / 100)}</td></tr>`;
+    });
+    return `<div class="panel table-panel scroll"><table class="data sticky" id="hot-table">
+<tr><th>${tr("Місто", "Город")}</th><th>${tr("Ціна за 1 м³", "Цена за 1 м³")}</th><th>${tr("Без рушнико&shy;сушильника", "Без полотенце&shy;сушителя")}</th><th>${tr("За 3 м³", "За 3 м³")}</th></tr>
+${rows.join("\n")}
+</table></div>`;
+  }
   if (key === "dam") {
     const d = T.power.dam;
     if (!d) return tr("немає даних", "нет данных");

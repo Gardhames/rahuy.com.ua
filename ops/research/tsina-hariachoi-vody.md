@@ -1,4 +1,4 @@
-status: ready — 2026-12-18 (Kyiv, Kharkiv, Lviv, Khmelnytskyi, Poltava from primary/official sources; Lutsk still open; build = section on taryfy + auto-fill in komunalni)
+status: built — 2026-12-20 (section «Тариф на гарячу воду 2026» on taryfy + auto-fill in komunalni for Kyiv, Kharkiv, Lviv, Poltava, Khmelnytskyi; data in src/data/tariffs.json hotWater; moratorium re-checked 2026-12-20: still in force, no cancellation bill; Lutsk/Ternopil/others still open)
 
 # Гаряча вода: тарифи по містах (addition to existing pages, not a new page yet)
 

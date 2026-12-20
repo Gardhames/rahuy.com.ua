@@ -124,6 +124,13 @@ if (today >= H.from && today <= H.to) {
   CASES.push(["kalkulyator-komunalnykh-posluh", "who=hh&se=1&ez=2&ed=180&en=100&sg=0&sw=0",
     { "r-total": uah((180 * H.zones2.day + 100 * H.zones2.night) * H.price) }]);
 } else console.log(`! household power price period ${H.from}…${H.to} is over: update src/data/tariffs.json`);
+// Hot water for households (moratorium, Закон № 2479-IX; ops/research/tsina-hariachoi-vody.md), sewer off to isolate it:
+// Kyiv 3 м³ × 97,89 = 293,67 (КМДА № 2340); Khmelnytskyi 3 × 87,59 = 262,77 (ВК № 1422);
+// Kharkiv without a towel dryer 3 × 86,32 = 258,96 (ВК № 1051); own price typed 100 → 300,00.
+CASES.push(["kalkulyator-komunalnykh-posluh", "who=hh&city=kyiv&se=0&sg=0&sw=1&wc=0&wh=3&wsh=0", { "r-total": "293,67 грн" }]);
+CASES.push(["kalkulyator-komunalnykh-posluh", "who=hh&city=khmelnytskyi&se=0&sg=0&sw=1&wc=0&wh=3&wsh=0", { "r-total": "262,77 грн" }]);
+CASES.push(["kalkulyator-komunalnykh-posluh", "who=hh&city=kharkiv&se=0&sg=0&sw=1&wc=0&wh=3&wsh=0&wdry=1", { "r-total": "258,96 грн" }]);
+CASES.push(["kalkulyator-komunalnykh-posluh", "who=hh&city=kyiv&se=0&sg=0&sw=1&wc=0&wh=3&wsh=0&whp=100", { "r-total": "300,00 грн" }]);
 
 const IGNORE = /Failed to load resource: the server responded with a status of 404/;
 const norm = (s) => s.replace(/[\s  ]+/g, " ").trim();

@@ -4,7 +4,7 @@
   "description": "Онлайн калькулятор комунальних платежів: світло день/ніч і 3 зони, газ з розподілом, вода за тарифом вашого міста. Рахує з показників лічильника.",
   "order": 1.7,
   "icon": "home",
-  "updated": "2026-12-10",
+  "updated": "2026-12-20",
   "scripts": [
     "tariffs.js",
     "calc.js"
@@ -36,6 +36,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-20",
+      "text": "Тариф на гарячу воду для населення підставляється сам для Києва, Харкова, Львова, Полтави й Хмельницького; для Харкова й Львова можна вибрати тариф без рушникосушильника."
+    },
     {
       "date": "2026-12-10",
       "text": "Виправили пояснення про дво- і тризонний лічильник і приклад плати за розподіл газу (1,788 грн з ПДВ). Пояснення до полів перенесено в підказки «i»."
@@ -166,6 +170,7 @@
           <div class="field"><label for="ws">Водовідведення</label><div class="unit"><input id="ws" type="text" autocomplete="off" inputmode="decimal" max="1000" min="0" step="0.001" value=""><span>грн/м³</span></div></div>
           <div class="field"><label for="whp">Гаряча вода</label><div class="unit"><input id="whp" type="text" autocomplete="off" inputmode="decimal" max="1000" min="0" step="0.01" value=""><span>грн/м³</span></div><div class="hint">Тариф вашого теплопостачальника</div></div>
         </div>
+        <label class="check" id="wdry-row" style="margin-top:12px" hidden><input type="checkbox" id="wdry"><span>Рушникосушильника немає (дешевший тариф гарячої води)</span></label>
         <label class="check" style="margin-top:12px"><input type="checkbox" id="wsh" checked><span>Водовідведення рахувати й за гарячу воду</span></label>
       </details>
     </div>
@@ -236,6 +241,7 @@
 
 <h2 id="voda">Тарифи на воду 2026 по містах</h2>
 <p>З 2026 року тарифи на воду встановлюють місцеві ради, тому різниця між містами велика: у грудні 2026 року 1 м³ води з водовідведенням коштує 56,38 грн у Львові і 95,10 грн у Білій Церкві. Водовідведення зазвичай рахують за весь обсяг води, холодної й гарячої разом.</p>
+<p>Гаряча вода для населення: у Києві 97,89 грн за 1 м³, у Харкові 93,22 грн (86,32 грн без рушникосушильника), у Львові 95,26 грн (87,86 грн), у Полтаві 118,66 грн, у Хмельницькому 87,59 грн. Для цих міст калькулятор підставляє ціну сам. Поки діє мораторій, ці тарифи не підвищують. Звідки цифри, дивіться в <a href="../taryfy-komunalni-posluhy/#hariacha-voda">таблиці тарифів на гарячу воду</a>.</p>
 {{tariffs:water}}
 <p>Натисніть на місто, щоб відкрити його в калькуляторі. Звідки цифри для кожного міста, дивіться на <a href="../taryfy-komunalni-posluhy/#dzherela">сторінці тарифів</a>.</p>
 
@@ -249,7 +255,7 @@
 </ul>
 
 <h2 id="yak-rakhuiemo">Як рахує калькулятор і звідки тарифи</h2>
-<p>Світло: кВт·год кожної зони × 4,32 × коефіцієнт зони (<a href="https://zakon.rada.gov.ua/laws/show/483-2019-п" rel="noopener">постанова КМУ № 483</a>, додаток 3; ціну продовжено до 30.04.2027). Газ: м³ × ціна постачальника + річна потужність ÷ 12 × тариф на розподіл × 1,2 (ПДВ). Тарифи на розподіл узяті з <a href="https://data.gov.ua/dataset/5738fcbd-ffd2-4587-8fc7-698aa00a3f15" rel="noopener">відкритих даних НКРЕКП</a>. Вода: (холодна) × тариф на водопостачання + (холодна + гаряча) × тариф на водовідведення.</p>
+<p>Світло: кВт·год кожної зони × 4,32 × коефіцієнт зони (<a href="https://zakon.rada.gov.ua/laws/show/483-2019-п" rel="noopener">постанова КМУ № 483</a>, додаток 3; ціну продовжено до 30.04.2027). Газ: м³ × ціна постачальника + річна потужність ÷ 12 × тариф на розподіл × 1,2 (ПДВ). Тарифи на розподіл узяті з <a href="https://data.gov.ua/dataset/5738fcbd-ffd2-4587-8fc7-698aa00a3f15" rel="noopener">відкритих даних НКРЕКП</a>. Вода: (холодна) × тариф на водопостачання + (холодна + гаряча) × тариф на водовідведення + гаряча × тариф теплопостачальника (холодна вода вже входить у нього).</p>
 <p>Тарифи Києва на воду й ринкова ціна електроенергії оновлюються автоматично щодня з відкритих джерел: <a href="https://data.gov.ua/dataset/ee463c9b-d854-45d4-b1c0-ebeb2ccb6997" rel="noopener">набору даних КМДА на data.gov.ua</a> і <a href="https://www.oree.com.ua/index.php/pricectr" rel="noopener">сайту Оператора ринку</a>. Решту перевірено вручну {{tariffs:checked}} року. Якщо тариф вашого міста змінився, напишіть нам, і ми оновимо його.</p>
 
 <script>
@@ -400,13 +406,18 @@
       if (date > T.gas.household.to && !biz) notes.push({ info: true, t: `Ціна Нафтогазу ${R.fmt(T.gas.household.price, 2)} грн діє до ${fmtD(T.gas.household.to)}.` });
     }
 
-    // Water
+    // Water. Hot water: household price frozen by the moratorium (tariffs.json hotWater), only where it is verified.
     let wt = null;
+    const hw = (!biz && T.hotWater && T.hotWater.cities[cityId]) || null;
+    $("wdry-row").hidden = !(hw && hw.noDryer);
+    const hwP = hw ? (hw.noDryer && $("wdry").checked ? hw.noDryer : hw.price) : 0;
+    $("whp").placeholder = hw ? R.fmt(hwP, 2) : "";
     const ownW = $("ww").value !== "", ownS = $("ws").value !== "";
     if (city) {
       wt = waterAt(city, date);
       const tw = biz ? wt.biz : wt.hh;
-      const desc = tw ? `${city.name}, ${biz ? "для бізнесу" : "для населення"}: вода ${R.fmt(tw[0], 2)}, водовідведення ${R.fmt(tw[1], 2)} грн/м³ з ПДВ (з ${fmtD(wt.from)})` : "";
+      let desc = tw ? `${city.name}, ${biz ? "для бізнесу" : "для населення"}: вода ${R.fmt(tw[0], 2)}, водовідведення ${R.fmt(tw[1], 2)} грн/м³ з ПДВ (з ${fmtD(wt.from)})` : "";
+      if (hw && R.num("wh") > 0 && $("whp").value === "") desc += `; гаряча вода ${R.fmt(hwP, 2)} грн/м³ (${hw.op})`;
       $("w-tariff").textContent = desc;
       if (biz && !wt.biz) notes.push({ t: `Тариф на воду для бізнесу в місті ${city.name} ми ще не підтвердили. Рахуємо за тарифом для населення. Точну ціну впишіть у полі «Інший тариф».` });
       if (wt.expired) notes.push({ t: `Тариф на воду в місті ${city.name} діяв до ${fmtD(wt.to)}. Новий ще не опубліковано, тому рахуємо за останнім.` });
@@ -419,7 +430,7 @@
     if ($("sw").checked) {
       const base = city ? ((biz ? wt.biz : wt.hh) || wt.hh) : [0, 0];
       const pw = ownW ? R.num("ww") : base[0], ps = ownS ? R.num("ws") : base[1];
-      const cold = R.num("wc"), hot = R.num("wh"), hotP = R.num("whp");
+      const cold = R.num("wc"), hot = R.num("wh"), hotP = $("whp").value !== "" ? R.num("whp") : hwP;
       const sewVol = cold + ($("wsh").checked ? hot : 0);
       const wCost = Math.round(cold * pw * 100) / 100, sCost = Math.round(sewVol * ps * 100) / 100;
       rows.push(["Вода", wCost, `${R.fmt(cold, cold % 1 ? 1 : 0)} м³ × ${R.fmt(pw, 2)} грн`]);
@@ -429,7 +440,8 @@
         const hCost = Math.round(hot * hotP * 100) / 100;
         rows.push(["Гаряча вода", hCost, hotP > 0 ? `${R.fmt(hot, hot % 1 ? 1 : 0)} м³ × ${R.fmt(hotP, 2)} грн` : "впишіть тариф у «Інший тариф»"]);
         total += hCost;
-        if (!(hotP > 0)) { notes.push({ info: true, t: "Тариф на гарячу воду встановлює теплопостачальник вашого міста. Впишіть його з платіжки в полі «Інший тариф», щоб врахувати." }); }
+        if (!(hotP > 0)) { notes.push({ info: true, t: biz ? "Для бізнесу тариф на гарячу воду інший, ніж для населення. Впишіть його з договору в полі «Інший тариф», щоб врахувати." : "Тариф на гарячу воду встановлює теплопостачальник вашого міста. Впишіть його з платіжки в полі «Інший тариф», щоб врахувати." }); }
+        else if (hw && $("whp").value === "" && hw.note) notes.push({ info: true, t: `Гаряча вода в місті ${city.name}: ${R.fmt(hwP, 2)} грн/м³, ${hw.note}. Якщо у платіжці інша ціна, впишіть її в полі «Інший тариф».` });
       }
     }
 

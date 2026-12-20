@@ -106,6 +106,18 @@
       { "id": "bilatserkva", "name": "Біла Церква", "op": "ТОВ «Білоцерківвода»", "gas": "kyivska", "hh": [36.90, 58.20], "biz": [36.90, 58.20], "from": "2026-09-01", "act": "рішення виконкому № 616 від 25.08.2026", "url": "https://bcvoda.com.ua/tarifi" }
     ]
   },
+  "hotWater": {
+    "_note": "Household hot water (централізоване постачання гарячої води), грн за 1 м³ з ПДВ, cold water included. Frozen by the moratorium (Закон № 2479-IX: martial law + 6 months after the month it ends). Research: ops/research/tsina-hariachoi-vody.md. noDryer = price without a towel dryer where the act gives two prices.",
+    "checked": "2026-12-20",
+    "law": { "act": "Закон України № 2479-IX від 29.07.2022", "url": "https://dpss.gov.ua/news/do-uvahy-spozhyvachiv-vstanovleno-moratorii-na-pidvyshchennia-taryfiv-na-komunalni-posluhy" },
+    "cities": {
+      "kyiv": { "price": 97.89, "op": "КП «Київтеплоенерго»", "act": "розпорядження КМДА від 22.12.2018 № 2340", "since": "2019-01-01", "url": "https://kte.kmda.gov.ua/pro-taryfy-na-opalennya-i-garyachu-vodu-v-tsogorichnomu-opalyuvalnomu-sezoni/" },
+      "kharkiv": { "price": 93.22, "noDryer": 86.32, "op": "КП «Харківські теплові мережі»", "act": "рішення виконкому Харківської міськради від 30.12.2021 № 1051", "url": "https://www.hts.kharkov.ua/docs/2021_tarifi_1051.pdf" },
+      "lviv": { "price": 95.26, "noDryer": 87.86, "op": "ЛМКП «Львівтеплоенерго»", "act": "постанова НКРЕКП від 10.12.2018 № 1755", "url": "https://www.nerc.gov.ua/acts/pro-vstanovlennya-tarifiv-na-poslugi-z-tsentralizovanogo-opalennya-ta-tsentralizovanogo-postachannya-garyachoi-vodi-shcho-nadayutsya-naselennyu-lvivskim-miskim-komunalnim-pidpri-616da71bac913" },
+      "poltava": { "price": 118.66, "op": "ПОКВПТГ «Полтаватеплоенерго»", "act": "рішення Полтавської обласної ради від 30.09.2025 № 1048", "url": "https://old.te.pl.ua/tarifi/tarifi-dlya-potreb-naselennya/", "note": "з обслуговуванням ЦТП 122,93 грн", "noteRu": "с обслуживанием ЦТП 122,93 грн" },
+      "khmelnytskyi": { "price": 87.59, "op": "МКП «Хмельницьктеплокомуненерго»", "act": "рішення виконкому Хмельницької міськради від 09.10.2025 № 1422", "url": "https://www.khm.gov.ua/uk/node/66761" }
+    }
+  },
   "fuel": {
     "_note": "Average pump prices for the generator calculator (vytrata-palyva-heneratora). Update monthly by hand.",
     "a95": { "price": 79.71, "date": "2026-12-11", "source": "Мінфін.Індекс, середня ціна А-95 на АЗС України", "sourceRu": "Минфин.Индекс, средняя цена А-95 на АЗС Украины", "url": "https://index.minfin.com.ua/ua/markets/fuel/a95/" },

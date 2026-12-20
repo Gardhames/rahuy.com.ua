@@ -1,4 +1,4 @@
-status: researching — 2026-12-19 (tax 18% + 5% and bank-as-agent confirmed by 3 sources from 07–08.12.2026 based on a DPS note; open: date/law of ВЗ 5% on deposits, ОВДП exemption in 2026, FX deposits, current bank rates)
+status: ready — 2026-12-20 (deposit guarantee 100% + 3 months / 600 000 confirmed by 2 sources; ОВДП tax-free from 2 finance sources of 2026 without a ПКУ article → note-level only; FX: tax in UAH at the NBU rate on accrual (NBU letter 2014, old) → keep UAH-only at launch; day count decided; default rate 14% from UIRD 12 months 14,37%)
 
 # Калькулятор депозиту: скільки на руки після податків
 
@@ -87,3 +87,39 @@ of deposits — VERIFY, could be a useful note).
 
 «Банк обіцяє 13,5% на депозит, а на руки буде 10,4%: 23% відсотків забирають ПДФО і військовий збір. Із 100 000 грн за рік
 нарахують 13 500 грн, отримаєте 10 395. З капіталізацією щомісяця 10 905 грн.» + link.
+
+
+## 3+. Checked 2026-12-20
+
+- **Deposit guarantee (ФГВФО).** 100% of individuals' and FOP deposits (incl. FX, card balances, accrued interest) during
+  martial law and 3 months after it ends; after that up to 600 000 грн; EU-style 100 000 EUR planned from January 2028
+  (not adopted). Sources: finance.ua 13.02.2026 https://news.finance.ua/ua/hroshi-v-banku-yaki-sumy-harantuye-derzhava-i-yak-ih-povertayut
+  («На період воєнного стану та протягом трьох місяців після його завершення … 100% гарантія»; «до 600 тисяч гривень»);
+  thepage 11.12.2026 https://thepage.ua/ua/news/ukrayina-skasuye-povnu-garantiyu-depozitiv («із січня 2028 року»).
+  Law of 2022 (Закон № 2473-IX per memory — NOT verified; cite fg.gov.ua or zakon.rada before printing the number).
+  → FAQ «Чи гарантує держава мій депозит?» and a .note when the sum is > 600 000 (only "після воєнного стану" wording).
+- **ОВДП.** kurs.com.ua 09.12.2026 https://kurs.com.ua/novost/1491769-depozit-abo-ovdp-nabagato-vigidnishe-vklasti-groshi-u-grudni :
+  «їхній дохід не оподатковується ПДФО та військовим збором»; thepage 27.02.2026 https://thepage.ua/ua/news/ovdp-u-2026-roci-dohidnist-struktura-portfelya-ta-yak-kupiti-v-diyi :
+  «не сплачується ні ПДФО, ні військовий збір». Neither cites ПКУ (2015 buhplatforma: пп. 165.1.2 — old). Use only as a
+  one-line what-if «ОВДП під ту саму ставку дали б X без податку» with these sources, or find the ПКУ subparagraph first.
+  Auction 08.12.2026 (kurs): 406 days 15,00%, 833 days 16,07%; FX ОВДП ≈ 3%.
+- **Bank rates (context, early Dec 2026, kurs citing UIRD):** UAH 3 months 14,10%, 6 months 14,79%, 9 months 14,96%,
+  12 months 14,37%; top 12-month offers up to 16–17,5%. → default rate **14%** (round, below UIRD, no bank named).
+- **FX deposits.** Tax withheld at accrual, converted to UAH at the NBU rate of the accrual date and paid in UAH (NBU letter
+  22.08.2014 № 12-111/46867, via dtkt 30365 — old, logic still ПКУ-consistent). Net in currency = 77% of interest for the
+  user anyway → launch UAH-only; a currency select adds nothing except the symbol. Skip.
+- **Day count (decision).** Banks accrue by actual days / 365 (366): 6 months 181 days → 6 942,47 vs months/12 → 7 000 (0,8%).
+  Use months ÷ 12 for the calculator (people think in months), say «банк рахує за днями, різниця до 1%» in «Як рахуємо»;
+  capitalization monthly at rate ÷ 12.
+
+## 5+. Examples at the chosen default (node, 2026-12-20)
+
+5. 100 000 грн, 14%, 12 months, payout/at the end: interest 14 000; ПДФО 2 520; ВЗ 700; net 10 780 (net yield 10,78%).
+6. Same, monthly capitalization (tax each month, net capitalized): gross 14 712,86; net 11 328,89; balance 111 328,89.
+7. 100 000, 14%, 6 months: months ÷ 12 → 7 000 gross; actual 181/365 → 6 942,47 (the «≈» note).
+8. ОВДП 15% for 406 days on 100 000: 16 684,93 without tax (what-if only, see above).
+
+Build plan: first screen sum / rate / term chips 3·6·12 / seg payout|capitalization; result net, dl gross / ПДФО / ВЗ /
+balance / net yield %; split bar; chain; what-if «з капіталізацією було б» and «ставка +1 п.п.»; compare two offers (credit
+page pattern); table 50 000–500 000 × 3/6/12 months at 14%; FAQ tax / declaration / guarantee / capitalization;
+4 test cases = examples 1, 2, 5, 6. TG post = section 6 with the 14% numbers (10 780 / 11 328,89).

@@ -380,3 +380,27 @@
 - Telegram: queue 12-19 vacation pay, 12-20 Starlink, 12-21 sick pay, 12-22 compensation, 12-24 child care, NEW 12-26 maternity;
   12-14 «2027» waits for the law.
 - Next: hot water section on tariffs + auto-fill in komunalni (research ready); deposit research → ready (ОВДП, FX).
+
+## 2026-12-20 — daily run: hot water tariffs (tariffs page + utilities calculator), research (deposit ready, percent idea)
+- No metrics (Claude Duet's job).
+- Search-demand audit: snapshot ops/data/suggest/2026-12-20.json; only home «онлайн калькулятор відсотків» new (→ idea file);
+  hot water seeds saved for the first time. No title changes.
+- 2027 budget (16000): still not signed (news: only «Рада ухвалила» 10.12) → rates.json inForce stays false.
+- Moratorium on household heat/hot water tariffs (Закон № 2479-IX): still in force; no cancellation bill (novyny.live 03.10.2026
+  «конкретної дати його скасування наразі немає»; nothing newer found).
+- NEW on /taryfy-komunalni-posluhy/ (+ /ru/): h2 «Тариф на гарячу воду 2026: ціна за 1 м³ по містах», table generated from
+  src/data/tariffs.json "hotWater" (Київ 97,89; Харків 93,22 / 86,32 без рушникосушильника; Львів 95,26 / 87,86; Полтава
+  118,66, з ЦТП 122,93; Хмельницький 87,59; column «за 3 м³», each city opens the calculator with 3 м³), moratorium paragraph,
+  5 decisions in sources, FAQ «Скільки коштує куб гарячої води в Києві?», jump link, changelog.
+- /kalkulyator-komunalnykh-posluh/ (+ /ru/): hot water price fills itself for households in those 5 cities (placeholder in
+  «Інший тариф» shows it, typed price still wins); «Рушникосушильника немає» checkbox for Kharkiv/Lviv (folded block); line
+  under the water fields names the hot water price and supplier when hot water > 0; business → note to type the contract
+  price; Poltava ЦТП note. Teaser/defaults unchanged (hot water 0 by default). 4 new test cases (59 known answers OK),
+  ru-parity OK (17 pages; 1 accepted warn: «Київтеплоенерго» in the Russian FAQ, official name), ui-audit: only the tariffs
+  page changed (+1 jump link), reference saved; no console errors (beacon only), no sideways scroll at 390 px.
+- Research (step 2a): ops/research/kalkulyator-depozytu.md READY (guarantee 100% + 3 months / 600 000 грн; ОВДП tax-free from
+  2 finance sources, no ПКУ article → what-if line only; UIRD UAH rates early Dec 12 months 14,37% → default 14%; FX skipped;
+  months ÷ 12 with a «≈ банк рахує за днями» note; examples 10 780 / 11 328,89). NEW idea ops/research/kalkulyator-vidsotkiv.md.
+- Telegram: queue 12-20 Starlink, 12-21 sick pay, 12-22 compensation, NEW 12-23 hot water, 12-24 child care, 12-26 maternity;
+  12-14 «2027» waits for the law.
+- Next: deposit calculator from its research file (+ /ru/, TG post); percent calculator competitor check.
