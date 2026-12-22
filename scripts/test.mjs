@@ -117,6 +117,16 @@ const CASES = [
   ["kalkulyator-dekretnykh", "start=2026-06&salary=5000&days=140", { "r-big": "39 769,80 грн", "r-per": "284,07 грн" }],
   // salary 300 000: base capped at 172 940 → 5 685,70 > max 5 681,34 → × 126 = 715 848,84.
   ["kalkulyator-dekretnykh", "start=2026-06&salary=300000", { "r-big": "715 848,84 грн", "r-per": "5 681,34 грн" }],
+  // Deposit (ДПС 2026: ПДФО 18% + ВЗ 5% of the interest, withheld at each accrual). 100 000 × 14% × 12 ÷ 12 = 14 000;
+  // 2 520 + 700 → 10 780 (10,78% a year). Monthly capitalization: interest = balance × 14 ÷ 1200 to a kopeck, taxes to a
+  // kopeck, net added: 12 months → gross 14 712,86, net 11 328,89. 13,5%: 13 500 − 2 430 − 675 = 10 395; capitalized 10 904,84.
+  ["kalkulyator-depozytu", "", { "r-big": "10 780,00 грн", "r-pdfo": "−2 520,00 грн", "r-vz": "−700,00 грн", "r-yield": "10,78% річних" }],
+  ["kalkulyator-depozytu", "mode=cap", { "r-big": "11 328,89 грн", "r-gross": "14 712,86 грн", "r-end": "111 328,89 грн" }],
+  ["kalkulyator-depozytu", "rate=13.5", { "r-big": "10 395,00 грн" }],
+  ["kalkulyator-depozytu", "rate=13.5&mode=cap", { "r-big": "10 904,84 грн" }],
+  // 50 000 × 12% × 6 ÷ 12 = 3 000 → 3 000 × 0,77 = 2 310; saved offer (14%, payout, 10,78%) vs current capitalization 11,33%.
+  ["kalkulyator-depozytu", "sum=50000&rate=12&months=6", { "r-big": "2 310,00 грн", "r-ctx": "~385,00 грн" }],
+  ["kalkulyator-depozytu", "cmp=100000-12-14-pay&mode=cap", { "r-cmp": "~Найвигідніша: поточна пропозиція, 11,33% річних на руки проти 10,78%" }],
 ];
 // Utilities: household power price from tariffs.json (hand-verified; КМУ № 483), night zone × 0,5 on two-zone meters.
 if (today >= H.from && today <= H.to) {

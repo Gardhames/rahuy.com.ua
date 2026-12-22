@@ -1,4 +1,4 @@
-status: ready — 2026-12-20 (deposit guarantee 100% + 3 months / 600 000 confirmed by 2 sources; ОВДП tax-free from 2 finance sources of 2026 without a ПКУ article → note-level only; FX: tax in UAH at the NBU rate on accrual (NBU letter 2014, old) → keep UAH-only at launch; day count decided; default rate 14% from UIRD 12 months 14,37%)
+status: built — 2026-12-22 (released as /kalkulyator-depozytu/ + /ru/; ОВДП left out: no ПКУ subparagraph found again on 12-22; tax rule re-read in dtkt 117070 + novyny.live 20.12.2026, both citing tax.gov.ua 1074399; guarantee re-read on the FG page of a participant bank: 100% incl. interest during martial law + 3 months, then not less than 600 000, FX paid in UAH)
 
 # Калькулятор депозиту: скільки на руки після податків
 
@@ -123,3 +123,9 @@ Build plan: first screen sum / rate / term chips 3·6·12 / seg payout|capitaliz
 balance / net yield %; split bar; chain; what-if «з капіталізацією було б» and «ставка +1 п.п.»; compare two offers (credit
 page pattern); table 50 000–500 000 × 3/6/12 months at 14%; FAQ tax / declaration / guarantee / capitalization;
 4 test cases = examples 1, 2, 5, 6. TG post = section 6 with the 14% numbers (10 780 / 11 328,89).
+
+## After release (2026-12-22)
+- Russian autocomplete (hl=ru): «калькулятор депозита» (+монобанк, приват, пумб, а банк, ощадбанк, «с пополнением», райффайзен,
+  моно, онлайн), «налог на депозиты 2026 / в украине / 2027», «расчет депозита с капитализацией», «депозит с капитализацией
+  и без разница». Idea for later: monthly top-up field («с пополнением») in a folded block — only if SC shows the demand.
+- Law number of the 100% guarantee: dtkt 75635 (01.04.2022) names bill 5542-1 only → not printed on the page.

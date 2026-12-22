@@ -404,3 +404,24 @@
 - Telegram: queue 12-20 Starlink, 12-21 sick pay, 12-22 compensation, NEW 12-23 hot water, 12-24 child care, 12-26 maternity;
   12-14 «2027» waits for the law.
 - Next: deposit calculator from its research file (+ /ru/, TG post); percent calculator competitor check.
+
+## 2026-12-22 — daily run: deposit calculator, research (aliments)
+- No metrics (Claude Duet's job). No run on 12-21.
+- Search-demand audit: snapshot ops/data/suggest/2026-12-22.json; tail churn only (keywords-log); no title changes; registry
+  last_check updated, deposit page added.
+- 2027 budget (16000): still not signed (news: only «Рада ухвалила» 10.12; dtkt 17.12 still «ухвалила») → rates.json inForce false.
+- NEW: /kalkulyator-depozytu/ «Калькулятор депозиту: дохід після податків і капіталізація» + /ru/. First screen: sum 100 000,
+  rate 14%, term 12 (chips 3/6/12), seg щомісяця | у кінці строку | капіталізація. ПДФО 18% + ВЗ 5% (ДПС tax.gov.ua 1074399 via
+  dtkt 117070 08.12.2026 + novyny.live 20.12.2026), withheld at each accrual so only the net part is capitalized; months ÷ 12
+  with a «банк рахує за днями, до 1%» paragraph. Result: on hand, gross, ПДФО, ВЗ, with the deposit, net yield %; split, waterfall,
+  what-if (cap ↔ no cap, +1 п.п., 6/12 months), compare up to 4 offers (#cmp in the link), table 10 000–500 000 × 3/6/12 + cap,
+  guarantee section + note when > 600 000 (FG page of a participant bank, finance.ua). ОВДП left out (no ПКУ subparagraph).
+  New icon «deposit». 6 test cases (65 OK), ru-parity OK (18 pages), ui-audit OK (other pages +2 targets = new related link),
+  PDF one page, og card, no console errors (beacon only), no sideways scroll at 390 px.
+- Research (step 2a): NEW ops/research/kalkulyator-alimentiv.md (researching): demand map, competitor gap (top results foreign),
+  ПМ children 2026 2 817 / 3 512 → minimum 1 408,50 / 1 756, recommended 100%, cap 10 ПМ (наказне), shares 1/4, 1/3, 1/2;
+  2027 3 124 / 3 895 → 1 562 / 1 947,50 (after signing); 5 node examples; open: base after taxes, СК 182/183 text, 50/70% cap.
+  Deposit research → built (+ ru suggest «с пополнением» idea).
+- Telegram: queue 12-22 compensation, 12-23 hot water, 12-24 child care, 12-26 maternity, NEW 12-28 deposit, NEW 12-30 fridge on a
+  battery (7 год 23 хв / 15 год 21 хв from the page); 12-14 «2027» waits for the law.
+- Next: close the aliments OPEN items (base after taxes, caps) → build; percent calculator competitor check.

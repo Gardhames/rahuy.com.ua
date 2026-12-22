@@ -1,0 +1,324 @@
+<!--meta
+{
+  "title": "Калькулятор депозита Украина: доход после налогов",
+  "description": "Сколько заработаете на депозите на руки: сумма, ставка, срок, выплата ежемесячно или капитализация. Минус НДФЛ 18% и военный сбор 5%, их удерживает банк.",
+  "order": 2.1,
+  "icon": "deposit",
+  "updated": "2026-12-22",
+  "scripts": [
+    "calc.js"
+  ],
+  "category": "FinanceApplication",
+  "card": {
+    "title": "Калькулятор депозита",
+    "text": "Сколько процентов дадут на руки после налогов, с капитализацией и без"
+  },
+  "faq": [
+    {
+      "q": "Какой налог на депозит в 2026 году?",
+      "a": "23% от начисленных процентов: 18% НДФЛ и 5% военного сбора. Банк удерживает их сам в день начисления, в том числе когда проценты капитализируются. С 5 000 грн процентов заберут 900 грн НДФЛ и 250 грн сбора, на руки 3 850 грн. Сам вклад не облагается."
+    },
+    {
+      "q": "Сколько на руки с депозита 100 000 грн под 14%?",
+      "a": "За год банк начислит 14 000 грн процентов. Минус НДФЛ 2 520 грн и военный сбор 700 грн, на руки 10 780 грн, то есть 10,78% годовых. С ежемесячной капитализацией 11 328,89 грн."
+    },
+    {
+      "q": "Нужно ли декларировать проценты с депозита?",
+      "a": "Нет, если вклад в украинском банке. Банк является налоговым агентом: сам удерживает и уплачивает НДФЛ и военный сбор, поэтому подавать декларацию из-за этих процентов не нужно."
+    },
+    {
+      "q": "Что выгоднее: капитализация или выплата ежемесячно?",
+      "a": "При одинаковой ставке капитализация даёт больше: проценты каждый месяц добавляются к вкладу, и в следующем месяце начисляются уже на большую сумму. 100 000 грн под 14% годовых: 11 328,89 грн с капитализацией против 10 780 грн с выплатой, разница 548,89 грн. Но часто банк даёт за капитализацию меньшую ставку, поэтому сравните оба предложения в калькуляторе."
+    },
+    {
+      "q": "Гарантирует ли государство мой депозит?",
+      "a": "Да, если банк является участником Фонда гарантирования вкладов. Во время военного положения и ещё 3 месяца после него вклад возмещают полностью, вместе с начисленными процентами, валютные тоже. Потом гарантированная сумма составит не меньше 600 000 грн."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-22",
+      "text": "Калькулятор опубликован. Ставки налогов сверены с разъяснением ГНС, условия гарантирования вкладов с данными Фонда гарантирования."
+    }
+  ],
+  "task": "money",
+  "keywords": "депозит вклад проценты капитализация налог на депозит доход банк ставка сбережения",
+  "next": [
+    {
+      "slug": "kredyt-rozstrochka",
+      "why": "Сколько стоит кредит, если деньги нужны сейчас"
+    },
+    {
+      "slug": "zarplata-na-ruky",
+      "why": "Сколько остаётся от зарплаты, чтобы откладывать"
+    }
+  ],
+  "teaser": "100 000 грн под 14% годовых: 10 780 грн на руки"
+}
+-->
+<h1>Калькулятор депозита с налогами</h1>
+<p class="lead">Введите сумму, ставку и срок. Калькулятор сразу вычтет НДФЛ 18% и военный сбор 5%, которые банк удерживает с процентов, и покажет доход на руки.</p>
+
+<div class="calc-layout">
+<form id="calc" class="panel" onsubmit="return false">
+  <fieldset class="group">
+    <legend>Депозит</legend>
+    <div class="grid">
+      <div class="field">
+        <label for="sum">Сумма вклада</label>
+        <div class="unit"><input id="sum" type="text" autocomplete="off" inputmode="decimal" min="0" max="100000000" step="0.01" value="100000"><span>грн</span></div>
+      </div>
+      <div class="field">
+        <label for="rate">Ставка <button type="button" class="tip" aria-label="Какую ставку вводить" data-tip="Годовая ставка из договора или рекламы банка, до налогов. Если банк пишет «13,5% годовых», вводите 13,5.">i</button></label>
+        <div class="unit"><input id="rate" type="text" autocomplete="off" inputmode="decimal" min="0" max="100" step="0.01" value="14"><span>% годовых</span></div>
+      </div>
+      <div class="field">
+        <label for="months">Срок</label>
+        <div class="unit"><input id="months" type="text" autocomplete="off" inputmode="numeric" min="1" max="60" step="1" value="12"><span>мес.</span></div>
+      </div>
+    </div>
+    <div class="chips" id="presets" aria-label="Срок" style="margin:14px 0 0">
+      <button type="button" class="chip" data-v="3">3 мес.</button>
+      <button type="button" class="chip" data-v="6">6 мес.</button>
+      <button type="button" class="chip" data-v="12">12 мес.</button>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <span class="flabel">Проценты <button type="button" class="tip" aria-label="Что такое капитализация" data-tip="Капитализация: банк каждый месяц добавляет проценты (уже без налогов) к вкладу, и дальше они тоже приносят проценты.">i</button></span>
+      <div class="seg" role="radiogroup" aria-label="Как выплачивают проценты">
+        <label><input type="radio" name="mode" value="pay" checked><span>Ежемесячно</span></label>
+        <label><input type="radio" name="mode" value="end"><span>В конце срока</span></label>
+        <label><input type="radio" name="mode" value="cap"><span>Капитализация</span></label>
+      </div>
+    </div>
+  </fieldset>
+  <input type="hidden" id="cmp" value="">
+</form>
+
+<aside>
+  <div class="result lcd" aria-live="polite">
+    <div class="label">Доход на руки за срок</div>
+    <div class="big" id="r-big">—</div>
+    <div class="ctx" id="r-ctx"></div>
+    <div class="split" id="r-split" hidden></div>
+    <dl>
+      <dt>Начислено процентов</dt><dd id="r-gross">—</dd>
+      <dt>НДФЛ 18%</dt><dd id="r-pdfo">—</dd>
+      <dt>Военный сбор 5%</dt><dd id="r-vz">—</dd>
+      <dt>Вместе с вкладом</dt><dd id="r-end">—</dd>
+      <dt>Доходность на <span class="nw">руки <button type="button" class="tip" aria-label="Пояснение" data-tip="Сколько процентов годовых вы реально получаете после налогов. Именно эту цифру стоит сравнивать между банками.">i</button></span></dt><dd id="r-yield">—</dd>
+    </dl>
+  </div>
+  <div class="whatif" id="r-whatif" hidden>
+    <p class="whatif-title">Для сравнения</p>
+    <ul></ul>
+  </div>
+  <details class="whatif compare" id="compare">
+    <summary>Сравнить с другим предложением</summary>
+    <p class="hint">Введите вверху условия другого банка: сравнение обновляется сразу.</p>
+    <ul class="offers" id="r-offers"></ul>
+    <p class="cycle-out" id="r-cmp" aria-live="polite"></p>
+  </details>
+  <div class="notes" id="r-note"></div>
+</aside>
+</div>
+
+<h2 id="yak-rakhuiemo">Как рассчитать доход по депозиту: формула</h2>
+<p>Без капитализации: <code>проценты = сумма × ставка ÷ 100 × месяцы ÷ 12</code>. С них банк удерживает 18% НДФЛ и 5% военного сбора, вместе 23%. На руки остаётся 77% начисленного.</p>
+<p>Пример: 100 000 грн под 14% на 12 месяцев. 100 000 × 14 ÷ 100 = 14 000 грн процентов. НДФЛ 2 520 грн, военный сбор 700 грн, на руки 10 780 грн. Если проценты выплачивают ежемесячно, это примерно 898,33 грн на карту каждый месяц.</p>
+<p>Банк считает проценты за каждый календарный день (ставка ÷ 365), а калькулятор делит год на 12 равных месяцев. Поэтому сумма в договоре может отличаться до 1%: за 6 месяцев, в которых 181 день, банк начислит 6 942,47 грн, а не 7 000 грн.</p>
+<figure class="chain-fig"><figcaption>Ваш расчёт</figcaption><div id="r-chain"></div></figure>
+
+<h2 id="podatok">Налог на депозит 2026: 18% + 5%</h2>
+<p>С процентов по вкладу удерживают НДФЛ 18% и военный сбор 5%. Сумма вклада не облагается, только проценты. Банк удерживает оба налога сам, в день начисления процентов, также когда проценты капитализируются. Поэтому реклама «14% годовых» означает 10,78% на руки.</p>
+<p>Декларацию подавать не нужно, если вклад в украинском банке: он налоговый агент и сам уплачивает налоги в бюджет.</p>
+
+<h2 id="kapitalizatsiia">Депозит с капитализацией или с выплатой ежемесячно</h2>
+<p>При капитализации банк каждый месяц добавляет проценты к вкладу, и в следующем месяце они тоже приносят проценты. Налог удерживают с каждого начисления, поэтому к вкладу добавляется только 77% процентов.</p>
+<p>100 000 грн под 14% на 12 месяцев:</p>
+<ul>
+  <li><b>Выплата ежемесячно или в конце срока:</b> 10 780 грн на руки.</li>
+  <li><b>Ежемесячная капитализация:</b> начислено 14 712,86 грн, налоги 3 383,97 грн, на руки 11 328,89 грн. Это на 548,89 грн больше.</li>
+</ul>
+<p>Банки часто дают меньшую ставку на вклад с капитализацией или с выплатой ежемесячно, чем на вклад с выплатой в конце срока. Откройте «Сравнить с другим предложением» и введите оба варианта: калькулятор покажет, что даст больше денег.</p>
+
+<h2 id="tablytsia">Депозит под 14%: таблица дохода на руки</h2>
+<p>Доход после НДФЛ и военного сбора. Нажмите на сумму, чтобы открыть расчёт в калькуляторе.</p>
+<div class="panel table-panel scroll">
+<table class="data" id="ref-table">
+  <tr><th>Сумма</th><th>3 мес.</th><th>6 мес.</th><th>12 мес.</th><th>12 мес. с капитализацией</th></tr>
+</table>
+</div>
+
+<h2 id="harantiia">Гарантирует ли государство депозит</h2>
+<p>Вклады в банках, которые являются участниками Фонда гарантирования вкладов физических лиц, во время военного положения и ещё 3 месяца после его окончания возмещают полностью, вместе с начисленными процентами. Валютные вклады тоже, выплата в гривне по курсу НБУ. После этого гарантированная сумма составит не меньше 600 000 грн на вкладчика в одном банке.</p>
+
+<h2 id="dzherela">Источники и на чём основан расчёт</h2>
+<ul>
+  <li><a href="https://www.tax.gov.ua/media-tsentr/novini/1074399.html" rel="noopener">Разъяснение ГНС о налогообложении процентов по депозиту</a> и его пересказ в <a href="https://news.dtkt.ua/taxation/pdfo/117070-vidsotki-za-depozitom-u-2026-roci-dps-podatkovi-naslidki-ta-deklaruvannia-doxodu" rel="noopener" lang="uk">«Дебет-Кредит»</a> (08.12.2026): НДФЛ 18%, военный сбор 5%, удержание при капитализации, декларация не нужна, пример 5 000 → 3 850 грн.</li>
+  <li><a href="https://zakon.rada.gov.ua/laws/show/2755-17" rel="noopener">Налоговый кодекс</a>: ставка НДФЛ 18% (ст. 167) и военный сбор (п. 16<sup>1</sup> подраздела 10 раздела XX).</li>
+  <li>Гарантирование вкладов: <a href="https://privatbank.ua/depozyty/fond-harantuvannya-vkladiv" rel="noopener">условия Фонда гарантирования на странице банка-участника</a> (полное возмещение с процентами во время военного положения и 3 месяца после, не меньше 600 000 грн потом, валютные вклады в гривне), <a href="https://news.finance.ua/ua/hroshi-v-banku-yaki-sumy-harantuye-derzhava-i-yak-ih-povertayut" rel="noopener" lang="uk">«Фінанси.ua»</a> (13.02.2026).</li>
+</ul>
+<p>Проверено 22 декабря 2026 года. Калькулятор считает вклады в гривне с одинаковой ставкой весь срок, без пополнений и досрочного снятия.</p>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const form = $("calc");
+  const r2 = (x) => Math.round((x + Number.EPSILON) * 100) / 100;
+  const PDFO = 0.18, VZ = 0.05;
+
+  // Deposit income (ДПС, tax.gov.ua 1074399, 2026): ПДФО 18% + військовий збір 5% of the interest, withheld by the bank at
+  // every accrual, also when interest is capitalized. Months ÷ 12 (banks accrue by actual days ÷ 365, difference < 1%).
+  // Without capitalization: interest = sum × rate × months ÷ 1200 (one accrual for the sum, taxes to a kopeck).
+  // Capitalization monthly: interest = balance × rate ÷ 1200 to a kopeck, taxes to a kopeck, the net part is added.
+  function dep({ sum, rate, months, mode }) {
+    let gross, pdfo, vz, net;
+    if (mode === "cap") {
+      let b = sum; gross = 0; pdfo = 0; vz = 0;
+      for (let i = 0; i < months; i++) {
+        const it = r2(b * rate / 1200), p = r2(it * PDFO), v = r2(it * VZ);
+        gross += it; pdfo += p; vz += v; b = r2(b + it - p - v);
+      }
+      gross = r2(gross); pdfo = r2(pdfo); vz = r2(vz); net = r2(b - sum);
+    } else {
+      gross = r2(sum * rate * months / 1200); pdfo = r2(gross * PDFO); vz = r2(gross * VZ); net = r2(gross - pdfo - vz);
+    }
+    return { gross, pdfo, vz, net, end: r2(sum + net), month: r2(net / months), yield: sum > 0 ? net / sum * 12 / months * 100 : 0 };
+  }
+  window.__dep = dep;
+
+  const pc = (x) => R.fmt(x, Number.isInteger(x) ? 0 : Number.isInteger(Math.round(x * 100) / 10) ? 1 : 2);
+  const MODE = { pay: R.t("виплата щомісяця", "выплата ежемесячно"), end: R.t("виплата в кінці", "выплата в конце"), cap: R.t("капіталізація", "капитализация") };
+
+  // Reference table: 14%, payout (3/6/12 months) and capitalization (12 months).
+  const tbl = $("ref-table");
+  [10000, 50000, 100000, 200000, 300000, 500000].forEach((s) => {
+    const c = (months, mode) => R.fmt(dep({ sum: s, rate: 14, months, mode }).net, 2);
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><a href="#sum=${s}" data-load>${R.fmt(s)} грн</a></td><td>${c(3, "pay")}</td><td>${c(6, "pay")}</td><td><b>${c(12, "pay")}</b></td><td>${c(12, "cap")}</td>`;
+    tbl.appendChild(tr);
+  });
+  tbl.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-load]");
+    if (!a) return;
+    e.preventDefault();
+    history.replaceState(null, "", a.getAttribute("href"));
+    R.restore(form);
+    form.dispatchEvent(new Event("input"));
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  $("presets").addEventListener("click", (e) => {
+    const b = e.target.closest(".chip");
+    if (!b) return;
+    $("months").value = b.dataset.v;
+    form.dispatchEvent(new Event("input"));
+  });
+
+  // Saved offers for comparison live in the hidden #cmp field (in the shareable link): "sum-months-rate-mode" joined by "_".
+  const KEYS = ["sum", "months", "rate", "mode"];
+  const readSaved = () => ($("cmp").value || "").split("_").filter(Boolean).map((t) => {
+    const v = t.split("-"); const o = {};
+    KEYS.forEach((k, i) => { o[k] = k === "mode" ? (MODE[v[i]] ? v[i] : "pay") : Number(v[i]) || 0; });
+    return o;
+  }).filter((o) => o.sum > 0 && o.months >= 1 && o.months <= 60 && o.rate >= 0 && o.rate <= 100);
+  const writeSaved = (list) => { $("cmp").value = list.map((o) => KEYS.map((k) => o[k]).join("-")).join("_"); };
+  const same = (a, b) => KEYS.every((k) => a[k] === b[k]);
+  const terms = (o, cur) => (o.sum !== cur.sum ? `${R.fmt(o.sum)} грн, ` : "") + `${pc(o.rate)}% ${R.t("річних", "годовых")}, ${o.months} ${R.t("міс.", "мес.")}, ${MODE[o.mode]}`;
+  const current = () => ({ sum: R.num("sum"), months: Math.max(1, Math.round(R.num("months"))), rate: R.num("rate"), mode: R.radio("mode") });
+
+  function compare(cur) {
+    const box = $("compare");
+    if (!box.open) return;
+    const saved = readSaved();
+    const live = !saved.some((o) => same(o, cur));
+    const all = saved.map((o, i) => ({ o, name: R.t(`Пропозиція ${i + 1}`, `Предложение ${i + 1}`), i }))
+      .concat(live ? [{ o: cur, name: R.t("Поточна пропозиція", "Текущее предложение"), i: -1 }] : []);
+    all.forEach((x) => { x.r = dep(x.o); });
+    $("r-offers").innerHTML = all.map((x) => `<li><div><b>${x.name}</b><small>${terms(x.o, cur)}</small>` +
+      `<span><i class="nw">${R.t("на руки", "на руки")} ${R.fmt(x.r.net, 2)} грн</i> · <i class="nw"><b>${R.fmt(x.r.yield, 2)}%</b> ${R.t("річних після податків", "годовых после налогов")}</i></span></div>` +
+      (x.i >= 0 ? `<button type="button" class="linkish" data-del="${x.i}" aria-label="${R.t("Прибрати", "Убрать")} ${x.name}">${R.t("Прибрати", "Убрать")}</button>`
+        : saved.length < 3 ? `<button type="button" class="linkish" data-add>${R.t("Запам'ятати", "Запомнить")}</button>` : "") + `</li>`).join("");
+    let v = "";
+    if (all.length < 2) v = R.t("Змініть умови зверху на іншу пропозицію, і тут з'явиться порівняння.", "Измените условия вверху на другое предложение, и здесь появится сравнение.");
+    else {
+      const max = Math.max(...all.map((x) => x.r.yield)), min = Math.min(...all.map((x) => x.r.yield));
+      const best = all.filter((x) => max - x.r.yield < 0.005);
+      const nm = (x) => x.name.toLowerCase();
+      if (max - min < 0.005) v = R.t(`Дають однаково: ${R.fmt(max, 2)}% річних на руки.`, `Дают одинаково: ${R.fmt(max, 2)}% годовых на руки.`);
+      else v = best.length > 1
+        ? R.t(`<b>Найвигідніші: ${best.map(nm).join(" і ")}</b>, по ${R.fmt(max, 2)}% річних на руки проти ${R.fmt(min, 2)}%.`, `<b>Самые выгодные: ${best.map(nm).join(" и ")}</b>, по ${R.fmt(max, 2)}% годовых на руки против ${R.fmt(min, 2)}%.`)
+        : R.t(`<b>Найвигідніша: ${nm(best[0])}</b>, ${R.fmt(max, 2)}% річних на руки проти ${R.fmt(min, 2)}%.`, `<b>Самое выгодное: ${nm(best[0])}</b>, ${R.fmt(max, 2)}% годовых на руки против ${R.fmt(min, 2)}%.`);
+    }
+    $("r-cmp").innerHTML = v;
+  }
+
+  function calc() {
+    const o = current();
+    const { sum, months, rate, mode } = o;
+    document.querySelectorAll("#presets .chip").forEach((b) => b.classList.toggle("on", months === +b.dataset.v));
+    const ids = ["r-big", "r-gross", "r-pdfo", "r-vz", "r-end", "r-yield"];
+    if (!(sum > 0)) {
+      ids.forEach((id) => { $(id).textContent = "—"; });
+      $("r-ctx").textContent = ""; $("r-split").hidden = true; $("r-whatif").hidden = true; $("r-chain").innerHTML = ""; $("r-note").innerHTML = "";
+      return;
+    }
+    const x = dep(o);
+    const M = R.t("міс.", "мес.");
+    $("r-big").textContent = R.money(x.net);
+    $("r-gross").textContent = R.money(x.gross);
+    $("r-pdfo").textContent = "−" + R.money(x.pdfo);
+    $("r-vz").textContent = "−" + R.money(x.vz);
+    $("r-end").textContent = R.money(x.end);
+    $("r-yield").textContent = R.fmt(x.yield, 2) + R.t("% річних", "% годовых");
+    $("r-ctx").textContent = rate <= 0 ? R.t("Без ставки відсотків немає.", "Без ставки процентов нет.")
+      : mode === "pay" ? R.t(`Щомісяця на картку ≈ ${R.money(x.month)}`, `Ежемесячно на карту ≈ ${R.money(x.month)}`)
+      : mode === "end" ? R.t(`Через ${months} ${M} банк поверне ${R.money(x.end)}`, `Через ${months} ${M} банк вернёт ${R.money(x.end)}`)
+      : R.t(`Через ${months} ${M} на рахунку ${R.money(x.end)}`, `Через ${months} ${M} на счёте ${R.money(x.end)}`);
+    R.split("r-split", [{ l: R.t("На руки", "На руки"), v: x.net }, { l: R.t("ПДФО", "НДФЛ"), v: x.pdfo }, { l: R.t("Військовий збір", "Военный сбор"), v: x.vz }]);
+    R.chain("r-chain", [
+      { l: R.t("Нараховано відсотків", "Начислено процентов"), v: x.gross, t: R.money(x.gross) },
+      { l: R.t("ПДФО 18%", "НДФЛ 18%"), v: x.pdfo, x: x.gross - x.pdfo, t: "−" + R.money(x.pdfo), k: "loss" },
+      { l: R.t("Військовий збір 5%", "Военный сбор 5%"), v: x.vz, x: x.net, t: "−" + R.money(x.vz), k: "loss" },
+      { l: R.t("На руки", "На руки"), v: x.net, t: R.money(x.net), k: "left" },
+    ], mode === "cap"
+      ? R.t(`Щомісяця: залишок × ${pc(rate)}% ÷ 12, мінус 23% податків, решта додається до вкладу. За ${months} ${M} <b>${R.money(x.net)}</b>.`,
+        `Ежемесячно: остаток × ${pc(rate)}% ÷ 12, минус 23% налогов, остальное добавляется к вкладу. За ${months} ${M} <b>${R.money(x.net)}</b>.`)
+      : R.t(`${R.fmt(sum, 2)} × ${pc(rate)}% × ${months} ÷ 12 = ${R.money(x.gross)}. Мінус 23% податків = <b>${R.money(x.net)}</b>.`,
+        `${R.fmt(sum, 2)} × ${pc(rate)}% × ${months} ÷ 12 = ${R.money(x.gross)}. Минус 23% налогов = <b>${R.money(x.net)}</b>.`));
+
+    const wi = [];
+    if (rate > 0) {
+      if (mode === "cap") wi.push([R.t("Без капіталізації", "Без капитализации"), R.fmt(dep({ ...o, mode: "pay" }).net, 2)]);
+      else wi.push([R.t("З капіталізацією щомісяця", "С ежемесячной капитализацией"), R.fmt(dep({ ...o, mode: "cap" }).net, 2)]);
+    }
+    if (rate + 1 <= 100) wi.push([R.t(`Під ${pc(rate + 1)}% річних`, `Под ${pc(rate + 1)}% годовых`), R.fmt(dep({ ...o, rate: rate + 1 }).net, 2)]);
+    const alt = months === 12 ? 6 : 12;
+    wi.push([R.t(`На ${alt} міс.`, `На ${alt} мес.`), R.fmt(dep({ ...o, months: alt }).net, 2)]);
+    $("r-whatif").hidden = !wi.length;
+    $("r-whatif").querySelector("ul").innerHTML = wi.map(([a, b]) => `<li>${a}<span>${b}</span></li>`).join("");
+
+    const notes = [];
+    if (x.end > 600000) notes.push(`<div class="note info">${R.t("Поки діє воєнний стан і ще 3 місяці після, Фонд гарантування відшкодовує вклад повністю з відсотками. Потім гарантія не менше 600 000 грн на вкладника в одному банку: більшу суму можна розділити між банками.", "Пока действует военное положение и ещё 3 месяца после, Фонд гарантирования возмещает вклад полностью с процентами. Потом гарантия не меньше 600 000 грн на вкладчика в одном банке: большую сумму можно разделить между банками.")}</div>`);
+    if (mode === "cap" && months < 2) notes.push(`<div class="note info">${R.t("За 1 місяць капіталізація нічого не додає: відсотки ще не встигли принести відсотки.", "За 1 месяц капитализация ничего не добавляет: проценты ещё не успели принести проценты.")}</div>`);
+    $("r-note").innerHTML = notes.join("");
+    compare(o);
+  }
+
+  const cbox = $("compare");
+  const changed = () => form.dispatchEvent(new Event("change"));
+  cbox.addEventListener("toggle", () => {
+    // Opening the block starts a comparison with the terms already entered as offer 1.
+    if (cbox.open && !readSaved().length) { writeSaved([current()]); changed(); } else calc();
+  });
+  cbox.addEventListener("click", (e) => {
+    const del = e.target.closest("[data-del]"), add = e.target.closest("[data-add]");
+    if (!del && !add) return;
+    const list = readSaved();
+    if (del) list.splice(Number(del.dataset.del), 1); else list.push(current());
+    writeSaved(list.slice(0, 3));
+    changed();
+  });
+  R.bind(form, calc);
+  if (readSaved().length) cbox.open = true;
+})();
+</script>

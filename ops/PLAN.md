@@ -73,6 +73,7 @@ Everything is prepared; one data change turns it on. EVERY daily run until done:
    gated by requireIndexable and goes out by itself after the release.
    BEFORE releasing: check other 2027 tax changes for FOP (e.g. any adopted bill on VAT for single-tax FOP, IMF benchmark);
    if adopted, add a section with sources, otherwise keep the page's scope sentence (only changes from МЗП/ПМ).
+   Status 2026-12-22: still not signed (news search: only «Рада ухвалила» 10.12; dtkt 17.12 articles still say «ухвалила»).
    Status 2026-12-20: still not signed (news search: only «Рада ухвалила» 10.12, KMU «Парламент ухвалив»).
    Status 2026-12-19: still not signed (news search: only «Рада ухвалила» 10.12; KP «підписав» article = 2026 budget amendments, June).
    Status 2026-12-18: Rada card — signed by the Speaker and «направлено на підпис Президенту» 17.12.2026 (file label «№ 5119-ІХ»,
@@ -105,11 +106,13 @@ Next, one per daily run, each only after an autocomplete demand check and with s
       start month's year), not taxed, before/after birth split, FOP table by ЄСВ, salary table 126/140, 5 test cases. Sick pay
       page «А декретні?» now links to it. TG post 12-26. January: title «2026» → 2027 with the rest.
 - [x] ПДВ: виділити / нарахувати 20% (і 7%, 14%) — `kalkulyator-pdv`, released 2026-12-11 (amount in words, table, Excel formulas, TG post 12-15)
-- [ ] депозит з податками (ПДФО 18% + ВЗ 5% на відсотки, капіталізація)
-      Research READY 2026-12-20: ops/research/kalkulyator-depozytu.md (default 14%, months ÷ 12, UAH only, guarantee note, ОВДП what-if
-      only with sources; examples 100 000 × 14% × 12 → 10 780 / cap 11 328,89). → build next run.
+- [x] депозит — `kalkulyator-depozytu`, released 2026-12-22 (+ /ru/): sum / rate / term chips 3·6·12 / seg щомісяця | в кінці |
+      капіталізація; ПДФО 18% + ВЗ 5% per accrual (net capitalized), net yield %, split, waterfall, what-if (cap ↔ no cap, +1 п.п.,
+      6/12 months), compare up to 4 offers, table 10 000–500 000 × 3/6/12 + cap, guarantee note > 600 000. No year in the title.
+      ОВДП not on the page (no ПКУ subparagraph). Ideas: top-up field (ru suggest «с пополнением»). TG post 12-28.
 - [ ] розмитнення авто (НБУ EUR API; мито, акциз за об'єм і вік, ПДВ; електромобілі) — verify on customs.gov.ua
-- [ ] аліменти (мінімум 50% ПМ дитини за віком; частка від доходу)
+- [ ] аліменти (мінімум 50% ПМ дитини за віком; частка від доходу) — research ops/research/kalkulyator-alimentiv.md (researching
+      2026-12-22: ПМ children 2 817 / 3 512, 2027 3 124 / 3 895; OPEN: base after taxes, СК 182/183 text, withholding caps)
 - [ ] калькулятор відсотків (відсоток від числа / яку частку / на скільки змінилось; demand «онлайн калькулятор відсотків» new 12-20):
       ops/research/kalkulyator-vidsotkiv.md (idea; check competitors before deciding it beats the top results)
 - [x] витрата пального генератора — `vytrata-palyva-heneratora`, released 2026-12-12 (fuel line a×rated + b×load fitted to 14 makers'
