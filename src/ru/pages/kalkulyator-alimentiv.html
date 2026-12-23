@@ -1,0 +1,292 @@
+<!--meta
+{
+  "title": "Калькулятор алиментов Украина 2026 и 2027: доля и минимум",
+  "description": "Сколько алиментов платить из зарплаты на одного, двоих или троих детей: 1/4, 1/3 или 1/2 дохода после налогов. Минимум 2026: 1 408,50 и 1 756 грн.",
+  "order": 3.6,
+  "icon": "kids",
+  "updated": "2026-12-23",
+  "scripts": ["rates.js", "calc.js"],
+  "category": "FinanceApplication",
+  "card": {
+    "title": "Калькулятор алиментов",
+    "text": "Сколько платить на ребёнка из зарплаты и какой сейчас минимум"
+  },
+  "faq": [
+    {
+      "q": "Сколько алиментов на одного ребёнка в 2026 году?",
+      "a": "По судебному приказу 1/4 дохода после налогов, но не меньше 1 408,50 грн на ребёнка до 6 лет и 1 756 грн на ребёнка от 6 до 18 лет. Из зарплаты 20 000 грн до налогов это 3 850 грн в месяц."
+    },
+    {
+      "q": "Какие минимальные алименты в 2027 году?",
+      "a": "С 1 января 2027 года 1 562 грн на ребёнка до 6 лет и 1 947,50 грн на ребёнка от 6 до 18 лет. Это 50% прожиточного минимума: 3 124 и 3 895 грн."
+    },
+    {
+      "q": "Алименты считают из зарплаты до или после налогов?",
+      "a": "После. Сначала из зарплаты удерживают НДФЛ 18% и военный сбор 5%, а долю на ребёнка берут из того, что осталось. Из 20 000 грн начисленных остаётся 15 400 грн, четверть от них 3 850 грн."
+    },
+    {
+      "q": "Сколько алиментов на двоих детей?",
+      "a": "По судебному приказу 1/3 дохода после налогов на обоих. Из зарплаты 20 000 грн это 5 133,33 грн в месяц. Минимум на двоих детей от 6 до 18 лет в 2026 году 3 512 грн."
+    },
+    {
+      "q": "Сколько алиментов платит военный?",
+      "a": "Доля такая же, её считают из денежного обеспечения после налогов. По разъяснению Минобороны, учитывают и регулярные боевые выплаты (30 000, 50 000, 100 000 грн), а разовые, например помощь на оздоровление, нет."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-23",
+      "text": "Калькулятор опубликован. Есть минимальные алименты на 2026 год и на 2027 год по подписанному закону о бюджете."
+    }
+  ],
+  "task": "money",
+  "keywords": "алименты дети ребёнок суд прожиточный минимум доля от дохода судебный приказ исполнитель минимальные алименты 2027 аліменти",
+  "next": [
+    { "slug": "zarplata-na-ruky", "why": "Сколько на руки из зарплаты до алиментов" },
+    { "slug": "kalkulyator-likarnianykh", "why": "Сколько заплатят за больничный с ребёнком" }
+  ],
+  "teaser": "Зарплата 20 000 грн, один ребёнок: 3 850,00 грн в месяц"
+}
+-->
+<h1>Калькулятор алиментов</h1>
+<p class="lead">Введите зарплату плательщика и сколько детей. Калькулятор посчитает долю от дохода после налогов и проверит, не меньше ли она минимума по закону.</p>
+
+<div class="calc-layout">
+<form id="calc" class="panel" onsubmit="return false">
+  <input type="hidden" id="year" value="">
+  <fieldset class="group">
+    <legend>Плательщик и дети</legend>
+    <div class="field">
+      <label for="amount">Зарплата плательщика за месяц</label>
+      <div class="unit"><input id="amount" type="text" autocomplete="off" inputmode="decimal" min="0" max="10000000" step="0.01" value="20000"><span>грн</span></div>
+    </div>
+    <div class="seg seg-fill" role="radiogroup" aria-label="Какая это сумма" style="margin-top:14px">
+      <label><input type="radio" name="dir" value="gross" checked><span>До налогов</span></label>
+      <label><input type="radio" name="dir" value="net"><span>На руки</span></label>
+    </div>
+    <div style="margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end">
+      <div class="field">
+        <label for="k6">Детей до 6 лет</label>
+        <div class="stepper"><button type="button" data-step="-1" aria-label="Меньше">−</button><input id="k6" type="text" autocomplete="off" inputmode="numeric" min="0" max="10" step="1" value="0"><button type="button" data-step="1" aria-label="Больше">+</button></div>
+      </div>
+      <div class="field">
+        <label for="k18">Детей 6–17 лет</label>
+        <div class="stepper"><button type="button" data-step="-1" aria-label="Меньше">−</button><input id="k18" type="text" autocomplete="off" inputmode="numeric" min="0" max="10" step="1" value="1"><button type="button" data-step="1" aria-label="Больше">+</button></div>
+      </div>
+    </div>
+  </fieldset>
+
+  <details class="group more" id="more">
+    <summary>Суд назначил другую долю или твёрдую сумму</summary>
+    <div class="seg seg-col" role="radiogroup" aria-label="Как назначены алименты" style="margin-top:14px">
+      <label><input type="radio" name="how" value="order" checked><span>Судебный приказ: 1/4, 1/3 или 1/2 дохода</span></label>
+      <label><input type="radio" name="how" value="share"><span>Решение суда: другая доля</span></label>
+      <label><input type="radio" name="how" value="sum"><span>Твёрдая сумма в гривнах</span></label>
+    </div>
+    <div class="field" id="pct-field" style="margin-top:14px" hidden>
+      <label for="pct">Доля дохода на всех детей</label>
+      <div class="unit"><input id="pct" type="text" autocomplete="off" inputmode="decimal" min="0" max="100" step="0.01" value="20"><span>%</span></div>
+    </div>
+    <div class="field" id="sum-field" style="margin-top:14px" hidden>
+      <label for="sum">Сумма по решению на всех детей, за месяц</label>
+      <div class="unit"><input id="sum" type="text" autocomplete="off" inputmode="decimal" min="0" max="1000000" step="0.01" value="3000"><span>грн</span></div>
+    </div>
+  </details>
+</form>
+
+<aside>
+  <div class="result lcd" aria-live="polite">
+    <div class="label" id="r-label">Алименты за месяц</div>
+    <div class="big" id="r-big">—</div>
+    <div class="ctx" id="r-ctx"></div>
+    <div class="split" id="r-split" hidden></div>
+    <dl>
+      <dt>Доход после налогов</dt><dd id="r-net">—</dd>
+      <dt>Минимум по закону</dt><dd id="r-min">—</dd>
+      <dt>В среднем на ребёнка</dt><dd id="r-one">—</dd>
+      <dt>Удержат из зарплаты</dt><dd id="r-held">—</dd>
+      <dt>Останется плательщику</dt><dd id="r-left">—</dd>
+    </dl>
+  </div>
+  <div class="whatif" id="r-whatif" hidden>
+    <p class="whatif-title">Для сравнения</p>
+    <ul></ul>
+  </div>
+  <div class="notes" id="r-note"></div>
+</aside>
+</div>
+
+<h2 id="yak-rakhuiemo">Как рассчитать алименты из зарплаты: формула и пример</h2>
+<p>Сначала из зарплаты вычитают НДФЛ 18% и военный сбор 5%. От того, что осталось, берут долю. По судебному приказу она такая:</p>
+<ul>
+  <li>один ребёнок: 1/4 дохода (25%);</li>
+  <li>двое детей: 1/3 дохода (33,33%);</li>
+  <li>трое и больше: 1/2 дохода (50%).</li>
+</ul>
+<p>Пример: зарплата 14 000 грн, трое детей 6, 9 и 14 лет. НДФЛ 2 520 грн, военный сбор 700 грн, остаётся 10 780 грн. Половина от них <b>5 390 грн</b>. Минимум на троих 1 756 × 3 = 5 268 грн, поэтому платят 5 390 грн.</p>
+<p>Если дело рассматривают не по приказу, а по иску, суд сам определяет долю или твёрдую сумму. Свою долю или сумму можно вписать в свёрнутом блоке калькулятора.</p>
+<figure class="chain-fig"><figcaption>Ваш расчёт</figcaption><div id="r-chain"></div></figure>
+
+<h2 id="minimum">Минимальные алименты 2026 и 2027: таблица</h2>
+<div class="panel table-panel scroll">
+<table class="data">
+  <tr><th>Год и возраст ребёнка</th><th>Минимум, 50%</th><th>Рекомендованный, 100%</th><th>Больше всего по приказу</th></tr>
+  <tr><td>2026, до 6 лет</td><td><b>1 408,50</b></td><td>2 817</td><td>28 170</td></tr>
+  <tr><td>2026, 6–17 лет</td><td><b>1 756,00</b></td><td>3 512</td><td>35 120</td></tr>
+  <tr><td>2027, до 6 лет</td><td><b>1 562,00</b></td><td>3 124</td><td>31 240</td></tr>
+  <tr><td>2027, 6–17 лет</td><td><b>1 947,50</b></td><td>3 895</td><td>38 950</td></tr>
+</table>
+</div>
+<p>Суммы в гривнах на одного ребёнка в месяц. Минимум это 50% прожиточного минимума для ребёнка этого возраста, меньше платить нельзя. Рекомендованный размер суд может назначить, если заработка плательщика хватает. Верхняя граница, 10 прожиточных минимумов на ребёнка, действует только для судебного приказа.</p>
+<p>Прожиточный минимум на 2027 год есть в законе о бюджете № 5119-IX, Президент подписал его 23 декабря 2026 года. Если вы уже платите больше нового минимума, сумма с 1 января сама не изменится.</p>
+
+<h2 id="tablytsia">Сколько алиментов из зарплаты: таблица</h2>
+<p>Зарплата до налогов, дети 6–17 лет, доля по судебному приказу, минимум за <span id="ref-year">2026</span> год. Нажмите на сумму, чтобы открыть расчёт. Звёздочка: доля меньше минимума, поэтому стоит минимум.</p>
+<div class="panel table-panel scroll">
+<table class="data" id="ref-table">
+  <tr><th>Зарплата</th><th>1 ребёнок</th><th>2 детей</th><th>3 детей</th></tr>
+</table>
+</div>
+
+<h2 id="70-vidsotkiv">Сколько процентов зарплаты могут забрать на алименты</h2>
+<p>На алименты для несовершеннолетних детей из зарплаты удерживают не больше 70% того, что осталось после налогов. Для большинства других долгов граница 50%.</p>
+<p>Пример: минимальная зарплата 8 647 грн, трое детей 6–17 лет. На руки 6 658,19 грн, минимум на троих 5 268 грн. Удержать можно до 4 660,73 грн, а 607,27 грн станет долгом плательщика.</p>
+
+<h2 id="ne-pratsiuie">Если отец не работает или он ФОП</h2>
+<p>Если плательщик не работал, когда возник долг, его считают из средней зарплаты по области. Так же для ФОП на упрощённой системе. Сумму определяет государственный или частный исполнитель, калькулятор её не считает.</p>
+
+<h2 id="starsha">Что будет, когда старшему ребёнку исполнится 18</h2>
+<p>На нескольких детей суд назначает одну общую долю, пока старший ребёнок не станет совершеннолетним. Дальше, если никто не обратился в суд за новым размером, от неё отнимают равную часть этого ребёнка. Например, из 1/3 на двоих детей останется 1/6 на младшего, но не меньше минимума.</p>
+
+<h2 id="dzherela">Источники и на чём основан расчёт</h2>
+<ul>
+  <li><a href="https://zakon.rada.gov.ua/laws/show/2947-14" rel="noopener">Семейный кодекс Украины</a>: минимальный и рекомендованный размер (ст. 182), доли 1/4, 1/3, 1/2 и граница 10 прожиточных минимумов по судебному приказу (ст. 183), твёрдая сумма (ст. 184).</li>
+  <li><a href="https://zakon.rada.gov.ua/laws/show/1404-19" rel="noopener">Закон № 1404-VIII</a> <span lang="uk">«Про виконавче провадження»</span>, ст. 70: удерживают из суммы после налогов, не больше 70% на несовершеннолетних детей.</li>
+  <li>Прожиточный минимум: законы о Государственном бюджете <a href="https://zakon.rada.gov.ua/laws/show/4695-20" rel="noopener">на 2026 год</a> и <a href="https://itd.rada.gov.ua/billinfo/Bills/Card/70773" rel="noopener">на 2027 год (№ 5119-IX)</a>. Размеры на 2027 год: <a href="https://news.dtkt.ua/labor/compensation/116203-prozitkovii-minimum-u-2027-roci-rozmiri-za-zakonom-pro-derzbiudzet-ta-pokazniki-na-iaki-vin-vpline" rel="noopener" lang="uk">«Дебет-Кредит», 17.12.2026</a>.</li>
+  <li>Разъяснения: <a href="https://news.dtkt.ua/labor/labor-relations/117349-stiagnennia-alimentiv-v-ukrayini-u-2026-roci-osnovni-pravila-rozraxunok-borgu-ta-prava-batkiv" rel="noopener">Минюст о взыскании и долге, 19.12.2026</a>, <a href="https://7eminar.ua/news/694-styagnennya-alimentiv-na-ditei-za-risennyam-sudu-shho-maje-znati" rel="noopener">пример для бухгалтера («7eminar», 08.07.2026)</a>, <a href="https://mod.gov.ua/explanation/z-yakykh-vyplat-viiskovykh-stiahuiutsia-koshty-na-ditei-poiasniuie-minoborony" rel="noopener">Минобороны о выплатах военных, 02.11.2026</a>.</li>
+</ul>
+<p>Проверено 23 декабря 2026 года. Калькулятор не считает пеню, индексацию твёрдой суммы, алименты на совершеннолетнего ребёнка, который учится, и на жену или мужа. Точный размер определяет суд.</p>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const form = $("calc");
+  const r2 = (x) => Math.round((x + Number.EPSILON) * 100) / 100;
+
+  // Child support for minors (СК ст. 182, 183; Закон № 1404-VIII ст. 70). Base = wage after ПДФО 18% and ВЗ 5% (each
+  // rounded to a kopeck). Share by a court order: 1/4 one child, 1/3 two, 1/2 three or more, not more than 10 ПМ of the
+  // child's age for each child (only in the court-order procedure). Never below 50% ПМ of the child's age for each child.
+  // Withheld from the wage: not more than 70% of what is left after taxes; the rest is a debt.
+  function support({ amount, dir, k6, k18, how, pct, sum, rt }) {
+    const n = k6 + k18;
+    const pdfo = dir === "gross" ? r2(amount * 0.18) : 0, vz = dir === "gross" ? r2(amount * 0.05) : 0;
+    const net = r2(amount - pdfo - vz);
+    const d = n === 1 ? 4 : n === 2 ? 3 : 2;
+    const raw = how === "sum" ? sum : r2(how === "share" ? net * pct / 100 : net / d);
+    const min = r2((k6 * rt.kid6 + k18 * rt.kid18) / 2), rec = k6 * rt.kid6 + k18 * rt.kid18;
+    const max = how === "order" ? rec * 10 : Infinity;
+    const due = Math.max(min, Math.min(raw, max));
+    const cap = r2(net * 0.7), held = Math.min(due, cap);
+    return { n, pdfo, vz, net, d, raw, min, rec, max, due, cap, held, debt: r2(due - held), left: r2(net - held) };
+  }
+  window.__support = support;
+
+  // Reference table: wage before taxes × number of children aged 6–17, rates of the default year.
+  const def = R.rates(), tbl = $("ref-table");
+  $("ref-year").textContent = def.year;
+  [8647, 10000, 15000, 20000, 30000, 50000].forEach((s) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${R.fmt(s)} грн</td>` + [1, 2, 3].map((n) => {
+      const x = support({ amount: s, dir: "gross", k6: 0, k18: n, how: "order", rt: def });
+      return `<td><a href="#amount=${s}&k18=${n}" data-load>${R.fmt(x.due, 2)}</a>${x.due > x.raw ? "*" : ""}</td>`;
+    }).join("");
+    tbl.appendChild(tr);
+  });
+  tbl.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-load]");
+    if (!a) return;
+    e.preventDefault();
+    form.reset(); $("year").value = "";
+    history.replaceState(null, "", a.getAttribute("href"));
+    R.restore(form);
+    form.dispatchEvent(new Event("input"));
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  form.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-step]");
+    if (!b) return;
+    const el = b.parentElement.querySelector("input");
+    el.value = Math.max(0, Math.min(10, (R.num(el.id) || 0) + +b.dataset.step));
+    form.dispatchEvent(new Event("input"));
+  });
+  $("r-whatif").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-year]");
+    if (!b) return;
+    $("year").value = b.dataset.year === String(R.rates().year) ? "" : b.dataset.year;
+    form.dispatchEvent(new Event("input"));
+  });
+
+  function calc() {
+    const rt = R.rates("year"), M = (v) => R.money(v);
+    const i = { amount: R.num("amount"), dir: R.radio("dir") || "gross", k6: R.num("k6"), k18: R.num("k18"), how: R.radio("how") || "order", pct: R.num("pct"), sum: R.num("sum"), rt };
+    $("pct-field").hidden = i.how !== "share"; $("sum-field").hidden = i.how !== "sum";
+    if (i.how !== "order") $("more").open = true;
+    const x = support(i), notes = [];
+    if (!(x.net > 0) || !x.n) {
+      ["r-big", "r-net", "r-min", "r-one", "r-held", "r-left"].forEach((id) => { $(id).textContent = "—"; });
+      $("r-ctx").textContent = ""; $("r-split").hidden = true; $("r-whatif").hidden = true; $("r-chain").innerHTML = "";
+      notes.push(`<div class="note">${!x.n
+        ? R.t("Вкажіть, скільки дітей і якого вони віку.", "Укажите, сколько детей и какого они возраста.")
+        : R.t("Якщо платник не працював, борг рахують із середньої зарплати по області. Розмір визначає державний або приватний виконавець.", "Если плательщик не работал, долг считают из средней зарплаты по области. Размер определяет государственный или частный исполнитель.")}</div>`);
+      $("r-note").innerHTML = notes.join("");
+      return;
+    }
+    const shareTxt = i.how === "share" ? `${R.fmt(i.pct, i.pct % 1 ? 2 : 0)}%` : `1/${x.d}`;
+    $("r-label").textContent = R.t("Аліменти за місяць", "Алименты за месяц") + (rt.year !== R.rates().year ? R.t(` у ${rt.year} році`, ` в ${rt.year} году`) : "");
+    $("r-big").textContent = M(x.due);
+    $("r-net").textContent = M(x.net);
+    $("r-min").textContent = M(x.min);
+    $("r-one").textContent = M(r2(x.due / x.n));
+    $("r-held").textContent = M(x.held);
+    $("r-left").textContent = M(x.left);
+    const base = i.how === "sum" ? R.t(`Суд призначив ${R.fmt(x.raw, 2)} грн`, `Суд назначил ${R.fmt(x.raw, 2)} грн`)
+      : R.t(`Частка ${shareTxt} від доходу дає ${R.fmt(x.raw, 2)} грн`, `Доля ${shareTxt} от дохода даёт ${R.fmt(x.raw, 2)} грн`);
+    $("r-ctx").textContent = x.raw < x.min
+      ? `${base}, ${R.t(`це менше за мінімум. Тому платять мінімум ${R.fmt(x.min, 2)} грн.`, `это меньше минимума. Поэтому платят минимум ${R.fmt(x.min, 2)} грн.`)}`
+      : x.raw > x.max
+        ? `${base}, ${R.t(`але за судовим наказом більше ${R.fmt(x.max)} грн не стягують.`, `но по судебному приказу больше ${R.fmt(x.max)} грн не взыскивают.`)}`
+        : i.how === "sum" ? `${base}. ${R.t("Це не менше за мінімум.", "Это не меньше минимума.")}`
+          : R.t(`Це ${shareTxt} доходу після податків, більше за мінімум.`, `Это ${shareTxt} дохода после налогов, больше минимума.`);
+    if (x.raw === x.min) $("r-ctx").textContent = `${base}. ${R.t("Це рівно мінімум.", "Это ровно минимум.")}`;
+
+    const kids = x.n === 1 ? R.t("Дитині", "Ребёнку") : R.t("Дітям", "Детям");
+    R.split("r-split", [{ l: R.t("Платнику", "Плательщику"), v: x.left }, { l: kids, v: x.held }, { l: R.t("Податки", "Налоги"), v: r2(x.pdfo + x.vz) }]);
+    const rows = i.dir === "gross" ? [
+      { l: R.t("Нараховано", "Начислено"), v: i.amount, t: M(i.amount) },
+      { l: R.t("ПДФО 18%", "НДФЛ 18%"), v: x.pdfo, x: i.amount - x.pdfo, t: "−" + M(x.pdfo), k: "loss" },
+      { l: R.t("Військовий збір 5%", "Военный сбор 5%"), v: x.vz, x: x.net, t: "−" + M(x.vz), k: "loss" },
+    ] : [{ l: R.t("На руки", "На руки"), v: x.net, t: M(x.net) }];
+    rows.push({ l: R.t("Аліменти із зарплати", "Алименты из зарплаты"), v: x.held, x: x.left, t: "−" + M(x.held), k: "loss" },
+      { l: R.t("Лишиться платнику", "Останется плательщику"), v: x.left, t: M(x.left), k: "left" });
+    R.chain("r-chain", rows, "");
+
+    const wi = [];
+    if (i.how === "order" && x.n < 3) {
+      const y = support({ ...i, k18: i.k18 + 1 });
+      wi.push([R.t("Якби дітей було на одну більше (6–17 років)", "Если бы детей было на одного больше (6–17 лет)"), R.fmt(y.due, 2)]);
+    }
+    wi.push([R.t("Рекомендований розмір: 100% прожиткового мінімуму", "Рекомендованный размер: 100% прожиточного минимума"), R.fmt(x.rec, 2)]);
+    const oy = R.otherYear(rt), next = (window.RATES || {})[rt.year + 1];
+    if (oy && oy.kid6) wi.push([`<button type="button" class="linkish" data-year="${oy.year}">${R.t(`У ${oy.year} році`, `В ${oy.year} году`)}</button>`, R.fmt(support({ ...i, rt: oy }).due, 2)]);
+    if (next && next !== oy) wi.push([R.t(`Мінімум з 1 січня ${next.year}`, `Минимум с 1 января ${next.year}`), R.fmt(support({ ...i, rt: next }).min, 2)]);
+    $("r-whatif").hidden = false;
+    $("r-whatif").querySelector("ul").innerHTML = wi.map(([a, b]) => `<li>${a}<span>${b}</span></li>`).join("");
+
+    if (!rt.inForce) notes.push(`<div class="note info">${R.t(rt.note || "", rt.note_ru || "")}</div>`);
+    if (x.debt > 0) notes.push(`<div class="note">${R.t(`Із зарплати можна утримати не більше 70%, тобто ${R.fmt(x.cap, 2)} грн. Решта ${R.fmt(x.debt, 2)} грн стане боргом платника.`, `Из зарплаты можно удержать не больше 70%, то есть ${R.fmt(x.cap, 2)} грн. Остальные ${R.fmt(x.debt, 2)} грн станут долгом плательщика.`)}</div>`);
+    if (i.dir === "gross" && i.amount < rt.mzp) notes.push(`<div class="note info">${R.t(`Це менше за мінімальну зарплату ${R.fmt(rt.mzp)} грн. Так буває при неповній зайнятості.`, `Это меньше минимальной зарплаты ${R.fmt(rt.mzp)} грн. Так бывает при неполной занятости.`)}</div>`);
+    $("r-note").innerHTML = notes.join("");
+  }
+  R.bind(form, calc);
+})();
+</script>

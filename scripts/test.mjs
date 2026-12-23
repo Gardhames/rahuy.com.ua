@@ -117,6 +117,21 @@ const CASES = [
   ["kalkulyator-dekretnykh", "start=2026-06&salary=5000&days=140", { "r-big": "39 769,80 грн", "r-per": "284,07 грн" }],
   // salary 300 000: base capped at 172 940 → 5 685,70 > max 5 681,34 → × 126 = 715 848,84.
   ["kalkulyator-dekretnykh", "start=2026-06&salary=300000", { "r-big": "715 848,84 грн", "r-per": "5 681,34 грн" }],
+  // Alimony (СК ст. 182, 183; Закон № 1404-VIII ст. 70): share of the wage after 23% taxes, floor 50% ПМ per child
+  // (2026: 1 408,50 / 1 756; 2027: 1 562 / 1 947,50), cap 10 ПМ per child for a court order, withheld ≤ 70% of net.
+  // 20 000 → 15 400 ÷ 4 = 3 850.
+  ["kalkulyator-alimentiv", "year=2026", { "r-big": "3 850,00 грн", "r-net": "15 400,00 грн", "r-min": "1 756,00 грн", "r-left": "11 550,00 грн" }],
+  // 7eminar 694 example: 14 000, three children 6–17: 10 780 ÷ 2 = 5 390 > 3 × 1 756 = 5 268.
+  ["kalkulyator-alimentiv", "year=2026&amount=14000&k18=3", { "r-big": "5 390,00 грн", "r-min": "5 268,00 грн" }],
+  // 8 647, three children: 6 658,19 ÷ 2 = 3 329,10 < 5 268; 70% of 6 658,19 = 4 660,73; debt 607,27.
+  ["kalkulyator-alimentiv", "year=2026&amount=8647&k18=3", { "r-big": "5 268,00 грн", "r-held": "4 660,73 грн", "r-note": "~607,27" }],
+  // two children (one under 6), 10 000 on hand: 3 333,33 > 1 408,50 + 1 756 = 3 164,50; per child 1 666,67.
+  ["kalkulyator-alimentiv", "year=2026&dir=net&amount=10000&k6=1&k18=1", { "r-big": "3 333,33 грн", "r-min": "3 164,50 грн", "r-one": "1 666,67 грн" }],
+  // cap: 200 000 → 154 000 ÷ 4 = 38 500 > 35 120 by a court order; by a decision with a 25% share there is no cap.
+  ["kalkulyator-alimentiv", "year=2026&amount=200000", { "r-big": "35 120,00 грн" }],
+  ["kalkulyator-alimentiv", "year=2026&amount=200000&how=share&pct=25", { "r-big": "38 500,00 грн" }],
+  // fixed sum 1 500 < minimum → 1 947,50 in 2027.
+  ["kalkulyator-alimentiv", "year=2027&how=sum&sum=1500", { "r-big": "1 947,50 грн" }],
   // Deposit (ДПС 2026: ПДФО 18% + ВЗ 5% of the interest, withheld at each accrual). 100 000 × 14% × 12 ÷ 12 = 14 000;
   // 2 520 + 700 → 10 780 (10,78% a year). Monthly capitalization: interest = balance × 14 ÷ 1200 to a kopeck, taxes to a
   // kopeck, net added: 12 months → gross 14 712,86, net 11 328,89. 13,5%: 13 500 − 2 430 − 675 = 10 395; capitalized 10 904,84.
@@ -263,8 +278,9 @@ for (const p of pages) {
   if (!/Такої сторінки немає/.test(await page.textContent("h1"))) fails.push("404: wrong heading");
   await page.fill("#home-q", "зарплат");
   await page.waitForTimeout(150);
-  const shown = await page.evaluate(() => [...document.querySelectorAll("#situations [data-s]")].filter((el) => el.offsetParent).length);
-  if (shown !== 1) fails.push(`404: finder «зарплат» shows ${shown} tiles, expected 1`);
+  // three pages are about wages since 2026-12-23: the salary calculator, alimony (from a wage) and the 2027 changes
+  const shown = await page.evaluate(() => [...document.querySelectorAll("#situations [data-s]")].filter((el) => el.offsetParent).map((el) => el.querySelector("a").getAttribute("href").split("/").filter(Boolean).pop()).sort().join(" "));
+  if (shown !== "kalkulyator-alimentiv shcho-zminytsia-2027 zarplata-na-ruky") fails.push(`404: finder «зарплат» shows ${shown}`);
   if (errs.length) fails.push(`404: JS errors: ${errs.join(" | ")}`);
 }
 

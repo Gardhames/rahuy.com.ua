@@ -1,4 +1,4 @@
-status: idea — 2026-12-20 (autocomplete cluster done; competitors and design not yet studied; no legal figures needed)
+status: ready — 2026-12-23 (competitors checked, build decision: yes; no legal figures needed; examples node-checked 2026-12-20)
 
 # Калькулятор відсотків (відсоток від числа, яку частку становить, на скільки % змінилось)
 
@@ -24,7 +24,11 @@ h2: «Як порахувати відсоток від числа: формул
 змінилось: зростання і знижка»; «Формули в Excel і Google Таблицях»; FAQ: «Як порахувати 15% від суми?», «Як дізнатися
 ціну до знижки?», «Чому +10% і −10% не повертають до початкової суми?».
 
-## 2. Competitors — TODO next run (who ranks top 5 for «калькулятор відсотків», what they lack)
+## 2. Competitors (pages read 2026-12-23)
+- bankchart.com.ua (the only Ukrainian calculators on top): separate page per mode (X% of Y with ± %; change A → B; reverse percent), a «Розрахувати» button, long SEO text and bank promos, no Excel formulas.
+- Microsoft (uk-UA): formulas for Excel only, no calculator; one example is mislabelled (don't copy).
+- ppt.ru: seven modes + Excel/Sheets formulas, but Russian with Russian taxes, heavy ads. The rest of the top (alfabank.ru, rg.ru, rambler) is Russian too.
+GAP: one Ukrainian page with all modes, a live result, the formula with the user's own numbers, the Excel/Google Таблиці formula next to it, «ціна до знижки». → build.
 
 ## 3. Figures — none legal. Formulas only: part = Y × X ÷ 100; share = A ÷ B × 100; change = (B − A) ÷ A × 100;
 price before discount = price ÷ (1 − d ÷ 100).
@@ -41,5 +45,4 @@ of 1 000 / 10 000 / 100 000 — maybe skip if thin.
 ## 6. Telegram post idea
 «Чому +10% і −10% не повертають ціну назад: 1 000 → 1 100 → 990» + link. Low priority vs deposit.
 
-Decision before building: is a generic percent calculator a "real intent we answer better"? Yes only if the three modes +
-Excel formulas + reverse discount fit on one phone screen better than the top results. Check competitors first.
+Decision (2026-12-23): build. Modes on the first screen as chips: «X% від числа», «Скільки % становить», «На скільки % змінилось», «Ціна до знижки»; ± % is a line in the result of mode 1 (число + X%, число − X%). Copy button for the Excel formula. Links to deposit, credit and VAT for their own intents.

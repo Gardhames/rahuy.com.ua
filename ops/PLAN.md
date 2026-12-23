@@ -59,7 +59,7 @@
   Draft 2027 numbers (7eminar 21355, unverified until law): МЗП 9 546 (57,5/год), ПМ працездатних 3 691, ЄСВ min 2 100,12,
   ЄП 1 гр 369,10 / 2 гр 1 909,20, ВЗ 1–2 гр 954,60, limits 1 594 182 / 7 961 364 / 11 140 182. Demand «податки фоп 3 група 2027» already in suggest.
 
-## 2027 switch (budget law 16000 adopted by the Rada 2026-12-10, waiting for the President's signature)
+## 2027 switch (law № 5119-IX, adopted 2026-12-10, SIGNED 2026-12-23; official publication not confirmed yet)
 Everything is prepared; one data change turns it on. EVERY daily run until done:
 1. Check whether the law «Про Державний бюджет України на 2027 рік» is signed and published (zakon.rada.gov.ua; search news).
    Re-check МЗП 9 546 and ПМ для працездатних 3 691 in the published text.
@@ -73,6 +73,12 @@ Everything is prepared; one data change turns it on. EVERY daily run until done:
    gated by requireIndexable and goes out by itself after the release.
    BEFORE releasing: check other 2027 tax changes for FOP (e.g. any adopted bill on VAT for single-tax FOP, IMF benchmark);
    if adopted, add a section with sources, otherwise keep the page's scope sentence (only changes from МЗП/ПМ).
+   DONE 2026-12-23 (step 3, before step 2): signed (Rada card 70773: «Повернуто з підписом від Президента України» 23.12.2026; mind.ua, glavcom).
+   A signed law's figures don't change, so the page was released with an honest status line («підписав…, чекаємо офіційної публікації»).
+   rates.json inForce is still false: publication is not confirmed. zakon.rada.gov.ua is closed to automated reading, so look for
+   news «опубліковано в Голосі України» / a published date on the Rada card. THEN: inForce = true + url https://zakon.rada.gov.ua/laws/show/5119-20.
+   MUST happen before 2027-01-01, otherwise salary/FOP/alimony keep 2026 as the default year.
+   Other 2027 changes: FOP mandatory VAT = only bill № 16307 (from 01.01.2028, not adopted); platforms tax № 4903-IX = own research file.
    Status 2026-12-22: still not signed (news search: only «Рада ухвалила» 10.12; dtkt 17.12 articles still say «ухвалила»).
    Status 2026-12-20: still not signed (news search: only «Рада ухвалила» 10.12, KMU «Парламент ухвалив»).
    Status 2026-12-19: still not signed (news search: only «Рада ухвалила» 10.12; KP «підписав» article = 2026 budget amendments, June).
@@ -111,10 +117,11 @@ Next, one per daily run, each only after an autocomplete demand check and with s
       6/12 months), compare up to 4 offers, table 10 000–500 000 × 3/6/12 + cap, guarantee note > 600 000. No year in the title.
       ОВДП not on the page (no ПКУ subparagraph). Ideas: top-up field (ru suggest «с пополнением»). TG post 12-28.
 - [ ] розмитнення авто (НБУ EUR API; мито, акциз за об'єм і вік, ПДВ; електромобілі) — verify on customs.gov.ua
-- [ ] аліменти (мінімум 50% ПМ дитини за віком; частка від доходу) — research ops/research/kalkulyator-alimentiv.md (researching
-      2026-12-22: ПМ children 2 817 / 3 512, 2027 3 124 / 3 895; OPEN: base after taxes, СК 182/183 text, withholding caps)
-- [ ] калькулятор відсотків (відсоток від числа / яку частку / на скільки змінилось; demand «онлайн калькулятор відсотків» new 12-20):
-      ops/research/kalkulyator-vidsotkiv.md (idea; check competitors before deciding it beats the top results)
+- [x] аліменти — `kalkulyator-alimentiv`, released 2026-12-23 (+ /ru/): wage gross/net, children under 6 / 6–17, court order 1/4–1/3–1/2 |
+      other share | fixed sum; floor 50% ПМ per child, cap 10 ПМ (order only), 70% withholding cap → debt. ПМ for children in
+      rates.json (kid6, kid18), switches with the year. Title already has 2026 і 2027. Ideas: indexation (monthly CPI), пеня.
+- [ ] податок на OLX / цифрові платформи з 01.01.2027 — ops/research/podatok-olx-2027.md (researching 12-23; three open rules)
+- [ ] NEXT: калькулятор відсотків — ops/research/kalkulyator-vidsotkiv.md (READY 12-23, decision: build)
 - [x] витрата пального генератора — `vytrata-palyva-heneratora`, released 2026-12-12 (fuel line a×rated + b×load fitted to 14 makers'
       run-time-per-tank specs, ±30% range, own passport/measured figure rescales, what-if other type / smaller size, table 2–10 kW).
       Not in the light journey (alternative, not a step). MUST-DO monthly: fuel prices in src/data/tariffs.json "fuel" (A-95 / ДП

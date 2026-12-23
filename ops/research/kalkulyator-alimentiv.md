@@ -1,4 +1,4 @@
-status: researching — 2026-12-22 (demand map + 2026/2027 ПМ for children and minimum/recommended/max amounts from 3 sources; OPEN: СК ст. 182/183 text on zakon.rada, «from income after taxes» rule (постанова КМУ № 146 / Інструкція з діловодства), withholding caps 50%/70%, пеня; 2027 figures only once the budget law is signed)
+status: built — 2026-12-23 (released as /kalkulyator-alimentiv/ + /ru/. OPEN items closed: base after ПДФО and ВЗ = Закон 1404-VIII ст. 70 ч. 1 + Міноборони 02.11.2026 + 7eminar; caps 50% / 70% = ст. 70 ч. 3; minimum per child = СК ст. 182 ч. 2 (kodeksy copy); 1/4, 1/3, 1/2 and 10 ПМ = СК ст. 183 ч. 5, court order only; military = same share, regular combat pay counts. Not built: indexation of a fixed sum, пеня, regional average wage for the unemployed / ФОП)
 
 # Калькулятор аліментів 2026 (і 2027)
 

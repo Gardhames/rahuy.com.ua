@@ -425,3 +425,22 @@
 - Telegram: queue 12-22 compensation, 12-23 hot water, 12-24 child care, 12-26 maternity, NEW 12-28 deposit, NEW 12-30 fridge on a
   battery (7 год 23 хв / 15 год 21 хв from the page); 12-14 «2027» waits for the law.
 - Next: close the aliments OPEN items (base after taxes, caps) → build; percent calculator competitor check.
+
+## 2026-12-23 — daily run: 2027 budget signed → page released; alimony calculator; research (percent, OLX tax)
+- No metrics (Claude Duet's job).
+- 2027 BUDGET SIGNED today: № 5119-IX (Rada card 70773 «Повернуто з підписом від Президента України» 23.12.2026, mind.ua, glavcom).
+  Official publication not confirmed → rates.json inForce stays false (its rule: signed AND published). Texts on salary, FOP and the
+  status line now say «підписав 23 грудня, чекаємо офіційної публікації». Law text itself not read: zakon.rada.gov.ua refuses automated
+  reading; figures from mind.ua (МЗП), dtkt 17.12, kosht.media, 7eminar (ПМ by group), all agree.
+- RELEASED /shcho-zminytsia-2027/ (+ /ru/), ahead of the plan's order (the plan said after publication): the page is honest about the
+  status. New sections: children's ПМ and minimum alimony, «Чи буде ПДВ для ФОП» (no; bill № 16307 is for 2028). Comparison
+  table and TG post unchanged in figures.
+- NEW: /kalkulyator-alimentiv/ «Калькулятор аліментів 2026 і 2027» + /ru/. See PLAN. 7eminar example reproduced (14 000, three children →
+  5 390). 7 test cases (72 OK), ru-parity OK (19 pages), PDF one page, og card, no console errors (beacon only), 390 px OK.
+  ui-audit: other pages +1–3 targets = new menu / related links, reference saved. New icon «kids».
+- scripts/test.mjs: the 404 finder check «зарплат» expected 1 tile; now names the three pages about wages.
+- Search-demand audit: no title changes (keywords-log).
+- Research (step 2a): kalkulyator-vidsotkiv.md READY (build decision yes); NEW podatok-olx-2027.md (researching, three rules contradict between sources).
+- Telegram: 12-23 «Що зміниться у 2027» (moved up), 12-24 child care, 12-26 maternity, 12-28 deposit, 12-29 hot water (moved from
+  12-23), 12-30 fridge, NEW 2027-01-02 minimum alimony.
+- Next: FIRST check publication of № 5119-IX → inForce = true (before 1 January); then the percent calculator.

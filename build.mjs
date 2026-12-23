@@ -43,6 +43,7 @@ const ICONS = {
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
   deposit: '<ellipse cx="10" cy="6" rx="6" ry="2.5"/><path d="M4 6v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V6"/><path d="M4 10v4c0 1.4 2.7 2.5 6 2.5"/><path d="M4 14v4c0 1.4 2.7 2.5 6 2.5"/><path d="M17.5 21v-7.5M14.8 16.2l2.7-2.7 2.7 2.7"/>',
   med: '<rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M12 8v8M8 12h8"/>',
+  kids: '<circle cx="8" cy="6.5" r="3"/><path d="M2.5 20v-3.5A4.5 4.5 0 0 1 7 12h2a4.5 4.5 0 0 1 4.3 3.2"/><circle cx="17" cy="12.5" r="2.2"/><path d="M13 20v-.8a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v.8"/>',
   calc: '<rect x="5" y="3" width="14" height="18" rx="2.4"/><path d="M8 7h8M8.5 12h0M12 12h0M15.5 12h0M8.5 16h0M12 16h0M15.5 16h0"/>',
 };
 const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.calc}</svg>`;
@@ -355,8 +356,8 @@ function ratesHtml(RATES, key) {
   const a = RATES[ys[ys.length - 2]], b = RATES[ys[ys.length - 1]];
   const f = (v, d = 0) => new Intl.NumberFormat("uk-UA", { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
   if (key === "status") return b.inForce
-    ? `<p class="note info">${esc(b.law)} ${tr("набув чинності", "вступил в силу")}${b.url ? `: <a href="${b.url}" rel="noopener">${tr("текст закону", "текст закона")}</a>` : ""}.</p>`
-    : `<p class="note info">${esc(tr(b.note || "", b.note_ru || b.note || ""))} ${tr("Сторінку оновимо, щойно закон опублікують.", "Страницу обновим, как только закон опубликуют.")}</p>`;
+    ? `<p class="note info">${esc(b.law)} ${tr("опубліковано, суми діють з 1 січня", "опубликован, суммы действуют с 1 января")} ${b.year}${b.url ? `: <a href="${b.url}" rel="noopener">${tr("текст закону", "текст закона")}</a>` : ""}.</p>`
+    : `<p class="note info">${esc(tr(b.note || "", b.note_ru || b.note || ""))} ${tr("Тоді додамо сюди посилання на текст.", "Тогда добавим сюда ссылку на текст.")}</p>`;
   const rows = [
     [tr("Мінімальна зарплата", "Минимальная зарплата"), (r) => r.mzp, 0],
     [tr("Прожитковий мінімум для працездатних", "Прожиточный минимум для трудоспособных"), (r) => r.pm, 0],
