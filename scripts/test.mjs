@@ -38,6 +38,14 @@ const CASES = [
   ["kalkulyator-fop", "year=2027&g=1&inc=20000", { "r-big": "3 423,82 грн" }],
   // VAT (ПКУ ст. 193: 20/14/7%). In the amount: VAT = sum × r ÷ (100 + r), rounded to a kopeck; without: sum × r ÷ 100.
   // 12 000 ÷ 6 = 2 000; 100 × 7 ÷ 107 = 6,542 → 6,54; 1 234,56 ÷ 6 = 205,76; 10 000 × 14% = 1 400 → 11 400.
+  // Percent (no legal figures): 2 000 × 15 ÷ 100 = 300, ± → 2 300 / 1 700; 48 ÷ 200 × 100 = 24%, rest 152 (76%);
+  // (1 150 − 1 000) ÷ 1 000 = +15%, back (1 000 − 1 150) ÷ 1 150 = −13,04%; 850 ÷ 0,85 = 1 000, wrong way 850 × 1,15 = 977,50.
+  ["kalkulyator-vidsotkiv", "", { "r-big": "300", "r-dl": "~2 300" }],
+  ["kalkulyator-vidsotkiv", "m=share", { "r-big": "24%", "r-dl": "~152 (76%)" }],
+  ["kalkulyator-vidsotkiv", "m=chg", { "r-big": "+15%", "r-dl": "~−13,04%" }],
+  ["kalkulyator-vidsotkiv", "m=chg&ch_a=100&ch_b=80", { "r-big": "−20%", "r-dl": "~+25%" }],
+  ["kalkulyator-vidsotkiv", "m=back", { "r-big": "1 000,00 грн", "r-dl": "~977,50 грн" }],
+  ["kalkulyator-vidsotkiv", "m=share&sh_a=10&sh_b=8", { "r-big": "125%" }],
   ["kalkulyator-pdv", "", { "r-vat": "2 000,00 грн", "r-base": "10 000,00 грн", "r-total": "12 000,00 грн" }],
   ["kalkulyator-pdv", "amount=100&rate=7", { "r-vat": "6,54 грн", "r-base": "93,46 грн" }],
   ["kalkulyator-pdv", "amount=1234,56", { "r-vat": "205,76 грн", "r-base": "1 028,80 грн" }],

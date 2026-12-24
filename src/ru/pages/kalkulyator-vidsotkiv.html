@@ -1,0 +1,335 @@
+<!--meta
+{
+  "title": "Калькулятор процентов онлайн: процент от числа и суммы",
+  "description": "Калькулятор процентов: процент от числа, сколько % составляет одно число от другого, на сколько % изменилось, цена до скидки. 15% от 2 000 = 300.",
+  "order": 4.6,
+  "icon": "ratio",
+  "updated": "2026-12-24",
+  "scripts": [
+    "calc.js"
+  ],
+  "card": {
+    "title": "Калькулятор процентов",
+    "text": "Процент от числа, сколько % составляет, на сколько изменилось, цена до скидки. Формула для Excel"
+  },
+  "faq": [
+    {
+      "q": "Как посчитать 15% от суммы?",
+      "a": "Умножьте сумму на 15 и разделите на 100. 15% от 2 000 грн = 300 грн. В уме так: 10% это 200 грн, ещё 5% это половина от них, 100 грн, вместе 300 грн."
+    },
+    {
+      "q": "Сколько процентов составляет 48 от 200?",
+      "a": "24%. Разделите 48 на 200 и умножьте на 100: 48 ÷ 200 = 0,24, то есть 24%. Так же 12 от 16 это 75%, а 10 от 8 это 125%, потому что 10 больше 8."
+    },
+    {
+      "q": "Как узнать цену до скидки?",
+      "a": "Разделите цену со скидкой на (1 − скидка ÷ 100). Товар за 850 грн со скидкой 15% стоил 850 ÷ 0,85 = 1 000 грн. Прибавить 15% к 850 грн неправильно: получится 977,50 грн."
+    },
+    {
+      "q": "Почему +10% и −10% не возвращают к исходной сумме?",
+      "a": "Потому что второй процент считают от другой суммы. 1 000 + 10% = 1 100, а 1 100 − 10% = 990. Чтобы вернуться с 1 100 к 1 000, нужно отнять 9,09%."
+    },
+    {
+      "q": "Как посчитать процент от числа в Excel?",
+      "a": "Напишите =A1*15%, если число в ячейке A1. Если процент стоит в ячейке B1 обычным числом 15, формула =A1*B1/100. Для 2 000 обе дадут 300."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-24",
+      "text": "Калькулятор опубликован."
+    }
+  ],
+  "task": "money",
+  "keywords": "процент проценты от числа от суммы доля сколько процентов составляет число от числа на сколько процентов больше меньше изменилось рост скидка цена до скидки формула excel эксель гугл таблицы",
+  "next": [
+    {
+      "slug": "kalkulyator-pdv",
+      "why": "НДС 20% в сумме считают иначе, чем 20% от суммы"
+    },
+    {
+      "slug": "kalkulyator-depozytu",
+      "why": "Сколько процентов принесёт вклад после налогов"
+    }
+  ],
+  "teaser": "15% от 2 000 = 300"
+}
+-->
+<h1>Калькулятор процентов от числа и суммы</h1>
+<p class="lead">Выберите, что посчитать, и введите два числа. Ответ появится сразу, с формулой на ваших числах и для Excel.</p>
+
+<div class="calc-layout">
+<form id="calc" class="panel" onsubmit="return false">
+  <fieldset class="group">
+    <legend>Что посчитать</legend>
+    <div class="seg seg-2" role="radiogroup" aria-label="Что посчитать">
+      <label><input type="radio" name="m" value="of" checked><span>Процент от числа</span></label>
+      <label><input type="radio" name="m" value="share"><span>Сколько % составляет</span></label>
+      <label><input type="radio" name="m" value="chg"><span>На сколько % изменилось</span></label>
+      <label><input type="radio" name="m" value="back"><span>Цена до скидки</span></label>
+    </div>
+  </fieldset>
+  <fieldset class="group">
+    <legend id="m-legend">Числа</legend>
+    <div class="mode" data-m="of">
+      <div class="pair">
+        <div class="field">
+          <label for="of_p">Процент</label>
+          <div class="unit"><input id="of_p" type="text" autocomplete="off" inputmode="decimal" min="0" max="1000000" step="0.01" value="15"><span>%</span></div>
+        </div>
+        <div class="field">
+          <label for="of_n">от числа</label>
+          <input id="of_n" type="text" autocomplete="off" inputmode="decimal" min="0" max="1000000000000" step="0.01" value="2000">
+        </div>
+      </div>
+      <div class="chips" id="of-chips" aria-label="Процент" style="margin:14px 0 0">
+        <button type="button" class="chip" data-v="5">5%</button>
+        <button type="button" class="chip" data-v="10">10%</button>
+        <button type="button" class="chip" data-v="20">20%</button>
+        <button type="button" class="chip" data-v="25">25%</button>
+        <button type="button" class="chip" data-v="50">50%</button>
+      </div>
+    </div>
+    <div class="mode" data-m="share" hidden>
+      <div class="pair">
+        <div class="field">
+          <label for="sh_a">Число</label>
+          <input id="sh_a" type="text" autocomplete="off" inputmode="decimal" min="0" max="1000000000000" step="0.01" value="48">
+        </div>
+        <div class="field">
+          <label for="sh_b">от числа</label>
+          <input id="sh_b" type="text" autocomplete="off" inputmode="decimal" min="0" max="1000000000000" step="0.01" value="200">
+        </div>
+      </div>
+    </div>
+    <div class="mode" data-m="chg" hidden>
+      <div class="pair">
+        <div class="field">
+          <label for="ch_a">Было</label>
+          <input id="ch_a" type="text" autocomplete="off" inputmode="decimal" min="0" max="1000000000000" step="0.01" value="1000">
+        </div>
+        <div class="field">
+          <label for="ch_b">Стало</label>
+          <input id="ch_b" type="text" autocomplete="off" inputmode="decimal" min="0" max="1000000000000" step="0.01" value="1150">
+        </div>
+      </div>
+    </div>
+    <div class="mode" data-m="back" hidden>
+      <div class="pair">
+        <div class="field">
+          <label for="bk_p">Цена со скидкой</label>
+          <div class="unit"><input id="bk_p" type="text" autocomplete="off" inputmode="decimal" min="0" max="1000000000" step="0.01" value="850"><span>грн</span></div>
+        </div>
+        <div class="field">
+          <label for="bk_d">Скидка</label>
+          <div class="unit"><input id="bk_d" type="text" autocomplete="off" inputmode="decimal" min="0" max="99" step="0.01" value="15"><span>%</span></div>
+        </div>
+      </div>
+    </div>
+  </fieldset>
+</form>
+
+<aside>
+  <div class="result lcd" aria-live="polite">
+    <div class="label" id="r-label">15% от 2 000</div>
+    <div class="big" id="r-big">—</div>
+    <div class="ctx" id="r-ctx"></div>
+    <dl id="r-dl"></dl>
+  </div>
+  <div class="whatif" id="r-whatif" hidden>
+    <p class="whatif-title">Для сравнения</p>
+    <ul></ul>
+  </div>
+  <details class="whatif" id="xl-box">
+    <summary>Формула для Excel и Google Таблиц</summary>
+    <p class="cycle-out"><code id="r-xl"></code></p>
+    <p class="cycle-out" id="r-xl2"></p>
+    <button type="button" class="linkish" id="copy-xl">Скопировать формулу</button>
+  </details>
+  <div class="notes" id="r-note"></div>
+</aside>
+</div>
+
+<h2 id="yak-rakhuiemo">Как посчитать процент от числа: формула</h2>
+<p>Один процент это сотая часть числа. Поэтому <code>X% от числа = число × X ÷ 100</code>. 15% от 2 000 = 2 000 × 15 ÷ 100 = 300.</p>
+<p>На обычном калькуляторе в телефоне так же: 2 000 × 15 ÷ 100. Прибавить процент к числу: <code>число × (1 + X ÷ 100)</code>, 2 000 + 15% = 2 000 × 1,15 = 2 300. Отнять: 2 000 × 0,85 = 1 700.</p>
+<p>В уме удобно считать от 10%: разделите число на 10. 10% от 2 000 это 200, 5% это половина, 100, а 15% это 200 + 100 = 300.</p>
+
+<h2 id="chastka">Сколько процентов составляет число от числа</h2>
+<p>Разделите первое число на второе и умножьте на 100: <code>доля = A ÷ B × 100</code>. Если первое число больше второго, получится больше 100%.</p>
+<div class="panel table-panel scroll">
+<table class="data">
+  <tr><th>Вопрос</th><th>Расчёт</th><th>Ответ</th></tr>
+  <tr><td><a href="#m=share&sh_a=48&sh_b=200">48 от 200</a></td><td>48 ÷ 200 × 100</td><td>24%</td></tr>
+  <tr><td><a href="#m=share&sh_a=12&sh_b=16">12 от 16</a></td><td>12 ÷ 16 × 100</td><td>75%</td></tr>
+  <tr><td><a href="#m=share&sh_a=9&sh_b=45">9 от 45</a></td><td>9 ÷ 45 × 100</td><td>20%</td></tr>
+  <tr><td><a href="#m=share&sh_a=7&sh_b=10">7 от 10</a></td><td>7 ÷ 10 × 100</td><td>70%</td></tr>
+  <tr><td><a href="#m=share&sh_a=10&sh_b=8">10 от 8</a></td><td>10 ÷ 8 × 100</td><td>125%</td></tr>
+</table>
+</div>
+<p>Единицы не важны, лишь бы они были одинаковые: 6 кг от 8 кг это те же 75%, что и 12 от 16.</p>
+
+<h2 id="zmina">На сколько процентов одно число больше другого</h2>
+<p>Изменение считают от того, что было: <code>(стало − было) ÷ было × 100</code>. Зарплата выросла с 20 000 до 23 000 грн: (23 000 − 20 000) ÷ 20 000 × 100 = 15%.</p>
+<p>От того, с чем сравнивают, зависит ответ. 100 больше 80 на 25%, потому что разницу 20 делят на 80. А 80 меньше 100 на 20%, потому что ту же разницу делят на 100.</p>
+<p>Поэтому +10% и −10% не возвращают назад: 1 000 + 10% = 1 100, а 1 100 − 10% = 990. Чтобы вернуться с 1 100 к 1 000, нужно отнять 9,09%. Калькулятор показывает это число в строке «Чтобы вернуться назад».</p>
+
+<h2 id="znyzhka">Как узнать цену до скидки</h2>
+<p>Цена со скидкой 15% это 85% старой цены. Поэтому <code>цена до скидки = цена со скидкой ÷ (1 − скидка ÷ 100)</code>. Товар за 850 грн со скидкой 15%: 850 ÷ 0,85 = 1 000 грн, скидка 150 грн.</p>
+<p>Частая ошибка: прибавить 15% к 850 грн. Получится 977,50 грн, потому что 15% считают от новой, меньшей цены. Настоящая старая цена на 22,50 грн больше.</p>
+
+<h2 id="tablytsia">Процент от суммы: таблица</h2>
+<p>Нажмите на сумму, чтобы открыть её в калькуляторе.</p>
+<div class="panel table-panel scroll">
+<table class="data" id="ref-table">
+  <tr><th>Сумма</th><th>5%</th><th>10%</th><th>15%</th><th>20%</th><th>25%</th><th>50%</th></tr>
+</table>
+</div>
+
+<h2 id="excel">Формулы процентов для Excel и Google Таблиц</h2>
+<p>Первое число в ячейке A1, второе в B1. Процент в B1 пишите обычным числом: 15, а не 15%.</p>
+<div class="panel table-panel scroll">
+<table class="data">
+  <tr><th>Что нужно</th><th>Формула</th></tr>
+  <tr><td>Процент от числа</td><td><code>=A1*B1/100</code></td></tr>
+  <tr><td>Число плюс процент</td><td><code>=A1*(1+B1/100)</code></td></tr>
+  <tr><td>Число минус процент</td><td><code>=A1*(1-B1/100)</code></td></tr>
+  <tr><td>Сколько % составляет A1 от B1</td><td><code>=A1/B1*100</code></td></tr>
+  <tr><td>На сколько % изменилось с A1 до B1</td><td><code>=(B1-A1)/A1*100</code></td></tr>
+  <tr><td>Цена до скидки B1%</td><td><code>=A1/(1-B1/100)</code></td></tr>
+</table>
+</div>
+<p>Можно писать и со знаком процента: <code>=A1*15%</code> даёт то же, что <code>=A1*15/100</code>. Чтобы округлить до копейки, оберните формулу: <code>=ROUND(A1*B1/100;2)</code>. Если таблица настроена на английский язык, вместо точки с запятой пишите запятую: <code>=ROUND(A1*B1/100,2)</code>.</p>
+<p>Калькулятор показывает до двух знаков после запятой. Процент от суммы в гривнах округляйте до копейки, как это делают банки и магазины.</p>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const form = $("calc");
+
+  // Numbers as people write them: no trailing zeros, up to 2 decimals (4 for tiny values such as 0,0125%).
+  const nf = (v) => {
+    const d = v !== 0 && Math.abs(v) < 1 ? 4 : 2;
+    return Number(v).toLocaleString("uk-UA", { maximumFractionDigits: d });
+  };
+  const pct = (v) => nf(v) + "%";
+  const sign = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + pct(Math.abs(v));
+
+  // The four questions. Every function returns the answer or null when it can't be counted (division by zero).
+  const F = {
+    of: (p, n) => n * p / 100,
+    share: (a, b) => (b === 0 ? null : a / b * 100),
+    chg: (a, b) => (a === 0 ? null : (b - a) / a * 100),
+    back: (price, d) => (d >= 100 ? null : price / (1 - d / 100)),
+  };
+
+  let mode = null;
+  const LEGEND = { of: "Процент от числа", share: "Какую долю составляет число", chg: "Как изменилось число", back: "Цена и скидка" };
+
+  function calc() {
+    const m = R.radio("m") || "of";
+    if (m !== mode) {
+      mode = m;
+      document.querySelectorAll(".mode").forEach((el) => { el.hidden = el.dataset.m !== m; });
+      $("m-legend").textContent = LEGEND[m];
+    }
+    const rows = [], wi = [], notes = [];
+    let label = "", big = "—", ctx = "", xl = "", xl2 = "";
+
+    if (m === "of") {
+      const p = R.num("of_p"), n = R.num("of_n"), v = F.of(p, n);
+      label = `${pct(p)} от ${nf(n)}`;
+      big = nf(v);
+      ctx = `${nf(n)} × ${nf(p)} ÷ 100 = ${nf(v)}`;
+      rows.push([`${nf(n)} + ${pct(p)}`, nf(n + v)]);
+      if (p <= 100) rows.push([`${nf(n)} − ${pct(p)}`, nf(n - v)]);
+      xl = `=A1*${nf(p)}%`; xl2 = `Число ${nf(n)} в ячейке A1. Или =A1*B1/100, если ${nf(p)} стоит в B1.`;
+      [5, 10, 20, 25, 50].filter((x) => x !== p).slice(0, 3).forEach((x) => wi.push([`${x}% от ${nf(n)}`, nf(F.of(x, n)), { of_p: x }]));
+      document.querySelectorAll("#of-chips .chip").forEach((b) => b.classList.toggle("on", +b.dataset.v === p));
+      if (p > 100) notes.push(`Процент больше 100: результат больше самого числа. ${pct(p)} от ${nf(n)} это ${nf(n)} × ${nf(p / 100)}.`);
+    } else if (m === "share") {
+      const a = R.num("sh_a"), b = R.num("sh_b"), v = F.share(a, b);
+      label = `${nf(a)} от ${nf(b)}`;
+      if (v === null) { ctx = "На ноль делить нельзя: введите второе число больше 0"; }
+      else {
+        big = pct(v);
+        ctx = `${nf(a)} ÷ ${nf(b)} × 100 = ${pct(v)}`;
+        if (a <= b) rows.push([`Остаток до ${nf(b)}`, `${nf(b - a)} (${pct(100 - v)})`]);
+        else rows.push([`Больше ${nf(b)} на`, `${nf(a - b)} (${pct(v - 100)})`]);
+        rows.push(["Доля дробью", nf(a / b)]);
+        wi.push([`А сколько % составляет ${nf(b)} от ${nf(a)}`, a ? pct(F.share(b, a)) : "—", { sh_a: b, sh_b: a }]);
+      }
+      xl = "=A1/B1*100"; xl2 = `${nf(a)} в ячейке A1, ${nf(b)} в B1. Или =A1/B1 и формат ячейки «Процентный».`;
+    } else if (m === "chg") {
+      const a = R.num("ch_a"), b = R.num("ch_b"), v = F.chg(a, b);
+      label = `Изменение с ${nf(a)} до ${nf(b)}`;
+      if (v === null) { ctx = "От нуля процент изменения не считается: введите «Было» больше 0"; }
+      else {
+        big = sign(v);
+        ctx = `(${nf(b)} − ${nf(a)}) ÷ ${nf(a)} × 100 = ${sign(v)}. ${v > 0 ? `Выросло на ${pct(v)}` : v < 0 ? `Уменьшилось на ${pct(-v)}` : "Не изменилось"}`;
+        rows.push(["Разница", (b - a > 0 ? "+" : b - a < 0 ? "−" : "") + nf(Math.abs(b - a))]);
+        rows.push([`${nf(b)} от ${nf(a)}`, pct(b / a * 100)]);
+        if (b > 0 && v !== 0) rows.push([`Чтобы вернуться назад к ${nf(a)}`, sign(F.chg(b, a))]);
+      }
+      xl = "=(B1-A1)/A1*100"; xl2 = `«Было» ${nf(a)} в ячейке A1, «стало» ${nf(b)} в B1.`;
+    } else {
+      const p = R.num("bk_p"), d = R.num("bk_d"), v = F.back(p, d);
+      label = `Цена до скидки ${pct(d)}`;
+      big = R.money(v);
+      ctx = `${nf(p)} ÷ (1 − ${nf(d)} ÷ 100) = ${nf(Math.round(v * 100) / 100)}`;
+      rows.push(["Скидка в гривнах", R.money(v - p)]);
+      rows.push([`Не так: ${nf(p)} + ${pct(d)}`, R.money(p * (1 + d / 100))]);
+      xl = `=A1/(1-${nf(d)}/100)`; xl2 = `Цена со скидкой ${nf(p)} в ячейке A1.`;
+      if (d >= 50) notes.push(`Скидка ${pct(d)}: старая цена = новая × ${nf(100 / (100 - d))}. Проверьте, что это скидка от цены, а не «вторая вещь за полцены».`);
+    }
+
+    $("r-label").textContent = label;
+    $("r-big").textContent = big;
+    $("r-ctx").textContent = ctx;
+    $("r-dl").innerHTML = rows.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join("");
+    $("r-xl").textContent = xl;
+    $("r-xl2").textContent = xl2;
+    $("r-note").innerHTML = notes.map((t) => `<div class="note info">${t}</div>`).join("");
+
+    const wbox = $("r-whatif");
+    wbox.hidden = !wi.length;
+    wbox.querySelector("ul").innerHTML = wi.map(([l, t], k) => `<li><button type="button" class="linkish" data-k="${k}">${l}</button><span>${t}</span></li>`).join("");
+    wbox.onclick = (e) => {
+      const b = e.target.closest("button[data-k]");
+      if (!b) return;
+      const set = wi[b.dataset.k][2];
+      for (const id in set) $(id).value = String(set[id]).replace(".", ",");
+      form.dispatchEvent(new Event("input"));
+    };
+  }
+
+  // Reference table: common percents of common sums, each sum opens in the calculator.
+  const tbl = $("ref-table");
+  [100, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000].forEach((s) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><a href="#m=of&of_p=15&of_n=${s}" data-load>${R.fmt(s)}</a></td>` + [5, 10, 15, 20, 25, 50].map((p) => `<td>${nf(F.of(p, s))}</td>`).join("");
+    tbl.appendChild(tr);
+  });
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#m="]');
+    if (!a) return;
+    e.preventDefault();
+    history.replaceState(null, "", a.getAttribute("href"));
+    R.restore(form);
+    form.dispatchEvent(new Event("input"));
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  $("of-chips").addEventListener("click", (e) => {
+    const b = e.target.closest(".chip");
+    if (!b) return;
+    $("of_p").value = b.dataset.v;
+    form.dispatchEvent(new Event("input"));
+  });
+  $("copy-xl").addEventListener("click", async () => {
+    const b = $("copy-xl"), t = $("r-xl").textContent;
+    try { await navigator.clipboard.writeText(t); b.textContent = "Скопировано"; setTimeout(() => { b.textContent = "Скопировать формулу"; }, 2200); }
+    catch (e) { prompt("Скопируйте формулу:", t); }
+  });
+  R.bind(form, calc);
+})();
+</script>

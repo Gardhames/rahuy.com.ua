@@ -1,4 +1,4 @@
-status: researching — 2026-12-23 (demand + rules from 4 secondary sources; OPEN before build: tax base for goods over 2 000 € (excess vs whole sum), conditions list, ФОП limit rule — need the text of Закон № 4903-IX / ст. 178-1 ПКУ or a ДПС explanation; NBU EUR rate of 01.01.2027)
+status: researching — 2026-12-24 (two official ДПС pages read: 2 000 € excluded from income, NBU rate of 1 January, 10% up to 834 МЗП and 23% above, 7 conditions, operator = tax agent. STILL OPEN: military levy (only 7eminar/iFin say none), ФОП withholding, used-goods-only (iFin) vs any goods (ДПС wording); NBU EUR rate of 01.01.2027 — set by NBU on 31.12)
 
 # Податок на OLX з 2027 року: калькулятор «скільки утримає платформа»
 
@@ -30,6 +30,28 @@ OPEN:
 3. Used goods only, or any goods (S1/S3 vs S4).
 zakon.rada.gov.ua is closed to automated reading → look for tax.gov.ua / ЗІР answers in January.
 
+## 3a. Official check 2026-12-24 (ДПС news pages, read via fetch)
+D1 = https://tax.gov.ua/media-tsentr/novini/1064135.html («Продажі через цифрові платформи: як визначатиметься сума податку», 30.10.2026)
+D2 = https://tax.gov.ua/media-tsentr/novini/1064997.html (03.11.2026)
+- Start: «Оподаткування доходів, отриманих через цифрові платформи, за новими правилами розпочнеться 1 січня 2027 року» (D1).
+- Goods: «Дохід до 2 000 євро на рік від продажу товарів – не включається до загального оподатковуваного доходу» (D2);
+  ДПС assesses tax itself when goods income «через кілька цифрових платформ сукупно перевищує 2 000 євро за календарний рік» (D1).
+  → OPEN 1 effectively closed: the first 2 000 € are excluded, so only the excess is income (7eminar 27092 says the same:
+  «сума перевищення обкладається за ставкою 10%»). Phrase on the page: «податок рахують з суми понад 2 000 €».
+- Rate of conversion: «Ліміт визначається в гривнях за офіційним курсом НБУ на 1 січня відповідного року» (D2).
+- 10% within «річного порогу» of 834 МЗП on 1 January; «Ставка 23% – застосовується до суми перевищення зазначеного порогу» (D2).
+  2027: 834 × 9 546 = 7 961 364 грн (МЗП from Закон № 5119-IX, published 24.12.2026).
+- Seven conditions for 10% (D2): resident; account in a Ukrainian bank / licensed payment provider given to each operator;
+  settlements only through that account; not under sanctions; no employees; no excise goods; (7eminar adds: operator registered).
+  Breaking them → loses 10%, files the annual declaration and pays itself (D2).
+- Tax agent = platform operator (D2). Timing (7eminar 27092 only): by the 30th of the next month.
+- Not in the ДПС pages: military levy (7eminar 27092: not charged on special-rate ПДФО, п. 167.6 ref; iFin: «військовий збір …
+  додатково не сплачується» — find the ДПС sentence or the ПКУ subsection 10 rule before printing «без військового збору»);
+  ФОП withholding (7eminar: register on the platform as ФОП/самозайнята особа so the operator does not withhold; iFin: not
+  automatic) → page says «ФОП платить за своєю групою» + link to the FOP calculator, no promise about the platform's behaviour.
+- Used goods only (iFin) vs any goods (ДПС D1/D2 say «продажу товарів»): follow ДПС wording; add the 7eminar point that buying
+  for resale is business activity.
+
 ## 4. Inputs
 Seg «товари | послуги, таксі, доставка | оренда»; income for the year in грн; other platforms' income; result: tax, on hand, how much is left of the 2 000 €. What-if: ФОП group 2 / 3 (our FOP calculator's figures).
 
@@ -37,6 +59,11 @@ Seg «товари | послуги, таксі, доставка | оренда
 1. Services 120 000 грн a year → 12 000 грн. Compare ФОП group 2: 4 963,92 × 12 = 59 567,04 грн.
 2. Break-even with group 2: 59 567,04 ÷ 0,10 = 595 670 грн a year.
 3. Goods 800 + 900 + 700 = 2 400 €: excess 400 € → 40 € if the excess rule is confirmed (S1 example, tax computed by us).
+
+Node check 2026-12-24: goods 2 400 € a year → 400 € above the limit → 40 € tax; at an assumed 45 грн/€ (NOT the real 01.01.2027
+rate) 400 × 45 = 18 000 грн, tax 1 800 грн. Services 120 000 грн → 12 000 грн, on hand 108 000 грн. Threshold 7 961 364 грн:
+income 8 000 000 → 10% × 7 961 364 = 796 136,40 + 23% × 38 636 = 8 886,28 → 805 022,68 грн.
+Build plan: early January, after the NBU rate of 1 January is published (bank.gov.ua) and one more ДПС check on the military levy.
 
 ## 6. Telegram idea
 «З 1 січня OLX утримує податок: що з продажем старої коляски» — only after OPEN 1 is closed.

@@ -8,7 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import http from "node:http";
-import { ROOT, playwright } from "./lib.mjs";
+import { ROOT, playwright, yearText } from "./lib.mjs";
 
 const DOCS = process.env.DOCS ? path.resolve(process.env.DOCS) : path.join(ROOT, "docs");
 const RU = path.join(ROOT, "src", "ru", "pages");
@@ -109,6 +109,7 @@ for (const slug of slugs) {
   if (info.ukLinks.length) warns.push(`ru/${p}: links that leave /ru/: ${info.ukLinks.slice(0, 5).join(", ")}`);
   // home tile teaser = what the Russian page shows by default (same rule as test.mjs for the Ukrainian pages)
   const meta = JSON.parse(fs.readFileSync(path.join(RU, (slug || "index") + ".html"), "utf8").match(/^<!--meta\s*([\s\S]*?)-->/)[1]);
+  if (meta.teaser) meta.teaser = yearText(meta.teaser);
   if (meta.teaser && meta.card) {
     const res = await page.evaluate(() => document.querySelector(".result")?.innerText || "");
     const want = (meta.teaser.split(/[:=]/).pop().match(/\d[\d\s\u00a0]*(,\d+)?/g) || []).map((n) => n.replace(/[\s\u00a0]/g, ""));

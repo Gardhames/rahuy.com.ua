@@ -1,4 +1,4 @@
-status: ready — 2026-12-23 (competitors checked, build decision: yes; no legal figures needed; examples node-checked 2026-12-20)
+status: built — 2026-12-24 (released as /kalkulyator-vidsotkiv/ + /ru/; four modes in a 2×2 seg, ± rows, «Щоб повернутися назад», ціна до знижки + the «+15%» mistake, Excel formula with copy, table 100–100 000 × 5–50%, 6 test cases)
 
 # Калькулятор відсотків (відсоток від числа, яку частку становить, на скільки % змінилось)
 

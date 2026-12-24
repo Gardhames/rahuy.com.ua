@@ -21,6 +21,11 @@ function readPages(dir = path.join(SRC, "pages")) {
     let meta;
     try { meta = JSON.parse(m[1]); } catch (e) { throw new Error(`Bad meta JSON in ${f}: ${e.message}`); }
     for (const k of ["title", "description"]) if (!meta[k]) throw new Error(`${f}: missing meta.${k}`);
+    // meta.teaser {"2026": "...", "2027": "..."}: the year's default result (same rule as yearText in scripts/lib.mjs)
+    if (meta.teaser && typeof meta.teaser === "object") {
+      const ks = Object.keys(meta.teaser).sort(), y = new Date().getFullYear();
+      meta.teaser = meta.teaser[ks.filter((k) => +k <= y).pop() || ks[0]];
+    }
     const slug = f === "index.html" ? "" : f.replace(/\.html$/, "");
     return { file: f, slug, meta, body: raw.slice(m[0].length) };
   });
@@ -39,6 +44,7 @@ const ICONS = {
   tariff: '<path d="M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9z"/><circle cx="8.5" cy="8.5" r="1.4"/><path d="M11 14.5l3-3"/>',
   fuel: '<path d="M4.5 20.5V5A1.5 1.5 0 0 1 6 3.5h6A1.5 1.5 0 0 1 13.5 5v15.5"/><path d="M3 20.5h12"/><path d="M7 7h4v3.5H7z"/><path d="M13.5 9.5h1.5a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 0 3 0V8.5l-2.5-2.5"/>',
   percent: '<path d="M18.5 5.5l-13 13"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
+  ratio: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12h8.5"/><path d="M12 12l6 6"/>',
   plug: '<path d="M9 3v5M15 3v5"/><path d="M6.5 8h11v3a5.5 5.5 0 0 1-11 0z"/><path d="M12 16.5V21"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
   deposit: '<ellipse cx="10" cy="6" rx="6" ry="2.5"/><path d="M4 6v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V6"/><path d="M4 10v4c0 1.4 2.7 2.5 6 2.5"/><path d="M4 14v4c0 1.4 2.7 2.5 6 2.5"/><path d="M17.5 21v-7.5M14.8 16.2l2.7-2.7 2.7 2.7"/>',
@@ -356,7 +362,7 @@ function ratesHtml(RATES, key) {
   const a = RATES[ys[ys.length - 2]], b = RATES[ys[ys.length - 1]];
   const f = (v, d = 0) => new Intl.NumberFormat("uk-UA", { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
   if (key === "status") return b.inForce
-    ? `<p class="note info">${esc(b.law)} ${tr("опубліковано, суми діють з 1 січня", "опубликован, суммы действуют с 1 января")} ${b.year}${b.url ? `: <a href="${b.url}" rel="noopener">${tr("текст закону", "текст закона")}</a>` : ""}.</p>`
+    ? `<p class="note info">${tr(esc(b.law), `<span lang="uk">${esc(b.law)}</span>`)} ${tr("опубліковано, суми діють з 1 січня", "опубликован, суммы действуют с 1 января")} ${b.year}${b.url ? `: <a href="${b.url}" rel="noopener">${tr("текст закону", "текст закона")}</a>` : ""}.</p>`
     : `<p class="note info">${esc(tr(b.note || "", b.note_ru || b.note || ""))} ${tr("Тоді додамо сюди посилання на текст.", "Тогда добавим сюда ссылку на текст.")}</p>`;
   const rows = [
     [tr("Мінімальна зарплата", "Минимальная зарплата"), (r) => r.mzp, 0],

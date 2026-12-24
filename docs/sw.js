@@ -2,8 +2,8 @@
 // without it. Pages: network first (fresh when online); with no answer in 3.5 s or no network, the saved copy.
 // Files with ?v= in the address (styles, scripts) and fonts/icons: cache first, they never change under one address.
 // build.mjs fills in the cache version and the list of files to save on install.
-const CACHE = "rahuy-5b23bb447e";
-const PRECACHE = ["/","/vytrata-palyva-heneratora/","/potuzhnist-invertora/","/akumulyator-invertor/","/router-vid-poverbanka/","/ru/","/ru/vytrata-palyva-heneratora/","/ru/potuzhnist-invertora/","/ru/akumulyator-invertor/","/ru/router-vid-poverbanka/","/offline.html","/style.css?v=274c0cfb","/calc.js?v=af06ccc6","/site.js?v=01d56e9e","/favicon.svg","/golos-text.woff2","/unbounded.woff2"];
+const CACHE = "rahuy-9c1fe9f60a";
+const PRECACHE = ["/","/vytrata-palyva-heneratora/","/potuzhnist-invertora/","/akumulyator-invertor/","/router-vid-poverbanka/","/ru/","/ru/vytrata-palyva-heneratora/","/ru/potuzhnist-invertora/","/ru/akumulyator-invertor/","/ru/router-vid-poverbanka/","/offline.html","/style.css?v=09f50288","/calc.js?v=af06ccc6","/site.js?v=01d56e9e","/favicon.svg","/golos-text.woff2","/unbounded.woff2"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));

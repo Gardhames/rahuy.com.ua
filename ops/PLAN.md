@@ -78,6 +78,12 @@ Everything is prepared; one data change turns it on. EVERY daily run until done:
    rates.json inForce is still false: publication is not confirmed. zakon.rada.gov.ua is closed to automated reading, so look for
    news «опубліковано в Голосі України» / a published date on the Rada card. THEN: inForce = true + url https://zakon.rada.gov.ua/laws/show/5119-20.
    MUST happen before 2027-01-01, otherwise salary/FOP/alimony keep 2026 as the default year.
+   DONE 2026-12-24: published in «Голос України» 24.12.2026 (golos.com.ua/article/394015 in its «Закони» section, PDF z-5119-ix.pdf;
+   Rada card: «Закон підписано», «Розсилання акта» 23.12). rates.json 2027 inForce = true, url zakon.rada.gov.ua/laws/show/5119-20.
+   Page texts (FOP, salary, alimony, «Що зміниться») say «опубліковано 24 грудня». Simulated 2 Jan 2027: FOP default 5 100,12
+   (3 група 50 000), salary 15 400 and alimony 3 850 unchanged, no notes, no JS errors.
+   meta.teaser may now be {"2026": …, "2027": …} (build.mjs + scripts/lib.mjs yearText): FOP uses it, so tests stay green on 1 January.
+   JANUARY: regenerate og cards for FOP (shows 4 902,34) and salary after the default year switches (node scripts/og.mjs <slug>).
    Other 2027 changes: FOP mandatory VAT = only bill № 16307 (from 01.01.2028, not adopted); platforms tax № 4903-IX = own research file.
    Status 2026-12-22: still not signed (news search: only «Рада ухвалила» 10.12; dtkt 17.12 articles still say «ухвалила»).
    Status 2026-12-20: still not signed (news search: only «Рада ухвалила» 10.12, KMU «Парламент ухвалив»).
@@ -121,7 +127,11 @@ Next, one per daily run, each only after an autocomplete demand check and with s
       other share | fixed sum; floor 50% ПМ per child, cap 10 ПМ (order only), 70% withholding cap → debt. ПМ for children in
       rates.json (kid6, kid18), switches with the year. Title already has 2026 і 2027. Ideas: indexation (monthly CPI), пеня.
 - [ ] податок на OLX / цифрові платформи з 01.01.2027 — ops/research/podatok-olx-2027.md (researching 12-23; three open rules)
-- [ ] NEXT: калькулятор відсотків — ops/research/kalkulyator-vidsotkiv.md (READY 12-23, decision: build)
+- [x] калькулятор відсотків — `kalkulyator-vidsotkiv`, released 2026-12-24 (+ /ru/): 4 modes (X% від числа ± ; скільки % становить;
+      на скільки % змінилось + «щоб повернутися назад»; ціна до знижки + the «+15%» mistake), Excel formula with copy, table,
+      6 test cases. New icon «ratio», CSS .seg-2 / .pair. TG post 12-27. Ideas: «складні проценти» (→ deposit), «відсоток від суми нова пошта» (needs NP tariff source).
+- [ ] NEXT: податок на OLX — build in early January after the NBU EUR rate of 01.01.2027 (research 12-24: ДПС pages D1/D2 close the 2 000 € rule;
+      military levy and ФОП withholding still need a primary sentence). Other candidates: розмитнення авто; індексація аліментів.
 - [x] витрата пального генератора — `vytrata-palyva-heneratora`, released 2026-12-12 (fuel line a×rated + b×load fitted to 14 makers'
       run-time-per-tank specs, ±30% range, own passport/measured figure rescales, what-if other type / smaller size, table 2–10 kW).
       Not in the light journey (alternative, not a step). MUST-DO monthly: fuel prices in src/data/tariffs.json "fuel" (A-95 / ДП

@@ -444,3 +444,24 @@
 - Telegram: 12-23 «Що зміниться у 2027» (moved up), 12-24 child care, 12-26 maternity, 12-28 deposit, 12-29 hot water (moved from
   12-23), 12-30 fridge, NEW 2027-01-02 minimum alimony.
 - Next: FIRST check publication of № 5119-IX → inForce = true (before 1 January); then the percent calculator.
+
+## 2026-12-24 — daily run: 2027 budget law published → 2027 rates in force; percent calculator; research (OLX tax)
+- No metrics (Claude Duet's job).
+- 2027 BUDGET PUBLISHED: «Голос України» 24.12.2026, Закон № 5119-IX (golos.com.ua/article/394015, listed in its «Закони» section).
+  rates.json 2027 inForce = true (url zakon.rada.gov.ua/laws/show/5119-20). Effects: salary + FOP offer 2027 in «Для порівняння» now,
+  from 1 January everything counts with 2027 rates by default; FOP 2027 payments lost the «≈»; status line on «Що зміниться у 2027»
+  now «опубліковано…» with the law link (law name marked lang="uk" on /ru/). Texts on FOP, salary, alimony, «Що зміниться» (+ /ru/)
+  updated, changelog entries added. Simulated 2 Jan 2027 in the browser: FOP default 5 100,12, salary 15 400, alimony 3 850, no notes.
+- Tests would have failed on 1 January (FOP home teaser 4 902,34 vs the new default): meta.teaser can now hold one text per year
+  (build.mjs, scripts/lib.mjs yearText, ru-parity). FOP has {"2026": 4 902,34, "2027": 5 100,12}.
+- NEW: /kalkulyator-vidsotkiv/ «Калькулятор відсотків онлайн: відсоток від числа і суми» + /ru/. Four modes (2×2 seg), formula with the
+  user's numbers, Excel formula + copy, what-if, «щоб повернутися назад», discount mistake, tables (частка examples from autocomplete,
+  5–50% of 100–100 000). 6 test cases (78 OK), ru-parity OK (20 pages), ui-audit: new page 28 targets on the phone's first screen,
+  «Що зміниться» +1 (law link) → reference saved; PDF one page, og card, no console errors (beacon only), no sideways scroll at 390 px.
+- Search-demand audit: snapshot 2026-12-24.json, tail churn only, no title changes; registry last_check 12-24, percent page added.
+- Research (step 2a): podatok-olx-2027.md — two ДПС pages (30.10 and 03.11.2026) close the 2 000 € rule (only the excess counts),
+  NBU rate of 1 January, 10%/23% split, conditions, operator = tax agent. Still open: military levy, ФОП withholding. Build in January
+  after the NBU EUR rate of 01.01.2027. Percent research → built.
+- Telegram: 12-24 child care (due tonight), 12-26 maternity, NEW 12-27 percent («+10% і −10%»), 12-28 deposit, 12-29 hot water, 12-30 fridge,
+  2027-01-02 alimony.
+- Next: OLX tax page prep (watch ДПС for the military levy); January switch content (titles 2026 → 2027, og cards for FOP/salary).

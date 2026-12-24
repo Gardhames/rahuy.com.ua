@@ -33,11 +33,21 @@ export function serveDocs() {
   return new Promise((resolve) => server.listen(0, () => resolve({ server, base: `http://localhost:${server.address().port}` })));
 }
 
+// meta.teaser may be {"2026": "...", "2027": "..."} when the default result changes with the year (rates.json):
+// the text for the latest year not after the current one (same clock as R.rates() in the page), else the first.
+export function yearText(v, year = new Date().getFullYear()) {
+  if (!v || typeof v !== "object") return v;
+  const ks = Object.keys(v).sort();
+  return v[ks.filter((k) => +k <= year).pop() || ks[0]];
+}
+
 export function readPages() {
   return fs.readdirSync(path.join(ROOT, "src", "pages")).filter((f) => f.endsWith(".html")).map((f) => {
     const raw = fs.readFileSync(path.join(ROOT, "src", "pages", f), "utf8");
     const slug = f.replace(/\.html$/, "");
-    return { slug: slug === "index" ? "" : slug, meta: JSON.parse(raw.match(/^<!--meta\s*([\s\S]*?)-->/)[1]) };
+    const meta = JSON.parse(raw.match(/^<!--meta\s*([\s\S]*?)-->/)[1]);
+    if (meta.teaser) meta.teaser = yearText(meta.teaser);
+    return { slug: slug === "index" ? "" : slug, meta };
   });
 }
 
