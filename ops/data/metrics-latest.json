@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T13:32:48.076Z",
+ "generated_at": "2026-12-25T15:08:45.456Z",
  "sources": {
   "gsc": {
    "range": {
@@ -2462,9 +2462,7 @@
      "lastCrawl": "2026-12-22T16:32:42Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/kalkulyator-fop/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/kalkulyator-komunalnykh-posluh/",
@@ -2524,9 +2522,7 @@
      "lastCrawl": "2026-12-22T23:18:04Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/kredyt-rozstrochka/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/potuzhnist-invertora/",
@@ -2535,7 +2531,9 @@
      "lastCrawl": "2026-12-22T23:07:59Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/potuzhnist-invertora/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/pro-sait/",
@@ -2584,9 +2582,7 @@
      "lastCrawl": "2026-12-24T01:35:18Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/taryfy-komunalni-posluhy/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/vytrata-palyva-heneratora/",
@@ -2595,7 +2591,9 @@
      "lastCrawl": "2026-12-22T04:43:08Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/vytrata-palyva-heneratora/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/zarplata-na-ruky/",
@@ -2624,7 +2622,9 @@
      "lastCrawl": "2026-12-17T12:32:36Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/ru/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/ru/kalkulyator-alimentiv/",
@@ -2642,7 +2642,9 @@
      "lastCrawl": "2026-12-19T16:17:20Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/ru/kalkulyator-dekretnykh/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/ru/kalkulyator-depozytu/",
@@ -2660,7 +2662,9 @@
      "lastCrawl": "2026-12-17T14:13:21Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/ru/kalkulyator-fop/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/ru/kalkulyator-komunalnykh-posluh/",
@@ -2755,9 +2759,7 @@
      "lastCrawl": "2026-12-18T04:52:18Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/ru/router-vid-poverbanka/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/ru/shcho-zminytsia-2027/",
@@ -2818,36 +2820,27 @@
    "site": "rahuy.com.ua",
    "countries": [
     {
-     "count": 410,
+     "count": 320,
      "dimensions": {
       "countryName": "UA"
      },
      "sum": {
-      "visits": 90
+      "visits": 30
      }
     },
     {
-     "count": 120,
+     "count": 60,
      "dimensions": {
       "countryName": "US"
      },
      "sum": {
-      "visits": 120
+      "visits": 60
      }
     },
     {
      "count": 10,
      "dimensions": {
-      "countryName": "NL"
-     },
-     "sum": {
-      "visits": 10
-     }
-    },
-    {
-     "count": 10,
-     "dimensions": {
-      "countryName": "DE"
+      "countryName": "FR"
      },
      "sum": {
       "visits": 10
@@ -2856,21 +2849,21 @@
    ],
    "daily": [
     {
-     "count": 110,
+     "count": 40,
      "dimensions": {
       "date": "2026-12-06"
      },
      "sum": {
-      "visits": 60
+      "visits": 20
      }
     },
     {
-     "count": 110,
+     "count": 70,
      "dimensions": {
       "date": "2026-12-07"
      },
      "sum": {
-      "visits": 40
+      "visits": 10
      }
     },
     {
@@ -2883,21 +2876,12 @@
      }
     },
     {
-     "count": 30,
-     "dimensions": {
-      "date": "2026-12-09"
-     },
-     "sum": {
-      "visits": 30
-     }
-    },
-    {
-     "count": 120,
+     "count": 130,
      "dimensions": {
       "date": "2026-12-10"
      },
      "sum": {
-      "visits": 80
+      "visits": 60
      }
     },
     {
@@ -2910,30 +2894,21 @@
      }
     },
     {
-     "count": 10,
+     "count": 20,
      "dimensions": {
-      "date": "2026-12-13"
+      "date": "2026-12-12"
      },
      "sum": {
       "visits": 10
      }
     },
     {
-     "count": 10,
-     "dimensions": {
-      "date": "2026-12-15"
-     },
-     "sum": {
-      "visits": 0
-     }
-    },
-    {
-     "count": 50,
+     "count": 20,
      "dimensions": {
       "date": "2026-12-16"
      },
      "sum": {
-      "visits": 10
+      "visits": 0
      }
     },
     {
@@ -2948,18 +2923,18 @@
    ],
    "devices": [
     {
-     "count": 310,
+     "count": 260,
      "dimensions": {
-      "deviceType": "desktop"
+      "deviceType": "mobile"
      },
      "sum": {
-      "visits": 170
+      "visits": 40
      }
     },
     {
-     "count": 240,
+     "count": 130,
      "dimensions": {
-      "deviceType": "mobile"
+      "deviceType": "desktop"
      },
      "sum": {
       "visits": 60
@@ -2968,45 +2943,63 @@
    ],
    "pages": [
     {
-     "count": 220,
+     "count": 110,
      "dimensions": {
       "requestPath": "/"
-     },
-     "sum": {
-      "visits": 120
-     }
-    },
-    {
-     "count": 90,
-     "dimensions": {
-      "requestPath": "/zarplata-na-ruky/"
-     },
-     "sum": {
-      "visits": 0
-     }
-    },
-    {
-     "count": 90,
-     "dimensions": {
-      "requestPath": "/kalkulyator-fop/"
-     },
-     "sum": {
-      "visits": 30
-     }
-    },
-    {
-     "count": 60,
-     "dimensions": {
-      "requestPath": "/akumulyator-invertor/"
      },
      "sum": {
       "visits": 50
      }
     },
     {
+     "count": 100,
+     "dimensions": {
+      "requestPath": "/zarplata-na-ruky/"
+     },
+     "sum": {
+      "visits": 10
+     }
+    },
+    {
+     "count": 60,
+     "dimensions": {
+      "requestPath": "/kalkulyator-fop/"
+     },
+     "sum": {
+      "visits": 10
+     }
+    },
+    {
      "count": 30,
      "dimensions": {
-      "requestPath": "/potuzhnist-invertora/"
+      "requestPath": "/akumulyator-invertor/"
+     },
+     "sum": {
+      "visits": 0
+     }
+    },
+    {
+     "count": 20,
+     "dimensions": {
+      "requestPath": "/kalkulyator-komunalnykh-posluh/"
+     },
+     "sum": {
+      "visits": 10
+     }
+    },
+    {
+     "count": 20,
+     "dimensions": {
+      "requestPath": "/vytrata-palyva-heneratora/"
+     },
+     "sum": {
+      "visits": 0
+     }
+    },
+    {
+     "count": 20,
+     "dimensions": {
+      "requestPath": "/kredyt-rozstrochka/"
      },
      "sum": {
       "visits": 10
@@ -3024,34 +3017,7 @@
     {
      "count": 10,
      "dimensions": {
-      "requestPath": "/ru/vytrata-palyva-heneratora/"
-     },
-     "sum": {
-      "visits": 0
-     }
-    },
-    {
-     "count": 10,
-     "dimensions": {
-      "requestPath": "/vytrata-palyva-heneratora/"
-     },
-     "sum": {
-      "visits": 0
-     }
-    },
-    {
-     "count": 10,
-     "dimensions": {
-      "requestPath": "/takoi-nemaie/"
-     },
-     "sum": {
-      "visits": 10
-     }
-    },
-    {
-     "count": 10,
-     "dimensions": {
-      "requestPath": "/kredyt-rozstrochka/"
+      "requestPath": "/kalkulyator-pdv/"
      },
      "sum": {
       "visits": 0
@@ -3060,7 +3026,7 @@
    ],
    "refs": [
     {
-     "count": 320,
+     "count": 290,
      "dimensions": {
       "refererHost": "rahuy.com.ua"
      },
@@ -3069,12 +3035,12 @@
      }
     },
     {
-     "count": 230,
+     "count": 100,
      "dimensions": {
       "refererHost": ""
      },
      "sum": {
-      "visits": 230
+      "visits": 100
      }
     }
    ],
