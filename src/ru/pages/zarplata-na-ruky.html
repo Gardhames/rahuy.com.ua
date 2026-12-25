@@ -85,7 +85,7 @@
       <div class="unit"><input id="amount" type="text" autocomplete="off" inputmode="decimal" max="10000000" min="0" step="0.01" value="20000"><span>грн</span></div>
     </div>
     <div class="chips" id="presets" aria-label="Типичные суммы" style="margin:14px 0 0">
-      <button type="button" class="chip" data-v="8647">Минималка 8 647</button>
+      <button type="button" class="chip" id="chip-mzp" data-v="8647">Минималка 8 647</button>
       <button type="button" class="chip" data-v="15000">15 000</button>
       <button type="button" class="chip" data-v="25000">25 000</button>
       <button type="button" class="chip" data-v="40000">40 000</button>
@@ -298,6 +298,7 @@
     $("amount-label").textContent = dir === "gross" ? "Начисленная зарплата за месяц" : "Сколько хотите получить на руки";
     $("amount-tip").dataset.tip = dir === "gross" ? "Сумма из договора или приказа, до удержания налогов." : "Сумма, которая должна прийти на карту.";
     useYear(R.rates("year"));
+    const cm = $("chip-mzp"); cm.dataset.v = MIN_WAGE; cm.textContent = "Минималка " + R.fmt(MIN_WAGE);
     $("psp-tip").dataset.tip = `Льгота уменьшает НДФЛ, только если зарплата не больше ${R.fmt(PSP_LIMIT)} грн. Для родителей двух и более детей предел ${R.fmt(PSP_LIMIT)} грн на каждого ребёнка до 18 лет. Действует на одной работе, после вашего заявления работодателю.`;
     const amount = Math.max(0, R.num("amount"));
     const x = dir === "gross" ? fromGross(amount, pspType, kids) : fromNet(amount, pspType, kids);

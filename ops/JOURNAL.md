@@ -465,3 +465,20 @@
 - Telegram: 12-24 child care (due tonight), 12-26 maternity, NEW 12-27 percent («+10% і −10%»), 12-28 deposit, 12-29 hot water, 12-30 fridge,
   2027-01-02 alimony.
 - Next: OLX tax page prep (watch ДПС for the military levy); January switch content (titles 2026 → 2027, og cards for FOP/salary).
+
+## 2026-12-25 — daily run: ready for 1 January (year-aware chips/tips/tables), ДБЖ for a boiler, research (стаж, 3% річних)
+- No metrics (Claude Duet's job).
+- 1 January readiness: three places still showed 2026 numbers after the default year switches. Salary chip «Мінімалка 8 647»
+  now follows the year being calculated (9 546 from 1 January), FOP tip «Мінімальна база…» shows the year's minimum and maximum
+  base (9 546 / 190 920 in 2027), alimony table's first row = the default year's minimum wage. Same in /ru/. Simulated 2 Jan 2027
+  in the browser (uk + ru): chip 9 546 → 7 350,42, tip 2027, alimony row 9 546 → 1 947,50*, no console errors (beacon only), 390 px OK.
+  Still for January (cooldown ends 12-28 / 12-29): titles, H1, tables and texts «2026» on salary, FOP, vacation, sick pay, maternity.
+- /potuzhnist-invertora/ (+ /ru/): gas boiler FAQ now answers «ДБЖ (безперебійник) для котла» (pure sine, external battery); changelog.
+- /shcho-zminytsia-2027/ (+ /ru/): h2 «Мінімальна зарплата 2027 на руки: скільки лишиться» (new autocomplete phrasing).
+- Search-demand audit: snapshot 2026-12-25.json, only the 2027 phrasing above changed; no title changes; registry last_check 12-25.
+- Research (step 2a): NEW kalkulyator-stazhu.md (researching: strong demand; ст. 24 Закону 1058 confirmed, but the day-level rule —
+  both ends included, 30 days = month — has no primary source yet, so not built); NEW inflyatsiini-3-richnykh.md (idea: demand map,
+  list of rules to verify: ЦК 625, Supreme Court method, Держстат CPI, martial law).
+- Tests: build OK, test.mjs 78 OK, ru-parity OK (20 pages), ui-audit OK.
+- Telegram: queue 12-26 maternity, 12-27 percent, 12-28 deposit, 12-29 hot water, 12-30 fridge, 01-02 alimony, NEW 01-04 ДБЖ for a boiler.
+- Next: close стаж OPEN 1–2 (КМУ № 637, ПФУ explanations) → build; January switch texts after 12-28; OLX tax after the NBU rate of 01.01.

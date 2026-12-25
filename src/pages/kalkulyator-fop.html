@@ -159,7 +159,7 @@
       <div class="hint" id="esv-hint"></div>
     </div>
     <div class="field" id="esv-own" style="margin-top:14px" hidden>
-      <label for="esvb">З якої суми платити ЄСВ (на місяць) <button type="button" class="tip" aria-label="Навіщо платити більше" data-tip="Більший ЄСВ збільшує майбутню пенсію: вона залежить від суми, з якої сплачено внесок. Мінімальна база 8 647 грн, максимальна 172 940 грн (20 мінімальних зарплат). Стаж за місяць зараховується повністю вже з мінімального внеску.">i</button></label>
+      <label for="esvb">З якої суми платити ЄСВ (на місяць) <button type="button" class="tip" id="esvb-tip" aria-label="Навіщо платити більше" data-tip="Більший ЄСВ збільшує майбутню пенсію: вона залежить від суми, з якої сплачено внесок. Мінімальна база 8 647 грн, максимальна 172 940 грн (20 мінімальних зарплат). Стаж за місяць зараховується повністю вже з мінімального внеску.">i</button></label>
       <div class="unit" style="max-width:240px"><input id="esvb" type="text" autocomplete="off" inputmode="decimal" min="8647" max="172940" step="1" value="20000"><span>грн</span></div>
     </div>
   </details>
@@ -426,6 +426,7 @@
     if (g !== 3 && lastYear !== null && lastYear !== YR.year && Math.abs(R.num("ep") - (prevMax[g] || 0)) < 0.005) $("ep").value = EP_MAX[g];
     lastGroup = g; lastYear = YR.year;
     $("esvb").setAttribute("min", MZP); $("esvb").setAttribute("max", ESV_MAX_BASE);
+    $("esvb-tip").dataset.tip = `Більший ЄСВ збільшує майбутню пенсію: вона залежить від суми, з якої сплачено внесок. Мінімальна база ${R.fmt(MZP)} грн, максимальна ${R.fmt(ESV_MAX_BASE)} грн (20 мінімальних зарплат) у ${YR.year} році. Стаж за місяць зараховується повністю вже з мінімального внеску.`;
     $("ep-tip").dataset.tip = (g === 1
       ? `Ставку встановлює рада вашої громади: до 10% прожиткового мінімуму, тобто не більше ${R.fmt(EP_MAX[1], 2)} грн на місяць у ${YR.year} році.`
       : `Ставку встановлює рада вашої громади: до 20% мінімальної зарплати, тобто не більше ${R.fmt(EP_MAX[2], 2)} грн на місяць у ${YR.year} році.`) +

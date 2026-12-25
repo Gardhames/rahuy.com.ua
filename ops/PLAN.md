@@ -130,6 +130,10 @@ Next, one per daily run, each only after an autocomplete demand check and with s
 - [x] калькулятор відсотків — `kalkulyator-vidsotkiv`, released 2026-12-24 (+ /ru/): 4 modes (X% від числа ± ; скільки % становить;
       на скільки % змінилось + «щоб повернутися назад»; ціна до знижки + the «+15%» mistake), Excel formula with copy, table,
       6 test cases. New icon «ratio», CSS .seg-2 / .pair. TG post 12-27. Ideas: «складні проценти» (→ deposit), «відсоток від суми нова пошта» (needs NP tariff source).
+- [ ] стаж — ops/research/kalkulyator-stazhu.md (researching 12-25: strong demand, «калькулятор стажу по трудовій книжці»; day rule
+      unconfirmed). Then «3% річних та інфляційні» — ops/research/inflyatsiini-3-richnykh.md (idea).
+- [x] 1 January readiness (2026-12-25): salary chip, FOP ЄСВ-base tip, alimony table follow the year (simulated 02.01.2027).
+- [x] «ДБЖ для котла» phrasing on the inverter page (2026-12-25, FAQ).
 - [ ] NEXT: податок на OLX — build in early January after the NBU EUR rate of 01.01.2027 (research 12-24: ДПС pages D1/D2 close the 2 000 € rule;
       military levy and ФОП withholding still need a primary sentence). Other candidates: розмитнення авто; індексація аліментів.
 - [x] витрата пального генератора — `vytrata-palyva-heneratora`, released 2026-12-12 (fuel line a×rated + b×load fitted to 14 makers'
@@ -143,7 +147,7 @@ Next, one per daily run, each only after an autocomplete demand check and with s
       diagonal, духовка — only with maker data. Review: battery page fridge «в середньому 40–80 Вт» (default 60) vs labels
       29–37 W for new fridges — old fridges are higher; consider a note or a lower default with a source.
 - [x] Starlink Mini on the router page (2026-12-16): 30 W default (spec 25–40 W), USB-C PD 100 W note, table row, h2, FAQ, TG post 12-20.
-      Next small ones: Starlink rows on the battery calculator (DC 12–48 V input, 60 W rating); «ДБЖ для котла» phrasing on the inverter page.
+      Next small ones: Starlink rows on the battery calculator (DC 12–48 V input, 60 W rating) («ДБЖ для котла» done 12-25).
 - [x] Hot water tariffs by city — DONE 2026-12-20: taryfy section «Тариф на гарячу воду 2026» ({{tariffs:hot}}, sources {{tariffs:hot-sources}}) +
       auto-fill in komunalni (households only, towel-dryer checkbox for Kharkiv/Lviv), data src/data/tariffs.json "hotWater" (+ /ru/).
       MUST-DO: when martial law ends (moratorium = + 6 months) or a cancellation law appears, re-check every hot water price.

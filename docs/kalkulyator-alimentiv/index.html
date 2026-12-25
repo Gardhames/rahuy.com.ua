@@ -212,7 +212,7 @@
   // Reference table: wage before taxes × number of children aged 6–17, rates of the default year.
   const def = R.rates(), tbl = $("ref-table");
   $("ref-year").textContent = def.year;
-  [8647, 10000, 15000, 20000, 30000, 50000].forEach((s) => {
+  [def.mzp, 10000, 15000, 20000, 30000, 50000].forEach((s) => {
     const tr = document.createElement("tr");
     tr.innerHTML = `<td>${R.fmt(s)} грн</td>` + [1, 2, 3].map((n) => {
       const x = support({ amount: s, dir: "gross", k6: 0, k18: n, how: "order", rt: def });

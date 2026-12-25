@@ -85,7 +85,7 @@
       <div class="unit"><input id="amount" type="text" autocomplete="off" inputmode="decimal" max="10000000" min="0" step="0.01" value="20000"><span>грн</span></div>
     </div>
     <div class="chips" id="presets" aria-label="Типові суми" style="margin:14px 0 0">
-      <button type="button" class="chip" data-v="8647">Мінімалка 8 647</button>
+      <button type="button" class="chip" id="chip-mzp" data-v="8647">Мінімалка 8 647</button>
       <button type="button" class="chip" data-v="15000">15 000</button>
       <button type="button" class="chip" data-v="25000">25 000</button>
       <button type="button" class="chip" data-v="40000">40 000</button>
@@ -296,6 +296,7 @@
     $("amount-label").textContent = dir === "gross" ? "Нарахована зарплата за місяць" : "Скільки хочете отримати на руки";
     $("amount-tip").dataset.tip = dir === "gross" ? "Сума з договору чи наказу, до утримання податків." : "Сума, яка має прийти на картку.";
     useYear(R.rates("year"));
+    const cm = $("chip-mzp"); cm.dataset.v = MIN_WAGE; cm.textContent = "Мінімалка " + R.fmt(MIN_WAGE);
     $("psp-tip").dataset.tip = `Пільга зменшує ПДФО, тільки якщо зарплата не більша за ${R.fmt(PSP_LIMIT)} грн. Для батьків двох і більше дітей межа ${R.fmt(PSP_LIMIT)} грн на кожну дитину до 18 років. Діє на одній роботі, після вашої заяви роботодавцю.`;
     const amount = Math.max(0, R.num("amount"));
     const x = dir === "gross" ? fromGross(amount, pspType, kids) : fromNet(amount, pspType, kids);

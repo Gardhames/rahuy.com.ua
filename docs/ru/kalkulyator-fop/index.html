@@ -133,7 +133,7 @@
       <div class="hint" id="esv-hint"></div>
     </div>
     <div class="field" id="esv-own" style="margin-top:14px" hidden>
-      <label for="esvb">С какой суммы платить ЕСВ (в месяц) <button type="button" class="tip" aria-label="Зачем платить больше" data-tip="Больший ЕСВ увеличивает будущую пенсию: она зависит от суммы, с которой уплачен взнос. Минимальная база 8 647 грн, максимальная 172 940 грн (20 минимальных зарплат). Стаж за месяц засчитывается полностью уже с минимального взноса.">i</button></label>
+      <label for="esvb">С какой суммы платить ЕСВ (в месяц) <button type="button" class="tip" id="esvb-tip" aria-label="Зачем платить больше" data-tip="Больший ЕСВ увеличивает будущую пенсию: она зависит от суммы, с которой уплачен взнос. Минимальная база 8 647 грн, максимальная 172 940 грн (20 минимальных зарплат). Стаж за месяц засчитывается полностью уже с минимального взноса.">i</button></label>
       <div class="unit" style="max-width:240px"><input id="esvb" type="text" autocomplete="off" inputmode="decimal" min="8647" max="172940" step="1" value="20000"><span>грн</span></div>
     </div>
   </details>
@@ -404,6 +404,7 @@
     if (g !== 3 && lastYear !== null && lastYear !== YR.year && Math.abs(R.num("ep") - (prevMax[g] || 0)) < 0.005) $("ep").value = EP_MAX[g];
     lastGroup = g; lastYear = YR.year;
     $("esvb").setAttribute("min", MZP); $("esvb").setAttribute("max", ESV_MAX_BASE);
+    $("esvb-tip").dataset.tip = `Больший ЕСВ увеличивает будущую пенсию: она зависит от суммы, с которой уплачен взнос. Минимальная база ${R.fmt(MZP)} грн, максимальная ${R.fmt(ESV_MAX_BASE)} грн (20 минимальных зарплат) в ${YR.year} году. Стаж за месяц засчитывается полностью уже с минимального взноса.`;
     $("ep-tip").dataset.tip = (g === 1
       ? `Ставку устанавливает совет вашей громады: до 10% прожиточного минимума, то есть не больше ${R.fmt(EP_MAX[1], 2)} грн в месяц в ${YR.year} году.`
       : `Ставку устанавливает совет вашей громады: до 20% минимальной зарплаты, то есть не больше ${R.fmt(EP_MAX[2], 2)} грн в месяц в ${YR.year} году.`) +
