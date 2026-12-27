@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T13:00:36.454Z",
+ "generated_at": "2026-12-27T14:46:17.625Z",
  "sources": {
   "gsc": {
    "range": {
@@ -3215,7 +3215,9 @@
      "lastCrawl": "2026-12-22T04:05:01Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/akumulyator-invertor/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/",
@@ -3224,7 +3226,9 @@
      "lastCrawl": "2026-12-23T16:24:40Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/kalkulyator-alimentiv/",
@@ -3233,7 +3237,9 @@
      "lastCrawl": "2026-12-23T21:51:23Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/kalkulyator-alimentiv/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/kalkulyator-dekretnykh/",
@@ -3264,9 +3270,7 @@
      "lastCrawl": "2026-12-22T16:32:42Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/kalkulyator-fop/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/kalkulyator-komunalnykh-posluh/",
@@ -3275,9 +3279,7 @@
      "lastCrawl": "2026-12-21T12:56:38Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/kalkulyator-komunalnykh-posluh/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/kalkulyator-likarnianykh/",
@@ -3286,7 +3288,9 @@
      "lastCrawl": "2026-12-18T18:16:31Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/kalkulyator-likarnianykh/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/kalkulyator-pdv/",
@@ -3295,7 +3299,9 @@
      "lastCrawl": "2026-12-23T01:00:01Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/kalkulyator-pdv/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/kalkulyator-vidpusknykh/",
@@ -3326,7 +3332,9 @@
      "lastCrawl": "2026-12-22T23:18:04Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/kredyt-rozstrochka/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/potuzhnist-invertora/",
@@ -3410,7 +3418,9 @@
      "lastCrawl": "2026-12-22T22:54:56Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/zarplata-na-ruky/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/ru/akumulyator-invertor/",
@@ -3441,7 +3451,9 @@
      "lastCrawl": "2026-12-24T15:55:43Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/ru/kalkulyator-alimentiv/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/ru/kalkulyator-dekretnykh/",
@@ -3450,16 +3462,20 @@
      "lastCrawl": "2026-12-19T16:17:20Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/ru/kalkulyator-dekretnykh/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/ru/kalkulyator-depozytu/",
      "verdict": "NEUTRAL",
-     "coverage": "Невідома Google URL-адреса",
+     "coverage": "Виявлено – наразі не проіндексовано",
      "lastCrawl": null,
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "canonical": null,
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/ru/kalkulyator-fop/",
@@ -3468,9 +3484,7 @@
      "lastCrawl": "2026-12-17T14:13:21Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/ru/kalkulyator-fop/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/ru/kalkulyator-komunalnykh-posluh/",
@@ -3479,7 +3493,9 @@
      "lastCrawl": "2026-12-17T13:18:14Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/ru/kalkulyator-komunalnykh-posluh/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/ru/kalkulyator-likarnianykh/",
@@ -3499,7 +3515,9 @@
      "lastCrawl": "2026-12-19T16:51:21Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/ru/kalkulyator-pdv/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/ru/kalkulyator-vidpusknykh/",
@@ -3530,9 +3548,7 @@
      "lastCrawl": "2026-12-18T18:53:43Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/ru/kredyt-rozstrochka/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/ru/potuzhnist-invertora/",
@@ -3552,9 +3568,7 @@
      "lastCrawl": "2026-12-17T13:54:15Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/ru/pro-sait/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/ru/router-vid-poverbanka/",
@@ -3574,7 +3588,9 @@
      "lastCrawl": "2026-12-24T08:33:15Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/ru/shcho-zminytsia-2027/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/ru/spozhyvannia-elektroenerhii/",
@@ -3583,9 +3599,7 @@
      "lastCrawl": "2026-12-17T13:16:58Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/ru/spozhyvannia-elektroenerhii/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/ru/taryfy-komunalni-posluhy/",
@@ -3594,7 +3608,9 @@
      "lastCrawl": "2026-12-17T13:20:53Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/ru/taryfy-komunalni-posluhy/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/ru/vytrata-palyva-heneratora/",
@@ -3614,7 +3630,9 @@
      "lastCrawl": "2026-12-17T13:11:41Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/ru/zarplata-na-ruky/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     }
    ]
   },
