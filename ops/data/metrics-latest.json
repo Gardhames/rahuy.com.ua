@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T16:19:52.213Z",
+ "generated_at": "2026-12-28T18:08:36.604Z",
  "sources": {
   "gsc": {
    "range": {
@@ -3371,7 +3371,9 @@
      "lastCrawl": "2026-12-22T04:05:01Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/akumulyator-invertor/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/",
@@ -3442,9 +3444,7 @@
      "lastCrawl": "2026-12-18T18:16:31Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/kalkulyator-likarnianykh/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/kalkulyator-pdv/",
@@ -3453,7 +3453,9 @@
      "lastCrawl": "2026-12-23T01:00:01Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/kalkulyator-pdv/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/kalkulyator-vidpusknykh/",
@@ -3482,7 +3484,9 @@
      "lastCrawl": "2026-12-22T23:18:04Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/kredyt-rozstrochka/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/potuzhnist-invertora/",
@@ -3502,9 +3506,7 @@
      "lastCrawl": "2026-12-23T04:21:12Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/pro-sait/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/router-vid-poverbanka/",
@@ -3546,9 +3548,7 @@
      "lastCrawl": "2026-12-24T01:35:18Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/taryfy-komunalni-posluhy/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/vytrata-palyva-heneratora/",
@@ -3557,7 +3557,9 @@
      "lastCrawl": "2026-12-22T04:43:08Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/vytrata-palyva-heneratora/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/zarplata-na-ruky/",
@@ -3566,9 +3568,7 @@
      "lastCrawl": "2026-12-22T22:54:56Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/zarplata-na-ruky/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/ru/akumulyator-invertor/",
@@ -3577,7 +3577,9 @@
      "lastCrawl": "2026-12-17T13:19:50Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/ru/akumulyator-invertor/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/ru/",
@@ -3597,7 +3599,9 @@
      "lastCrawl": "2026-12-24T15:55:43Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/ru/kalkulyator-alimentiv/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/ru/kalkulyator-dekretnykh/",
@@ -3639,7 +3643,9 @@
      "lastCrawl": "2026-12-17T13:18:14Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/ru/kalkulyator-komunalnykh-posluh/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/ru/kalkulyator-likarnianykh/",
@@ -3668,9 +3674,7 @@
      "lastCrawl": "2026-12-18T19:52:14Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/ru/kalkulyator-vidpusknykh/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/ru/kalkulyator-vidsotkiv/",
@@ -3679,9 +3683,7 @@
      "lastCrawl": "2026-12-26T00:26:08Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/ru/kalkulyator-vidsotkiv/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/ru/kredyt-rozstrochka/",
@@ -3690,9 +3692,7 @@
      "lastCrawl": "2026-12-18T18:53:43Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/ru/kredyt-rozstrochka/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/ru/potuzhnist-invertora/",
@@ -3701,9 +3701,7 @@
      "lastCrawl": "2026-12-17T13:13:28Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/ru/potuzhnist-invertora/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/ru/pro-sait/",
@@ -3721,7 +3719,9 @@
      "lastCrawl": "2026-12-18T04:52:18Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/ru/router-vid-poverbanka/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/ru/shcho-zminytsia-2027/",
@@ -3750,9 +3750,7 @@
      "lastCrawl": "2026-12-17T13:20:53Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/ru/taryfy-komunalni-posluhy/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/ru/vytrata-palyva-heneratora/",
@@ -3903,21 +3901,21 @@
    ],
    "devices": [
     {
-     "count": 500,
+     "count": 270,
      "dimensions": {
       "deviceType": "mobile"
      },
      "sum": {
-      "visits": 200
+      "visits": 50
      }
     },
     {
-     "count": 200,
+     "count": 140,
      "dimensions": {
       "deviceType": "desktop"
      },
      "sum": {
-      "visits": 0
+      "visits": 70
      }
     }
    ],
@@ -4171,6 +4169,24 @@
       "deviceType": "mobile",
       "refererHost": "www.google.com",
       "requestPath": "/ru/kalkulyator-alimentiv/",
+      "userAgentBrowser": "MobileSafari",
+      "userAgentOS": "iOS"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2026-12-28T17:00:00Z",
+      "deviceType": "mobile",
+      "refererHost": "www.google.com",
+      "requestPath": "/",
       "userAgentBrowser": "MobileSafari",
       "userAgentOS": "iOS"
      },
