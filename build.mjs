@@ -65,7 +65,7 @@ const L = {
     journey: "Підготовка до відключень",
     intro: {
       light: "Який інвертор брати, на скільки годин вистачить акумулятора і як залишитися з інтернетом. З урахуванням втрат, яких не пишуть на коробці.",
-      money: "Скільки платить ФОП, що лишиться із зарплати і скільки насправді коштує «0%» розстрочка. Ставки звірені з законами 2026 року.",
+      money: "Скільки платить ФОП, що лишиться із зарплати і скільки насправді коштує «0%» розстрочка. Ставки звірені з законами 2026 і 2027 років.",
       home: "Рахунок за світло, газ і воду за тарифами вашого міста. Для кожного тарифу є посилання на рішення, звідки його взято.",
     },
     calcs: "Калькулятори", find: "що рахуємо?", findLabel: "Знайти калькулятор", recent: "Ви рахували",
@@ -88,7 +88,7 @@ const L = {
     journey: "Подготовка к отключениям",
     intro: {
       light: "Какой инвертор брать, на сколько часов хватит аккумулятора и как остаться с интернетом. С учётом потерь, о которых не пишут на коробке.",
-      money: "Сколько платит ФОП, что останется от зарплаты и сколько на самом деле стоит рассрочка «0%». Ставки сверены с законами 2026 года.",
+      money: "Сколько платит ФОП, что останется от зарплаты и сколько на самом деле стоит рассрочка «0%». Ставки сверены с законами 2026 и 2027 годов.",
       home: "Счёт за свет, газ и воду по тарифам вашего города. Для каждого тарифа есть ссылка на решение, откуда он взят.",
     },
     calcs: "Калькуляторы", find: "что считаем?", findLabel: "Найти калькулятор", recent: "Вы считали",
@@ -322,6 +322,7 @@ function loadTariffs() {
   if (!fs.existsSync(f)) return null;
   const T = JSON.parse(fs.readFileSync(f, "utf8"));
   delete T._about;
+  if (T.gas.bizNext) delete T.gas.bizNext._about;
   const lf = path.join(SRC, "data", "live.json");
   const live = fs.existsSync(lf) ? JSON.parse(fs.readFileSync(lf, "utf8")) : {};
   const today = kyivDate();
@@ -386,6 +387,11 @@ function ratesHtml(RATES, key) {
 function kyivDate(d = new Date()) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Kyiv" }).format(d);
 }
+// Gas distribution for business: НКРЕКП's new tariffs switch on by date (tariffs.json gas.bizNext), like water.
+function gasBizAt(T, id, old, date) {
+  const n = T.gas.bizNext, v = n && n.biz[id];
+  return v == null ? { now: old } : date >= n.from ? { now: v } : { now: old, next: v, from: n.from };
+}
 // Water tariff in force on a date (same logic as the client).
 function waterAt(c, date) {
   let t = c;
@@ -416,7 +422,7 @@ ${row(tr("Тризонний: пік 8:00–11:00 і 20:00–22:00", "Трёхз
   if (key === "gas") {
     return `<div class="panel table-panel scroll"><table class="data sticky">
 <tr><th>${tr("Оператор газорозподільної мережі", "Оператор газораспределительной сети")}</th><th>${tr("Населення", "Население")}</th><th>${tr("Бізнес", "Бизнес")}</th></tr>
-${T.gas.operators.map(([id, name, hh, bz]) => `<tr><td>${ukName(esc(name.replace("Газмережі, ", "")))}</td><td>${n3(hh * 1.2)}</td><td>${n3(bz * 1.2)}</td></tr>`).join("\n")}
+${T.gas.operators.map(([id, name, hh, bz]) => `<tr><td>${ukName(esc(name.replace("Газмережі, ", "")))}</td><td>${n3(hh * 1.2)}</td><td>${n3(gasBizAt(T, id, bz, today).now * 1.2)}${gasBizAt(T, id, bz, today).next ? `<br><small>${tr("з", "с")} ${fmtDate(gasBizAt(T, id, bz, today).from)}: ${n3(gasBizAt(T, id, bz, today).next * 1.2)}</small>` : ""}</td></tr>`).join("\n")}
 </table></div>`;
   }
   if (key === "water") {
@@ -430,6 +436,16 @@ ${T.gas.operators.map(([id, name, hh, bz]) => `<tr><td>${ukName(esc(name.replace
     return `<div class="panel table-panel scroll"><table class="data sticky" id="water-table">
 <tr><th>${tr("Місто", "Город")}</th><th>${tr("Вода", "Вода")}</th><th>${tr("Водо&shy;відведення", "Водо&shy;отведение")}</th><th>${tr("Разом", "Вместе")}</th><th>${tr("Для бізнесу, разом", "Для бизнеса, вместе")}</th><th>${tr("Діє з", "Действует с")}</th></tr>
 ${rows.join("\n")}
+</table></div>`;
+  }
+  if (key === "water-changes") {
+    // Cities whose new price starts on 1 January 2027: old and new total (water + sewage), the same before and after the date.
+    const from = "2027-01-01";
+    const rows = T.water.cities.filter((c) => c.next && c.next.from === from).map((c) => ({ c, a: c.hh[0] + c.hh[1], b: c.next.hh[0] + c.next.hh[1] }))
+      .sort((x, y) => (y.b - y.a) - (x.b - x.a));
+    return `<div class="panel table-panel scroll"><table class="data" id="changes-table">
+<tr><th>${tr("Місто", "Город")}</th><th>${tr("До 31 грудня", "До 31 декабря")}</th><th>${tr("З 1 січня 2027", "С 1 января 2027")}</th><th>${tr("Різниця", "Разница")}</th></tr>
+${rows.map(({ c, a, b }) => `<tr><td><a href="${calc}#city=${c.id}&who=hh&month=2027-01">${esc(tr(c.name, CITY_RU[c.id] || c.name))}</a></td><td>${n2f(a)}</td><td><strong>${n2f(b)}</strong></td><td>+${n2f(Math.round(b * 100) / 100 - Math.round(a * 100) / 100)} (+${Math.round((b - a) / a * 100)}%)</td></tr>`).join("\n")}
 </table></div>`;
   }
   if (key === "water-sources") {

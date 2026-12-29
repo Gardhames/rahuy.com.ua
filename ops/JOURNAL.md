@@ -482,3 +482,16 @@
 - Tests: build OK, test.mjs 78 OK, ru-parity OK (20 pages), ui-audit OK.
 - Telegram: queue 12-26 maternity, 12-27 percent, 12-28 deposit, 12-29 hot water, 12-30 fridge, 01-02 alimony, NEW 01-04 ДБЖ for a boiler.
 - Next: close стаж OPEN 1–2 (КМУ № 637, ПФУ explanations) → build; January switch texts after 12-28; OLX tax after the NBU rate of 01.01.
+
+## 2026-12-29 — Claude Duet (project chat): 2027 tariffs and figures live before 1 January
+- Owner's yes: put the 2027 tariffs and figures on the site before 1 January and change the year in the titles.
+- Water: approved prices from 01.01.2027 added for Запоріжжя, Луцьк, Ужгород, Черкаси, Полтава (Харків and Рівне were there). December still counts at the
+  old prices, January by the month chosen; tables switch by date. Not approved: Київ, Львів and others, listed on the page as proposals.
+- Tariffs page: new first section «Тарифи з 1 січня 2027 року: що змінюється» (table old → new), new FAQ; business gas distribution 2027 (НКРЕКП 22.12),
+  Ukrenergo transmission 999,44. Household power and gas unchanged till 30.04.2027.
+- Titles, H1, h2, FAQ, tables 2026 → 2027 on taryfy, komunalni, zarplata, fop, vidpusknykh, likarnianykh, dekretnykh (+ /ru/), 2026 numbers kept next to them.
+  FOP comparison table: the break-even row follows the year (43 235 → 47 730).
+- Fix: sick pay and maternity took the 2027 daily maximum already for January 2027 (should be 5 681,34 till February) and one ЄСВ base for the whole period
+  (now each month has its own year's base). Two test answers changed for that reason, 8 new cases.
+- Tests: build OK, test.mjs 86 OK today and with the clock on 2 January 2027, ru-parity OK, ui-audit: only the tariffs page is longer (new section), reference saved.
+- Next: see PLAN «2027 content, done 2026-12-29 — what is left to check».

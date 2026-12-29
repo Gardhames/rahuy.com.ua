@@ -1,10 +1,10 @@
 <!--meta
 {
-  "title": "Калькулятор декретних 2026: для працюючих і ФОП",
-  "description": "Скільки декретних заплатять за 126 днів: середня за 12 місяців, мінімум 35 792,82 грн, для ФОП зі сплаченого ЄСВ, стаж менше 6 місяців. Без податків.",
+  "title": "Калькулятор декретних 2027: для працюючих і ФОП",
+  "description": "Скільки декретних заплатять за 126 днів: середня за 12 місяців, мінімум 39 513,60 грн у 2027 році, для ФОП зі сплаченого ЄСВ. Без податків.",
   "order": 3.4,
   "icon": "med",
-  "updated": "2026-12-19",
+  "updated": "2026-12-29",
   "scripts": [
     "rates.js",
     "calc.js"
@@ -20,8 +20,8 @@
       "a": "За 126 днів 82 848,78 грн, і це вся сума на руки: податки з декретних не утримують. Розрахунок: 20 000 × 12 = 240 000 грн, ділимо на 365 днів, це 657,53 грн за день. 657,53 × 126 = 82 848,78 грн. Якщо відпустка 140 днів (ускладнені пологи або двоє і більше дітей), 92 054,20 грн."
     },
     {
-      "q": "Які мінімальні декретні у 2026 році?",
-      "a": "За день не менше 284,07 грн: це мінімальна зарплата 8 647 грн ÷ 30,44. За 126 днів виходить 35 792,82 грн, за 140 днів 39 769,80 грн, за 180 днів 51 132,60 грн. Мінімум діє, якщо ваша середня за день менша, наприклад при неповній ставці."
+      "q": "Які мінімальні декретні у 2027 році?",
+      "a": "За день не менше 313,60 грн: це мінімальна зарплата 9 546 грн ÷ 30,44. За 126 днів виходить 39 513,60 грн, за 140 днів 43 904,00 грн, за 180 днів 56 448,00 грн. Якщо лікарняний відкрили у 2026 році, мінімум 284,07 грн за день і 35 792,82 грн за 126 днів. Мінімум діє, якщо ваша середня за день менша, наприклад при неповній ставці."
     },
     {
       "q": "Як рахують декретні для ФОП?",
@@ -37,6 +37,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-29",
+      "text": "Мінімум і максимум оновлено на 2027 рік: від 313,60 до 6 272,01 грн за день. Для лікарняного, відкритого в січні 2027 року, калькулятор бере максимум за грудень, 5 681,34 грн."
+    },
     {
       "date": "2026-12-19",
       "text": "Калькулятор опубліковано. Правила звірені із Законом № 1105-XIV, Порядком № 1266 і роз'ясненнями для 2026 року."
@@ -57,7 +61,7 @@
   "teaser": "Зарплата 20 000 грн, 126 днів: 82 848,78 грн на руки"
 }
 -->
-<h1>Калькулятор декретних 2026</h1>
+<h1>Калькулятор декретних 2027</h1>
 <p class="lead">Введіть зарплату або сплачений ЄСВ, якщо ви ФОП. Податків з декретних не утримують, тож результат і є сума на руки.</p>
 
 <div class="calc-layout">
@@ -73,7 +77,7 @@
       <div class="unit"><input id="salary" type="text" autocomplete="off" inputmode="decimal" min="0" max="10000000" step="0.01" value="20000"><span>грн</span></div>
     </div>
     <div class="field" id="f-esv" style="margin-top:14px" hidden>
-      <label for="esv">ЄСВ, який сплачую за місяць <button type="button" class="tip" aria-label="Де подивитися" data-tip="Сума ЄСВ за себе, яку ви сплачували щомісяця. Мінімальний у 2026 році 1 902,34 грн. Сплачені суми видно в Електронному кабінеті платника податків.">i</button></label>
+      <label for="esv">ЄСВ, який сплачую за місяць <button type="button" class="tip" aria-label="Де подивитися" data-tip="Сума ЄСВ за себе, яку ви сплачували щомісяця. Мінімальний у 2026 році 1 902,34 грн, у 2027-му 2 100,12 грн. Сплачені суми видно в Електронному кабінеті платника податків.">i</button></label>
       <div class="unit"><input id="esv" type="text" autocomplete="off" inputmode="decimal" min="0" max="1000000" step="0.01" value="1902.34"><span>грн</span></div>
     </div>
     <div class="field" style="margin-top:14px">
@@ -148,7 +152,7 @@
 <p>Приклад: ЄСВ 5 000 грн на місяць. 5 000 × 100 ÷ 22 = 22 727,27 грн. × 12 = 272 727,24 грн ÷ 365 = 747,20 грн за день. × 126 = 94 147,20 грн.</p>
 <ul>
   <li><b>Умова.</b> ЄСВ має бути сплачений за кожен місяць розрахункового періоду і за місяць, у якому відкрито лікарняний.</li>
-  <li><b>Мінімальний ЄСВ.</b> 1 902,34 грн на місяць дає 8 647 грн доходу. Якщо всі 12 місяців у 2026 році, це 284,28 грн за день і 35 819,28 грн за 126 днів, трохи більше за мінімальні декретні. Якщо частина місяців у 2025 році, коли мінімальний ЄСВ був 1 760 грн, середня менша, і тоді платять мінімум 35 792,82 грн.</li>
+  <li><b>Мінімальний ЄСВ.</b> 1 902,34 грн на місяць у 2026 році дає 8 647 грн доходу, за 12 місяців це 284,28 грн за день. Якщо лікарняний відкрили у 2027 році, це менше за новий мінімум 313,60 грн, тому платять мінімальні декретні: 39 513,60 грн за 126 днів.</li>
   <li><b>Місяці, коли ЄСВ за вас платив хтось інший</b> (наприклад, Пенсійний фонд під час попереднього декрету), з розрахунку виключають. Зменште кількість місяців у блоці вище.</li>
 </ul>
 <p>Чи платити ФОП ЄСВ за себе під час декретної відпустки, податкова і бухгалтерські видання пояснюють по-різному. Уточніть у своїй податковій.</p>
@@ -158,16 +162,16 @@
 </table>
 </div>
 
-<h2 id="min-max">Мінімальні і максимальні декретні 2026</h2>
+<h2 id="min-max">Мінімальні і максимальні декретні 2027</h2>
 <div class="panel table-panel scroll">
 <table class="data">
-  <tr><th>Обмеження</th><th>За день</th><th>126 днів</th></tr>
-  <tr><td>Мінімум</td><td>284,07 грн</td><td>35 792,82 грн</td></tr>
-  <tr><td>Стаж менше 6 місяців, не більше</td><td>568,13 грн</td><td>71 584,38 грн</td></tr>
-  <tr><td>Максимум</td><td>5 681,34 грн</td><td>715 848,84 грн</td></tr>
+  <tr><th>Обмеження</th><th>2026, за день</th><th>2027, за день</th><th>2027, 126 днів</th></tr>
+  <tr><td>Мінімум</td><td>284,07 грн</td><td>313,60 грн</td><td>39 513,60 грн</td></tr>
+  <tr><td>Стаж менше 6 місяців, не більше</td><td>568,13 грн</td><td>627,20 грн</td><td>79 027,20 грн</td></tr>
+  <tr><td>Максимум</td><td>5 681,34 грн</td><td>6 272,01 грн</td><td>790 273,26 грн</td></tr>
 </table>
 </div>
-<p>Мінімум: мінімальна зарплата 8 647 грн ÷ 30,44. Максимум: найбільша база ЄСВ 172 940 грн (20 мінімальних зарплат) ÷ 30,44. Зарплату понад 172 940 грн на місяць у середню не включають.</p>
+<p>Рік беруть за днем, коли відкрито лікарняний. Мінімум: мінімальна зарплата (8 647 або 9 546 грн) ÷ 30,44. Максимум: найбільша база ЄСВ, 20 мінімальних зарплат, ÷ 30,44. Її беруть за місяць перед лікарняним, тому в січні 2027 року максимум ще 5 681,34 грн, а 6 272,01 грн з лютого. Зарплату понад 172 940 грн на місяць у 2026 році і 190 920 грн у 2027-му в середню не включають.</p>
 
 <h2 id="dni">Скільки днів оплачують: 126, 140 або 180</h2>
 <ul>
@@ -177,10 +181,10 @@
 </ul>
 
 <h2 id="menshe-6">Якщо стаж менше 6 місяців</h2>
-<p>Якщо за останні 12 місяців у вас менше 6 місяців страхового стажу, за день заплатять не більше ніж 568,13 грн (дві мінімальні зарплати ÷ 30,44), але й не менше мінімуму 284,07 грн. Приклад: ФОП зареєструвалася в середині лютого 2026 року, лікарняний відкрили в травні. За повні березень і квітень (61 день) вона сплатила по 7 040 грн ЄСВ. Дохід 32 000 грн на місяць, середня 1 049,18 грн за день, але виплатять 568,13 × 126 = 71 584,38 грн.</p>
+<p>Якщо за останні 12 місяців у вас менше 6 місяців страхового стажу, за день заплатять не більше ніж дві мінімальні зарплати ÷ 30,44: 627,20 грн у 2027 році, 568,13 грн у 2026-му. Але й не менше мінімуму з таблиці вище. Приклад з 2026 року: ФОП зареєструвалася в середині лютого 2026 року, лікарняний відкрили в травні. За повні березень і квітень (61 день) вона сплатила по 7 040 грн ЄСВ. Дохід 32 000 грн на місяць, середня 1 049,18 грн за день, але виплатять 568,13 × 126 = 71 584,38 грн.</p>
 <p>Середню рахують за ті повні місяці, які ви встигли відпрацювати чи сплатити ЄСВ перед місяцем, у якому відкрито лікарняний.</p>
 
-<h2 id="tablytsia">Декретні 2026: таблиця</h2>
+<h2 id="tablytsia">Декретні 2027: таблиця</h2>
 <p>12 повних місяців з однаковою зарплатою, 365 днів. Натисніть на зарплату, щоб відкрити розрахунок у калькуляторі.</p>
 <div class="panel table-panel scroll">
 <table class="data" id="ref-table">
@@ -197,9 +201,9 @@
   <li><a href="https://zakon.rada.gov.ua/laws/show/1266-2001-%D0%BF" rel="noopener">Порядок обчислення середньої заробітної плати для страхових виплат</a>, постанова КМУ № 1266 від 26.09.2001: розрахунковий період, виключені дні, дохід ФОП з ЄСВ.</li>
   <li><a href="https://zakon.rada.gov.ua/laws/show/2755-17" rel="noopener">Податковий кодекс</a>, пп. 165.1.1: декретні не оподатковуються.</li>
   <li><a href="https://zakon.rada.gov.ua/laws/show/796-12" rel="noopener">Закон № 796-XII</a> про постраждалих від Чорнобильської катастрофи, ст. 30: 180 днів для категорій 1–3.</li>
-  <li>Роз'яснення і приклади для 2026 року: <a href="https://7eminar.ua/news/1926-dekretni-dlya-fop-prikladi-ta-umovi-naraxuvannya-dopomogi-vid-pfu" rel="noopener">декретні для ФОП («7eminar», 20.05.2026)</a>, <a href="https://news.dtkt.ua/labor/social-protection/107117-iakii-rozmir-rozmir-likarnianix-i-dekretnix-u-2026-roci" rel="noopener">розміри у 2026 році («Дебет-Кредит», 16.01.2026)</a>, <a href="https://buhplatforma.com.ua/article/7282-dekretna-vdpustka-trivalst-oplata" rel="noopener">тривалість відпустки («Бухгалтер 911», 22.04.2026)</a>, <a href="https://news.dtkt.ua/labor/social-protection/113091-ci-maje-fop-splacuvati-jesv-za-sebe-u-2026-roci-koli-ide-u-dekretnu-vidpustku-roziasnennia-vid-dps-komentar" rel="noopener">ЄСВ ФОП під час декрету («Дебет-Кредит», 27.07.2026)</a>.</li>
+  <li>Роз'яснення і приклади: <a href="https://7eminar.ua/news/21361-obmezennya-rozmiru-likarnyanix-ta-dekretnix-u-2027-roci" rel="noopener">обмеження 2027 року («7eminar», 24.12.2026)</a>, <a href="https://i.factor.ua/ukr/news/likarnani-ta-dekretni-2027-special-ne-ta-zagal-ne-obmezenna/" rel="noopener">максимум у січні 2027 року («Фактор», 14.12.2026)</a>, <a href="https://7eminar.ua/news/1926-dekretni-dlya-fop-prikladi-ta-umovi-naraxuvannya-dopomogi-vid-pfu" rel="noopener">декретні для ФОП («7eminar», 20.05.2026)</a>, <a href="https://news.dtkt.ua/labor/social-protection/107117-iakii-rozmir-rozmir-likarnianix-i-dekretnix-u-2026-roci" rel="noopener">розміри у 2026 році («Дебет-Кредит», 16.01.2026)</a>, <a href="https://buhplatforma.com.ua/article/7282-dekretna-vdpustka-trivalst-oplata" rel="noopener">тривалість відпустки («Бухгалтер 911», 22.04.2026)</a>, <a href="https://news.dtkt.ua/labor/social-protection/113091-ci-maje-fop-splacuvati-jesv-za-sebe-u-2026-roci-koli-ide-u-dekretnu-vidpustku-roziasnennia-vid-dps-komentar" rel="noopener">ЄСВ ФОП під час декрету («Дебет-Кредит», 27.07.2026)</a>.</li>
 </ul>
-<p>Перевірено 19 грудня 2026 року. Калькулятор не рахує допомогу непрацюючим, військовослужбовцям і допомогу при народженні дитини.</p>
+<p>Перевірено 29 грудня 2026 року. Калькулятор не рахує допомогу непрацюючим, військовослужбовцям і допомогу при народженні дитини.</p>
 
 <script>
 (function () {
@@ -235,7 +239,17 @@
     return d;
   }
   // Rates of the year the sick note opens; a year whose budget law is not in force yet is used with a note.
-  const ratesFor = (start) => (window.RATES || {})[+start.slice(0, 4)] || R.rates();
+  // 2025 is not in rates.json: МЗП 8 000.
+  const ratesFor = (start) => (window.RATES || {})[+start.slice(0, 4)] || (+start.slice(0, 4) < 2026 ? { year: +start.slice(0, 4), mzp: 8000, inForce: true } : R.rates());
+  // The daily maximum uses the largest ЄСВ base (20 МЗП) of the last month of the period, i.e. the month before
+  // "start": in January 2027 it is still 172 940 ÷ 30,44 = 5 681,34, from February 6 272,01 (i.factor.ua 14.12.2026).
+  // Earnings of each month count up to the base of that month's year (ЄСВ is not paid on more); 2024: 15 × 8 000.
+  const bases = (start, n) => {
+    const [y, m] = start.split("-").map(Number);
+    return Array.from({ length: n }, (_, i) => { const yy = new Date(y, m - 2 - i, 1).getFullYear(); return { y: yy, b: yy < 2025 ? 120000 : 20 * ratesFor(`${yy}-01`).mzp }; });
+  };
+  const capped = (list, v) => (list.every((x) => v <= x.b) ? v * list.length : list.reduce((s, x) => s + Math.min(v, x.b), 0));
+  const overText = (list, v) => [...new Map(list.filter((x) => v > x.b).map((x) => [x.y, x.b]))].sort((a, b) => a[0] - b[0]).map(([y, b]) => `${R.fmt(b)} грн на місяць (${y} рік)`).join(", ");
 
   // Maternity benefit (Закон № 1105-XIV; Порядок № 1266; 7eminar 1926): 100% of the average regardless of стаж.
   // Employee: earnings (each month up to the ЄСВ max base 20 МЗП) ÷ calendar days without excluded days.
@@ -244,16 +258,16 @@
   // than max base ÷ 30,44 and not less than МЗП ÷ 30,44; × days. Not taxed (пп. 165.1.1 ПКУ); the ПФУ pays all of it.
   function mat({ fop, salary, esv, days, months, unpaid, total, esvsum, start, short }) {
     const rt = ratesFor(start);
-    const maxBase = 20 * rt.mzp;
+    const list = bases(start, months), maxBase = list[0].b, sumBase = list.reduce((s, x) => s + x.b, 0);
     const maxDay = r2(maxBase / 30.44), minDay = r2(rt.mzp / 30.44), capShort = r2(2 * rt.mzp / 30.44);
     const all = periodDays(start, months);
     const counted = Math.max(0, all - (fop ? 0 : unpaid));
     let earn, monthInc = 0;
     if (fop) {
       monthInc = Math.min(r2(esv * 100 / 22), maxBase);
-      earn = esvsum === null ? monthInc * months : Math.min(r2(esvsum * 100 / 22), maxBase * months);
+      earn = esvsum === null ? capped(list, r2(esv * 100 / 22)) : Math.min(r2(esvsum * 100 / 22), sumBase);
     } else {
-      earn = total === null ? Math.min(salary, maxBase) * months * (all ? counted / all : 0) : Math.min(total, maxBase * months);
+      earn = total === null ? capped(list, salary) * (all ? counted / all : 0) : Math.min(total, sumBase);
     }
     const daily = counted > 0 ? r2(earn / counted) : 0;
     let per = daily, why = "";
@@ -265,7 +279,7 @@
     const before = r2(per * pre);
     return { rt, maxBase, maxDay, minDay, capShort, all, counted, earn, monthInc, daily, per, why, gross, pre, before,
       after: r2(gross - before), est: !fop && total === null && unpaid > 0,
-      overBase: fop ? r2(esv * 100 / 22) > maxBase : (total === null ? salary : total / months) > maxBase };
+      over: overText(list, fop ? r2(esv * 100 / 22) : total === null ? salary : total / months) };
   }
   window.__mat = { mat, periodDays };
 
@@ -278,10 +292,10 @@
     form.dispatchEvent(new Event("input"));
     form.scrollIntoView({ behavior: "smooth", block: "start" });
   });
-  // Reference tables: 12 full months, 365 days, 2026 rates.
-  const base = { months: 12, unpaid: 0, total: null, esvsum: null, start: "2026-06", short: false };
+  // Reference tables: 12 full months, 365 days, rates of the default year.
+  const base = { months: 12, unpaid: 0, total: null, esvsum: null, start: `${R.rates().year}-06`, short: false };
   const tbl = $("ref-table");
-  [8647, 10000, 15000, 20000, 25000, 30000, 40000, 60000].forEach((s) => {
+  [R.rates().mzp, 10000, 15000, 20000, 25000, 30000, 40000, 60000].forEach((s) => {
     const c = (days) => mat({ ...base, fop: false, salary: s, days });
     const tr = document.createElement("tr");
     tr.innerHTML = `<td><a href="#salary=${s}&days=126" data-load>${R.fmt(s)} грн</a></td><td>${R.fmt(c(126).per, 2)}</td><td><b>${R.fmt(c(126).gross, 2)}</b></td><td>${R.fmt(c(140).gross, 2)}</td>`;
@@ -289,7 +303,7 @@
   });
   load(tbl);
   const ft = $("fop-table");
-  [1902.34, 3000, 5000, 7000, 10000].forEach((e) => {
+  [R.rates().esvMin, 3000, 5000, 7000, 10000].forEach((e) => {
     const c = mat({ ...base, fop: true, esv: e, days: 126 });
     const tr = document.createElement("tr");
     tr.innerHTML = `<td><a href="#who=fop&esv=${e}&days=126" data-load>${R.fmt(e, e % 1 ? 2 : 0)} грн</a></td><td>${R.fmt(c.monthInc, 2)}</td><td><b>${R.fmt(c.gross, 2)}</b></td>`;
@@ -367,7 +381,7 @@
     if (x.why === "min") notes.push(`<div class="note info">${R.t(`Середня менша за мінімум, тому платять мінімальні декретні: ${R.fmt(x.minDay, 2)} грн за день (мінімальна зарплата ${R.fmt(x.rt.mzp)} ÷ 30,44).`, `Средняя меньше минимума, поэтому платят минимальные декретные: ${R.fmt(x.minDay, 2)} грн за день (минимальная зарплата ${R.fmt(x.rt.mzp)} ÷ 30,44).`)}</div>`);
     if (x.why === "short") notes.push(`<div class="note info">${R.t(`Стаж менше 6 місяців за останній рік: за день не більше ${R.fmt(x.capShort, 2)} грн (дві мінімальні зарплати ÷ 30,44).`, `Стаж меньше 6 месяцев за последний год: за день не больше ${R.fmt(x.capShort, 2)} грн (две минимальные зарплаты ÷ 30,44).`)}</div>`);
     if (x.why === "max") notes.push(`<div class="note info">${R.t(`Більше ${R.fmt(x.maxDay, 2)} грн за день не платять: це найбільша база ЄСВ ${R.fmt(x.maxBase)} грн ÷ 30,44.`, `Больше ${R.fmt(x.maxDay, 2)} грн за день не платят: это наибольшая база ЕСВ ${R.fmt(x.maxBase)} грн ÷ 30,44.`)}</div>`);
-    else if (x.overBase) notes.push(`<div class="note info">${R.t(`Дохід понад ${R.fmt(x.maxBase)} грн на місяць у середню не включають.`, `Доход больше ${R.fmt(x.maxBase)} грн в месяц в среднюю не включают.`)}</div>`);
+    else if (x.over) notes.push(`<div class="note info">${R.t(`У середню не включають дохід понад ${x.over}: з більшої суми ЄСВ не платять.`, `В среднюю не включают доход больше ${x.over}: с большей суммы ЕСВ не платят.`)}</div>`);
     if (!short && months < 6) notes.push(`<div class="note info">${R.t("Якщо за останні 12 місяців у вас менше 6 місяців стажу, відмітьте це вище: тоді оплата за день обмежена.", "Если за последние 12 месяцев у вас меньше 6 месяцев стажа, отметьте это выше: тогда оплата за день ограничена.")}</div>`);
     if (fop) notes.push(`<div class="note info">${R.t("ЄСВ має бути сплачений за кожен місяць періоду і за місяць, у якому відкрито лікарняний.", "ЕСВ должен быть уплачен за каждый месяц периода и за месяц, в котором открыт больничный.")}</div>`);
     if (x.est) notes.push(`<div class="note">${R.t("Без фактичної суми рахуємо приблизно: зарплату за дні, які не рахуються, віднімаємо пропорційно до днів. Для точної суми впишіть «Усього нараховано» з розрахункових листів.", "Без фактической суммы считаем приблизительно: зарплату за дни, которые не учитываются, вычитаем пропорционально дням. Для точной суммы впишите «Всего начислено» из расчётных листов.")}</div>`);

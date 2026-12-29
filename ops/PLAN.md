@@ -22,7 +22,7 @@
       other 2027 water proposals: Чернігів, Чернівці, Тернопіль, Ужгород, Дніпро, Запоріжжя, Полтава, Біла Церква — re-check in January.
       Business water not confirmed: Кривий Ріг, Кропивницький. Household power 4,32 and gas 7,96 valid to 2027-04-30. Gas distribution
       tariffs for 2027 (NERC) — check in January. YASNO business price + Naftogaz business gas price change monthly: update each month.
-      Titles contain «2026» — switch to 2027 in January.
+      Titles contain «2026» — switch to 2027 in January. DONE 2026-12-29 (Claude Duet), see «2027 content» below.
 - [x] Contact email on /pro-sait/ (rahuy.com.ua@gmail.com)
 ### Ideas from query research (2026-12-06)
 - [x] Power bank: «скільки працює роутер від повербанка» — `router-vid-poverbanka`, released 2026-12-09 (router/ONT/mesh/DSL, 5 V / PD 12 V / boost cable, reverse mode)
@@ -83,7 +83,7 @@ Everything is prepared; one data change turns it on. EVERY daily run until done:
    Page texts (FOP, salary, alimony, «Що зміниться») say «опубліковано 24 грудня». Simulated 2 Jan 2027: FOP default 5 100,12
    (3 група 50 000), salary 15 400 and alimony 3 850 unchanged, no notes, no JS errors.
    meta.teaser may now be {"2026": …, "2027": …} (build.mjs + scripts/lib.mjs yearText): FOP uses it, so tests stay green on 1 January.
-   JANUARY: regenerate og cards for FOP (shows 4 902,34) and salary after the default year switches (node scripts/og.mjs <slug>).
+   og cards for FOP and salary with 2027 numbers: DONE 2026-12-29 (made with the clock set to 2 January).
    Other 2027 changes: FOP mandatory VAT = only bill № 16307 (from 01.01.2028, not adopted); platforms tax № 4903-IX = own research file.
    Status 2026-12-22: still not signed (news search: only «Рада ухвалила» 10.12; dtkt 17.12 articles still say «ухвалила»).
    Status 2026-12-20: still not signed (news search: only «Рада ухвалила» 10.12, KMU «Парламент ухвалив»).
@@ -96,6 +96,25 @@ Everything is prepared; one data change turns it on. EVERY daily run until done:
    (FOP table rows 1 902,34 / 864,70 / limits; salary «Мінімалка 8 647» chip and table). Rewrite them for 2027, keep a short
    «як було у 2026» line. Mind the title cooldown in ops/keywords.json; teasers (meta.teaser) must match the new defaults
    (scripts/test.mjs checks it).
+
+   DONE 2026-12-29 (Claude Duet, owner's yes in the project chat): all of step 4 + the og cards.
+
+## 2027 content, done 2026-12-29 — what is left to check
+- Water from 01.01.2027 (tariffs.json water.cities[].next): Харків, Рівне (before), + Запоріжжя (ВК № 939, 14.12), Луцьк (ВК № 765-1, 16.12),
+  Ужгород (ВК № 650, 21.12), Черкаси (ВК 14.12, act number not found), Полтава (облрада 24.12, act number not found; till 31.12.2027).
+  Lutsk: the city page lists 33,81 / 37,77 under «з ПДВ», but these are the prices WITHOUT VAT (volynnews; other media 40,57 / 45,32 with VAT;
+  29,86 / 37,56 before was with VAT). Cherkasy: 24,49 / 28,85 read as without VAT, like the current 23,81 / 23,45 (council post says «без ПДВ» only for those).
+- NOT approved on 29.12 (check daily in early January): Київ (current act till 31.12, +6% asked), Львів 76,65, Дніпро 88,75, Чернівці 85,54, Тернопіль 98,99,
+  Одеса 101,89, Кривий Ріг 108,15, Чернігів 92,98 (draft for the ВК of 3.12, outcome not found), Біла Церква (≈121 asked in autumn).
+  Кропивницький: rejected 22.12, back in March. Миколаїв: postponed. Вінниця, Житомир, Суми, Хмельницький, Івано-Франківськ: nothing found.
+  The paragraph «Ще в кількох містах…» on the tariffs page is dated 29 December: rewrite it when decisions come.
+- {{tariffs:water-changes}} (build.mjs) lists cities with next.from = 2027-01-01: keep the old hh/biz + next until the block is no longer needed
+  (≈ March), then fold next into the main record.
+- Gas distribution for business from 01.01.2027: tariffs.json gas.bizNext (НКРЕКП 22.12.2026). Values from the regulator's draft justification PDF; the two
+  numbers changed at adoption (Полтавагаз 3,41, Тернопільміськгаз 1,12) from censor.net. Compare with data.gov.ua when it is updated.
+- Sick pay / maternity: daily maximum = ЄСВ base of the month BEFORE the sick note (January 2027 still 5 681,34), each month of the period capped by its own
+  year's base. Primary text of Порядок № 1266 not read (zakon.rada refuses automated reading): confirm when possible.
+- January, monthly: YASNO business price and Naftogaz business gas (still «грудень 2026»).
 
 ## Owner 2026-12-16: statistics → Claude Duet
 No more metrics collection/analysis/reporting in daily runs; that time goes to research files in ops/research/ (CLAUDE.md step 2a).

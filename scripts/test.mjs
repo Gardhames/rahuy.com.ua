@@ -110,8 +110,13 @@ const CASES = [
   ["kalkulyator-likarnianykh", "start=2026-06&st=70&kind=child", { "r-gross": "3 221,89 грн", "r-emp": "0,00 грн", "r-pfu": "3 221,89 грн" }],
   // стаж < 6 months, 15 000, 70%, 8 days: 345,21 > 284,07 → 284,07 × 8 = 2 272,56 (kodeksy example); employer 1 420,35.
   ["kalkulyator-likarnianykh", "start=2026-06&st=70&short=1&salary=15000&days=8", { "r-gross": "2 272,56 грн", "r-emp": "1 420,35 грн", "r-pfu": "852,21 грн" }],
-  // salary 200 000: base capped at 172 940 → 5 685,70 a day > max 5 681,34 → × 7 = 39 769,38.
-  ["kalkulyator-likarnianykh", "start=2026-06&salary=200000", { "r-gross": "39 769,38 грн", "r-per": "5 681,34 грн" }],
+  // salary 200 000: each month up to its own year's ЄСВ base (since 2026-12-29; before that all months at 172 940):
+  // 7 months of 2025 × 160 000 + 5 of 2026 × 172 940 = 1 984 700 ÷ 365 = 5 437,53 × 7 = 38 062,71.
+  ["kalkulyator-likarnianykh", "start=2026-06&salary=200000", { "r-gross": "38 062,71 грн", "r-per": "5 437,53 грн" }],
+  // January 2027: 12 × 172 940 ÷ 365 = 5 685,70 > max of the last month (December 2026) 5 681,34 → × 7 = 39 769,38.
+  ["kalkulyator-likarnianykh", "start=2027-01&salary=200000", { "r-gross": "39 769,38 грн", "r-per": "5 681,34 грн" }],
+  // 2027, стаж < 6 months: 345,21 > 9 546 ÷ 30,44 = 313,60 → × 8 = 2 508,80; employer 5 × 313,60 = 1 568,00.
+  ["kalkulyator-likarnianykh", "start=2027-02&st=70&short=1&salary=15000&days=8", { "r-gross": "2 508,80 грн", "r-emp": "1 568,00 грн", "r-pfu": "940,80 грн" }],
   // Maternity (Закон № 1105-XIV; Порядок № 1266): 100% of earnings ÷ calendar days (daily to a kopeck) × days, not taxed;
   // per day not less than 8 647 ÷ 30,44 = 284,07, not more than 172 940 ÷ 30,44 = 5 681,34; стаж < 6 months: not more
   // than 2 × 8 647 ÷ 30,44 = 568,13. FOP income = ЄСВ × 100 ÷ 22. Examples as in 7eminar 1926 (20.05.2026).
@@ -123,8 +128,12 @@ const CASES = [
   ["kalkulyator-dekretnykh", "start=2026-05&who=fop&esv=7040&months=2&short=1", { "r-big": "71 584,38 грн", "r-daily": "1 049,18 грн", "r-per": "568,13 грн" }],
   // salary 5 000: 164,38 a day < minimum 284,07 → 140 days × 284,07 = 39 769,80.
   ["kalkulyator-dekretnykh", "start=2026-06&salary=5000&days=140", { "r-big": "39 769,80 грн", "r-per": "284,07 грн" }],
-  // salary 300 000: base capped at 172 940 → 5 685,70 > max 5 681,34 → × 126 = 715 848,84.
-  ["kalkulyator-dekretnykh", "start=2026-06&salary=300000", { "r-big": "715 848,84 грн", "r-per": "5 681,34 грн" }],
+  // salary 300 000: months capped by their year's base as above: 5 437,53 × 126 = 685 128,78; January 2027:
+  // 5 685,70 > 5 681,34 → × 126 = 715 848,84.
+  ["kalkulyator-dekretnykh", "start=2026-06&salary=300000", { "r-big": "685 128,78 грн", "r-per": "5 437,53 грн" }],
+  ["kalkulyator-dekretnykh", "start=2027-01&salary=300000", { "r-big": "715 848,84 грн", "r-per": "5 681,34 грн" }],
+  // 2027 minimum: 5 000 → 164,38 < 9 546 ÷ 30,44 = 313,60 → × 126 = 39 513,60.
+  ["kalkulyator-dekretnykh", "start=2027-02&salary=5000", { "r-big": "39 513,60 грн", "r-per": "313,60 грн" }],
   // Alimony (СК ст. 182, 183; Закон № 1404-VIII ст. 70): share of the wage after 23% taxes, floor 50% ПМ per child
   // (2026: 1 408,50 / 1 756; 2027: 1 562 / 1 947,50), cap 10 ПМ per child for a court order, withheld ≤ 70% of net.
   // 20 000 → 15 400 ÷ 4 = 3 850.
@@ -164,6 +173,17 @@ CASES.push(["kalkulyator-komunalnykh-posluh", "who=hh&city=kyiv&se=0&sg=0&sw=1&w
 CASES.push(["kalkulyator-komunalnykh-posluh", "who=hh&city=khmelnytskyi&se=0&sg=0&sw=1&wc=0&wh=3&wsh=0", { "r-total": "262,77 грн" }]);
 CASES.push(["kalkulyator-komunalnykh-posluh", "who=hh&city=kharkiv&se=0&sg=0&sw=1&wc=0&wh=3&wsh=0&wdry=1", { "r-total": "258,96 грн" }]);
 CASES.push(["kalkulyator-komunalnykh-posluh", "who=hh&city=kyiv&se=0&sg=0&sw=1&wc=0&wh=3&wsh=0&whp=100", { "r-total": "300,00 грн" }]);
+// Prices of 1 January 2027 by the month chosen (the list keeps the previous month, so the cases retire themselves):
+// Lutsk 6 м³: December 179,14 + 225,36 = 404,50; January 243,43 + 271,94 = 515,37 (ВК № 765-1);
+// business gas distribution, Київгаз, 1 200 м³: December 100 × 0,46 × 1,2 = 55,20; January 100 × 0,81 × 1,2 = 97,20 (НКРЕКП 22.12.2026).
+if (today < "2027-03-01") {
+  CASES.push(["kalkulyator-komunalnykh-posluh", "who=hh&city=lutsk&month=2027-01&se=0&sg=0&sw=1&wc=6&wh=0", { "r-total": "515,37 грн" }]);
+  CASES.push(["kalkulyator-komunalnykh-posluh", "who=biz&city=kyiv&month=2027-01&se=0&sg=1&g=0&gcap=1200&gop=kyivgaz&sw=0", { "r-total": "97,20 грн" }]);
+}
+if (today < "2027-02-01") {
+  CASES.push(["kalkulyator-komunalnykh-posluh", "who=hh&city=lutsk&month=2026-12&se=0&sg=0&sw=1&wc=6&wh=0", { "r-total": "404,50 грн" }]);
+  CASES.push(["kalkulyator-komunalnykh-posluh", "who=biz&city=kyiv&month=2026-12&se=0&sg=1&g=0&gcap=1200&gop=kyivgaz&sw=0", { "r-total": "55,20 грн" }]);
+}
 
 const IGNORE = /Failed to load resource: the server responded with a status of 404/;
 const norm = (s) => s.replace(/[\s  ]+/g, " ").trim();
