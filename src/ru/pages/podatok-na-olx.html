@@ -1,0 +1,257 @@
+<!--meta
+{
+  "title": "Налог на OLX с 2027 года: калькулятор, сколько платить",
+  "description": "Налог на OLX с 1 января 2027: 10%, без военного сбора. Продажа вещей до 2 000 € в год не облагается. Посчитайте налог с товаров и услуг.",
+  "order": 4.7,
+  "icon": "tax",
+  "updated": "2026-12-30",
+  "scripts": ["rates.js", "calc.js"],
+  "category": "FinanceApplication",
+  "card": {
+    "title": "Налог на OLX",
+    "text": "Сколько налога с продажи вещей и услуг через платформы с 2027 года"
+  },
+  "faq": [
+    {
+      "q": "Когда заработает налог на OLX?",
+      "a": "С 1 января 2027 года, по Закону № 4903-IX. Налог считают с доходов, полученных через цифровые платформы (OLX, Prom, Rozetka, Bolt, Glovo и другие) с этой даты. Продажи 2026 года новые правила не затрагивают."
+    },
+    {
+      "q": "Нужно ли платить налог с продажи старых вещей на OLX?",
+      "a": "Нет, если за год вы продали товаров через все платформы вместе не больше чем на 2 000 € по курсу НБУ на 1 января (около 96 300 грн). Налог 10% считают только с суммы сверх этого предела."
+    },
+    {
+      "q": "Нужно ли подавать декларацию о доходах на OLX?",
+      "a": "Нет, если налог удержала платформа и вы выполняете условия для ставки 10%. Если продажи товаров на нескольких платформах вместе превысят 2 000 €, ГНС посчитает налог сама и пришлёт уведомление до 1 июля следующего года."
+    },
+    {
+      "q": "Платить ли военный сбор с доходов на OLX?",
+      "a": "Нет. По разъяснению Минфина, с доходов через цифровые платформы по ставке 10% военный сбор не взимается. Обычные доходы, как зарплата, по-прежнему облагаются 18% НДФЛ и 5% военного сбора."
+    },
+    {
+      "q": "Что делать ФЛП, который продаёт на OLX?",
+      "a": "ФЛП платит налоги по своей группе единого налога, а не 10% как физическое лицо. Укажите платформе, что продаёте как ФЛП. Сколько выходит на 2 или 3 группе, покажет калькулятор ФЛП."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-30",
+      "text": "Калькулятор опубликован. Курс евро для предела 2 000 € пока за 30 декабря: курс на 1 января 2027 года НБУ установит 31 декабря, и калькулятор возьмёт его сам."
+    }
+  ],
+  "task": "money",
+  "keywords": "олх olx налог цифровые платформы продажа вещей услуги такси доставка 2000 евро 10% 2027 prom rozetka bolt glovo",
+  "next": [
+    {
+      "slug": "kalkulyator-fop",
+      "why": "Сколько платили бы как ФЛП 2 или 3 группы"
+    }
+  ],
+  "teaser": "Вещи на 60 000 грн за год: налога 0 грн"
+}
+-->
+<h1>Налог на OLX (ОЛХ) с 1 января 2027 года: калькулятор</h1>
+<p class="lead">Введите, на сколько за год продадите вещей и заработаете на услугах через платформы. Калькулятор покажет налог 10%, предел 2 000 € в гривнах и кто его заплатит.</p>
+
+<div class="calc-layout">
+<form id="calc" class="panel" onsubmit="return false">
+  <fieldset class="group">
+    <legend>Доход через платформы за 2027 год</legend>
+    <div class="field">
+      <label for="goods">Продажа товаров <button type="button" class="tip" aria-label="Что вводить" data-tip="Сумма всех продаж вещей и товаров за год на всех платформах вместе: OLX, Prom, Rozetka, Shafa, маркетплейсы.">i</button></label>
+      <div class="unit"><input id="goods" type="text" autocomplete="off" inputmode="decimal" min="0" max="1000000000" step="0.01" value="60000"><span>грн</span></div>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label for="serv">Услуги <button type="button" class="tip" aria-label="Что вводить" data-tip="Деньги за услуги через платформы за год: такси, доставка, ремонт, уборка, репетиторство. Для услуг льготы 2 000 € нет.">i</button></label>
+      <div class="unit"><input id="serv" type="text" autocomplete="off" inputmode="decimal" min="0" max="1000000000" step="0.01" value="0"><span>грн</span></div>
+    </div>
+    <div class="chips" id="presets" aria-label="Примеры" style="margin:14px 0 0">
+      <button type="button" class="chip" data-g="60000" data-s="0">Старые вещи</button>
+      <button type="button" class="chip" data-g="300000" data-s="0">Продаю много</button>
+      <button type="button" class="chip" data-g="0" data-s="240000">Такси, доставка</button>
+    </div>
+  </fieldset>
+  <details class="group more" id="more">
+    <summary>Курс евро для предела 2 000 €</summary>
+    <div class="field" style="margin-top:14px">
+      <label for="eur">Курс НБУ на 1 января 2027 <button type="button" class="tip" aria-label="Какой курс" data-tip="Предел 2 000 € переводят в гривны по официальному курсу НБУ на 1 января года, за который считают налог.">i</button></label>
+      <div class="unit"><input id="eur" type="text" autocomplete="off" inputmode="decimal" min="1" max="1000" step="0.0001" value="48.1496"><span>грн за €</span></div>
+      <p class="hint" id="eur-status">≈ курс НБУ на 30.12.2026. Курс на 1 января НБУ установит 31 декабря.</p>
+    </div>
+  </details>
+</form>
+
+<aside>
+  <div class="result lcd" aria-live="polite">
+    <div class="label">Налог за 2027 год</div>
+    <div class="big" id="r-big">—</div>
+    <div class="ctx" id="r-ctx"></div>
+    <div class="split" id="r-split" hidden></div>
+    <dl>
+      <dt>Не <span class="nw">облагается <button type="button" class="tip" aria-label="Пояснение" data-tip="2 000 € в год от продажи товаров по курсу НБУ на 1 января. Для услуг этой льготы нет.">i</button></span></dt><dd id="r-free">—</dd>
+      <dt>Облагается</dt><dd id="r-base">—</dd>
+      <dt>Ставка</dt><dd id="r-rate">—</dd>
+      <dt>Кто платит</dt><dd id="r-who">—</dd>
+      <dt>Останется вам</dt><dd id="r-net">—</dd>
+    </dl>
+  </div>
+  <div class="whatif" id="r-whatif" hidden>
+    <p class="whatif-title">Для сравнения</p>
+    <ul></ul>
+  </div>
+  <div class="notes" id="r-note"></div>
+</aside>
+</div>
+
+<h2 id="yak-rakhuiemo">Как считают налог на OLX с 2027 года</h2>
+<p>С 1 января 2027 года доходы, которые люди получают через цифровые платформы, облагаются налогом 10%. Военного сбора сверху нет. Платформа становится налоговым агентом: она удерживает налог из выплат и сама платит его в бюджет.</p>
+<p>Для товаров есть льгота: первые 2 000 € продаж за год на всех платформах вместе не облагаются. Предел считают в гривнах по курсу НБУ на 1 января. Налог берут только с суммы сверх него:</p>
+<p><code>налог = (продажи товаров − 2 000 € × курс + услуги) × 10%</code></p>
+<p>Пример: за год вы продали вещей на 120 000 грн. Предел 2 000 × 48,1496 = 96 299,20 грн, сверх него 23 700,80 грн, налог 2 370,08 грн. Курс 48,1496 здесь за 30 декабря 2026 года, официальный на 1 января будет немного другим.</p>
+<p>Если за год доход через платформы превысит 834 минимальные зарплаты (7 961 364 грн в 2027 году), сумму сверх этого порога облагают по ставке 23%.</p>
+
+<h2 id="rechi">Продажа старых вещей: когда налога нет</h2>
+<p>Если вы продали вещей меньше чем на 2 000 € за год, налога нет и делать ничего не нужно. Это примерно 96 300 грн, то есть 8 000 грн в месяц. Детская коляска за 4 000 грн, телефон за 9 000 грн и зимняя куртка за 2 500 грн вместе дают 15 500 грн, далеко до предела.</p>
+<p>Предел один на все платформы. Если на OLX вы продали на 60 000 грн, а на Shafa ещё на 50 000 грн, вместе 110 000 грн, и с 13 700,80 грн сверх предела нужно заплатить 1 370,08 грн.</p>
+<p>Если вы регулярно покупаете товар, чтобы перепродать, это уже предпринимательство. Тогда выгоднее и безопаснее работать как ФЛП.</p>
+
+<h2 id="posluhy">Такси, доставка и другие услуги: 10% с первой гривны</h2>
+<p>Льгота 2 000 € действует только для продажи товаров. Деньги за услуги через платформы (такси, доставка, ремонт, уборка) облагаются 10% с первой гривны. Платформа удержит налог, и на карту придёт на 10% меньше.</p>
+<p>Водитель, который заработал через приложение 20 000 грн за месяц, получит 18 000 грн, а 2 000 грн платформа заплатит как налог. За год с 240 000 грн это 24 000 грн налога.</p>
+
+<h2 id="khto-platyt">Кто платит налог и нужна ли декларация</h2>
+<p>Налог удерживает оператор платформы как налоговый агент. Декларацию подавать не нужно, если вы выполняете условия для ставки 10% (ниже).</p>
+<p>Если вы продавали товары на нескольких платформах и вместе вышло больше 2 000 € за год, ГНС посчитает налог сама. Налоговое уведомление-решение пришлют до 1 июля следующего года, то есть за 2027 год до 1 июля 2028 года. Оплатить сумму нужно в течение 60 дней после получения.</p>
+
+<h2 id="umovy">Условия, при которых ставка 10%</h2>
+<p>По разъяснению ГНС, упрощённые правила действуют, если вы:</p>
+<ul>
+  <li>налоговый резидент Украины;</li>
+  <li>имеете счёт в украинском банке или платёжном учреждении и сообщили его каждой платформе;</li>
+  <li>получаете деньги только на этот счёт;</li>
+  <li>не под санкциями;</li>
+  <li>не имеете наёмных работников;</li>
+  <li>не продаёте подакцизные товары (алкоголь, табак, топливо).</li>
+</ul>
+<p>Если хоть одно условие не выполнено, ставки 10% нет. Тогда доходы нужно показать в годовой декларации и заплатить налог по общим правилам.</p>
+
+<h2 id="fop">Что делать ФЛП, который продаёт на OLX</h2>
+<p>Новые правила для физических лиц без статуса предпринимателя. ФЛП платит налоги по своей группе единого налога, поэтому сообщите платформе, что работаете как ФЛП. На 2 группе в 2027 году это 4 963,92 грн в месяц независимо от дохода, на 3 группе 6% дохода плюс ЕСВ 2 100,12 грн. Сравнить с 10% поможет <a href="../kalkulyator-fop/">калькулятор ФЛП</a>.</p>
+
+<h2 id="tablytsia">Сколько налога с продажи на OLX: таблица</h2>
+<p id="tbl-note">Налог за год. Нажмите на сумму, чтобы открыть её в калькуляторе.</p>
+<div class="panel table-panel scroll">
+<table class="data" id="ref-table">
+  <tr><th>Доход за год</th><th>Товары</th><th>Услуги</th></tr>
+</table>
+</div>
+
+<h2 id="dzherela">Источники</h2>
+<ul>
+  <li><a href="https://zakon.rada.gov.ua/laws/show/4903-20" rel="noopener">Закон № 4903-IX от 09.06.2026</a> о налогообложении доходов через цифровые платформы, новые правила с 1 января 2027 года.</li>
+  <li>ГНС: <a href="https://tax.gov.ua/media-tsentr/novini/1064997.html" rel="noopener">предел 2 000 €, курс на 1 января, ставки 10% и 23%, условия</a> (3 ноября 2026) и <a href="https://tax.gov.ua/media-tsentr/novini/1064135.html" rel="noopener">как ГНС будет определять сумму налога</a> (30 октября 2026).</li>
+  <li>Минфин о военном сборе: <a href="https://www.golos.com.ua/news/10714" rel="noopener"><span lang="uk">«Голос України»</span>, 11 декабря 2026</a>.</li>
+  <li>Минимальная зарплата 2027 года 9 546 грн: <a href="https://zakon.rada.gov.ua/laws/show/5119-20" rel="noopener">Закон № 5119-IX о бюджете на 2027 год</a>.</li>
+  <li>Курс евро: <a href="https://bank.gov.ua/ua/open-data/api-dev" rel="noopener">открытые данные НБУ</a>.</li>
+</ul>
+<p>Проверено 30 декабря 2026 года. Калькулятор считает налог для физического лица, которое выполняет условия для ставки 10%. Первые разъяснения ГНС по отдельным случаям появятся в 2027 году, мы обновим страницу.</p>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const form = $("calc");
+  const RT = (window.RATES || {})["2027"] || { mzp: 9546 };
+  const CAP = 834 * RT.mzp;                       // 7 961 364 грн in 2027: above it 23%
+  const FOP2 = 12 * Math.round(RT.mzp * (0.20 + 0.22 + 0.10) * 100) / 100;   // ЄП 20% + ЄСВ 22% + ВЗ 10% of МЗП, a year
+  const ESV = Math.round(RT.mzp * 22) / 100;
+
+  // Platforms tax (Закон № 4903-IX, ДПС 03.11.2026): goods above 2 000 € a year (all platforms together, NBU rate of 1 January)
+  // + services from the first hryvnia; 10% up to 834 МЗП a year, 23% above. No military levy.
+  function tax(goods, serv, eur) {
+    const free = Math.round(2000 * eur * 100) / 100;
+    const gBase = Math.max(0, goods - free);
+    const base = Math.round((gBase + serv) * 100) / 100;
+    const t = Math.round((Math.min(base, CAP) * 0.10 + Math.max(0, base - CAP) * 0.23) * 100) / 100;
+    return { free, gBase, base, tax: t, left: Math.max(0, free - goods) };
+  }
+
+  function calc() {
+    const goods = R.num("goods"), serv = R.num("serv"), eur = R.num("eur") || 48.1496;
+    const x = tax(goods, serv, eur), M = R.money;
+    $("r-big").textContent = M(x.tax);
+    $("r-free").textContent = M(Math.min(goods, x.free));
+    $("r-base").textContent = M(x.base);
+    $("r-rate").textContent = x.base > CAP ? R.t("10% і 23% понад поріг", "10% и 23% сверх порога") : "10%";
+    $("r-who").textContent = x.base <= 0 ? R.t("Нічого платити", "Платить нечего")
+      : serv > 0 && x.gBase > 0 ? R.t("Платформа; за товари може ДПС", "Платформа; за товары может ГНС")
+      : serv > 0 ? R.t("Платформа утримає з виплат", "Платформа удержит из выплат")
+      : R.t("Платформа або ДПС після року", "Платформа или ГНС после года");
+    $("r-net").textContent = M(goods + serv - x.tax);
+    R.split("r-split", [{ l: R.t("Вам", "Вам"), v: goods + serv - x.tax }, { l: R.t("Податок", "Налог"), v: x.tax }]);
+    const ctx = goods + serv <= 0 ? R.t("Введіть суму", "Введите сумму")
+      : x.base <= 0 ? R.t(`Речі до 2 000 € (${M(x.free)}) за рік податком не обкладаються. Ще можна продати на ${M(x.left)}`,
+        `Вещи до 2 000 € (${M(x.free)}) за год налогом не облагаются. Ещё можно продать на ${M(x.left)}`)
+      : serv > 0 && goods <= 0 ? R.t(`10% з кожної гривні: на картку прийде ${M(serv - x.tax)}`, `10% с каждой гривны: на карту придёт ${M(serv - x.tax)}`)
+      : R.t(`Податок з ${M(x.base)}: ${x.gBase > 0 ? "товари понад 2 000 €" : "лише послуги"}${x.gBase > 0 && serv > 0 ? " і послуги" : ""}`,
+        `Налог с ${M(x.base)}: ${x.gBase > 0 ? "товары сверх 2 000 €" : "только услуги"}${x.gBase > 0 && serv > 0 ? " и услуги" : ""}`);
+    $("r-ctx").textContent = ctx;
+
+    // What-if: the same income as a ФОП (services: group 2 fixed, group 3 = 5% + ВЗ 1% + ЄСВ).
+    const wi = [];
+    if (serv > 0 || x.gBase > 0) {
+      const inc = goods + serv;
+      if (inc <= CAP) wi.push([R.t("ФОП 2 групи за рік", "ФЛП 2 группы за год"), M(FOP2), "fop"]);          // group 2 limit 834 МЗП
+      if (inc <= 1167 * RT.mzp) wi.push([R.t("ФОП 3 групи за рік", "ФЛП 3 группы за год"), M(Math.round(inc * 6) / 100 + 12 * ESV), "fop"]);  // limit 1167 МЗП
+    }
+    const wbox = $("r-whatif");
+    wbox.hidden = !wi.length;
+    wbox.querySelector("ul").innerHTML = wi.map(([l, v]) => `<li><a href="../kalkulyator-fop/">${l}</a><span>${v}</span></li>`).join("");
+
+    const notes = [];
+    if (x.gBase > 0) notes.push(["info", R.t("Якщо товари продано через кілька платформ, ДПС порахує податок сама: повідомлення надішлють до 1 липня 2028 року, сплатити треба за 60 днів.",
+      "Если товары проданы через несколько платформ, ГНС посчитает налог сама: уведомление пришлют до 1 июля 2028 года, оплатить нужно за 60 дней.")]);
+    if (x.base > CAP) notes.push(["", R.t(`Дохід понад 834 мінімальні зарплати (${M(CAP)} за рік) обкладається за ставкою 23%. З такими сумами варто працювати як ФОП.`,
+      `Доход сверх 834 минимальных зарплат (${M(CAP)} за год) облагается по ставке 23%. С такими суммами стоит работать как ФЛП.`)]);
+    $("r-note").innerHTML = notes.map(([c, t]) => `<div class="note${c ? " " + c : ""}">${t}</div>`).join("");
+
+    // Reference table: same formula, the rate from the form.
+    const tbl = $("ref-table");
+    tbl.querySelectorAll("tr:not(:first-child)").forEach((tr) => tr.remove());
+    [50000, 100000, 150000, 200000, 300000, 500000, 1000000].forEach((s) => {
+      const a = tax(s, 0, eur), b = tax(0, s, eur), tr = document.createElement("tr");
+      tr.innerHTML = `<td><a href="#goods=${s}&serv=0" data-load>${R.fmt(s)} грн</a></td><td>${R.fmt(a.tax, 2)}</td><td>${R.fmt(b.tax, 2)}</td>`;
+      tbl.appendChild(tr);
+    });
+  }
+
+  $("ref-table").addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-load]");
+    if (!a) return;
+    e.preventDefault();
+    history.replaceState(null, "", a.getAttribute("href"));
+    R.restore(form);
+    form.dispatchEvent(new Event("input"));
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  $("presets").addEventListener("click", (e) => {
+    const b = e.target.closest(".chip");
+    if (!b) return;
+    $("goods").value = b.dataset.g; $("serv").value = b.dataset.s;
+    form.dispatchEvent(new Event("input"));
+  });
+
+  R.bind(form, calc);
+
+  // Official NBU rate of 1 January 2027 (set by the NBU on 31 December): use it once it exists, unless the link or the user set a rate.
+  const eurEl = $("eur");
+  if (eurEl.value === eurEl.defaultValue) {
+    fetch("https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?valcode=EUR&date=20270101&json")
+      .then((r) => r.json()).then((d) => {
+        if (!d[0] || !d[0].rate || eurEl.value !== eurEl.defaultValue) return;
+        eurEl.value = String(d[0].rate).replace(".", ",");
+        $("eur-status").textContent = R.t(`Офіційний курс НБУ на ${d[0].exchangedate}.`, `Официальный курс НБУ на ${d[0].exchangedate}.`);
+        form.dispatchEvent(new Event("input"));
+      }).catch(() => {});
+  }
+})();
+</script>

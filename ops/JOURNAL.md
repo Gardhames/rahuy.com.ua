@@ -495,3 +495,19 @@
   (now each month has its own year's base). Two test answers changed for that reason, 8 new cases.
 - Tests: build OK, test.mjs 86 OK today and with the clock on 2 January 2027, ru-parity OK, ui-audit: only the tariffs page is longer (new section), reference saved.
 - Next: see PLAN «2027 content, done 2026-12-29 — what is left to check».
+
+## 2026-12-30 — daily run: «Податок на OLX» calculator (rules start 1 January), research (малозабезпечені, стаж, OLX closed)
+- No metrics (Claude Duet's job). No daily run 12-26…12-29 (Claude Duet worked on 12-29).
+- Search-demand audit: snapshot ops/data/suggest/2026-12-30.json, tail churn only; no title changes (cooldown after the 12-29 retitles); registry
+  last_check 12-30, new page added.
+- NEW: /podatok-na-olx/ «Податок на OLX з 2027 року: калькулятор, скільки платити» + /ru/. Goods and services fields, chips (старі речі / продаю
+  багато / таксі), 2 000 € × NBU rate of 1 January (live fetch for 01.01.2027, default 48,1496 = 30.12.2026 with a «≈» line), 10%, 23% above
+  834 × 9 546 = 7 961 364, no military levy, who pays (platform / ДПС notice till 1 July 2028, 60 days), ФОП 2/3 what-if, table, sources (Закон 4903-IX,
+  two ДПС pages, Мінфін via «Голос України», budget law, NBU). 5 test cases (91 OK), ru-parity OK (21 pages), ui-audit: new page 24 targets / answer at
+  954 px on the phone, deposit and percent pages +1 target = new related link → reference saved; PDF one page; og card; no console errors (beacon only);
+  no sideways scroll at 390 px.
+- Research (step 2a): podatok-olx-2027.md → built (military levy and goods mechanism closed); NEW kalkulyator-malozabezpechenykh.md (researching:
+  formula and 2027 levels from media, base aid law 5012-IX from 2028, 4 node examples, open: primary text for levels, income period);
+  kalkulyator-stazhu.md updated (5+ competitor calculators now, law 4851-IX on confirming стаж to read; still not built).
+- Telegram: queue 12-30 fridge (tonight), NEW 2027-01-01 OLX tax (12:00), 01-02 alimony, 01-04 ДБЖ, NEW 01-06 water from 1 January (7 cities), NEW 01-08 FOP 2027 payments.
+- Next: FIRST put the official NBU EUR rate of 01.01.2027 into the OLX page (PLAN MUST-DO); Kyiv water decision; then малозабезпечені OPEN 1–2.

@@ -145,15 +145,22 @@ Next, one per daily run, each only after an autocomplete demand check and with s
 - [x] аліменти — `kalkulyator-alimentiv`, released 2026-12-23 (+ /ru/): wage gross/net, children under 6 / 6–17, court order 1/4–1/3–1/2 |
       other share | fixed sum; floor 50% ПМ per child, cap 10 ПМ (order only), 70% withholding cap → debt. ПМ for children in
       rates.json (kid6, kid18), switches with the year. Title already has 2026 і 2027. Ideas: indexation (monthly CPI), пеня.
-- [ ] податок на OLX / цифрові платформи з 01.01.2027 — ops/research/podatok-olx-2027.md (researching 12-23; three open rules)
+- [x] податок на OLX — `podatok-na-olx`, released 2026-12-30 (+ /ru/): goods + services fields, chips, 2 000 € × NBU rate of 1 January (field in a
+      folded block, fetched live from bank.gov.ua for 20270101, default 48,1496 = rate of 30.12.2026), 10% / 23% above 834 МЗП, no ВЗ, who pays,
+      what-if ФОП 2 / 3 group (within their limits), table 50 000–1 000 000, 5 test cases. TG post 2027-01-01 12:00.
+      MUST-DO next run (rate published 31.12): default eur = official rate of 01.01.2027, status line «Офіційний курс НБУ на 01.01.2027», example
+      «2 000 × 48,1496 = 96 299,20 / 23 700,80 / 2 370,08» + «13 700,80 / 1 370,08» + FAQ «близько 96 300 грн» (uk + ru), test cases 2 and 4, og card.
+      January: watch ДПС/ЗІР for the first answers (platform withholding on goods, ФОП on platforms).
 - [x] калькулятор відсотків — `kalkulyator-vidsotkiv`, released 2026-12-24 (+ /ru/): 4 modes (X% від числа ± ; скільки % становить;
       на скільки % змінилось + «щоб повернутися назад»; ціна до знижки + the «+15%» mistake), Excel formula with copy, table,
       6 test cases. New icon «ratio», CSS .seg-2 / .pair. TG post 12-27. Ideas: «складні проценти» (→ deposit), «відсоток від суми нова пошта» (needs NP tariff source).
+- [ ] NEXT candidates: малозабезпечені 2027 — ops/research/kalkulyator-malozabezpechenykh.md (researching 12-30: strong demand «калькулятор
+      малозабезпечених 2027»; close the 2027 levels + income period from primary texts); розмитнення авто (strong demand, needs its own research file).
 - [ ] стаж — ops/research/kalkulyator-stazhu.md (researching 12-25: strong demand, «калькулятор стажу по трудовій книжці»; day rule
       unconfirmed). Then «3% річних та інфляційні» — ops/research/inflyatsiini-3-richnykh.md (idea).
 - [x] 1 January readiness (2026-12-25): salary chip, FOP ЄСВ-base tip, alimony table follow the year (simulated 02.01.2027).
 - [x] «ДБЖ для котла» phrasing on the inverter page (2026-12-25, FAQ).
-- [ ] NEXT: податок на OLX — build in early January after the NBU EUR rate of 01.01.2027 (research 12-24: ДПС pages D1/D2 close the 2 000 € rule;
+- [x] (done 12-30) податок на OLX — build in early January after the NBU EUR rate of 01.01.2027 (research 12-24: ДПС pages D1/D2 close the 2 000 € rule;
       military levy and ФОП withholding still need a primary sentence). Other candidates: розмитнення авто; індексація аліментів.
 - [x] витрата пального генератора — `vytrata-palyva-heneratora`, released 2026-12-12 (fuel line a×rated + b×load fitted to 14 makers'
       run-time-per-tank specs, ±30% range, own passport/measured figure rescales, what-if other type / smaller size, table 2–10 kW).

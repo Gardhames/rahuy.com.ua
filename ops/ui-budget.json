@@ -1,270 +1,290 @@
 {
- "saved": "2026-12-29",
+ "saved": "2026-12-30",
  "pages": {
   "akumulyator-invertor": {
    "phone": {
     "first": 34,
-    "total": 126,
+    "total": 128,
     "firstWords": 69,
-    "words": 1424,
+    "words": 1427,
     "answerY": 1541,
     "answerSeen": true,
-    "height": 5078
+    "height": 5141
    },
    "laptop": {
     "first": 42,
-    "total": 126,
+    "total": 128,
     "firstWords": 143,
-    "words": 1424,
+    "words": 1427,
     "answerY": 372,
     "answerSeen": true,
-    "height": 2875
+    "height": 2938
    }
   },
   "/": {
    "phone": {
     "first": 20,
-    "total": 59,
+    "total": 61,
     "firstWords": 80,
-    "words": 747,
+    "words": 753,
     "answerY": null,
     "answerSeen": null,
-    "height": 6250
+    "height": 6341
    },
    "laptop": {
     "first": 23,
-    "total": 60,
+    "total": 62,
     "firstWords": 130,
-    "words": 747,
+    "words": 753,
     "answerY": null,
     "answerSeen": null,
-    "height": 3656
+    "height": 3632
    }
   },
   "kalkulyator-alimentiv": {
    "phone": {
     "first": 28,
-    "total": 101,
+    "total": 103,
     "firstWords": 78,
-    "words": 1156,
+    "words": 1159,
     "answerY": 871,
     "answerSeen": true,
-    "height": 4382
+    "height": 4445
    },
    "laptop": {
     "first": 32,
-    "total": 101,
+    "total": 103,
     "firstWords": 139,
-    "words": 1156,
+    "words": 1159,
     "answerY": 349,
     "answerSeen": true,
-    "height": 2870
+    "height": 2919
    }
   },
   "kalkulyator-dekretnykh": {
    "phone": {
     "first": 26,
-    "total": 102,
+    "total": 104,
     "firstWords": 66,
-    "words": 1545,
+    "words": 1548,
     "answerY": 930,
     "answerSeen": true,
-    "height": 4349
+    "height": 4412
    },
    "laptop": {
     "first": 27,
-    "total": 102,
+    "total": 104,
     "firstWords": 128,
-    "words": 1545,
+    "words": 1548,
     "answerY": 371,
     "answerSeen": true,
-    "height": 2899
+    "height": 2949
    }
   },
   "kalkulyator-depozytu": {
    "phone": {
-    "first": 24,
-    "total": 84,
-    "firstWords": 60,
-    "words": 1085,
-    "answerY": 1070,
+    "first": 25,
+    "total": 86,
+    "firstWords": 62,
+    "words": 1088,
+    "answerY": 1042,
     "answerSeen": true,
-    "height": 4498
+    "height": 4533
    },
    "laptop": {
     "first": 31,
-    "total": 84,
-    "firstWords": 116,
-    "words": 1085,
-    "answerY": 399,
+    "total": 86,
+    "firstWords": 119,
+    "words": 1088,
+    "answerY": 371,
     "answerSeen": true,
-    "height": 2855
+    "height": 2876
    }
   },
   "kalkulyator-fop": {
    "phone": {
     "first": 29,
-    "total": 107,
+    "total": 109,
     "firstWords": 75,
-    "words": 1854,
+    "words": 1857,
     "answerY": 1243,
     "answerSeen": true,
-    "height": 5110
+    "height": 5150
    },
    "laptop": {
     "first": 37,
-    "total": 107,
+    "total": 109,
     "firstWords": 138,
-    "words": 1854,
+    "words": 1857,
     "answerY": 448,
     "answerSeen": true,
-    "height": 3315
+    "height": 3365
    }
   },
   "kalkulyator-komunalnykh-posluh": {
    "phone": {
     "first": 24,
-    "total": 127,
+    "total": 129,
     "firstWords": 61,
-    "words": 1812,
+    "words": 1815,
     "answerY": 2355,
     "answerSeen": true,
-    "height": 5880
+    "height": 5943
    },
    "laptop": {
     "first": 30,
-    "total": 127,
+    "total": 129,
     "firstWords": 130,
-    "words": 1812,
+    "words": 1815,
     "answerY": 399,
     "answerSeen": true,
-    "height": 2981
+    "height": 3044
    }
   },
   "kalkulyator-likarnianykh": {
    "phone": {
     "first": 29,
-    "total": 105,
+    "total": 107,
     "firstWords": 67,
-    "words": 1497,
-    "answerY": 1015,
+    "words": 1500,
+    "answerY": 987,
     "answerSeen": true,
-    "height": 4654
+    "height": 4689
    },
    "laptop": {
     "first": 32,
-    "total": 105,
+    "total": 107,
     "firstWords": 129,
-    "words": 1497,
+    "words": 1500,
     "answerY": 399,
     "answerSeen": true,
-    "height": 2923
+    "height": 2973
    }
   },
   "kalkulyator-pdv": {
    "phone": {
     "first": 25,
-    "total": 84,
+    "total": 86,
     "firstWords": 67,
-    "words": 982,
+    "words": 985,
     "answerY": 889,
     "answerSeen": true,
-    "height": 4074
+    "height": 4137
    },
    "laptop": {
     "first": 29,
-    "total": 84,
+    "total": 86,
     "firstWords": 114,
-    "words": 982,
-    "answerY": 448,
+    "words": 985,
+    "answerY": 420,
     "answerSeen": true,
-    "height": 2760
+    "height": 2781
    }
   },
   "kalkulyator-vidpusknykh": {
    "phone": {
     "first": 27,
-    "total": 94,
+    "total": 96,
     "firstWords": 63,
-    "words": 1393,
+    "words": 1396,
     "answerY": 958,
     "answerSeen": true,
-    "height": 4391
+    "height": 4454
    },
    "laptop": {
     "first": 29,
-    "total": 94,
+    "total": 96,
     "firstWords": 118,
-    "words": 1393,
+    "words": 1396,
     "answerY": 399,
     "answerSeen": true,
-    "height": 2718
+    "height": 2767
    }
   },
   "kalkulyator-vidsotkiv": {
    "phone": {
-    "first": 27,
-    "total": 90,
-    "firstWords": 66,
-    "words": 1052,
-    "answerY": 968,
+    "first": 28,
+    "total": 92,
+    "firstWords": 67,
+    "words": 1055,
+    "answerY": 940,
     "answerSeen": true,
-    "height": 4205
+    "height": 4260
    },
    "laptop": {
     "first": 35,
-    "total": 90,
+    "total": 92,
     "firstWords": 118,
-    "words": 1052,
+    "words": 1055,
     "answerY": 371,
     "answerSeen": true,
-    "height": 2631
+    "height": 2681
    }
   },
   "kredyt-rozstrochka": {
    "phone": {
     "first": 22,
-    "total": 77,
+    "total": 79,
     "firstWords": 62,
-    "words": 892,
+    "words": 895,
     "answerY": 1232,
     "answerSeen": true,
-    "height": 4668
+    "height": 4731
    },
    "laptop": {
     "first": 30,
-    "total": 77,
+    "total": 79,
     "firstWords": 112,
-    "words": 892,
+    "words": 895,
     "answerY": 448,
     "answerSeen": true,
-    "height": 2894
+    "height": 2943
+   }
+  },
+  "podatok-na-olx": {
+   "phone": {
+    "first": 24,
+    "total": 88,
+    "firstWords": 72,
+    "words": 1204,
+    "answerY": 954,
+    "answerSeen": true,
+    "height": 4248
+   },
+   "laptop": {
+    "first": 28,
+    "total": 88,
+    "firstWords": 132,
+    "words": 1204,
+    "answerY": 448,
+    "answerSeen": true,
+    "height": 2711
    }
   },
   "potuzhnist-invertora": {
    "phone": {
     "first": 30,
-    "total": 112,
+    "total": 114,
     "firstWords": 71,
-    "words": 1411,
+    "words": 1414,
     "answerY": 1561,
     "answerSeen": true,
-    "height": 4797
+    "height": 4837
    },
    "laptop": {
     "first": 45,
-    "total": 112,
+    "total": 114,
     "firstWords": 162,
-    "words": 1411,
+    "words": 1414,
     "answerY": 372,
     "answerSeen": true,
-    "height": 2606
+    "height": 2669
    }
   },
   "pro-sait": {
    "phone": {
     "first": 15,
-    "total": 26,
+    "total": 27,
     "firstWords": 103,
     "words": 247,
     "answerY": null,
@@ -273,7 +293,7 @@
    },
    "laptop": {
     "first": 16,
-    "total": 27,
+    "total": 28,
     "firstWords": 175,
     "words": 247,
     "answerY": null,
@@ -284,27 +304,27 @@
   "router-vid-poverbanka": {
    "phone": {
     "first": 27,
-    "total": 121,
+    "total": 123,
     "firstWords": 82,
-    "words": 1535,
+    "words": 1538,
     "answerY": 1667,
     "answerSeen": true,
-    "height": 5157
+    "height": 5220
    },
    "laptop": {
     "first": 33,
-    "total": 121,
+    "total": 123,
     "firstWords": 140,
-    "words": 1535,
+    "words": 1538,
     "answerY": 399,
     "answerSeen": true,
-    "height": 2865
+    "height": 2928
    }
   },
   "shcho-zminytsia-2027": {
    "phone": {
     "first": 17,
-    "total": 40,
+    "total": 41,
     "firstWords": 106,
     "words": 895,
     "answerY": null,
@@ -313,38 +333,38 @@
    },
    "laptop": {
     "first": 18,
-    "total": 41,
+    "total": 42,
     "firstWords": 144,
     "words": 895,
     "answerY": null,
     "answerSeen": null,
-    "height": 3226
+    "height": 3279
    }
   },
   "spozhyvannia-elektroenerhii": {
    "phone": {
     "first": 30,
-    "total": 115,
+    "total": 117,
     "firstWords": 69,
-    "words": 1420,
+    "words": 1423,
     "answerY": 1400,
     "answerSeen": true,
-    "height": 4884
+    "height": 4923
    },
    "laptop": {
     "first": 37,
-    "total": 115,
+    "total": 117,
     "firstWords": 126,
-    "words": 1420,
+    "words": 1423,
     "answerY": 420,
     "answerSeen": true,
-    "height": 2826
+    "height": 2875
    }
   },
   "taryfy-komunalni-posluhy": {
    "phone": {
     "first": 24,
-    "total": 129,
+    "total": 130,
     "firstWords": 125,
     "words": 2384,
     "answerY": null,
@@ -353,52 +373,52 @@
    },
    "laptop": {
     "first": 30,
-    "total": 130,
+    "total": 131,
     "firstWords": 150,
     "words": 2384,
     "answerY": null,
     "answerSeen": null,
-    "height": 6240
+    "height": 6346
    }
   },
   "vytrata-palyva-heneratora": {
    "phone": {
     "first": 29,
-    "total": 112,
+    "total": 114,
     "firstWords": 66,
-    "words": 1553,
+    "words": 1556,
     "answerY": 1318,
     "answerSeen": true,
-    "height": 4709
+    "height": 4772
    },
    "laptop": {
     "first": 34,
-    "total": 112,
+    "total": 114,
     "firstWords": 130,
-    "words": 1553,
+    "words": 1556,
     "answerY": 448,
     "answerSeen": true,
-    "height": 2792
+    "height": 2855
    }
   },
   "zarplata-na-ruky": {
    "phone": {
     "first": 25,
-    "total": 93,
+    "total": 95,
     "firstWords": 63,
-    "words": 1350,
+    "words": 1353,
     "answerY": 975,
     "answerSeen": true,
-    "height": 4453
+    "height": 4516
    },
    "laptop": {
     "first": 33,
-    "total": 93,
+    "total": 95,
     "firstWords": 132,
-    "words": 1350,
+    "words": 1353,
     "answerY": 399,
     "answerSeen": true,
-    "height": 2891
+    "height": 2941
    }
   }
  }

@@ -46,6 +46,13 @@ const CASES = [
   ["kalkulyator-vidsotkiv", "m=chg&ch_a=100&ch_b=80", { "r-big": "−20%", "r-dl": "~+25%" }],
   ["kalkulyator-vidsotkiv", "m=back", { "r-big": "1 000,00 грн", "r-dl": "~977,50 грн" }],
   ["kalkulyator-vidsotkiv", "m=share&sh_a=10&sh_b=8", { "r-big": "125%" }],
+  // Platforms tax 2027 (Закон № 4903-IX, ДПС 03.11.2026): goods above 2 000 € × NBU rate (page default 48,1496 = rate of 30.12.2026,
+  // to be replaced by the rate of 01.01.2027: then cases 2 and 4 change) + services, 10% up to 834 × 9 546 = 7 961 364, 23% above.
+  ["podatok-na-olx", "", { "r-big": "0,00 грн", "r-free": "60 000,00 грн" }],                                  // 60 000 < 96 299,20
+  ["podatok-na-olx", "goods=120000", { "r-big": "2 370,08 грн", "r-base": "23 700,80 грн" }],                  // (120 000 − 96 299,20) × 10%
+  ["podatok-na-olx", "goods=0&serv=120000", { "r-big": "12 000,00 грн", "r-net": "108 000,00 грн" }],          // services from the first hryvnia
+  ["podatok-na-olx", "goods=120000&serv=120000", { "r-big": "14 370,08 грн" }],                               // 143 700,80 × 10%
+  ["podatok-na-olx", "goods=0&serv=8000000", { "r-big": "805 022,68 грн" }],                                  // 796 136,40 + 38 636 × 23% = 8 886,28
   ["kalkulyator-pdv", "", { "r-vat": "2 000,00 грн", "r-base": "10 000,00 грн", "r-total": "12 000,00 грн" }],
   ["kalkulyator-pdv", "amount=100&rate=7", { "r-vat": "6,54 грн", "r-base": "93,46 грн" }],
   ["kalkulyator-pdv", "amount=1234,56", { "r-vat": "205,76 грн", "r-base": "1 028,80 грн" }],

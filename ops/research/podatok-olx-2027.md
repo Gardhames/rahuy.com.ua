@@ -1,4 +1,4 @@
-status: researching — 2026-12-24 (two official ДПС pages read: 2 000 € excluded from income, NBU rate of 1 January, 10% up to 834 МЗП and 23% above, 7 conditions, operator = tax agent. STILL OPEN: military levy (only 7eminar/iFin say none), ФОП withholding, used-goods-only (iFin) vs any goods (ДПС wording); NBU EUR rate of 01.01.2027 — set by NBU on 31.12)
+status: built — 2026-12-30 (released as /podatok-na-olx/ + /ru/. Closed 12-30: military levy = none (Мінфін via «Голос України» 11.12.2026 golos.com.ua/news/10714 and dia.dp.gov.ua 15.12 relaying mof.gov.ua: «Військовий збір із таких доходів не стягуватиметься»); goods mechanism = ДПС assesses the excess across platforms by ППР till 1 July of the next year, 60 days to pay (ДПС 1064135 via dtkt 116018 30.10 and medoc 03.11). EUR rate: page default 48,1496 (NBU 30.12.2026), page fetches the rate of 01.01.2027 live; MUST-DO next run: put the official 01.01.2027 rate as the default + update example text, FAQ «близько 96 300 грн», test cases 2 and 4, og card)
 
 # Податок на OLX з 2027 року: калькулятор «скільки утримає платформа»
 
@@ -67,3 +67,12 @@ Build plan: early January, after the NBU rate of 1 January is published (bank.go
 
 ## 6. Telegram idea
 «З 1 січня OLX утримує податок: що з продажем старої коляски» — only after OPEN 1 is closed.
+
+## 7. Check 2026-12-30 (before building)
+- Military levy: Мінфін release relayed by «Голос України» 11.12.2026 and dia.dp.gov.ua 15.12.2026 (source mof.gov.ua), PwC 06.07.2026, stcentr 26.10.2026 — all: no ВЗ. Closed.
+- Goods: dtkt 116018 (30.10, ДПС 1064135) and medoc (03.11, same): ДПС sends ППР «до 1 липня року, наступного за звітним», «60 днів» to pay,
+  when goods income across platforms «сукупно перевищує 2 000 євро». YANKIV (dtkt 112780, 27.10): «платформа утримує 10% ПДФО з суми перевищення».
+  Page wording: «Платформа або ДПС після року» + the ДПС sentence as a note. Excess only: Гетманцев via YANKIV («з доходу у 8 000 євро потрібно заплатити 10%» of 10 000).
+- Used vs any goods: stcentr «особистих речей», ДПС/Мінфін «товарів» → page follows «товарів» + a line that resale = business.
+- tax.gov.ua pages could not be re-read today (fetch permission); D1/D2 were read on 12-24.
+- Russian autocomplete: «налог на олх» (+законопроект, украина, продажи, доставку, «есть ли налог на олх»).

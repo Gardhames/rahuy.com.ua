@@ -1,4 +1,4 @@
-status: researching — 2026-12-25 (demand strong and stable; the counting rule itself is NOT confirmed from a primary source yet: do not build until OPEN 1–2 are closed)
+status: researching — 2026-12-30 (day rule still without a primary source; competitors appeared: 5+ calculators; new lead: Закон № 4851-IX of 09.04.2026 on confirming стаж)
 
 # Калькулятор стажу (по трудовій книжці)
 
@@ -77,3 +77,16 @@ OPEN (must close before building)
 ## 6. Telegram post idea
 «Скільки у вас стажу і скільки буде лікарняний»: стаж 7 років 11 місяців → 70%, ще місяць → 100%. Example with three rows
 from a трудова книжка, link to the calculator with the periods in the address.
+
+## 7. Check 2026-12-30
+- Competitors now (search «калькулятор стажу»): hifund.org.ua (18.11.2026: periods, «Досі працюю тут», overlaps once, pension thresholds 33/23/15 for
+  2026 by birth date, no sick pay %), calcilo.com (22.12.2026: periods, overlaps once, links a sick pay calc, sources 1058 ст. 24 / 2464), uplan.com.ua
+  (robots-blocked), superbusiness.com.ua, «калькулятор-стажу» on a .укр domain. All use both days included + 30 d = month; none cites an act for it.
+  Kadroland expert 09.05.2026: «від дати звільнення віднімаєте дату прийняття та додаєте один день (оскільки день звільнення ще є днем роботи)».
+  Kadrovik.ua (2011/2022): months → 30 days, years → 12 months, no act. → OPEN 1 = universal practice, still no primary text.
+- legalaid.wiki (edit 17.08.2026): страховий стаж «в місяцях»; before 2004 by трудова книжка; from 2004 only months with contributions; minimum
+  contribution 1 902,34 (2026); cites Закон № 4851-IX of 9 April 2026 «on confirming стаж» (content unknown: read before building — it may
+  change how pre-2004 стаж is confirmed, e.g. digital records). Дія: «Послуги» → «Довідки» → ОК-5 / ОК-7.
+- ПФУ regional pages (pfu.gov.ua/rv/161136, /od/260348) returned server errors: retry.
+- Decision: our edge vs 5 tools = sick pay % + link with the right seg, share link with the periods, Excel formula, honest note
+  «ПФУ рахує страховий стаж у місяцях з внесків, калькулятор рахує трудовий стаж за записами». Build only after 4851-IX is read.
