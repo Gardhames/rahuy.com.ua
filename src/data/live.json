@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-29T18:20:18.650Z",
+ "checked": "2026-12-30T11:58:26.337Z",
  "dam": {
   "source": "https://www.oree.com.ua/index.php/pricectr",
   "days": [
@@ -150,8 +150,5 @@
     ]
    }
   ]
- },
- "errors": {
-  "kyivWater": "The operation was aborted due to timeout"
  }
 }
