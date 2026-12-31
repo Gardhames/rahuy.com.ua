@@ -1,4 +1,4 @@
-status: researching — 2026-12-30 (strong demand, formula clear from media; 2027 levels and the averaging period NOT read in a primary text yet)
+status: built — 2026-12-31 (released as /kalkulyator-malozabezpechenykh/ + /ru/. OPEN 1–4 closed from primary texts: budget law 5119-IX ст. 6 (ПМ, incl. 2 878 for those who lost ability to work) and ст. 8 (60/100/145%) read from the «Голос України» PDF by OCR + visual check; Закон 1768-III ст. 1, 5, 6 and Порядок КМУ № 250 п. 7, 9, 10, 10-1, 11–13 from docs.dtkt.ua copies (edition to 15.07.2026). No cap beyond the family level; base-aid experiment and law 5012-IX left out of the numbers)
 
 # Калькулятор малозабезпечених 2027 (допомога малозабезпеченим сім'ям)
 
@@ -48,3 +48,21 @@ payment per month, ×6 months. Table of levels. What-if: +1 child, income +1 000
 
 ## 6. Telegram idea
 «Скільки допомоги отримає мама з двома дітьми у 2027 році»: example 1 + a link with the family in the address.
+
+## 7. Closed 2026-12-31 (primary texts)
+- Закон 5119-IX (PDF https://www.golos.com.ua/documents/z-5119-ix.pdf, scanned; OCR with tesseract ukr, digits checked on the page image —
+  OCR misread 57,5 as 57,9, so always look at the image): ст. 6 ПМ 2027: 3 559 general, kids <6 3 124, 6–18 3 895, працездатні 3 691,
+  втратили працездатність **2 878**; ст. 7 МЗП 9 546 / 57,5 per hour; **ст. 8: рівень забезпечення for 1768-III = 60% працездатні, 100%
+  втратили працездатність та особи з інвалідністю, 145% діти** (of the matching ПМ). Added "lost": 2878 to rates.json 2027.
+- Закон 1768-III (docs.dtkt.ua/doc/1768-14, last change 4574-IX of 21.08.2025): ст. 1 income = average over six months (КМУ order);
+  family = spouses, kids < 18, full-time students < 23 without own families, disabled adult kids I–II, dependent parents…; excluded incomes
+  (orphan family homes, guardianship aid, military pay of defenders); ст. 5 aid = ПМ for the family − income, level set with the budget law,
+  mountain status +20%, max ≤ ПМ for the family (= the level, Порядок п. 7 абз. 3 says the family ПМ itself is taken «з урахуванням рівня
+  забезпечення»); ст. 6: six months; single disabled without income: automatic extension; single 65+ without income: for life.
+- Порядок № 250 (docs.dtkt.ua/doc/250-2003-п, changes to КМУ № 959 of 15.07.2026): п. 9 period = six months before the month that
+  precedes the application month; income per КМУ № 632. п. 10 refusals: able-bodied adult idle > 3 months (unless ЄСВ ≥ minimum for 3
+  months, child care < 3 / sick child / disabled person care…), purchases > 50 000 грн in 12 months, deposits or ОВДП > 100 000, second
+  flat (war-zone / destroyed housing excepted), > 1 car < 15 years (large-family exception), 10-1 base-aid experiment recipients.
+  п. 11–13: limited periods for families with idle able-bodied members; −50% / −75% after 12+ months at the job centre.
+- Not modelled: п. 11–13 reductions, students 18–23 category, regional top-ups (ст. 11), base aid experiment (№ 371) amounts.
+- Competitors 2026-12-31 (search «калькулятор малозабезпечених 2027 онлайн»): epravda, dengi, 24tv, ukranews articles, no Ukrainian calculator.

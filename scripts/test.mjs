@@ -53,6 +53,14 @@ const CASES = [
   ["podatok-na-olx", "goods=0&serv=120000", { "r-big": "12 000,00 грн", "r-net": "108 000,00 грн" }],          // services from the first hryvnia
   ["podatok-na-olx", "goods=120000&serv=120000", { "r-big": "14 370,08 грн" }],                               // 143 700,80 × 10%
   ["podatok-na-olx", "goods=0&serv=8000000", { "r-big": "805 022,68 грн" }],                                  // 796 136,40 + 38 636 × 23% = 8 886,28
+  // Low-income aid 2027 (Закон 5119-IX ст. 6, 8): levels 3 691 × 60% = 2 214,60; 2 878 × 100%; 3 124 × 145% = 4 529,80;
+  // 3 895 × 145% = 5 647,75. Aid = family level − average monthly income.
+  ["kalkulyator-malozabezpechenykh", "", { "r-big": "5 392,15 грн", "r-level": "12 392,15 грн", "r-half": "32 352,90 грн" }], // 12 392,15 − 7 000
+  ["kalkulyator-malozabezpechenykh", "ad=2&k6=0&k18=1&inc=6000", { "r-big": "4 076,95 грн" }],                     // 4 429,20 + 5 647,75 − 6 000
+  ["kalkulyator-malozabezpechenykh", "ad=0&ol=1&k6=0&k18=0&inc=2000", { "r-big": "878,00 грн" }],                  // 2 878 − 2 000
+  ["kalkulyator-malozabezpechenykh", "k6=0&k18=2&inc=36000&per=h", { "r-big": "7 510,10 грн", "r-inc": "6 000,00 грн" }], // 13 510,10 − 36 000 ÷ 6
+  ["kalkulyator-malozabezpechenykh", "k18=0&inc=3000&mt=1", { "r-big": "5 093,28 грн", "r-level": "8 093,28 грн" }], // (2 214,60 + 4 529,80) × 1,2 − 3 000
+  ["kalkulyator-malozabezpechenykh", "inc=20000", { "r-big": "0,00 грн" }],                                         // income above the level
   ["kalkulyator-pdv", "", { "r-vat": "2 000,00 грн", "r-base": "10 000,00 грн", "r-total": "12 000,00 грн" }],
   ["kalkulyator-pdv", "amount=100&rate=7", { "r-vat": "6,54 грн", "r-base": "93,46 грн" }],
   ["kalkulyator-pdv", "amount=1234,56", { "r-vat": "205,76 грн", "r-base": "1 028,80 грн" }],

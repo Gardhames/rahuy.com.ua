@@ -1,0 +1,285 @@
+<!--meta
+{
+  "title": "Калькулятор малозабезпечених 2027: скільки допомоги на сім'ю",
+  "description": "Скільки допомоги малозабезпеченим отримає ваша сім'я у 2027 році: рівень забезпечення за законом про бюджет мінус середній дохід за 6 місяців.",
+  "order": 3.7,
+  "icon": "heart",
+  "updated": "2026-12-31",
+  "scripts": ["rates.js", "calc.js"],
+  "category": "FinanceApplication",
+  "card": {
+    "title": "Калькулятор малозабезпечених 2027",
+    "text": "Скільки допомоги отримає сім'я з вашим доходом"
+  },
+  "faq": [
+    {
+      "q": "Скільки допомоги отримає мама з двома дітьми у 2027 році?",
+      "a": "Якщо дітям 4 і 9 років, рівень забезпечення сім'ї 12 392,15 грн: 2 214,60 на маму, 4 529,80 на дитину до 6 років і 5 647,75 на дитину від 6 років. При доході 7 000 грн на місяць допомога 5 392,15 грн."
+    },
+    {
+      "q": "Скільки допомоги на дитину малозабезпеченим у 2027 році?",
+      "a": "На дитину до 6 років рівень забезпечення 4 529,80 грн, від 6 до 18 років 5 647,75 грн. Це 145% прожиткового мінімуму для дитини. Але окремої суми на дитину немає: допомога дорівнює рівню всієї сім'ї мінус її середній дохід."
+    },
+    {
+      "q": "За які місяці рахують дохід сім'ї?",
+      "a": "За шість місяців перед місяцем, що передує зверненню. Хто подає заяву в лютому 2027 року, тому рахують доходи з липня по грудень 2026 року. Суму ділять на 6."
+    },
+    {
+      "q": "Чи можна отримувати допомогу малозабезпеченим, якщо працюю?",
+      "a": "Так. Робота навіть потрібна: якщо працездатний дорослий у ці шість місяців не працював, не служив, не вчився на денній формі і не стояв на обліку в центрі зайнятості більше трьох місяців, допомогу зазвичай не призначають. Зарплата входить у дохід сім'ї і зменшує допомогу."
+    },
+    {
+      "q": "На скільки призначають допомогу малозабезпеченим?",
+      "a": "На шість місяців з місяця звернення. Потім треба подати заяву знову. Самотнім людям з інвалідністю без інших доходів допомогу можуть продовжувати автоматично, а самотнім людям від 65 років призначити довічно."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-31",
+      "text": "Калькулятор опубліковано: рівні забезпечення на 2027 рік за статтями 6 і 8 закону про бюджет № 5119-IX."
+    }
+  ],
+  "task": "money",
+  "keywords": "малозабезпечені допомога малозабезпеченим сім'ям соціальна допомога прожитковий мінімум рівень забезпечення гарантований мінімум субсидія діти пенсіонер інвалідність",
+  "next": [
+    { "slug": "kalkulyator-alimentiv", "why": "Аліменти входять у дохід сім'ї: скільки їх мають платити" },
+    { "slug": "zarplata-na-ruky", "why": "Скільки лишається із зарплати після податків" }
+  ],
+  "teaser": "Мама, діти 4 і 9 років, дохід 7 000 грн: 5 392,15 грн на місяць"
+}
+-->
+<h1>Калькулятор допомоги малозабезпеченим сім'ям 2027</h1>
+<p class="lead">Вкажіть, хто живе в сім'ї і який у неї середній дохід за місяць. Калькулятор порахує допомогу за рівнями забезпечення з 1 січня 2027 року.</p>
+
+<div class="calc-layout">
+<form id="calc" class="panel" onsubmit="return false">
+  <fieldset class="group">
+    <legend>Хто в сім'ї</legend>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end">
+      <div class="field">
+        <label for="ad">Працездатні дорослі <button type="button" class="tip" aria-label="Хто це" data-tip="Дорослі до пенсійного віку без інвалідності: працюють, шукають роботу, доглядають дитину.">i</button></label>
+        <div class="stepper"><button type="button" data-step="-1" aria-label="Менше">−</button><input id="ad" type="text" autocomplete="off" inputmode="numeric" min="0" max="10" step="1" value="1"><button type="button" data-step="1" aria-label="Більше">+</button></div>
+      </div>
+      <div class="field">
+        <label for="ol">Пенсіонери, з інвалідністю <button type="button" class="tip" aria-label="Хто це" data-tip="Люди, які втратили працездатність: пенсіонери за віком і люди з інвалідністю.">i</button></label>
+        <div class="stepper"><button type="button" data-step="-1" aria-label="Менше">−</button><input id="ol" type="text" autocomplete="off" inputmode="numeric" min="0" max="10" step="1" value="0"><button type="button" data-step="1" aria-label="Більше">+</button></div>
+      </div>
+      <div class="field">
+        <label for="k6">Дітей до 6 років</label>
+        <div class="stepper"><button type="button" data-step="-1" aria-label="Менше">−</button><input id="k6" type="text" autocomplete="off" inputmode="numeric" min="0" max="10" step="1" value="1"><button type="button" data-step="1" aria-label="Більше">+</button></div>
+      </div>
+      <div class="field">
+        <label for="k18">Дітей 6–17 років</label>
+        <div class="stepper"><button type="button" data-step="-1" aria-label="Менше">−</button><input id="k18" type="text" autocomplete="off" inputmode="numeric" min="0" max="10" step="1" value="1"><button type="button" data-step="1" aria-label="Більше">+</button></div>
+      </div>
+    </div>
+  </fieldset>
+  <fieldset class="group">
+    <legend>Дохід сім'ї</legend>
+    <div class="field">
+      <label for="inc">Усі доходи сім'ї <button type="button" class="tip" aria-label="Що рахувати" data-tip="Зарплати, пенсії, стипендії, допомоги, аліменти всіх членів сім'ї. Грошове забезпечення військових, які захищають країну, не враховують.">i</button></label>
+      <div class="unit"><input id="inc" type="text" autocomplete="off" inputmode="decimal" min="0" max="10000000" step="0.01" value="7000"><span>грн</span></div>
+    </div>
+    <div class="seg seg-fill" role="radiogroup" aria-label="За який час сума" style="margin-top:14px">
+      <label><input type="radio" name="per" value="m" checked><span>За місяць</span></label>
+      <label><input type="radio" name="per" value="h"><span>За 6 місяців</span></label>
+    </div>
+  </fieldset>
+  <details class="group more" id="more">
+    <summary>Гірський населений пункт</summary>
+    <label class="check" style="margin-top:14px"><input type="checkbox" id="mt"><span>Маємо статус особи, яка живе й працює (навчається) в гірському населеному пункті: +20%</span></label>
+  </details>
+</form>
+
+<aside>
+  <div class="result lcd" aria-live="polite">
+    <div class="label">Допомога за місяць</div>
+    <div class="big" id="r-big">—</div>
+    <div class="ctx" id="r-ctx"></div>
+    <div class="split" id="r-split" hidden></div>
+    <dl>
+      <dt>Рівень забезпечення сім'ї</dt><dd id="r-level">—</dd>
+      <dt>Середній дохід за місяць</dt><dd id="r-inc">—</dd>
+      <dt>За 6 місяців допомоги</dt><dd id="r-half">—</dd>
+      <dt>Дохід разом з допомогою</dt><dd id="r-total">—</dd>
+    </dl>
+  </div>
+  <div class="whatif" id="r-whatif" hidden>
+    <p class="whatif-title">Для порівняння</p>
+    <ul></ul>
+  </div>
+  <div class="notes" id="r-note"></div>
+</aside>
+</div>
+
+<h2 id="yak-rakhuiemo">Як рахують допомогу малозабезпеченим у 2027 році</h2>
+<p>Допомога дорівнює рівню забезпечення прожиткового мінімуму для сім'ї мінус середньомісячний дохід сім'ї. Рівень складають з частин на кожного члена сім'ї. На 2027 рік відсотки встановлює стаття 8 закону про бюджет: 60% для працездатних, 100% для тих, хто втратив працездатність, і людей з інвалідністю, 145% для дітей.</p>
+<p>Приклад: мама і двоє дітей, 4 і 9 років. Рівень 2 214,60 + 4 529,80 + 5 647,75 = 12 392,15 грн. За шість місяців сім'я отримала 42 000 грн, тобто 7 000 грн на місяць. Допомога 12 392,15 − 7 000 = <b>5 392,15 грн</b> на місяць, за шість місяців 32 352,90 грн.</p>
+<p>Якщо дохід не менший за рівень забезпечення, права на допомогу немає. Більше за рівень сім'ї допомога теж не буває.</p>
+<figure class="chain-fig"><figcaption>Ваш розрахунок</figcaption><div id="r-chain"></div></figure>
+
+<h2 id="riven">Прожитковий мінімум і рівень забезпечення 2027: таблиця</h2>
+<div class="panel table-panel scroll">
+<table class="data">
+  <tr><th>Хто в сім'ї</th><th>Прожитковий мінімум</th><th>Відсоток</th><th>Рівень забезпечення</th></tr>
+  <tr><td>Працездатна особа</td><td>3 691</td><td>60%</td><td><b>2 214,60</b></td></tr>
+  <tr><td>Пенсіонер, людина з інвалідністю</td><td>2 878</td><td>100%</td><td><b>2 878,00</b></td></tr>
+  <tr><td>Дитина до 6 років</td><td>3 124</td><td>145%</td><td><b>4 529,80</b></td></tr>
+  <tr><td>Дитина 6–17 років</td><td>3 895</td><td>145%</td><td><b>5 647,75</b></td></tr>
+</table>
+</div>
+<p>Гривень на одну людину за місяць, з 1 січня 2027 року. Прожитковий мінімум для тих, хто втратив працездатність, з 1 січня 2027 року 2 878 грн. Його ще називають прожитковим мінімумом для пенсіонерів. Якщо допомогу призначили раніше, її перерахують за новими рівнями без заяви.</p>
+
+<h2 id="tablytsia">Скільки допомоги отримає сім'я: таблиця</h2>
+<p>Допомога за місяць залежно від середнього доходу сім'ї. Натисніть на суму, щоб відкрити розрахунок. Риска: дохід вищий за рівень забезпечення, допомоги немає.</p>
+<div class="panel table-panel scroll">
+<table class="data" id="ref-table">
+  <tr><th>Сім'я</th><th>Дохід 0</th><th>3 000</th><th>6 000</th><th>9 000</th></tr>
+</table>
+</div>
+
+<h2 id="dokhid">Який дохід враховують і за які місяці</h2>
+<p>Беруть доходи всіх членів сім'ї за шість місяців, що передують місяцю перед зверненням, і ділять на 6. Хто звертається в січні 2027 року, тому рахують червень–листопад 2026 року. Суму рахують за порядком Кабміну № 632 для всіх видів соціальної допомоги: зарплати, пенсії, стипендії, допомоги, аліменти.</p>
+<p>Не враховують допомогу на дітей-сиріт у дитячих будинках сімейного типу і прийомних сім'ях, допомогу на дітей під опікою, грошове забезпечення військових, які беруть безпосередню участь у захисті країни. До сім'ї входять подружжя, діти до 18 років, діти на денному навчанні до 23 років без власних сімей і непрацездатні батьки на утриманні.</p>
+
+<h2 id="koly-ne-daiut">Коли допомогу малозабезпеченим не призначать</h2>
+<ul>
+  <li>Працездатний дорослий у ці шість місяців понад три місяці не працював, не служив, не вів підприємницьку діяльність, не вчився на денній формі і не стояв на обліку в центрі зайнятості. Винятки: за нього сплатили ЄСВ не менше мінімального сумарно за три місяці, або він доглядав дитину до 3 років, дитину з тяжкою хворобою чи людину з інвалідністю.</li>
+  <li>За 12 місяців до звернення хтось із сім'ї купив землю, житло, авто, валюту, будматеріали чи іншу річ або заплатив за послуги на суму понад 50 000 грн за одну операцію.</li>
+  <li>На депозитах сім'ї разом понад 100 000 грн або ОВДП на суму понад 100 000 грн.</li>
+  <li>У сім'ї є друга квартира чи будинок. Не рахують житло на територіях бойових дій або окупації і зруйноване житло.</li>
+  <li>У сім'ї більше одного авто, якому менше 15 років (мопеди і причепи не рахують). Для багатодітних сімей є виняток.</li>
+  <li>Хтось із сім'ї вже отримує базову соціальну допомогу в експериментальному проєкті Кабміну.</li>
+</ul>
+<p>Калькулятор цього не перевіряє: він рахує суму, якщо право на допомогу є.</p>
+
+<h2 id="yak-oformyty">На скільки призначають і куди звертатися</h2>
+<p>Допомогу призначають на шість місяців з місяця звернення. Заяву подають в органі соціального захисту, Пенсійному фонді або онлайн. Самотнім людям з інвалідністю без інших джерел до існування допомогу можуть продовжувати на наступні шість місяців без звернення. Самотнім людям від 65 років без інших доходів її можуть призначити довічно.</p>
+<p>Аліменти на дітей теж входять у дохід сім'ї. Скільки їх мають платити, покаже <a href="/kalkulyator-alimentiv/">калькулятор аліментів</a>.</p>
+
+<h2 id="dzherela">Джерела і на чому ґрунтується розрахунок</h2>
+<ul>
+  <li><a href="https://zakon.rada.gov.ua/laws/show/5119-20" rel="noopener">Закон № 5119-IX «Про Державний бюджет України на 2027 рік»</a>: прожитковий мінімум (ст. 6) і рівень забезпечення 60%, 100%, 145% (ст. 8). Текст закону: <a href="https://www.golos.com.ua/article/394015" rel="noopener">«Голос України», 24.12.2026</a>.</li>
+  <li><a href="https://zakon.rada.gov.ua/laws/show/1768-14" rel="noopener">Закон № 1768-III «Про державну соціальну допомогу малозабезпеченим сім'ям»</a>: склад сім'ї і дохід за шість місяців (ст. 1), розмір допомоги (ст. 5), строк призначення (ст. 6). Чинна редакція: <a href="https://docs.dtkt.ua/doc/1768-14" rel="noopener">«Дебет-Кредит»</a>.</li>
+  <li>Постанова Кабміну № 250 від 24.02.2003, Порядок призначення допомоги: період доходів (п. 9), коли не призначають (п. 10, 10-1), непрацюючі працездатні (п. 11–13). Редакція зі змінами до 15.07.2026: <a href="https://docs.dtkt.ua/doc/250-2003-%D0%BF" rel="noopener">«Дебет-Кредит»</a>.</li>
+</ul>
+<p>Перевірено 31 грудня 2026 року. Точну суму і право на допомогу визначає орган соціального захисту після перевірки доходів і майна.</p>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const form = $("calc");
+  const r2 = (x) => Math.round((x + Number.EPSILON) * 100) / 100;
+  const rt = (window.RATES || {})[2027];
+
+  // State aid to low-income families (Закон № 1768-III ст. 5; Порядок КМУ № 250 п. 7, 9). Family level = sum over members
+  // of the 2027 subsistence minimum × level (Закон № 5119-IX ст. 6, 8): able-bodied 60% of 3 691, lost ability to work /
+  // disability 100% of 2 878, children 145% of 3 124 (under 6) or 3 895 (6–17); each member's part rounded to a kopeck.
+  // Mountain settlement status: subsistence minimum +20% (ст. 5). Aid = level − average monthly income (income over
+  // 6 months ÷ 6), never below 0 and never above the level.
+  function lvl() {
+    return { ad: r2(rt.pm * 0.6), ol: rt.lost, k6: r2(rt.kid6 * 1.45), k18: r2(rt.kid18 * 1.45) };
+  }
+  function aid({ ad, ol, k6, k18, inc, per, mt }) {
+    const L = lvl(), m = mt ? 1.2 : 1;
+    const parts = { ad: r2(ad * L.ad * m), ol: r2(ol * L.ol * m), k6: r2(k6 * L.k6 * m), k18: r2(k18 * L.k18 * m) };
+    const level = r2(parts.ad + parts.ol + parts.k6 + parts.k18);
+    const avg = per === "h" ? r2(inc / 6) : inc;
+    const pay = Math.max(0, Math.min(level, r2(level - avg)));
+    return { L, parts, level, avg, pay, half: r2(pay * 6), total: r2(avg + pay), n: ad + ol + k6 + k18 };
+  }
+  window.__aid = aid;
+
+  // The 6 income months for an application this month: the six months before the month that precedes it.
+  const MON = R.t(["січень", "лютий", "березень", "квітень", "травень", "червень", "липень", "серпень", "вересень", "жовтень", "листопад", "грудень"],
+    ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"]);
+  function period() {
+    const d = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Kyiv" }));
+    const at = (k) => { const x = new Date(d.getFullYear(), d.getMonth() - k, 1); return `${MON[x.getMonth()]} ${x.getFullYear()}`; };
+    return { from: at(7), to: at(2), now: `${MON[d.getMonth()]} ${d.getFullYear()}` };
+  }
+
+  const FAM = [
+    [R.t("Мама, дитина 6–17", "Мама, ребёнок 6–17"), "ad=1&k6=0&k18=1"],
+    [R.t("Мама, діти до 6 і 6–17", "Мама, дети до 6 и 6–17"), "ad=1&k6=1&k18=1"],
+    [R.t("Двоє дорослих, двоє дітей 6–17", "Двое взрослых, двое детей 6–17"), "ad=2&k6=0&k18=2"],
+    [R.t("Двоє дорослих, троє дітей", "Двое взрослых, трое детей"), "ad=2&k6=1&k18=2"],
+    [R.t("Пенсіонер сам", "Пенсионер один"), "ad=0&ol=1&k6=0&k18=0"],
+    [R.t("Двоє пенсіонерів", "Двое пенсионеров"), "ad=0&ol=2&k6=0&k18=0"],
+  ];
+  const tbl = $("ref-table");
+  FAM.forEach(([name, h]) => {
+    const p = new URLSearchParams(h), g = (k) => +(p.get(k) || 0);
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${name}</td>` + [0, 3000, 6000, 9000].map((inc) => {
+      const x = aid({ ad: g("ad"), ol: g("ol"), k6: g("k6"), k18: g("k18"), inc, per: "m" });
+      return `<td>${x.pay > 0 ? `<a href="#${h}&inc=${inc}" data-load>${R.fmt(x.pay, 2)}</a>` : "—"}</td>`;
+    }).join("");
+    tbl.appendChild(tr);
+  });
+  tbl.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-load]");
+    if (!a) return;
+    e.preventDefault();
+    form.reset();
+    history.replaceState(null, "", a.getAttribute("href"));
+    R.restore(form);
+    form.dispatchEvent(new Event("input"));
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  form.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-step]");
+    if (!b) return;
+    const el = b.parentElement.querySelector("input");
+    el.value = Math.max(0, Math.min(10, (R.num(el.id) || 0) + +b.dataset.step));
+    form.dispatchEvent(new Event("input"));
+  });
+
+  function calc() {
+    const M = (v) => R.money(v);
+    const i = { ad: R.num("ad"), ol: R.num("ol"), k6: R.num("k6"), k18: R.num("k18"), inc: R.num("inc"), per: R.radio("per") || "m", mt: $("mt").checked };
+    if (i.mt) $("more").open = true;
+    const x = aid(i), notes = [], pr = period();
+    if (!x.n) {
+      ["r-big", "r-level", "r-inc", "r-half", "r-total"].forEach((id) => { $(id).textContent = "—"; });
+      $("r-ctx").textContent = ""; $("r-split").hidden = true; $("r-whatif").hidden = true; $("r-chain").innerHTML = "";
+      $("r-note").innerHTML = `<div class="note">${R.t("Вкажіть, хто живе в сім'ї.", "Укажите, кто живёт в семье.")}</div>`;
+      return;
+    }
+    $("r-big").textContent = M(x.pay);
+    $("r-level").textContent = M(x.level);
+    $("r-inc").textContent = M(x.avg);
+    $("r-half").textContent = M(x.half);
+    $("r-total").textContent = M(x.total);
+    $("r-ctx").textContent = x.pay > 0
+      ? R.t(`Рівень забезпечення ${R.fmt(x.level, 2)} грн мінус дохід ${R.fmt(x.avg, 2)} грн.`, `Уровень обеспечения ${R.fmt(x.level, 2)} грн минус доход ${R.fmt(x.avg, 2)} грн.`)
+      : R.t(`Дохід ${R.fmt(x.avg, 2)} грн не менший за рівень забезпечення ${R.fmt(x.level, 2)} грн, тому допомоги не буде.`, `Доход ${R.fmt(x.avg, 2)} грн не меньше уровня обеспечения ${R.fmt(x.level, 2)} грн, поэтому помощи не будет.`);
+    R.split("r-split", x.pay > 0 ? [{ l: R.t("Дохід сім'ї", "Доход семьи"), v: x.avg }, { l: R.t("Допомога", "Помощь"), v: x.pay }] : []);
+    if (!(x.pay > 0)) $("r-split").hidden = true;
+
+    const rows = [];
+    let off = 0;
+    const add = (n, key, l) => { if (n) { rows.push({ l: `${l} × ${n}`, v: x.parts[key], x: off, t: "+" + M(x.parts[key]) }); off += x.parts[key]; } };
+    add(i.ad, "ad", R.t("Працездатні", "Трудоспособные"));
+    add(i.ol, "ol", R.t("Пенсіонери, з інвалідністю", "Пенсионеры, с инвалидностью"));
+    add(i.k6, "k6", R.t("Діти до 6", "Дети до 6"));
+    add(i.k18, "k18", R.t("Діти 6–17", "Дети 6–17"));
+    rows.push({ l: R.t("Рівень забезпечення сім'ї", "Уровень обеспечения семьи"), v: x.level, t: M(x.level) },
+      { l: R.t("Середній дохід", "Средний доход"), v: Math.min(x.avg, x.level), x: x.pay, t: "−" + M(x.avg), k: "loss" },
+      { l: R.t("Допомога", "Помощь"), v: x.pay, t: M(x.pay), k: "left" });
+    R.chain("r-chain", rows, i.mt ? R.t("З урахуванням +20% для гірського населеного пункту.", "С учётом +20% для горного населённого пункта.") : "");
+
+    const wi = [];
+    if (i.k18 < 10) wi.push([R.t("Якби була ще дитина 6–17 років", "Если бы был ещё ребёнок 6–17 лет"), R.fmt(aid({ ...i, k18: i.k18 + 1 }).pay, 2)]);
+    wi.push([R.t("Якби дохід був на 1 000 грн більший", "Если бы доход был на 1 000 грн больше"), R.fmt(aid({ ...i, inc: i.per === "h" ? i.inc + 6000 : i.inc + 1000 }).pay, 2)]);
+    if (x.pay > 0) wi.push([R.t("Найбільша можлива допомога (без доходу)", "Наибольшая возможная помощь (без дохода)"), R.fmt(x.level, 2)]);
+    $("r-whatif").hidden = false;
+    $("r-whatif").querySelector("ul").innerHTML = wi.map(([a, b]) => `<li>${a}<span>${b}</span></li>`).join("");
+
+    notes.push(`<div class="note info">${R.t(`Якщо звертатися зараз (${pr.now}), рахують доходи за ${pr.from} – ${pr.to}.`, `Если обращаться сейчас (${pr.now}), считают доходы за ${pr.from} – ${pr.to}.`)}</div>`);
+    if (i.ad > 0) notes.push(`<div class="note info">${R.t("Кожен працездатний дорослий у ці шість місяців мав працювати, служити, вчитися на денній формі або стояти на обліку в центрі зайнятості. Інакше допомогу можуть не призначити: подробиці нижче, у розділі <a href=\"#koly-ne-daiut\">«Коли допомогу не призначать»</a>.", "Каждый трудоспособный взрослый в эти шесть месяцев должен был работать, служить, учиться на дневной форме или стоять на учёте в центре занятости. Иначе помощь могут не назначить: подробности ниже, в разделе <a href=\"#koly-ne-daiut\">«Когда помощь не назначат»</a>.")}</div>`);
+    $("r-note").innerHTML = notes.join("");
+  }
+  R.bind(form, calc);
+})();
+</script>

@@ -511,3 +511,22 @@
   kalkulyator-stazhu.md updated (5+ competitor calculators now, law 4851-IX on confirming стаж to read; still not built).
 - Telegram: queue 12-30 fridge (tonight), NEW 2027-01-01 OLX tax (12:00), 01-02 alimony, 01-04 ДБЖ, NEW 01-06 water from 1 January (7 cities), NEW 01-08 FOP 2027 payments.
 - Next: FIRST put the official NBU EUR rate of 01.01.2027 into the OLX page (PLAN MUST-DO); Kyiv water decision; then малозабезпечені OPEN 1–2.
+
+## 2026-12-31 — daily run: «Калькулятор малозабезпечених 2027», research (зарплата вчителя 2027), Kyiv water still not approved
+- No metrics (Claude Duet's job).
+- Search-demand audit: snapshot ops/data/suggest/2026-12-31.json, tail churn; new «прожитковий мінімум 2027 для пенсіонерів» → paragraph on
+  «Що зміниться у 2027» (2 878 грн + link to the new calculator, + /ru/, changelog); new «калькулятор зарплати вчителя з 1 січня 2027» → research.
+  No title changes; registry last_check 12-31, new page added.
+- NEW: /kalkulyator-malozabezpechenykh/ «Калькулятор малозабезпечених 2027: скільки допомоги на сім'ю» + /ru/. Family steppers, income per month /
+  per 6 months, mountain +20%, levels 60/100/145% (Закон 5119-IX ст. 8) of the 2027 ПМ (ст. 6: 3 691 / 2 878 / 3 124 / 3 895), period note, refusal
+  rules (Порядок № 250 п. 10), what-if, chain, family table, sources. Primary texts: budget law PDF from «Голос України» (scanned → OCR with the
+  tesseract ukr model; OCR misread 57,5 as 57,9 — the site's 57,50 is right, checked on the page image), Закон 1768-III and Порядок № 250 from
+  docs.dtkt.ua. rates.json 2027 "lost": 2878; new icon «heart». 6 test cases (97 OK), ru-parity OK (22 pages), ui-audit OK (new page 33 targets /
+  answer at 1 088 px on the phone) → reference saved; PDF one page (uk, ru); og card; no console errors (beacon only); no sideways scroll at 390 px.
+- Kyiv water: still no KMDA decision for 2027 (vodokanal page, censor 10.12, uapress 17.12). From 1 January the utilities calculator says the
+  tariff «діяв до 31.12.2026» and counts with it; the workflow will pick up a new act from data.gov.ua.
+- Research (step 2a): kalkulyator-malozabezpechenykh.md → built (OPEN 1–4 closed from primary texts); NEW kalkulyator-zarplaty-vchytelia.md
+  (researching: КМУ № 1078 scheme read — base 28 885 × 0,48/0,49/0,51/0,52; open: is 31 500 from 01.01.2027 adopted, доплати № 1391, 18-hour ставка).
+- Telegram: queue 01-01 OLX tax, 01-02 alimony, 01-04 ДБЖ, NEW 01-05 малозабезпечені, 01-06 water, 01-08 FOP.
+- OLX MUST-DO: the NBU rate for 01.01.2027 was not published yet at 09:00 UTC (NBU sets it in the afternoon); follow-up later today in this session.
+- Next: зарплата вчителя OPEN 1–3 (docs.dtkt.ua for КМУ № 1391 / the January act); Kyiv water in early January; розмитнення авто research.

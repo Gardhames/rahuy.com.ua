@@ -108,6 +108,9 @@ Everything is prepared; one data change turns it on. EVERY daily run until done:
   Одеса 101,89, Кривий Ріг 108,15, Чернігів 92,98 (draft for the ВК of 3.12, outcome not found), Біла Церква (≈121 asked in autumn).
   Кропивницький: rejected 22.12, back in March. Миколаїв: postponed. Вінниця, Житомир, Суми, Хмельницький, Івано-Франківськ: nothing found.
   The paragraph «Ще в кількох містах…» on the tariffs page is dated 29 December: rewrite it when decisions come.
+  Status 2026-12-31: Kyiv still not approved (vodokanal.kyiv.ua: only the notice of 2027 calculations, current act № 242 from 25.09.2026; censor 10.12
+  «рішення ще немає», uapress 17.12 «рішення КМДА немає»). From 01.01 komunalni shows «діяв до 31.12.2026… рахуємо за останнім» (expected behaviour);
+  the daily tariffs workflow picks a new act from data.gov.ua by itself.
 - {{tariffs:water-changes}} (build.mjs) lists cities with next.from = 2027-01-01: keep the old hh/biz + next until the block is no longer needed
   (≈ March), then fold next into the main record.
 - Gas distribution for business from 01.01.2027: tariffs.json gas.bizNext (НКРЕКП 22.12.2026). Values from the regulator's draft justification PDF; the two
@@ -154,8 +157,15 @@ Next, one per daily run, each only after an autocomplete demand check and with s
 - [x] калькулятор відсотків — `kalkulyator-vidsotkiv`, released 2026-12-24 (+ /ru/): 4 modes (X% від числа ± ; скільки % становить;
       на скільки % змінилось + «щоб повернутися назад»; ціна до знижки + the «+15%» mistake), Excel formula with copy, table,
       6 test cases. New icon «ratio», CSS .seg-2 / .pair. TG post 12-27. Ideas: «складні проценти» (→ deposit), «відсоток від суми нова пошта» (needs NP tariff source).
-- [ ] NEXT candidates: малозабезпечені 2027 — ops/research/kalkulyator-malozabezpechenykh.md (researching 12-30: strong demand «калькулятор
-      малозабезпечених 2027»; close the 2027 levels + income period from primary texts); розмитнення авто (strong demand, needs its own research file).
+- [x] малозабезпечені — `kalkulyator-malozabezpechenykh`, released 2026-12-31 (+ /ru/): steppers працездатні / пенсіонери, з інвалідністю / діти до 6 /
+      6–17, income per month or per 6 months, mountain +20% (folded), levels 60/100/145% of 2027 ПМ (Закон 5119-IX ст. 6, 8 read from the Golos PDF by OCR;
+      rates.json 2027 "lost": 2878), period note (six months before the month preceding the application), refusal rules (Порядок № 250 п. 10),
+      family table, 6 test cases. TG post 2027-01-05. Ideas: п. 11–13 reductions for idle able-bodied members; субсидія (separate, complex).
+      MUST-DO for 2028: the levels are set by each budget law (ст. 8) → page is 2027-only (RATES[2027]); base social aid law 5012-IX may replace it.
+- [ ] NEXT candidates: зарплата вчителя 2027 — ops/research/kalkulyator-zarplaty-vchytelia.md (researching 12-31: strong new demand; КМУ № 1078
+      scheme read; close: is 31 500 from 01.01.2027 adopted, доплати КМУ № 1391, 18-hour ставка); розмитнення авто (strong demand, needs its own research file).
+      Primary texts: zakon.rada refuses automated reading, but docs.dtkt.ua/doc/<number> serves current editions of laws and КМУ acts (curl works),
+      and «Голос України» PDFs (golos.com.ua/documents/z-<n>.pdf) can be OCR'd (tesseract + ukr model from tessdata_fast; check digits on the image).
 - [ ] стаж — ops/research/kalkulyator-stazhu.md (researching 12-25: strong demand, «калькулятор стажу по трудовій книжці»; day rule
       unconfirmed). Then «3% річних та інфляційні» — ops/research/inflyatsiini-3-richnykh.md (idea).
 - [x] 1 January readiness (2026-12-25): salary chip, FOP ЄСВ-base tip, alimony table follow the year (simulated 02.01.2027).
