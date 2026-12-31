@@ -1,4 +1,4 @@
-status: researching — 2026-12-31 (strong new demand; the Sept 2026 scheme is read in the primary text; the 1 January 2027 base 31 500 is NOT confirmed as adopted; доплати not read yet)
+status: researching — 2026-12-31 (strong new demand; КМУ № 1078 scheme, № 1391 доплати and № 373 престижність ≥ 20% read in primary texts; the 1 January 2027 base 31 500 is NOT confirmed as adopted; вислуга not read)
 
 # Калькулятор зарплати вчителя 2027
 
@@ -34,10 +34,15 @@ PRIMARY (read 2026-12-31, docs.dtkt.ua/doc/1078-2026-п, КМУ № 1078 від 
 - Applies directly where the state budget pays (п. 2 3)); also replaced ЄТС № 1298 and КМУ № 1749 for these staff from 01.09.2026.
 - Node (2026-12-31): 28 885 × 0,48 = 13 864,80 → 13 865; × 0,49 → 14 154; × 0,51 → 14 731; × 0,52 → 15 020.
   With 31 500 (draft): 15 120; 15 435; 16 065; 16 380.
+- КМУ № 1391 (28.12.2021, docs.dtkt.ua/doc/1391-2021-п, «розміри підвищень в редакції № 1078»): доплата за класне керівництво 1–4 і
+  підготовчі класи 20%, 5–11(12) класи 25%, проф./фахова передвища 20%; < 12 учнів → 50% of these. Перевірка зошитів: мова та література 20%,
+  математика 15%, іноземна мова / креслення 10% (< 12 учнів → 50%). Позакласна робота з фізвиховання 10/20/30–40% by number of classes.
+  Ведення діловодства / обліку / веб-сайту 10%.
+- КМУ № 373 (23.03.2011) as amended by № 1078 (п. 1 змін): **з 1 вересня 2026 р. надбавка (престижність) не менше 20%** для педагогів
+  закладів загальної середньої освіти (крім дошкільних, позашкільних підрозділів), on the whole teaching load. Old 5–30% paragraphs removed.
 OPEN (must close before building):
 1. Is the 31 500 change ADOPTED (number 1683? date?) and for which schools (state budget only / local choice)? Search kmu.gov.ua news, dtkt docs.
-2. Доплати/надбавки: КМУ № 1391 (28.12.2021) as amended — вислуга 10/20/30% (Закон «Про освіту» ст. 61?), престижність, класне
-   керівництво, перевірка зошитів, завідування кабінетом. Read docs.dtkt.ua/doc/1391-2021-п.
+2. Вислуга років 10/20/30% (which act now? КМУ № 963 / Закон «Про освіту» ст. 61) — not read. (Класне керівництво, зошити, престижність: read 12-31, above.)
 3. Ставка = 18 hours a week for teachers (Закон «Про повну загальну середню освіту» ст. 24?) and how extra hours are paid.
 4. Hourly rates table in № 1078 (for lessons on hourly pay).
 5. 1 September 2027 step: anything in law or the budget? (suggest asks «з 1 вересня 2027»).
