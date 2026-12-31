@@ -46,12 +46,12 @@ const CASES = [
   ["kalkulyator-vidsotkiv", "m=chg&ch_a=100&ch_b=80", { "r-big": "−20%", "r-dl": "~+25%" }],
   ["kalkulyator-vidsotkiv", "m=back", { "r-big": "1 000,00 грн", "r-dl": "~977,50 грн" }],
   ["kalkulyator-vidsotkiv", "m=share&sh_a=10&sh_b=8", { "r-big": "125%" }],
-  // Platforms tax 2027 (Закон № 4903-IX, ДПС 03.11.2026): goods above 2 000 € × NBU rate (page default 48,1496 = rate of 30.12.2026,
+  // Platforms tax 2027 (Закон № 4903-IX, ДПС 03.11.2026): goods above 2 000 € × NBU rate (page default 48,0397 = official rate of 01.01.2027,
   // to be replaced by the rate of 01.01.2027: then cases 2 and 4 change) + services, 10% up to 834 × 9 546 = 7 961 364, 23% above.
-  ["podatok-na-olx", "", { "r-big": "0,00 грн", "r-free": "60 000,00 грн" }],                                  // 60 000 < 96 299,20
-  ["podatok-na-olx", "goods=120000", { "r-big": "2 370,08 грн", "r-base": "23 700,80 грн" }],                  // (120 000 − 96 299,20) × 10%
+  ["podatok-na-olx", "", { "r-big": "0,00 грн", "r-free": "60 000,00 грн" }],                                  // 60 000 < 96 079,40
+  ["podatok-na-olx", "goods=120000", { "r-big": "2 392,06 грн", "r-base": "23 920,60 грн" }],                  // (120 000 − 96 079,40) × 10%
   ["podatok-na-olx", "goods=0&serv=120000", { "r-big": "12 000,00 грн", "r-net": "108 000,00 грн" }],          // services from the first hryvnia
-  ["podatok-na-olx", "goods=120000&serv=120000", { "r-big": "14 370,08 грн" }],                               // 143 700,80 × 10%
+  ["podatok-na-olx", "goods=120000&serv=120000", { "r-big": "14 392,06 грн" }],                               // 143 920,60 × 10%
   ["podatok-na-olx", "goods=0&serv=8000000", { "r-big": "805 022,68 грн" }],                                  // 796 136,40 + 38 636 × 23% = 8 886,28
   // Low-income aid 2027 (Закон 5119-IX ст. 6, 8): levels 3 691 × 60% = 2 214,60; 2 878 × 100%; 3 124 × 145% = 4 529,80;
   // 3 895 × 145% = 5 647,75. Aid = family level − average monthly income.

@@ -530,3 +530,6 @@
 - Telegram: queue 01-01 OLX tax, 01-02 alimony, 01-04 ДБЖ, NEW 01-05 малозабезпечені, 01-06 water, 01-08 FOP.
 - OLX MUST-DO: the NBU rate for 01.01.2027 was not published yet at 09:00 UTC (NBU sets it in the afternoon); follow-up later today in this session.
 - Next: зарплата вчителя OPEN 1–3 (docs.dtkt.ua for КМУ № 1391 / the January act); Kyiv water in early January; розмитнення авто research.
+- 17:00 Kyiv (follow-up): NBU set the EUR rate for 01.01.2027 = 48,0397 (bank.gov.ua API). /podatok-na-olx/ (+ /ru/): default rate, status line «Офіційний
+  курс НБУ на 01.01.2027», examples 96 079,40 / 23 920,60 / 2 392,06 and 13 920,60 / 1 392,06, FAQ «близько 96 080 грн», changelog, test cases (97 OK),
+  ru-parity OK, og card; live fetch removed. TG post 01-01: «близько 2 390 грн» + the rate line.

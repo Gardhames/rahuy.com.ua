@@ -151,8 +151,9 @@ Next, one per daily run, each only after an autocomplete demand check and with s
 - [x] податок на OLX — `podatok-na-olx`, released 2026-12-30 (+ /ru/): goods + services fields, chips, 2 000 € × NBU rate of 1 January (field in a
       folded block, fetched live from bank.gov.ua for 20270101, default 48,1496 = rate of 30.12.2026), 10% / 23% above 834 МЗП, no ВЗ, who pays,
       what-if ФОП 2 / 3 group (within their limits), table 50 000–1 000 000, 5 test cases. TG post 2027-01-01 12:00.
-      MUST-DO next run (rate published 31.12): default eur = official rate of 01.01.2027, status line «Офіційний курс НБУ на 01.01.2027», example
-      «2 000 × 48,1496 = 96 299,20 / 23 700,80 / 2 370,08» + «13 700,80 / 1 370,08» + FAQ «близько 96 300 грн» (uk + ru), test cases 2 and 4, og card.
+      DONE 2026-12-31: official NBU rate of 01.01.2027 = 48,0397 (bank.gov.ua API) → default, status line, example 96 079,40 / 23 920,60 / 2 392,06,
+      13 920,60 / 1 392,06, FAQ «близько 96 080 грн» (uk + ru), tests, og card, TG post 01-01; the live fetch removed (rate is final for 2027).
+      MUST-DO for 2028: new rate of 01.01.2028 (field label and status line say 2027).
       January: watch ДПС/ЗІР for the first answers (platform withholding on goods, ФОП on platforms).
 - [x] калькулятор відсотків — `kalkulyator-vidsotkiv`, released 2026-12-24 (+ /ru/): 4 modes (X% від числа ± ; скільки % становить;
       на скільки % змінилось + «щоб повернутися назад»; ціна до знижки + the «+15%» mistake), Excel formula with copy, table,
