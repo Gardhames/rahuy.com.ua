@@ -61,6 +61,17 @@ const CASES = [
   ["kalkulyator-malozabezpechenykh", "k6=0&k18=2&inc=36000&per=h", { "r-big": "7 510,10 грн", "r-inc": "6 000,00 грн" }], // 13 510,10 − 36 000 ÷ 6
   ["kalkulyator-malozabezpechenykh", "k18=0&inc=3000&mt=1", { "r-big": "5 093,28 грн", "r-level": "8 093,28 грн" }], // (2 214,60 + 4 529,80) × 1,2 − 3 000
   ["kalkulyator-malozabezpechenykh", "inc=20000", { "r-big": "0,00 грн" }],                                         // income above the level
+  // Teacher pay 2027: stavka = 31 500 × coef rounded (I кат. 0,51 → 16 065); load = stavka × h ÷ 18; seniority, prestige and
+  // certification on the load; class teacher 20/25% of one stavka; notebooks % × stavka × subject h ÷ 18 (grades 1–4: 15% flat).
+  // Default: 16 065 + 20% 3 213 + 20% 3 213 = 22 491; −18% 4 048,38 −5% 1 124,55 = 17 318,07.
+  ["kalkulyator-zarplaty-vchytelia", "", { "r-big": "17 318,07 грн", "r-gross": "22 491,00 грн" }],
+  // Вища 16 380 × 1,15 (методист) = 18 837; × 20 ÷ 18 = 20 930; +30% 6 279 +25% 5 232,50 +cert 4 186 +25% of 18 837 = 4 709,25
+  // + мова 20% × 18 837 × 20 ÷ 18 = 4 186 → 45 522,75; ПДФО 8 194,09 (45 522,75 × 0,18 = 8 194,095 in float → ,09), ВЗ 2 276,14.
+  ["kalkulyator-zarplaty-vchytelia", "cat=v&hrs=20&st=30&cl=25&zv=15&pr=25&cert=1&zs=l&zh=20", { "r-gross": "45 522,75 грн", "r-big": "35 052,52 грн" }],
+  // Спеціаліст, base 28 885: 13 865 + 20% 2 773 = 16 638 (МОН: «від 16,6 тис.» after September 2026), on hand 12 811,26.
+  ["kalkulyator-zarplaty-vchytelia", "cat=s&st=0&base=28885", { "r-gross": "16 638,00 грн", "r-big": "12 811,26 грн" }],
+  // Primary teacher I кат., 24 h: 21 420 + 10% 2 142 + 20% 4 284 + class 20% 3 213 + notebooks 15% 2 409,75 = 33 468,75.
+  ["kalkulyator-zarplaty-vchytelia", "hrs=24&st=10&cl=20&zs=p", { "r-gross": "33 468,75 грн", "r-big": "25 770,93 грн" }],
   ["kalkulyator-pdv", "", { "r-vat": "2 000,00 грн", "r-base": "10 000,00 грн", "r-total": "12 000,00 грн" }],
   ["kalkulyator-pdv", "amount=100&rate=7", { "r-vat": "6,54 грн", "r-base": "93,46 грн" }],
   ["kalkulyator-pdv", "amount=1234,56", { "r-vat": "205,76 грн", "r-base": "1 028,80 грн" }],
@@ -323,7 +334,7 @@ for (const p of pages) {
   await page.waitForTimeout(150);
   // three pages are about wages since 2026-12-23: the salary calculator, alimony (from a wage) and the 2027 changes
   const shown = await page.evaluate(() => [...document.querySelectorAll("#situations [data-s]")].filter((el) => el.offsetParent).map((el) => el.querySelector("a").getAttribute("href").split("/").filter(Boolean).pop()).sort().join(" "));
-  if (shown !== "kalkulyator-alimentiv shcho-zminytsia-2027 zarplata-na-ruky") fails.push(`404: finder «зарплат» shows ${shown}`);
+  if (shown !== "kalkulyator-alimentiv kalkulyator-zarplaty-vchytelia shcho-zminytsia-2027 zarplata-na-ruky") fails.push(`404: finder «зарплат» shows ${shown}`);
   if (errs.length) fails.push(`404: JS errors: ${errs.join(" | ")}`);
 }
 

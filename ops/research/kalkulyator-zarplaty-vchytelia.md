@@ -1,4 +1,4 @@
-status: researching — 2026-12-31 (strong new demand; КМУ № 1078 scheme, № 1391 доплати and № 373 престижність ≥ 20% read in primary texts; the 1 January 2027 base 31 500 is NOT confirmed as adopted; вислуга not read)
+status: built — 2027-01-01 (released as /kalkulyator-zarplaty-vchytelia/ + /ru/. OPEN 1 closed: КМУ № 1683 від 30.12.2026, annex PDF kmu.gov.ua read: 31 500 from 01.01.2027 for schools (subvention / state budget), local authorities may set another term; foreign-language increase removed; guarantee of the difference. OPEN 2: вислуга 10/20/30% = Закон «Про освіту» ст. 61 ч. 4, proportional to load = КМУ № 78 п. 8. OPEN 3: 18 h = Закон 463-IX ст. 24 ч. 3; load pay = ставка × h ÷ 18 = Інструкція МОН № 102 п. 68 (doc from osvita.ua RAR). Class teacher of one ставка (п. 36), notebooks by subject hours (п. 39). OPEN 4 (hourly rates) not needed. OPEN 5 (1 Sept 2027): nothing found. Frontline 2 600 grn доплата in 2027: no decision found → not counted, said on the page)
 
 # Калькулятор зарплати вчителя 2027
 

@@ -1,4 +1,4 @@
-status: researching — 2026-12-30 (day rule still without a primary source; competitors appeared: 5+ calculators; new lead: Закон № 4851-IX of 09.04.2026 on confirming стаж)
+status: researching — 2027-01-01 (day rule still without a primary source; Закон № 4851-IX read 01-01: confirmation of pre-2004 стаж, no day arithmetic; ст. 24 ч. 3 Закону 1058 re-read: страховий стаж «обчислюється в місяцях»)
 
 # Калькулятор стажу (по трудовій книжці)
 
@@ -90,3 +90,13 @@ from a трудова книжка, link to the calculator with the periods in t
 - ПФУ regional pages (pfu.gov.ua/rv/161136, /od/260348) returned server errors: retry.
 - Decision: our edge vs 5 tools = sick pay % + link with the right seg, share link with the periods, Excel formula, honest note
   «ПФУ рахує страховий стаж у місяцях з внесків, калькулятор рахує трудовий стаж за записами». Build only after 4851-IX is read.
+
+## Update 2027-01-01
+- Закон № 4851-IX від 09.04.2026 (docs.dtkt.ua/doc/4851-20, read 2027-01-01): amends Закон 1058 ст. 44, 64 and розд. XV п. 3-1, 3-2. Pension files
+  are built from public registers (no paper request if the data is there); for periods before personified accounting the main document is the
+  трудова книжка; without it or with wrong entries: registry data, payroll records, bank transactions, archive documents, two witnesses, court
+  decision; КМУ must adopt a new Порядок for that. In force 3 months after publication (≈ July 2026). Nothing on counting days → OPEN 1 stays open.
+- Закон 1058 ст. 24 ч. 3 (docs.dtkt.ua/doc/1058-15, page 3, read 2027-01-01): «Страховий стаж обчислюється в місяцях»; a month with contributions
+  below the minimum counts as ТП = Св ÷ В. For the book-based (pre-2004) part the 30-day month convention is still practice only.
+- Page idea stays: two modes (по трудовій книжці — periods with dates; страховий з 2004 — months from ОК-5/ОК-7), the day rule shown as «як рахує
+  більшість кадровиків» with a note, not as law.

@@ -163,10 +163,16 @@ Next, one per daily run, each only after an autocomplete demand check and with s
       rates.json 2027 "lost": 2878), period note (six months before the month preceding the application), refusal rules (Порядок № 250 п. 10),
       family table, 6 test cases. TG post 2027-01-05. Ideas: п. 11–13 reductions for idle able-bodied members; субсидія (separate, complex).
       MUST-DO for 2028: the levels are set by each budget law (ст. 8) → page is 2027-only (RATES[2027]); base social aid law 5012-IX may replace it.
-- [ ] NEXT candidates: зарплата вчителя 2027 — ops/research/kalkulyator-zarplaty-vchytelia.md (researching 12-31: strong new demand; КМУ № 1078
-      scheme read; close: is 31 500 from 01.01.2027 adopted, доплати КМУ № 1391, 18-hour ставка); розмитнення авто (strong demand, needs its own research file).
+- [x] зарплата вчителя — `kalkulyator-zarplaty-vchytelia`, released 2027-01-01 (+ /ru/): category seg (0,48/0,49/0,51/0,52 × 31 500, КМУ № 1683
+      від 30.12.2026; 28 885 option where the community postponed), hours (ставка × h ÷ 18), стаж seg 0/10/20/30% on the load (КМУ № 78 п. 8),
+      престижність 20% (КМУ № 373), class teacher 20/25% of one ставка, notebooks by subject hours, звання 10/15%, certification 20%, < 12 pupils 50%,
+      ПДФО 18% + ВЗ 5%; tables оклад by category and on hand by category × стаж; 4 test cases; new icon «school». TG post 01-03.
+      Watch: frontline 2 600 грн доплата for 2027 (not counted: no decision found); any 1 September 2027 step; the 10% lyceum increase (not in the form).
+- [ ] NEXT candidates: розмитнення авто — ops/research/rozmytnennia-avto.md (researching 01-01: formula from 4 secondary pages; read ПКУ 215.3.5-1,
+      мито for EU origin, пенсійний збір thresholds, bills 15194/15195 status before building).
       Primary texts: zakon.rada refuses automated reading, but docs.dtkt.ua/doc/<number> serves current editions of laws and КМУ acts (curl works),
       and «Голос України» PDFs (golos.com.ua/documents/z-<n>.pdf) can be OCR'd (tesseract + ukr model from tessdata_fast; check digits on the image).
+      kmu.gov.ua/storage PDFs (annexes of new resolutions) also download with curl; osvita.ua RAR → unrar-cffi + soffice.
 - [ ] стаж — ops/research/kalkulyator-stazhu.md (researching 12-25: strong demand, «калькулятор стажу по трудовій книжці»; day rule
       unconfirmed). Then «3% річних та інфляційні» — ops/research/inflyatsiini-3-richnykh.md (idea).
 - [x] 1 January readiness (2026-12-25): salary chip, FOP ЄСВ-base tip, alimony table follow the year (simulated 02.01.2027).

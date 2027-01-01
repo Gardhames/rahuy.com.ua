@@ -533,3 +533,20 @@
 - 17:00 Kyiv (follow-up): NBU set the EUR rate for 01.01.2027 = 48,0397 (bank.gov.ua API). /podatok-na-olx/ (+ /ru/): default rate, status line «Офіційний
   курс НБУ на 01.01.2027», examples 96 079,40 / 23 920,60 / 2 392,06 and 13 920,60 / 1 392,06, FAQ «близько 96 080 грн», changelog, test cases (97 OK),
   ru-parity OK, og card; live fetch removed. TG post 01-01: «близько 2 390 грн» + the rate line.
+
+## 2027-01-01 — daily run: «Калькулятор зарплати вчителя 2027» (базова величина 31 500 з сьогодні), research (розмитнення авто, стаж)
+- No metrics (Claude Duet's job).
+- Search-demand audit: snapshot ops/data/suggest/2027-01-01.json, tail churn only; new single sighting «мінімальна зарплата 2027 для бронювання»
+  (watch, needs its own check); no title changes; registry last_check 2027-01-01, new page added.
+- NEW: /kalkulyator-zarplaty-vchytelia/ «Калькулятор зарплати вчителя 2027: оклад, доплати, на руки» + /ru/. Primary texts: КМУ № 1683 від 30.12.2026
+  (annex PDF on kmu.gov.ua: 31 500 from 01.01.2027, communities may set another term, foreign-language increase removed), КМУ № 1078 (coefficients,
+  rounding), № 1391 (class teacher, notebooks, titles, certification), № 373 (prestige ≥ 20% on the whole load), № 78 п. 8 (seniority by load),
+  Закон «Про освіту» ст. 61, Закон 463-IX ст. 24 (18 h), Інструкція МОН № 102 п. 36, 39, 68 (from the osvita.ua RAR). Cross-check: спеціаліст with
+  prestige 20% = 16 638 / 18 144 gross on 28 885 / 31 500 = МОН's own lower bounds «від 16,6 тис.» / «від 18,1 тис.». 4 test cases (101 OK),
+  ru-parity OK (23 pages), ui-audit: new page 28 targets / answer at 1 091 px on the phone, other pages +2 targets (menu link) → reference saved;
+  PDF one page (uk, ru); og card; no console errors (beacon only); no sideways scroll at 390 px (category seg widened for «Спеціаліст»/«Высшая»).
+- Research (step 2a): kalkulyator-zarplaty-vchytelia.md → built; NEW rozmytnennia-avto.md (researching: autocomplete cluster, formula from 4 pages,
+  4 node examples, 5 OPEN items incl. primary ПКУ text and military bills 15194/15195); kalkulyator-stazhu.md updated (Закон 4851-IX read: no day rule).
+- Telegram: queue 01-01 OLX (12:00 today), 01-02 alimony, NEW 01-03 teacher pay, 01-04 ДБЖ, 01-05 малозабезпечені, 01-06 water, 01-08 FOP.
+- Not checked today: Kyiv water 2027 decision (the daily tariffs workflow picks a new act from data.gov.ua by itself).
+- Next: розмитнення авто OPEN 1–3 (ПКУ from docs.dtkt.ua/doc/2755-17) → build; Kyiv water; YASNO / Naftogaz business prices for January.
