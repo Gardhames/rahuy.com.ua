@@ -1,0 +1,348 @@
+<!--meta
+{
+  "title": "Растаможка авто в Украине 2027: калькулятор",
+  "description": "Калькулятор растаможки авто в Украине 2027: пошлина 10%, акциз по объёму и возрасту, НДС 20%. Бензин, дизель, гибрид, электромобиль, курс НБУ на сегодня.",
+  "order": 4.75,
+  "icon": "car",
+  "updated": "2027-01-02",
+  "scripts": ["rates.js", "calc.js"],
+  "category": "FinanceApplication",
+  "card": {
+    "title": "Растаможка авто",
+    "text": "Пошлина, акциз и НДС по цене, году и двигателю, и пенсионный сбор"
+  },
+  "faq": [
+    {
+      "q": "Отменят ли растаможку авто в 2027 году?",
+      "a": "Нет, такого закона нет. С 1 января 2027 года действуют те же пошлина 10%, акциз и НДС 20%, только коэффициент возраста в акцизе стал на единицу больше. Законопроекты № 15194 и 15195 о ввозе авто без налогов для военных с апреля 2026 года лежат в комитете Верховной Рады и не приняты."
+    },
+    {
+      "q": "Сколько стоит растаможка авто из США?",
+      "a": "Так же, как из любой страны вне ЕС: пошлина 10%, акциз по объёму и возрасту, НДС 20%. Считают от таможенной стоимости: цена авто на аукционе вместе со сбором аукциона и доставкой до границы Украины. Для бензинового авто 2018 года с двигателем 2,0 л за 10 000 € платежи составляют 4 160 €."
+    },
+    {
+      "q": "Платят ли НДС за электромобиль в 2027 году?",
+      "a": "Да. Льгота по НДС для электромобилей закончилась 31 декабря 2025 года (Закон № 4698-IX), поэтому с 2026 года платят 20% НДС. Пошлина для электромобиля 0%, акциз 1 € за каждый кВт·ч ёмкости батареи. Пенсионный сбор при регистрации электромобиля не платят."
+    },
+    {
+      "q": "Есть ли льготы на растаможку для военных и УБД?",
+      "a": "Личной льготы нет: военный или участник боевых действий растаможивает авто на общих условиях. Без налогов можно ввезти авто только как гуманитарную помощь для воинской части, и тогда оно принадлежит части, а не человеку."
+    },
+    {
+      "q": "По какому курсу считают растаможку?",
+      "a": "По официальному курсу НБУ на день подачи таможенной декларации. Цену в долларах переводят в гривны по курсу доллара, акциз, установленный в евро, по курсу евро. Калькулятор берёт курс НБУ на сегодня."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2027-01-02",
+      "text": "Калькулятор опубликован. Ставки акциза сверены с Налоговым кодексом (пп. 215.3.5-1), пошлина с Таможенным тарифом, пенсионный сбор с порогами 2027 года."
+    }
+  ],
+  "task": "money",
+  "keywords": "растаможка растаможивание розмитнення авто машина пошлина акциз ндс таможня сша европа электромобиль гибрид дизель бензин убд военные пенсионный сбор регистрация",
+  "next": [
+    {
+      "slug": "kredyt-rozstrochka",
+      "why": "Если авто берёте в кредит: сколько переплатите"
+    }
+  ],
+  "teaser": "Бензин 2,0 л 2018 года за 10 000 €: 4 160 € платежей"
+}
+-->
+<h1>Калькулятор растаможки авто в Украине 2027</h1>
+<p class="lead">Введите цену авто, год выпуска и двигатель. Калькулятор посчитает пошлину, акциз и НДС по курсу НБУ и пенсионный сбор, который платят при первой регистрации.</p>
+
+<div class="calc-layout">
+<form id="calc" class="panel" onsubmit="return false">
+  <fieldset class="group">
+    <legend>Авто</legend>
+    <div class="field">
+      <span class="flabel">Двигатель</span>
+      <div class="seg" role="radiogroup" aria-label="Тип двигателя">
+        <label><input type="radio" name="fuel" value="p" checked><span>Бензин</span></label>
+        <label><input type="radio" name="fuel" value="d"><span>Дизель</span></label>
+        <label><input type="radio" name="fuel" value="h"><span>Гибрид</span></label>
+        <label><input type="radio" name="fuel" value="e"><span>Электро</span></label>
+      </div>
+    </div>
+    <div class="pair" style="margin-top:14px">
+      <div class="field" id="f-cc">
+        <label for="cc">Объём <button type="button" class="tip" aria-label="Что вводить" data-tip="Рабочий объём двигателя из техпаспорта, в см³: 1,6 л = 1 598 см³, 2,0 л = 1 998 см³. Для гибрида — объём его бензинового двигателя.">i</button></label>
+        <div class="unit"><input id="cc" type="text" autocomplete="off" inputmode="numeric" min="50" max="10000" step="1" value="2000"><span>см³</span></div>
+      </div>
+      <div class="field" id="f-kwh" hidden>
+        <label for="kwh">Батарея <button type="button" class="tip" aria-label="Что вводить" data-tip="Ёмкость тяговой батареи в кВт·ч, как в документах авто. Nissan Leaf 40 или 62, Tesla Model 3 от 57 до 82, VW ID.4 77.">i</button></label>
+        <div class="unit"><input id="kwh" type="text" autocomplete="off" inputmode="decimal" min="1" max="300" step="0.1" value="75"><span>кВт·ч</span></div>
+      </div>
+      <div class="field">
+        <label for="year">Год выпуска</label>
+        <div class="unit"><input id="year" type="text" autocomplete="off" inputmode="numeric" min="1950" max="2027" step="1" value="2018"><span>год</span></div>
+      </div>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label for="price">Цена авто <button type="button" class="tip" aria-label="Что вводить" data-tip="Цена по договору или счёту. Для авто с аукциона США добавьте сбор аукциона. Доставку до границы можно вписать отдельно ниже.">i</button></label>
+      <div class="unit"><input id="price" type="text" autocomplete="off" inputmode="decimal" min="100" max="10000000" step="0.01" value="10000"><span id="cur-u">€</span></div>
+      <div class="seg" role="radiogroup" aria-label="Валюта цены" style="margin-top:8px">
+        <label><input type="radio" name="cur" value="eur" checked><span>Евро</span></label>
+        <label><input type="radio" name="cur" value="usd"><span>Доллары</span></label>
+      </div>
+    </div>
+  </fieldset>
+  <details class="group more" id="more">
+    <summary>Доставка, происхождение из ЕС, курс</summary>
+    <div class="field" style="margin-top:14px">
+      <label for="dlv">Доставка до границы Украины <button type="button" class="tip" aria-label="Что вводить" data-tip="Таможенная стоимость = цена авто + доставка до места ввоза в Украину (морем, на автовозе). Доставку уже по Украине не добавляют.">i</button></label>
+      <div class="unit"><input id="dlv" type="text" autocomplete="off" inputmode="decimal" min="0" max="1000000" step="0.01" value="0"><span id="cur-u2">€</span></div>
+    </div>
+    <label class="check" style="margin-top:14px"><input type="checkbox" id="eu"><span>Авто произведено в ЕС, есть сертификат EUR.1: пошлина 0%</span></label>
+    <label class="check" style="margin-top:10px"><input type="checkbox" id="nw"><span>Новое авто, не было в использовании</span></label>
+    <div class="pair" style="margin-top:14px">
+      <div class="field">
+        <label for="eur">Курс евро</label>
+        <div class="unit"><input id="eur" type="text" autocomplete="off" inputmode="decimal" min="1" max="1000" step="0.0001" value="48.0397"><span>грн</span></div>
+      </div>
+      <div class="field">
+        <label for="usd">Курс доллара</label>
+        <div class="unit"><input id="usd" type="text" autocomplete="off" inputmode="decimal" min="1" max="1000" step="0.0001" value="45.363"><span>грн</span></div>
+      </div>
+    </div>
+    <p class="hint" id="fx-status">Официальный курс НБУ на 02.01.2027.</p>
+  </details>
+</form>
+
+<aside>
+  <div class="result lcd" aria-live="polite">
+    <div class="label">Таможенные платежи вместе</div>
+    <div class="big" id="r-big">—</div>
+    <div class="ctx" id="r-ctx"></div>
+    <div class="split" id="r-split" hidden></div>
+    <dl>
+      <dt>Пошлина <span id="r-dr">10%</span></dt><dd id="r-duty">—</dd>
+      <dt>Акциз <span id="r-excf"></span></dt><dd id="r-exc">—</dd>
+      <dt>НДС 20%</dt><dd id="r-vat">—</dd>
+      <dt>Платежи в евро</dt><dd id="r-eur">—</dd>
+      <dt>Пенсионный <span class="nw">сбор <button type="button" class="tip" aria-label="Пояснение" data-tip="Платят при первой регистрации в сервисном центре МВД, отдельно от таможни: 3%, 4% или 5% стоимости авто в зависимости от цены. Считаем от таможенной стоимости.">i</button></span></dt><dd id="r-pf">—</dd>
+      <dt>Авто обойдётся</dt><dd id="r-all">—</dd>
+    </dl>
+  </div>
+  <div class="whatif" id="r-whatif" hidden>
+    <p class="whatif-title">Для сравнения</p>
+    <ul></ul>
+  </div>
+  <div class="notes" id="r-note"></div>
+</aside>
+</div>
+
+<h2 id="yak-rakhuiemo">Формула растаможки авто: пошлина, акциз, НДС</h2>
+<p>При растаможке легкового авто платят три налога. Все считают от таможенной стоимости: цена авто плюс доставка до границы Украины.</p>
+<ul>
+  <li><b>Пошлина</b> 10% таможенной стоимости. Для электромобиля 0%, для авто, произведённого в ЕС, с сертификатом EUR.1 тоже 0%.</li>
+  <li><b>Акциз</b> в евро: базовая ставка × объём в литрах × коэффициент возраста. Для электромобиля 1 € за кВт·ч батареи.</li>
+  <li><b>НДС</b> 20% от суммы таможенной стоимости, пошлины и акциза.</li>
+</ul>
+<p><code>платежи = пошлина + акциз + (стоимость + пошлина + акциз) × 20%</code></p>
+<p>Пример: бензиновое авто 2018 года, 2,0 л, за 10 000 €. Пошлина 1 000 €, акциз 50 × 2,0 × 8 = 800 €, НДС (10 000 + 1 000 + 800) × 20% = 2 360 €. Всего 4 160 €, по курсу НБУ 48,0397 это 199 845,15 грн.</p>
+<figure class="chain-fig"><figcaption>Ваш расчёт</figcaption><div id="r-chain"></div></figure>
+<p>Отдельно от таможенных платежей заплатите за услуги брокера, сертификацию и регистрацию с номерами. Их калькулятор не считает: цены зависят от компании и сервисного центра.</p>
+
+<h2 id="aktsyz">Акциз на авто 2027: ставка по двигателю и коэффициент возраста</h2>
+<p>Базовая ставка акциза зависит от двигателя:</p>
+<div class="panel table-panel scroll">
+<table class="data">
+  <tr><th>Двигатель</th><th>Объём</th><th>Ставка за 1 000 см³</th></tr>
+  <tr><td>Бензин, гибрид</td><td>до 3 000 см³</td><td>50 €</td></tr>
+  <tr><td>Бензин, гибрид</td><td>более 3 000 см³</td><td>100 €</td></tr>
+  <tr><td>Дизель</td><td>до 3 500 см³</td><td>75 €</td></tr>
+  <tr><td>Дизель</td><td>более 3 500 см³</td><td>150 €</td></tr>
+  <tr><td>Электро</td><td>—</td><td>1 € за кВт·ч</td></tr>
+</table>
+</div>
+<p>Коэффициент возраста равен количеству полных лет с года, следующего за годом выпуска. В 2027 году для авто 2018 года это 8 (полные 2019–2026 годы). Для новых авто и авто, которым ещё не исполнился полный год, коэффициент 1, наибольший коэффициент 15.</p>
+<p>Ставку для объёма более 3 000 см³ (или 3 500 см³ для дизеля) умножают на весь объём, а не на разницу. Поэтому дизель 3,6 л платит акциз по ставке 150 € за весь объём, а дизель 3,5 л по ставке 75 €.</p>
+
+<h2 id="zminy-2027">Что изменилось в растаможке с 1 января 2027 года</h2>
+<p>Ставки те же. С новым годом коэффициент возраста каждого подержанного авто вырос на 1, поэтому акциз подорожал. Бензиновое авто 2018 года, 2,0 л: акциз в 2026 году 700 €, в 2027 году 800 €, а с НДС на акциз платежи выросли на 120 €. Авто 2011 года и старше уже имеют наибольший коэффициент 15, для них ничего не изменилось.</p>
+<p>Растаможку не отменяли. Слухов об «отмене растаможки в 2027» много, но закона нет.</p>
+
+<h2 id="elektromobil">Растаможка электромобиля 2027</h2>
+<p>Для электромобиля пошлина 0%, акциз 1 € за каждый кВт·ч ёмкости батареи, возраст не учитывают. Льгота по НДС закончилась 31 декабря 2025 года, поэтому с 2026 года платят НДС 20%.</p>
+<p>Пример: электромобиль с батареей 75 кВт·ч за 20 000 €. Акциз 75 €, НДС (20 000 + 75) × 20% = 4 015 €, всего 4 090 €. Пенсионный сбор при регистрации электромобиля не платят.</p>
+
+<h2 id="hibryd">Растаможка гибрида и плагин-гибрида</h2>
+<p>Гибрид с бензиновым двигателем считают как бензиновое авто: акциз по объёму двигателя и возрасту, пошлина 10%, НДС 20%. Так же считают плагин-гибриды (PHEV), которые заряжаются от розетки. Дизельный гибрид считают как дизель.</p>
+
+<h2 id="ssha-yes">Растаможка авто из США и из Европы</h2>
+<p>Для авто из США, Японии, Кореи или другой страны вне ЕС пошлина 10%. К таможенной стоимости добавляют сбор аукциона и доставку до границы Украины, поэтому платежи считают от большей суммы, чем цена лота. Цену в долларах переводят в гривны по курсу НБУ на день декларации.</p>
+<p>Для авто, произведённого в Евросоюзе, по Соглашению об ассоциации пошлину не платят, если происхождение подтверждено сертификатом EUR.1. Важна страна производства, а не страна, где купили авто: Toyota японского производства, купленная в Германии, пошлину платит. С июня 2026 года таможня выборочно проверяет сертификаты на подержанные авто из ЕС. Если происхождение не подтвердят, пошлину придётся заплатить. Акциз и НДС платят при любом происхождении.</p>
+<p>Для новых бензиновых авто и гибридов объёмом более 3 000 см³ Таможенный тариф устанавливает пошлину 5% вместо 10%.</p>
+
+<h2 id="viiskovi">Растаможка авто для военных и УБД</h2>
+<p>Сейчас личной льготы для военных и участников боевых действий нет: авто растаможивают на общих условиях. Законопроекты № 15194 (пошлина) и № 15195 (НДС и акциз) о ввозе одного авто без налогов для действующих военных зарегистрированы 24 апреля 2026 года. Они до сих пор в профильном комитете, до первого чтения не дошли.</p>
+<p>Без налогов авто можно ввезти только как гуманитарную помощь для воинской части. Тогда оно принадлежит части, регистрируется на неё и не становится собственностью военного.</p>
+
+<h2 id="pensiinyi-zbir">Пенсионный сбор при первой регистрации авто в 2027 году</h2>
+<p>При первой регистрации в Украине, и нового, и подержанного ввезённого авто, платят сбор на пенсионное страхование. Ставка зависит от стоимости авто и прожиточного минимума на 1 января (3 691 грн в 2027 году):</p>
+<div class="panel table-panel scroll">
+<table class="data">
+  <tr><th>Стоимость авто</th><th>Сбор</th></tr>
+  <tr><td>до 609 015 грн (165 ПМ)</td><td>3%</td></tr>
+  <tr><td>609 015–1 070 390 грн</td><td>4%</td></tr>
+  <tr><td>более 1 070 390 грн (290 ПМ)</td><td>5%</td></tr>
+</table>
+</div>
+<p>Для авто за 10 000 € (480 397 грн) это 3%, то есть 14 411,91 грн. Электромобили сбор не платят.</p>
+
+<h2 id="tablytsia">Сколько стоит растаможка авто: таблица по году и двигателю</h2>
+<p id="tbl-note">Таможенные платежи за авто ценой 10 000 €. Нажмите на год, чтобы открыть его в калькуляторе.</p>
+<div class="panel table-panel scroll">
+<table class="data" id="ref-table">
+  <tr><th>Год выпуска</th><th>Бензин 1,6 л</th><th>Бензин 2,0 л</th><th>Дизель 2,0 л</th></tr>
+</table>
+</div>
+
+<h2 id="dzherela">Источники</h2>
+<ul>
+  <li>Акциз: <a href="https://zakon.rada.gov.ua/laws/show/2755-17" rel="noopener">Налоговый кодекс</a>, пп. 215.3.5-1 (формула, ставки, коэффициент возраста, 1 € за кВт·ч); НДС при ввозе: п. 190.1; льготу по НДС для электромобилей (п. 64 подраздела 2 раздела XX) исключил <a href="https://zakon.rada.gov.ua/laws/show/4698-20" rel="noopener">Закон № 4698-IX от 03.12.2025</a>.</li>
+  <li>Пошлина: <a href="https://zakon.rada.gov.ua/laws/show/674-20" rel="noopener">Таможенный тариф Украины</a> (Закон № 674-IX), товарная позиция 8703: 10%, электромобили 0%, новые бензиновые более 3 000 см³ 5%.</li>
+  <li>Авто из ЕС: Гостаможслужба о проверке сертификатов EUR.1 для подержанных авто, <a href="https://news.finance.ua/ua/vzhyvani-avto-z-yes-prynesly-byudzhetu-dodatkovi-516-mln-hrn" rel="noopener">Финанс.юа, 24 сентября 2026</a>.</li>
+  <li>Пенсионный сбор 2027: <a href="https://news.dtkt.ua/labor/social-protection/117377-pensiinii-zbir-pid-cas-persoyi-rejestraciyi-avtomobilia-rozmiri-dlia-2027-roku" rel="noopener">пороги по данным ПФУ</a> (<span lang="uk">«Дебет-Кредит»</span>, 17 декабря 2026), прожиточный минимум 3 691 грн: <a href="https://zakon.rada.gov.ua/laws/show/5119-20" rel="noopener">Закон № 5119-IX о бюджете на 2027 год</a>.</li>
+  <li>Законопроекты для военных: <a href="https://itd.rada.gov.ua/billinfo/Bills/Card/69930" rel="noopener">№ 15194</a> и <a href="https://itd.rada.gov.ua/billinfo/Bills/Card/69931" rel="noopener">№ 15195</a>, карточки на сайте Верховной Рады.</li>
+  <li>Курс валют: <a href="https://bank.gov.ua/ua/open-data/api-dev" rel="noopener">открытые данные НБУ</a>.</li>
+</ul>
+<p>Проверено 2 января 2027 года. Калькулятор считает легковые авто (товарная позиция 8703), ввезённые физическим лицом для себя. Грузовики, мотоциклы, автобусы и ввоз для продажи имеют другие ставки.</p>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const form = $("calc");
+  const r2 = (v) => Math.round(v * 100) / 100;
+  const CY = Math.max(2027, new Date().getFullYear());           // the year the excise age is counted to
+  const RT = (window.RATES || {})[CY] || (window.RATES || {})["2027"] || { pm: 3691 };
+  $("year").max = String(CY);
+
+  // ПКУ пп. 215.3.5-1: excise € = base × cm³ ÷ 1000 × Квік; Квік = full years since the year after production, 1…15;
+  // electric only: 1 € per kWh. Мито (Митний тариф, 8703): 10%; electric 0; EU origin with EUR.1: 0; new petrol / hybrid
+  // above 3 000 cm³: 5%. ПДВ (ПКУ 190.1): 20% of value + мито + акциз. Pension fee at first registration (ПФУ, 2027):
+  // 3% up to 165 ПМ, 4% up to 290 ПМ, 5% above; electric cars exempt.
+  function clear(o) {
+    const fx = o.cur === "usd" ? o.usd : o.eur;
+    const cv = r2((o.price + o.dlv) * fx);
+    const ev = o.fuel === "e";
+    const k = Math.min(15, Math.max(1, o.cy - o.year - 1));
+    const base = o.fuel === "d" ? (o.cc > 3500 ? 150 : 75) : (o.cc > 3000 ? 100 : 50);
+    const excEur = ev ? r2(o.kwh) : r2(base * o.cc / 1000 * k);
+    const rate = ev || o.eu ? 0 : (o.nw && o.fuel !== "d" && o.cc > 3000 ? 5 : 10);
+    const duty = r2(cv * rate / 100), exc = r2(excEur * o.eur), vat = r2((cv + duty + exc) * 0.2);
+    const total = r2(duty + exc + vat);
+    const pm = RT.pm, pfr = ev ? 0 : cv <= 165 * pm ? 3 : cv <= 290 * pm ? 4 : 5;
+    const pf = r2(cv * pfr / 100);
+    return { cv, k, base, excEur, rate, duty, exc, vat, total, pfr, pf, all: r2(cv + total + pf), ev };
+  }
+  const read = () => ({
+    fuel: R.radio("fuel"), cur: R.radio("cur"), price: R.num("price"), dlv: R.num("dlv"), year: R.num("year"),
+    cc: R.num("cc"), kwh: R.num("kwh"), eur: R.num("eur") || 48.0397, usd: R.num("usd") || 45.363,
+    eu: $("eu").checked, nw: $("nw").checked, cy: CY,
+  });
+  const l = (cc) => R.fmt(cc / 1000, 1);
+
+  function calc() {
+    const o = read(), x = clear(o), M = R.money;
+    const sym = o.cur === "usd" ? "$" : "€";
+    $("cur-u").textContent = sym; $("cur-u2").textContent = sym;
+    $("f-cc").hidden = x.ev; $("f-kwh").hidden = !x.ev;
+    $("r-big").textContent = M(x.total);
+    $("r-dr").textContent = x.rate + "%";
+    $("r-duty").textContent = M(x.duty);
+    $("r-excf").textContent = x.ev ? R.t(`(${R.fmt(o.kwh, 1)} кВт·год × 1 €)`, `(${R.fmt(o.kwh, 1)} кВт·ч × 1 €)`) : `(${x.base} € × ${l(o.cc)} × ${x.k})`;
+    $("r-exc").textContent = M(x.exc);
+    $("r-vat").textContent = M(x.vat);
+    $("r-eur").textContent = R.fmt(x.total / o.eur, 2) + " €";
+    $("r-pf").textContent = x.ev ? R.t("не платять", "не платят") : `${M(x.pf)} (${x.pfr}%)`;
+    $("r-all").textContent = M(x.all);
+    const share = x.cv > 0 ? x.total / x.cv * 100 : 0;
+    $("r-ctx").textContent = x.ev
+      ? R.t(`Розмитнення: ${R.fmt(share, 1)}% від вартості авто. Вік електромобіля не враховують`, `Растаможка: ${R.fmt(share, 1)}% от стоимости авто. Возраст электромобиля не учитывают`)
+      : R.t(`Розмитнення: ${R.fmt(share, 1)}% від вартості авто. Коефіцієнт віку ${x.k}`, `Растаможка: ${R.fmt(share, 1)}% от стоимости авто. Коэффициент возраста ${x.k}`);
+    R.split("r-split", [{ l: R.t("Авто", "Авто"), v: x.cv }, { l: R.t("Мито", "Пошлина"), v: x.duty }, { l: R.t("Акциз", "Акциз"), v: x.exc },
+      { l: R.t("ПДВ", "НДС"), v: x.vat }, { l: R.t("Пенсійний збір", "Пенсионный сбор"), v: x.pf }]);
+    R.chain("r-chain", [
+      { l: R.t("Митна вартість", "Таможенная стоимость"), v: x.cv, t: M(x.cv) },
+      { l: R.t(`Мито ${x.rate}%`, `Пошлина ${x.rate}%`), v: x.duty, x: x.cv, t: "+" + M(x.duty), k: "loss" },
+      { l: R.t("Акциз", "Акциз"), v: x.exc, x: x.cv + x.duty, t: "+" + M(x.exc), k: "loss" },
+      { l: R.t("ПДВ 20%", "НДС 20%"), v: x.vat, x: x.cv + x.duty + x.exc, t: "+" + M(x.vat), k: "loss" },
+      { l: R.t("Разом з платежами", "Вместе с платежами"), v: x.cv + x.total, t: M(x.cv + x.total), k: "left" },
+    ], R.t(`${M(x.cv)} × ${x.rate}% + акциз ${R.fmt(x.excEur, 2)} € × ${R.fmt(o.eur, 4)} + ПДВ 20% = <b>${M(x.total)}</b>.`,
+      `${M(x.cv)} × ${x.rate}% + акциз ${R.fmt(x.excEur, 2)} € × ${R.fmt(o.eur, 4)} + НДС 20% = <b>${M(x.total)}</b>.`));
+
+    const wi = [];
+    if (!x.ev) {
+      const next = clear({ ...o, cy: CY + 1 });
+      if (next.total !== x.total) wi.push([R.t(`Якщо розмитнити у ${CY + 1} році`, `Если растаможить в ${CY + 1} году`), M(next.total)]);
+      if (!o.eu) wi.push([R.t("Авто з ЄС із сертифікатом EUR.1", "Авто из ЕС с сертификатом EUR.1"), M(clear({ ...o, eu: true }).total)]);
+      if (o.fuel !== "d" && o.cc > 3000 && !o.nw && !o.eu) wi.push([R.t("Нове авто (мито 5%)", "Новое авто (пошлина 5%)"), M(clear({ ...o, nw: true }).total)]);
+    }
+    $("r-whatif").hidden = !wi.length;
+    $("r-whatif").querySelector("ul").innerHTML = wi.map(([a, b]) => `<li>${a}<span>${b}</span></li>`).join("");
+
+    const notes = [];
+    if (x.ev) notes.push(["info", R.t("Електромобіль: мито 0%, акциз 1 € за кВт·год батареї, ПДВ 20% (пільга закінчилася 31 грудня 2025 року). Пенсійний збір не платять.",
+      "Электромобиль: пошлина 0%, акциз 1 € за кВт·ч батареи, НДС 20% (льгота закончилась 31 декабря 2025 года). Пенсионный сбор не платят.")]);
+    if (o.fuel === "h") notes.push(["info", R.t("Гібрид рахують за об'ємом бензинового двигуна, як звичайне авто. Дизельний гібрид: оберіть «Дизель».",
+      "Гибрид считают по объёму бензинового двигателя, как обычное авто. Дизельный гибрид: выберите «Дизель».")]);
+    if (!x.ev && x.k === 15) notes.push(["info", R.t("Авто понад 15 років: коефіцієнт віку вже найбільший (15), з роками акциз не зростає.",
+      "Авто старше 15 лет: коэффициент возраста уже максимальный (15), с годами акциз не растёт.")]);
+    if (o.eu && !x.ev) notes.push(["", R.t("Мито 0% дають, якщо авто вироблене в ЄС і це підтверджує сертифікат EUR.1. Вживані авто з ЄС митниця вибірково перевіряє: якщо походження не підтвердять, доведеться сплатити мито 10%.",
+      "Пошлина 0%, если авто произведено в ЕС и это подтверждает сертификат EUR.1. Подержанные авто из ЕС таможня выборочно проверяет: если происхождение не подтвердят, придётся заплатить пошлину 10%.")]);
+    if (o.cur === "usd") notes.push(["info", R.t("Ціну в доларах переводимо в гривні за курсом долара НБУ, акциз у євро за курсом євро.",
+      "Цену в долларах переводим в гривны по курсу доллара НБУ, акциз в евро по курсу евро.")]);
+    $("r-note").innerHTML = notes.map(([c, t]) => `<div class="note${c ? " " + c : ""}">${t}</div>`).join("");
+
+    // Reference table: same formula, price and rates from the form.
+    const tbl = $("ref-table");
+    tbl.querySelectorAll("tr:not(:first-child)").forEach((tr) => tr.remove());
+    $("tbl-note").textContent = R.t(`Митні платежі за авто ціною ${R.fmt(o.price + o.dlv, 0)} ${sym}. Натисніть на рік, щоб відкрити його в калькуляторі.`,
+      `Таможенные платежи за авто ценой ${R.fmt(o.price + o.dlv, 0)} ${sym}. Нажмите на год, чтобы открыть его в калькуляторе.`);
+    [1, 4, 7, 9, 12, 16].forEach((back) => {
+      const y = CY - back, tr = document.createElement("tr");
+      const c = (fuel, cc) => R.fmt(clear({ ...o, fuel, cc, year: y, nw: false }).total, 0);
+      tr.innerHTML = `<td><a href="#fuel=p&cc=2000&year=${y}" data-load>${y}${back === 16 ? R.t(" і старші", " и старше") : ""}</a></td>` +
+        `<td>${c("p", 1600)}</td><td>${c("p", 2000)}</td><td>${c("d", 2000)}</td>`;
+      tbl.appendChild(tr);
+    });
+  }
+
+  $("ref-table").addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-load]");
+    if (!a) return;
+    e.preventDefault();
+    history.replaceState(null, "", a.getAttribute("href"));
+    R.restore(form);
+    form.dispatchEvent(new Event("input"));
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  const hadRate = /(^|[#&])eur=/.test(location.hash);
+  let manual = false;
+  ["eur", "usd"].forEach((id) => $(id).addEventListener("input", (e) => { if (e.isTrusted) manual = true; }));
+  R.bind(form, calc);
+
+  // Today's official NBU rates (the customs rate is the one of the declaration day). A shared link keeps its own rates.
+  if (!hadRate) (async () => {
+    const d = new Date(), day = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10).replaceAll("-", "");
+    try {
+      const get = async (c) => {
+        const res = await fetch(`https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?valcode=${c}&date=${day}&json`, { signal: AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined });
+        const j = await res.json();
+        if (!j[0] || !j[0].rate) throw new Error("no rate");
+        return j[0];
+      };
+      const [e, u] = await Promise.all([get("EUR"), get("USD")]);
+      if (manual) return;   // typed by hand meanwhile
+      $("eur").value = e.rate; $("usd").value = u.rate;
+      $("fx-status").textContent = R.t(`Офіційний курс НБУ на ${e.exchangedate}.`, `Официальный курс НБУ на ${e.exchangedate}.`);
+      form.dispatchEvent(new Event("input"));
+    } catch (err) { /* offline or API down: keep the rates of 02.01.2027 shown in the field */ }
+  })();
+})();
+</script>

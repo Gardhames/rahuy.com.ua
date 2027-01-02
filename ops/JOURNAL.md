@@ -550,3 +550,20 @@
 - Telegram: queue 01-01 OLX (12:00 today), 01-02 alimony, NEW 01-03 teacher pay, 01-04 ДБЖ, 01-05 малозабезпечені, 01-06 water, 01-08 FOP.
 - Not checked today: Kyiv water 2027 decision (the daily tariffs workflow picks a new act from data.gov.ua by itself).
 - Next: розмитнення авто OPEN 1–3 (ПКУ from docs.dtkt.ua/doc/2755-17) → build; Kyiv water; YASNO / Naftogaz business prices for January.
+
+## 2027-01-02 — daily run: «Калькулятор розмитнення авто 2027», research (3% річних та інфляційні)
+- No metrics (Claude Duet's job).
+- Search-demand audit: snapshot ops/data/suggest/2027-01-02.json, tail churn only («…для бронювання» gone after one sighting); first check of the
+  teacher seeds («скільки отримує вчитель за годину» — watch). No title changes; registry last_check 2027-01-02, new page added.
+- NEW: /rozmytnennia-avto/ «Розмитнення авто 2027: калькулятор мита, акцизу і ПДВ» + /ru/ «Растаможка авто в Украине 2027». Primary texts on
+  docs.dtkt.ua: ПКУ пп. 215.3.5-1 (50/100/75/150 € × cm³/1000 × Квік 1…15, EV 1 €/kWh), п. 190.1 (VAT base), п. 64 підр. 2 розд. XX excluded by
+  4698-IX (EV pays VAT); Митний тариф 8703 (10%, EV 0, new petrol/hybrid > 3 000 cm³ 5%). EU origin with EUR.1 = 0 (ДМС via finance.ua 24.09.2026),
+  pension fee 3/4/5% with 2027 thresholds 609 015 / 1 070 390 (ПФУ via dtkt), military bills 15194/15195 still in committee. NBU EUR/USD fetched live
+  for today (default 48,0397 / 45,363 of 02.01.2027). 6 test cases (107 OK), ru-parity OK (24 pages), ui-audit: new page 26 targets / answer at
+  1 052 px on the phone, others +2 targets (menu link) → reference saved; PDF one page; og card; no console errors (beacon only); no sideways scroll.
+- Research (step 2a): rozmytnennia-avto.md → built; inflyatsiini-3-richnykh.md idea → researching (ЦК ст. 625 and п. 18 from the primary text:
+  credit/loan borrowers are free of ст. 625 during martial law; ВС 751/4086/24: deflation months count; CPI Jan–Nov 2026; 3 node examples;
+  OPEN: 3% day count, incomplete month, December CPI).
+- Telegram: queue 01-02 alimony (today), 01-03 teacher pay, 01-04 ДБЖ, 01-05 малозабезпечені, 01-06 water, NEW 01-07 розмитнення, 01-08 FOP.
+- Not checked today: Kyiv water 2027 decision (the daily tariffs workflow picks a new act from data.gov.ua by itself).
+- Next: 3% річних OPEN 1–2 (Пленум ВГСУ № 14/2013, ВСУ № 62-97р) and December CPI (~10.01) → build; Kyiv water; YASNO / Naftogaz business prices for January.

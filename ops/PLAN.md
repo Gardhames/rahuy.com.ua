@@ -14,7 +14,7 @@
       Same for FOP calc. Re-verify on zakon.rada.gov.ua.
 - [ ] Salary page ideas: підвищена ПСП 150%/200% (verify per-child rules first), hourly (52 грн/год 2026), vacation pay («калькулятор відпусток» in suggest)
 - [x] Calculator: FOP single tax + ЄСВ + військовий збір 2026 (groups 1–3) — `kalkulyator-fop`, released 2026-12-08
-- [ ] Calculator: car customs clearance (розмитнення авто) — verify current rules
+- [x] Calculator: car customs clearance (розмитнення авто) — released 2027-01-02
 - [x] Calculator: utilities `kalkulyator-komunalnykh-posluh` + tariffs page `taryfy-komunalni-posluhy` (2026-12-10, owner /goal).
       Data: src/data/tariffs.json (hand-verified) + src/data/live.json (scripts/fetch-tariffs.mjs, .github/workflows/tariffs.yml daily:
       OREE DAM price, Kyiv water from data.gov.ua). MUST-DO: Kyiv water tariff expires 2026-12-31 (auto-picks new KMDA act if published
@@ -144,7 +144,12 @@ Next, one per daily run, each only after an autocomplete demand check and with s
       капіталізація; ПДФО 18% + ВЗ 5% per accrual (net capitalized), net yield %, split, waterfall, what-if (cap ↔ no cap, +1 п.п.,
       6/12 months), compare up to 4 offers, table 10 000–500 000 × 3/6/12 + cap, guarantee note > 600 000. No year in the title.
       ОВДП not on the page (no ПКУ subparagraph). Ideas: top-up field (ru suggest «с пополнением»). TG post 12-28.
-- [ ] розмитнення авто (НБУ EUR API; мито, акциз за об'єм і вік, ПДВ; електромобілі) — verify on customs.gov.ua
+- [x] розмитнення авто — `rozmytnennia-avto`, released 2027-01-02 (+ /ru/): fuel seg бензин/дизель/гібрид/електро, cm³ or kWh, year, price € | $,
+      folded: delivery to the border, EU origin EUR.1 (мито 0), new car (5% for petrol/hybrid > 3 000 cm³), NBU EUR/USD (live for today,
+      default 02.01.2027). ПКУ пп. 215.3.5-1 / 190.1 and Митний тариф read on docs.dtkt.ua; pension fee 3/4/5% (165/290 ПМ) as a separate line;
+      what-if next year / EUR.1; table years × 1,6/2,0 petrol, 2,0 diesel; 6 test cases; TG post 01-07.
+      MUST-DO 1 January 2028: CY follows the calendar (Квік +1 by itself) — update teaser/tests/text examples («у 2027 році … 8»), the
+      pension-fee thresholds (ПМ 2028 from rates.json) and the status of bills 15194/15195. Watch: military import bills; new Customs Code 15450.
 - [x] аліменти — `kalkulyator-alimentiv`, released 2026-12-23 (+ /ru/): wage gross/net, children under 6 / 6–17, court order 1/4–1/3–1/2 |
       other share | fixed sum; floor 50% ПМ per child, cap 10 ПМ (order only), 70% withholding cap → debt. ПМ for children in
       rates.json (kid6, kid18), switches with the year. Title already has 2026 і 2027. Ideas: indexation (monthly CPI), пеня.
@@ -168,11 +173,11 @@ Next, one per daily run, each only after an autocomplete demand check and with s
       престижність 20% (КМУ № 373), class teacher 20/25% of one ставка, notebooks by subject hours, звання 10/15%, certification 20%, < 12 pupils 50%,
       ПДФО 18% + ВЗ 5%; tables оклад by category and on hand by category × стаж; 4 test cases; new icon «school». TG post 01-03.
       Watch: frontline 2 600 грн доплата for 2027 (not counted: no decision found); any 1 September 2027 step; the 10% lyceum increase (not in the form).
-- [ ] NEXT candidates: розмитнення авто — ops/research/rozmytnennia-avto.md (researching 01-01: formula from 4 secondary pages; read ПКУ 215.3.5-1,
-      мито for EU origin, пенсійний збір thresholds, bills 15194/15195 status before building).
-      Primary texts: zakon.rada refuses automated reading, but docs.dtkt.ua/doc/<number> serves current editions of laws and КМУ acts (curl works),
-      and «Голос України» PDFs (golos.com.ua/documents/z-<n>.pdf) can be OCR'd (tesseract + ukr model from tessdata_fast; check digits on the image).
-      kmu.gov.ua/storage PDFs (annexes of new resolutions) also download with curl; osvita.ua RAR → unrar-cffi + soffice.
+- [ ] NEXT candidates: «3% річних та інфляційні» — ops/research/inflyatsiini-3-richnykh.md (researching 01-02: ЦК ст. 625 + п. 18 read,
+      ВС 751/4086/24 deflation months count, CPI Jan–Nov 2026; OPEN: 3% day count, incomplete month, December CPI ~10.01, older years).
+      Primary texts: zakon.rada refuses automated reading, but docs.dtkt.ua/doc/<number> serves current editions of laws and КМУ acts (curl works;
+      ЦК = 435-15, ПКУ = 2755-17, Митний тариф = 674б-20), and «Голос України» PDFs (golos.com.ua/documents/z-<n>.pdf) can be OCR'd.
+      kmu.gov.ua/storage PDFs also download with curl; osvita.ua RAR → unrar-cffi + soffice; ukrstat.gov.ua is not reachable.
 - [ ] стаж — ops/research/kalkulyator-stazhu.md (researching 12-25: strong demand, «калькулятор стажу по трудовій книжці»; day rule
       unconfirmed). Then «3% річних та інфляційні» — ops/research/inflyatsiini-3-richnykh.md (idea).
 - [x] 1 January readiness (2026-12-25): salary chip, FOP ЄСВ-base tip, alimony table follow the year (simulated 02.01.2027).

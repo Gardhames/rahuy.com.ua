@@ -1,0 +1,348 @@
+<!--meta
+{
+  "title": "Розмитнення авто 2027: калькулятор мита, акцизу і ПДВ",
+  "description": "Калькулятор розмитнення авто 2027: мито 10%, акциз за об'ємом і віком, ПДВ 20%. Бензин, дизель, гібрид, електромобіль, курс НБУ на сьогодні.",
+  "order": 4.75,
+  "icon": "car",
+  "updated": "2027-01-02",
+  "scripts": ["rates.js", "calc.js"],
+  "category": "FinanceApplication",
+  "card": {
+    "title": "Розмитнення авто",
+    "text": "Мито, акциз і ПДВ за ціною, роком і двигуном, і пенсійний збір"
+  },
+  "faq": [
+    {
+      "q": "Чи скасують розмитнення авто у 2027 році?",
+      "a": "Ні, такого закону немає. З 1 січня 2027 року діють ті самі мито 10%, акциз і ПДВ 20%, лише коефіцієнт віку в акцизі став на одиницю більшим. Законопроєкти № 15194 і 15195 про ввезення авто без податків для військових з квітня 2026 року лежать у комітеті Верховної Ради і не ухвалені."
+    },
+    {
+      "q": "Скільки коштує розмитнення авто з США?",
+      "a": "Так само, як з будь-якої країни поза ЄС: мито 10%, акциз за об'ємом і віком, ПДВ 20%. Рахують від митної вартості: ціна авто на аукціоні разом зі збором аукціону і доставкою до кордону України. Для бензинового авто 2018 року з двигуном 2,0 л за 10 000 € платежі становлять 4 160 €."
+    },
+    {
+      "q": "Чи платять ПДВ за електромобіль у 2027 році?",
+      "a": "Так. Пільга з ПДВ для електромобілів закінчилася 31 грудня 2025 року (Закон № 4698-IX), тож з 2026 року платять 20% ПДВ. Мито для електромобіля 0%, акциз 1 € за кожну кВт·год ємності батареї. Пенсійний збір під час реєстрації електромобіля не платять."
+    },
+    {
+      "q": "Чи є пільги на розмитнення для військових і УБД?",
+      "a": "Особистої пільги немає: військовий чи учасник бойових дій розмитнює авто на загальних умовах. Без податків можна ввезти авто лише як гуманітарну допомогу для військової частини, і тоді воно належить частині, а не людині."
+    },
+    {
+      "q": "За яким курсом рахують розмитнення?",
+      "a": "За офіційним курсом НБУ на день подання митної декларації. Ціну в доларах переводять у гривні за курсом долара, акциз, який встановлено в євро, за курсом євро. Калькулятор бере курс НБУ на сьогодні."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2027-01-02",
+      "text": "Калькулятор опубліковано. Ставки акцизу звірені з Податковим кодексом (пп. 215.3.5-1), мито з Митним тарифом, пенсійний збір з порогами 2027 року."
+    }
+  ],
+  "task": "money",
+  "keywords": "розмитнення растаможка авто машина мито акциз пдв митниця сша європа електромобіль гібрид дизель бензин убд військові пенсійний збір реєстрація",
+  "next": [
+    {
+      "slug": "kredyt-rozstrochka",
+      "why": "Якщо авто береш у кредит: скільки переплатиш"
+    }
+  ],
+  "teaser": "Бензин 2,0 л 2018 року за 10 000 €: 4 160 € платежів"
+}
+-->
+<h1>Калькулятор розмитнення авто 2027</h1>
+<p class="lead">Введіть ціну авто, рік випуску і двигун. Калькулятор порахує мито, акциз і ПДВ за курсом НБУ і пенсійний збір, який платять під час першої реєстрації.</p>
+
+<div class="calc-layout">
+<form id="calc" class="panel" onsubmit="return false">
+  <fieldset class="group">
+    <legend>Авто</legend>
+    <div class="field">
+      <span class="flabel">Двигун</span>
+      <div class="seg" role="radiogroup" aria-label="Тип двигуна">
+        <label><input type="radio" name="fuel" value="p" checked><span>Бензин</span></label>
+        <label><input type="radio" name="fuel" value="d"><span>Дизель</span></label>
+        <label><input type="radio" name="fuel" value="h"><span>Гібрид</span></label>
+        <label><input type="radio" name="fuel" value="e"><span>Електро</span></label>
+      </div>
+    </div>
+    <div class="pair" style="margin-top:14px">
+      <div class="field" id="f-cc">
+        <label for="cc">Об'єм <button type="button" class="tip" aria-label="Що вводити" data-tip="Робочий об'єм двигуна з техпаспорта, у см³: 1,6 л = 1 598 см³, 2,0 л = 1 998 см³. Для гібрида — об'єм його бензинового двигуна.">i</button></label>
+        <div class="unit"><input id="cc" type="text" autocomplete="off" inputmode="numeric" min="50" max="10000" step="1" value="2000"><span>см³</span></div>
+      </div>
+      <div class="field" id="f-kwh" hidden>
+        <label for="kwh">Батарея <button type="button" class="tip" aria-label="Що вводити" data-tip="Ємність тягової батареї в кВт·год, як у документах авто. Nissan Leaf 40 або 62, Tesla Model 3 від 57 до 82, VW ID.4 77.">i</button></label>
+        <div class="unit"><input id="kwh" type="text" autocomplete="off" inputmode="decimal" min="1" max="300" step="0.1" value="75"><span>кВт·год</span></div>
+      </div>
+      <div class="field">
+        <label for="year">Рік випуску</label>
+        <div class="unit"><input id="year" type="text" autocomplete="off" inputmode="numeric" min="1950" max="2027" step="1" value="2018"><span>рік</span></div>
+      </div>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label for="price">Ціна авто <button type="button" class="tip" aria-label="Що вводити" data-tip="Ціна за договором чи рахунком. Для авто з аукціону США додайте збір аукціону. Доставку до кордону можна вписати окремо нижче.">i</button></label>
+      <div class="unit"><input id="price" type="text" autocomplete="off" inputmode="decimal" min="100" max="10000000" step="0.01" value="10000"><span id="cur-u">€</span></div>
+      <div class="seg" role="radiogroup" aria-label="Валюта ціни" style="margin-top:8px">
+        <label><input type="radio" name="cur" value="eur" checked><span>Євро</span></label>
+        <label><input type="radio" name="cur" value="usd"><span>Долари</span></label>
+      </div>
+    </div>
+  </fieldset>
+  <details class="group more" id="more">
+    <summary>Доставка, походження з ЄС, курс</summary>
+    <div class="field" style="margin-top:14px">
+      <label for="dlv">Доставка до кордону України <button type="button" class="tip" aria-label="Що вводити" data-tip="Митна вартість = ціна авто + доставка до місця ввезення в Україну (морем, на автовозі). Доставку вже по Україні не додають.">i</button></label>
+      <div class="unit"><input id="dlv" type="text" autocomplete="off" inputmode="decimal" min="0" max="1000000" step="0.01" value="0"><span id="cur-u2">€</span></div>
+    </div>
+    <label class="check" style="margin-top:14px"><input type="checkbox" id="eu"><span>Авто вироблене в ЄС, є сертифікат EUR.1: мито 0%</span></label>
+    <label class="check" style="margin-top:10px"><input type="checkbox" id="nw"><span>Нове авто, не було в користуванні</span></label>
+    <div class="pair" style="margin-top:14px">
+      <div class="field">
+        <label for="eur">Курс євро</label>
+        <div class="unit"><input id="eur" type="text" autocomplete="off" inputmode="decimal" min="1" max="1000" step="0.0001" value="48.0397"><span>грн</span></div>
+      </div>
+      <div class="field">
+        <label for="usd">Курс долара</label>
+        <div class="unit"><input id="usd" type="text" autocomplete="off" inputmode="decimal" min="1" max="1000" step="0.0001" value="45.363"><span>грн</span></div>
+      </div>
+    </div>
+    <p class="hint" id="fx-status">Офіційний курс НБУ на 02.01.2027.</p>
+  </details>
+</form>
+
+<aside>
+  <div class="result lcd" aria-live="polite">
+    <div class="label">Митні платежі разом</div>
+    <div class="big" id="r-big">—</div>
+    <div class="ctx" id="r-ctx"></div>
+    <div class="split" id="r-split" hidden></div>
+    <dl>
+      <dt>Мито <span id="r-dr">10%</span></dt><dd id="r-duty">—</dd>
+      <dt>Акциз <span id="r-excf"></span></dt><dd id="r-exc">—</dd>
+      <dt>ПДВ 20%</dt><dd id="r-vat">—</dd>
+      <dt>Платежі в євро</dt><dd id="r-eur">—</dd>
+      <dt>Пенсійний <span class="nw">збір <button type="button" class="tip" aria-label="Пояснення" data-tip="Платять під час першої реєстрації в сервісному центрі МВС, окремо від митниці: 3%, 4% або 5% вартості авто залежно від ціни. Рахуємо від митної вартості.">i</button></span></dt><dd id="r-pf">—</dd>
+      <dt>Авто обійдеться</dt><dd id="r-all">—</dd>
+    </dl>
+  </div>
+  <div class="whatif" id="r-whatif" hidden>
+    <p class="whatif-title">Для порівняння</p>
+    <ul></ul>
+  </div>
+  <div class="notes" id="r-note"></div>
+</aside>
+</div>
+
+<h2 id="yak-rakhuiemo">Формула розмитнення авто: мито, акциз, ПДВ</h2>
+<p>Під час розмитнення легкового авто платять три податки. Усі рахують від митної вартості: ціна авто плюс доставка до кордону України.</p>
+<ul>
+  <li><b>Мито</b> 10% митної вартості. Для електромобіля 0%, для авто, виробленого в ЄС, з сертифікатом EUR.1 теж 0%.</li>
+  <li><b>Акциз</b> у євро: базова ставка × об'єм у літрах × коефіцієнт віку. Для електромобіля 1 € за кВт·год батареї.</li>
+  <li><b>ПДВ</b> 20% від суми митної вартості, мита й акцизу.</li>
+</ul>
+<p><code>платежі = мито + акциз + (вартість + мито + акциз) × 20%</code></p>
+<p>Приклад: бензинове авто 2018 року, 2,0 л, за 10 000 €. Мито 1 000 €, акциз 50 × 2,0 × 8 = 800 €, ПДВ (10 000 + 1 000 + 800) × 20% = 2 360 €. Разом 4 160 €, за курсом НБУ 48,0397 це 199 845,15 грн.</p>
+<figure class="chain-fig"><figcaption>Ваш розрахунок</figcaption><div id="r-chain"></div></figure>
+<p>Окремо від митних платежів заплатите за послуги брокера, сертифікацію і реєстрацію з номерами. Їх калькулятор не рахує: ціни залежать від компанії і сервісного центру.</p>
+
+<h2 id="aktsyz">Акциз на авто 2027: ставка за двигуном і коефіцієнт віку</h2>
+<p>Базова ставка акцизу залежить від двигуна:</p>
+<div class="panel table-panel scroll">
+<table class="data">
+  <tr><th>Двигун</th><th>Об'єм</th><th>Ставка за 1 000 см³</th></tr>
+  <tr><td>Бензин, гібрид</td><td>до 3 000 см³</td><td>50 €</td></tr>
+  <tr><td>Бензин, гібрид</td><td>понад 3 000 см³</td><td>100 €</td></tr>
+  <tr><td>Дизель</td><td>до 3 500 см³</td><td>75 €</td></tr>
+  <tr><td>Дизель</td><td>понад 3 500 см³</td><td>150 €</td></tr>
+  <tr><td>Електро</td><td>—</td><td>1 € за кВт·год</td></tr>
+</table>
+</div>
+<p>Коефіцієнт віку дорівнює кількості повних років з року, що настав після року випуску. У 2027 році для авто 2018 року це 8 (повні 2019–2026 роки). Для нових авто й авто, яким ще не виповнився повний рік, коефіцієнт 1, найбільший коефіцієнт 15.</p>
+<p>Ставку для об'єму понад 3 000 см³ (чи 3 500 см³ для дизеля) множать на весь об'єм, а не на різницю. Тому дизель 3,6 л платить акциз за ставкою 150 € за весь об'єм, а дизель 3,5 л за ставкою 75 €.</p>
+
+<h2 id="zminy-2027">Що змінилося в розмитненні з 1 січня 2027 року</h2>
+<p>Ставки ті самі. З новим роком коефіцієнт віку кожного вживаного авто зріс на 1, тож акциз подорожчав. Бензинове авто 2018 року, 2,0 л: акциз у 2026 році 700 €, у 2027 році 800 €, а з ПДВ на акциз платежі зросли на 120 €. Авто 2011 року і старші вже мають найбільший коефіцієнт 15, для них нічого не змінилося.</p>
+<p>Розмитнення не скасовували. Чуток про «відміну розмитнення у 2027» багато, але закону немає.</p>
+
+<h2 id="elektromobil">Розмитнення електромобіля 2027</h2>
+<p>Для електромобіля мито 0%, акциз 1 € за кожну кВт·год ємності батареї, вік не враховують. Пільга з ПДВ закінчилася 31 грудня 2025 року, тож з 2026 року платять ПДВ 20%.</p>
+<p>Приклад: електромобіль з батареєю 75 кВт·год за 20 000 €. Акциз 75 €, ПДВ (20 000 + 75) × 20% = 4 015 €, разом 4 090 €. Пенсійний збір під час реєстрації електромобіля не платять.</p>
+
+<h2 id="hibryd">Розмитнення гібрида і плагін-гібрида</h2>
+<p>Гібрид з бензиновим двигуном рахують як бензинове авто: акциз за об'ємом двигуна і віком, мито 10%, ПДВ 20%. Так само рахують плагін-гібриди (PHEV), що заряджаються від розетки. Дизельний гібрид рахують як дизель.</p>
+
+<h2 id="ssha-yes">Розмитнення авто з США і з Європи</h2>
+<p>Для авто з США, Японії, Кореї чи іншої країни поза ЄС мито 10%. До митної вартості додають збір аукціону і доставку до кордону України, тож платежі рахують від більшої суми, ніж ціна лоту. Ціну в доларах переводять у гривні за курсом НБУ на день декларації.</p>
+<p>Для авто, виробленого в Євросоюзі, за Угодою про асоціацію мито не сплачують, якщо походження підтверджене сертифікатом EUR.1. Важлива країна виробництва, а не країна, де купили авто: Toyota японського виробництва, куплена в Німеччині, мито платить. З червня 2026 року митниця вибірково перевіряє сертифікати на вживані авто з ЄС. Якщо походження не підтвердять, мито доведеться сплатити. Акциз і ПДВ платять за будь-якого походження.</p>
+<p>Для нових бензинових авто й гібридів з об'ємом понад 3 000 см³ Митний тариф встановлює мито 5% замість 10%.</p>
+
+<h2 id="viiskovi">Розмитнення авто для військових і УБД</h2>
+<p>Зараз особистої пільги для військових і учасників бойових дій немає: авто розмитнюють на загальних умовах. Законопроєкти № 15194 (мито) і № 15195 (ПДВ та акциз) про ввезення одного авто без податків для чинних військових зареєстровані 24 квітня 2026 року. Вони досі в профільному комітеті, до першого читання не дійшли.</p>
+<p>Без податків авто можна ввезти лише як гуманітарну допомогу для військової частини. Тоді воно належить частині, реєструється на неї і не стає власністю військового.</p>
+
+<h2 id="pensiinyi-zbir">Пенсійний збір при першій реєстрації авто у 2027 році</h2>
+<p>Під час першої реєстрації в Україні, і нового, і вживаного ввезеного авто, платять збір на пенсійне страхування. Ставка залежить від вартості авто і прожиткового мінімуму на 1 січня (3 691 грн у 2027 році):</p>
+<div class="panel table-panel scroll">
+<table class="data">
+  <tr><th>Вартість авто</th><th>Збір</th></tr>
+  <tr><td>до 609 015 грн (165 ПМ)</td><td>3%</td></tr>
+  <tr><td>609 015–1 070 390 грн</td><td>4%</td></tr>
+  <tr><td>понад 1 070 390 грн (290 ПМ)</td><td>5%</td></tr>
+</table>
+</div>
+<p>Для авто за 10 000 € (480 397 грн) це 3%, тобто 14 411,91 грн. Електромобілі збір не платять.</p>
+
+<h2 id="tablytsia">Скільки коштує розмитнення авто: таблиця за роком і двигуном</h2>
+<p id="tbl-note">Митні платежі за авто ціною 10 000 €. Натисніть на рік, щоб відкрити його в калькуляторі.</p>
+<div class="panel table-panel scroll">
+<table class="data" id="ref-table">
+  <tr><th>Рік випуску</th><th>Бензин 1,6 л</th><th>Бензин 2,0 л</th><th>Дизель 2,0 л</th></tr>
+</table>
+</div>
+
+<h2 id="dzherela">Джерела</h2>
+<ul>
+  <li>Акциз: <a href="https://zakon.rada.gov.ua/laws/show/2755-17" rel="noopener">Податковий кодекс</a>, пп. 215.3.5-1 (формула, ставки, коефіцієнт віку, 1 € за кВт·год); ПДВ при ввезенні: п. 190.1; пільгу з ПДВ для електромобілів (п. 64 підрозділу 2 розділу XX) виключено <a href="https://zakon.rada.gov.ua/laws/show/4698-20" rel="noopener">Законом № 4698-IX від 03.12.2025</a>.</li>
+  <li>Мито: <a href="https://zakon.rada.gov.ua/laws/show/674-20" rel="noopener">Митний тариф України</a> (Закон № 674-IX), товарна позиція 8703: 10%, електромобілі 0%, нові бензинові понад 3 000 см³ 5%.</li>
+  <li>Авто з ЄС: Держмитслужба про перевірку сертифікатів EUR.1 для вживаних авто, <a href="https://news.finance.ua/ua/vzhyvani-avto-z-yes-prynesly-byudzhetu-dodatkovi-516-mln-hrn" rel="noopener">Фінанс.юа, 24 вересня 2026</a>.</li>
+  <li>Пенсійний збір 2027: <a href="https://news.dtkt.ua/labor/social-protection/117377-pensiinii-zbir-pid-cas-persoyi-rejestraciyi-avtomobilia-rozmiri-dlia-2027-roku" rel="noopener">пороги за даними ПФУ</a> («Дебет-Кредит», 17 грудня 2026), прожитковий мінімум 3 691 грн: <a href="https://zakon.rada.gov.ua/laws/show/5119-20" rel="noopener">Закон № 5119-IX про бюджет на 2027 рік</a>.</li>
+  <li>Законопроєкти для військових: <a href="https://itd.rada.gov.ua/billinfo/Bills/Card/69930" rel="noopener">№ 15194</a> і <a href="https://itd.rada.gov.ua/billinfo/Bills/Card/69931" rel="noopener">№ 15195</a>, картки на сайті Верховної Ради.</li>
+  <li>Курс валют: <a href="https://bank.gov.ua/ua/open-data/api-dev" rel="noopener">відкриті дані НБУ</a>.</li>
+</ul>
+<p>Перевірено 2 січня 2027 року. Калькулятор рахує легкові авто (товарна позиція 8703), ввезені фізичною особою для себе. Вантажівки, мотоцикли, автобуси і ввезення для продажу мають інші ставки.</p>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const form = $("calc");
+  const r2 = (v) => Math.round(v * 100) / 100;
+  const CY = Math.max(2027, new Date().getFullYear());           // the year the excise age is counted to
+  const RT = (window.RATES || {})[CY] || (window.RATES || {})["2027"] || { pm: 3691 };
+  $("year").max = String(CY);
+
+  // ПКУ пп. 215.3.5-1: excise € = base × cm³ ÷ 1000 × Квік; Квік = full years since the year after production, 1…15;
+  // electric only: 1 € per kWh. Мито (Митний тариф, 8703): 10%; electric 0; EU origin with EUR.1: 0; new petrol / hybrid
+  // above 3 000 cm³: 5%. ПДВ (ПКУ 190.1): 20% of value + мито + акциз. Pension fee at first registration (ПФУ, 2027):
+  // 3% up to 165 ПМ, 4% up to 290 ПМ, 5% above; electric cars exempt.
+  function clear(o) {
+    const fx = o.cur === "usd" ? o.usd : o.eur;
+    const cv = r2((o.price + o.dlv) * fx);
+    const ev = o.fuel === "e";
+    const k = Math.min(15, Math.max(1, o.cy - o.year - 1));
+    const base = o.fuel === "d" ? (o.cc > 3500 ? 150 : 75) : (o.cc > 3000 ? 100 : 50);
+    const excEur = ev ? r2(o.kwh) : r2(base * o.cc / 1000 * k);
+    const rate = ev || o.eu ? 0 : (o.nw && o.fuel !== "d" && o.cc > 3000 ? 5 : 10);
+    const duty = r2(cv * rate / 100), exc = r2(excEur * o.eur), vat = r2((cv + duty + exc) * 0.2);
+    const total = r2(duty + exc + vat);
+    const pm = RT.pm, pfr = ev ? 0 : cv <= 165 * pm ? 3 : cv <= 290 * pm ? 4 : 5;
+    const pf = r2(cv * pfr / 100);
+    return { cv, k, base, excEur, rate, duty, exc, vat, total, pfr, pf, all: r2(cv + total + pf), ev };
+  }
+  const read = () => ({
+    fuel: R.radio("fuel"), cur: R.radio("cur"), price: R.num("price"), dlv: R.num("dlv"), year: R.num("year"),
+    cc: R.num("cc"), kwh: R.num("kwh"), eur: R.num("eur") || 48.0397, usd: R.num("usd") || 45.363,
+    eu: $("eu").checked, nw: $("nw").checked, cy: CY,
+  });
+  const l = (cc) => R.fmt(cc / 1000, 1);
+
+  function calc() {
+    const o = read(), x = clear(o), M = R.money;
+    const sym = o.cur === "usd" ? "$" : "€";
+    $("cur-u").textContent = sym; $("cur-u2").textContent = sym;
+    $("f-cc").hidden = x.ev; $("f-kwh").hidden = !x.ev;
+    $("r-big").textContent = M(x.total);
+    $("r-dr").textContent = x.rate + "%";
+    $("r-duty").textContent = M(x.duty);
+    $("r-excf").textContent = x.ev ? R.t(`(${R.fmt(o.kwh, 1)} кВт·год × 1 €)`, `(${R.fmt(o.kwh, 1)} кВт·ч × 1 €)`) : `(${x.base} € × ${l(o.cc)} × ${x.k})`;
+    $("r-exc").textContent = M(x.exc);
+    $("r-vat").textContent = M(x.vat);
+    $("r-eur").textContent = R.fmt(x.total / o.eur, 2) + " €";
+    $("r-pf").textContent = x.ev ? R.t("не платять", "не платят") : `${M(x.pf)} (${x.pfr}%)`;
+    $("r-all").textContent = M(x.all);
+    const share = x.cv > 0 ? x.total / x.cv * 100 : 0;
+    $("r-ctx").textContent = x.ev
+      ? R.t(`Розмитнення: ${R.fmt(share, 1)}% від вартості авто. Вік електромобіля не враховують`, `Растаможка: ${R.fmt(share, 1)}% от стоимости авто. Возраст электромобиля не учитывают`)
+      : R.t(`Розмитнення: ${R.fmt(share, 1)}% від вартості авто. Коефіцієнт віку ${x.k}`, `Растаможка: ${R.fmt(share, 1)}% от стоимости авто. Коэффициент возраста ${x.k}`);
+    R.split("r-split", [{ l: R.t("Авто", "Авто"), v: x.cv }, { l: R.t("Мито", "Пошлина"), v: x.duty }, { l: R.t("Акциз", "Акциз"), v: x.exc },
+      { l: R.t("ПДВ", "НДС"), v: x.vat }, { l: R.t("Пенсійний збір", "Пенсионный сбор"), v: x.pf }]);
+    R.chain("r-chain", [
+      { l: R.t("Митна вартість", "Таможенная стоимость"), v: x.cv, t: M(x.cv) },
+      { l: R.t(`Мито ${x.rate}%`, `Пошлина ${x.rate}%`), v: x.duty, x: x.cv, t: "+" + M(x.duty), k: "loss" },
+      { l: R.t("Акциз", "Акциз"), v: x.exc, x: x.cv + x.duty, t: "+" + M(x.exc), k: "loss" },
+      { l: R.t("ПДВ 20%", "НДС 20%"), v: x.vat, x: x.cv + x.duty + x.exc, t: "+" + M(x.vat), k: "loss" },
+      { l: R.t("Разом з платежами", "Вместе с платежами"), v: x.cv + x.total, t: M(x.cv + x.total), k: "left" },
+    ], R.t(`${M(x.cv)} × ${x.rate}% + акциз ${R.fmt(x.excEur, 2)} € × ${R.fmt(o.eur, 4)} + ПДВ 20% = <b>${M(x.total)}</b>.`,
+      `${M(x.cv)} × ${x.rate}% + акциз ${R.fmt(x.excEur, 2)} € × ${R.fmt(o.eur, 4)} + НДС 20% = <b>${M(x.total)}</b>.`));
+
+    const wi = [];
+    if (!x.ev) {
+      const next = clear({ ...o, cy: CY + 1 });
+      if (next.total !== x.total) wi.push([R.t(`Якщо розмитнити у ${CY + 1} році`, `Если растаможить в ${CY + 1} году`), M(next.total)]);
+      if (!o.eu) wi.push([R.t("Авто з ЄС із сертифікатом EUR.1", "Авто из ЕС с сертификатом EUR.1"), M(clear({ ...o, eu: true }).total)]);
+      if (o.fuel !== "d" && o.cc > 3000 && !o.nw && !o.eu) wi.push([R.t("Нове авто (мито 5%)", "Новое авто (пошлина 5%)"), M(clear({ ...o, nw: true }).total)]);
+    }
+    $("r-whatif").hidden = !wi.length;
+    $("r-whatif").querySelector("ul").innerHTML = wi.map(([a, b]) => `<li>${a}<span>${b}</span></li>`).join("");
+
+    const notes = [];
+    if (x.ev) notes.push(["info", R.t("Електромобіль: мито 0%, акциз 1 € за кВт·год батареї, ПДВ 20% (пільга закінчилася 31 грудня 2025 року). Пенсійний збір не платять.",
+      "Электромобиль: пошлина 0%, акциз 1 € за кВт·ч батареи, НДС 20% (льгота закончилась 31 декабря 2025 года). Пенсионный сбор не платят.")]);
+    if (o.fuel === "h") notes.push(["info", R.t("Гібрид рахують за об'ємом бензинового двигуна, як звичайне авто. Дизельний гібрид: оберіть «Дизель».",
+      "Гибрид считают по объёму бензинового двигателя, как обычное авто. Дизельный гибрид: выберите «Дизель».")]);
+    if (!x.ev && x.k === 15) notes.push(["info", R.t("Авто понад 15 років: коефіцієнт віку вже найбільший (15), з роками акциз не зростає.",
+      "Авто старше 15 лет: коэффициент возраста уже максимальный (15), с годами акциз не растёт.")]);
+    if (o.eu && !x.ev) notes.push(["", R.t("Мито 0% дають, якщо авто вироблене в ЄС і це підтверджує сертифікат EUR.1. Вживані авто з ЄС митниця вибірково перевіряє: якщо походження не підтвердять, доведеться сплатити мито 10%.",
+      "Пошлина 0%, если авто произведено в ЕС и это подтверждает сертификат EUR.1. Подержанные авто из ЕС таможня выборочно проверяет: если происхождение не подтвердят, придётся заплатить пошлину 10%.")]);
+    if (o.cur === "usd") notes.push(["info", R.t("Ціну в доларах переводимо в гривні за курсом долара НБУ, акциз у євро за курсом євро.",
+      "Цену в долларах переводим в гривны по курсу доллара НБУ, акциз в евро по курсу евро.")]);
+    $("r-note").innerHTML = notes.map(([c, t]) => `<div class="note${c ? " " + c : ""}">${t}</div>`).join("");
+
+    // Reference table: same formula, price and rates from the form.
+    const tbl = $("ref-table");
+    tbl.querySelectorAll("tr:not(:first-child)").forEach((tr) => tr.remove());
+    $("tbl-note").textContent = R.t(`Митні платежі за авто ціною ${R.fmt(o.price + o.dlv, 0)} ${sym}. Натисніть на рік, щоб відкрити його в калькуляторі.`,
+      `Таможенные платежи за авто ценой ${R.fmt(o.price + o.dlv, 0)} ${sym}. Нажмите на год, чтобы открыть его в калькуляторе.`);
+    [1, 4, 7, 9, 12, 16].forEach((back) => {
+      const y = CY - back, tr = document.createElement("tr");
+      const c = (fuel, cc) => R.fmt(clear({ ...o, fuel, cc, year: y, nw: false }).total, 0);
+      tr.innerHTML = `<td><a href="#fuel=p&cc=2000&year=${y}" data-load>${y}${back === 16 ? R.t(" і старші", " и старше") : ""}</a></td>` +
+        `<td>${c("p", 1600)}</td><td>${c("p", 2000)}</td><td>${c("d", 2000)}</td>`;
+      tbl.appendChild(tr);
+    });
+  }
+
+  $("ref-table").addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-load]");
+    if (!a) return;
+    e.preventDefault();
+    history.replaceState(null, "", a.getAttribute("href"));
+    R.restore(form);
+    form.dispatchEvent(new Event("input"));
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  const hadRate = /(^|[#&])eur=/.test(location.hash);
+  let manual = false;
+  ["eur", "usd"].forEach((id) => $(id).addEventListener("input", (e) => { if (e.isTrusted) manual = true; }));
+  R.bind(form, calc);
+
+  // Today's official NBU rates (the customs rate is the one of the declaration day). A shared link keeps its own rates.
+  if (!hadRate) (async () => {
+    const d = new Date(), day = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10).replaceAll("-", "");
+    try {
+      const get = async (c) => {
+        const res = await fetch(`https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?valcode=${c}&date=${day}&json`, { signal: AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined });
+        const j = await res.json();
+        if (!j[0] || !j[0].rate) throw new Error("no rate");
+        return j[0];
+      };
+      const [e, u] = await Promise.all([get("EUR"), get("USD")]);
+      if (manual) return;   // typed by hand meanwhile
+      $("eur").value = e.rate; $("usd").value = u.rate;
+      $("fx-status").textContent = R.t(`Офіційний курс НБУ на ${e.exchangedate}.`, `Официальный курс НБУ на ${e.exchangedate}.`);
+      form.dispatchEvent(new Event("input"));
+    } catch (err) { /* offline or API down: keep the rates of 02.01.2027 shown in the field */ }
+  })();
+})();
+</script>
