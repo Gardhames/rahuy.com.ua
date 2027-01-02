@@ -1,10 +1,10 @@
 {
- "generated_at": "2027-01-01T16:01:25.037Z",
+ "generated_at": "2027-01-02T13:29:09.731Z",
  "sources": {
   "gsc": {
    "range": {
-    "startDate": "2026-12-02",
-    "endDate": "2026-12-31"
+    "startDate": "2026-12-03",
+    "endDate": "2027-01-01"
    },
    "queries": [
     {
@@ -99,6 +99,16 @@
     },
     {
      "keys": [
+      "алименты на 2 детей сколько процентов от зарплаты",
+      "https://rahuy.com.ua/ru/kalkulyator-alimentiv/"
+     ],
+     "clicks": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 8
+    },
+    {
+     "keys": [
       "безналичный расчет на украинском",
       "https://rahuy.com.ua/"
      ],
@@ -113,9 +123,9 @@
       "https://rahuy.com.ua/ru/vytrata-palyva-heneratora/"
      ],
      "clicks": 0,
-     "impressions": 13,
+     "impressions": 14,
      "ctr": 0,
-     "position": 80.07692307692308
+     "position": 79.85714285714286
     },
     {
      "keys": [
@@ -123,9 +133,9 @@
       "https://rahuy.com.ua/ru/vytrata-palyva-heneratora/"
      ],
      "clicks": 0,
-     "impressions": 15,
+     "impressions": 17,
      "ctr": 0,
-     "position": 84.86666666666666
+     "position": 84.76470588235294
     },
     {
      "keys": [
@@ -153,9 +163,9 @@
       "https://rahuy.com.ua/kalkulyator-pdv/"
      ],
      "clicks": 0,
-     "impressions": 1,
+     "impressions": 2,
      "ctr": 0,
-     "position": 71
+     "position": 73
     },
     {
      "keys": [
@@ -166,6 +176,16 @@
      "impressions": 1,
      "ctr": 0,
      "position": 7
+    },
+    {
+     "keys": [
+      "выделить ндс",
+      "https://rahuy.com.ua/ru/kalkulyator-pdv/"
+     ],
+     "clicks": 0,
+     "impressions": 2,
+     "ctr": 0,
+     "position": 41
     },
     {
      "keys": [
@@ -203,9 +223,9 @@
       "https://rahuy.com.ua/ru/vytrata-palyva-heneratora/"
      ],
      "clicks": 0,
-     "impressions": 9,
+     "impressions": 10,
      "ctr": 0,
-     "position": 77.22222222222223
+     "position": 77.3
     },
     {
      "keys": [
@@ -213,9 +233,9 @@
       "https://rahuy.com.ua/ru/vytrata-palyva-heneratora/"
      ],
      "clicks": 0,
-     "impressions": 8,
+     "impressions": 9,
      "ctr": 0,
-     "position": 79.625
+     "position": 79.33333333333333
     },
     {
      "keys": [
@@ -223,9 +243,9 @@
       "https://rahuy.com.ua/ru/vytrata-palyva-heneratora/"
      ],
      "clicks": 0,
-     "impressions": 12,
+     "impressions": 13,
      "ctr": 0,
-     "position": 82.33333333333333
+     "position": 82
     },
     {
      "keys": [
@@ -373,9 +393,9 @@
       "https://rahuy.com.ua/ru/vytrata-palyva-heneratora/"
      ],
      "clicks": 0,
-     "impressions": 25,
+     "impressions": 26,
      "ctr": 0,
-     "position": 97
+     "position": 96.92307692307692
     },
     {
      "keys": [
@@ -559,6 +579,26 @@
     },
     {
      "keys": [
+      "как узнать сколько надо платить за интернет",
+      "https://rahuy.com.ua/ru/"
+     ],
+     "clicks": 0,
+     "impressions": 2,
+     "ctr": 0,
+     "position": 84.5
+    },
+    {
+     "keys": [
+      "как узнать сколько нужно платить за тариф",
+      "https://rahuy.com.ua/ru/"
+     ],
+     "clicks": 0,
+     "impressions": 2,
+     "ctr": 0,
+     "position": 83.5
+    },
+    {
+     "keys": [
       "какой мощности нужен инвертор для дома",
       "https://rahuy.com.ua/ru/potuzhnist-invertora/"
      ],
@@ -573,9 +613,9 @@
       "https://rahuy.com.ua/ru/vytrata-palyva-heneratora/"
      ],
      "clicks": 0,
-     "impressions": 13,
+     "impressions": 14,
      "ctr": 0,
-     "position": 84.6923076923077
+     "position": 84.35714285714286
     },
     {
      "keys": [
@@ -583,9 +623,9 @@
       "https://rahuy.com.ua/ru/vytrata-palyva-heneratora/"
      ],
      "clicks": 0,
-     "impressions": 10,
+     "impressions": 11,
      "ctr": 0,
-     "position": 89
+     "position": 88.36363636363636
     },
     {
      "keys": [
@@ -603,9 +643,9 @@
       "https://rahuy.com.ua/ru/kalkulyator-vidsotkiv/"
      ],
      "clicks": 0,
-     "impressions": 1,
+     "impressions": 3,
      "ctr": 0,
-     "position": 73
+     "position": 69.33333333333333
     },
     {
      "keys": [
@@ -643,9 +683,9 @@
       "https://rahuy.com.ua/kalkulyator-depozytu/"
      ],
      "clicks": 0,
-     "impressions": 8,
+     "impressions": 13,
      "ctr": 0,
-     "position": 74.75
+     "position": 76.61538461538461
     },
     {
      "keys": [
@@ -703,9 +743,9 @@
       "https://rahuy.com.ua/kalkulyator-depozytu/"
      ],
      "clicks": 0,
-     "impressions": 7,
+     "impressions": 9,
      "ctr": 0,
-     "position": 73.28571428571429
+     "position": 73.22222222222223
     },
     {
      "keys": [
@@ -983,9 +1023,9 @@
       "https://rahuy.com.ua/ru/vytrata-palyva-heneratora/"
      ],
      "clicks": 0,
-     "impressions": 23,
+     "impressions": 25,
      "ctr": 0,
-     "position": 37.95652173913044
+     "position": 38.6
     },
     {
      "keys": [
@@ -1156,6 +1196,16 @@
      "impressions": 1,
      "ctr": 0,
      "position": 41
+    },
+    {
+     "keys": [
+      "кп сом вознесенск тарифы",
+      "https://rahuy.com.ua/taryfy-komunalni-posluhy/"
+     ],
+     "clicks": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 51
     },
     {
      "keys": [
@@ -1583,9 +1633,9 @@
       "https://rahuy.com.ua/ru/vytrata-palyva-heneratora/"
      ],
      "clicks": 0,
-     "impressions": 13,
+     "impressions": 14,
      "ctr": 0,
-     "position": 73.6923076923077
+     "position": 73.5
     },
     {
      "keys": [
@@ -1593,9 +1643,9 @@
       "https://rahuy.com.ua/ru/vytrata-palyva-heneratora/"
      ],
      "clicks": 0,
-     "impressions": 10,
+     "impressions": 11,
      "ctr": 0,
-     "position": 93.6
+     "position": 93.36363636363636
     },
     {
      "keys": [
@@ -1713,9 +1763,9 @@
       "https://rahuy.com.ua/ru/vytrata-palyva-heneratora/"
      ],
      "clicks": 0,
-     "impressions": 14,
+     "impressions": 15,
      "ctr": 0,
-     "position": 77.92857142857143
+     "position": 77.86666666666666
     },
     {
      "keys": [
@@ -1723,9 +1773,9 @@
       "https://rahuy.com.ua/ru/vytrata-palyva-heneratora/"
      ],
      "clicks": 0,
-     "impressions": 11,
+     "impressions": 12,
      "ctr": 0,
-     "position": 85.72727272727273
+     "position": 85.58333333333333
     },
     {
      "keys": [
@@ -1773,9 +1823,9 @@
       "https://rahuy.com.ua/ru/vytrata-palyva-heneratora/"
      ],
      "clicks": 0,
-     "impressions": 22,
+     "impressions": 24,
      "ctr": 0,
-     "position": 78.81818181818181
+     "position": 78.70833333333333
     },
     {
      "keys": [
@@ -1783,9 +1833,19 @@
       "https://rahuy.com.ua/ru/vytrata-palyva-heneratora/"
      ],
      "clicks": 0,
-     "impressions": 24,
+     "impressions": 26,
      "ctr": 0,
-     "position": 79.04166666666667
+     "position": 79.34615384615384
+    },
+    {
+     "keys": [
+      "расход топлива генератора",
+      "https://rahuy.com.ua/ru/vytrata-palyva-heneratora/"
+     ],
+     "clicks": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 89
     },
     {
      "keys": [
@@ -1793,9 +1853,9 @@
       "https://rahuy.com.ua/ru/vytrata-palyva-heneratora/"
      ],
      "clicks": 0,
-     "impressions": 11,
+     "impressions": 12,
      "ctr": 0,
-     "position": 83.54545454545455
+     "position": 83.75
     },
     {
      "keys": [
@@ -1823,9 +1883,9 @@
       "https://rahuy.com.ua/ru/vytrata-palyva-heneratora/"
      ],
      "clicks": 0,
-     "impressions": 12,
+     "impressions": 13,
      "ctr": 0,
-     "position": 68.5
+     "position": 69.23076923076923
     },
     {
      "keys": [
@@ -1833,9 +1893,9 @@
       "https://rahuy.com.ua/ru/vytrata-palyva-heneratora/"
      ],
      "clicks": 0,
-     "impressions": 13,
+     "impressions": 14,
      "ctr": 0,
-     "position": 84.76923076923077
+     "position": 83.92857142857143
     },
     {
      "keys": [
@@ -1843,9 +1903,9 @@
       "https://rahuy.com.ua/ru/vytrata-palyva-heneratora/"
      ],
      "clicks": 0,
-     "impressions": 21,
+     "impressions": 23,
      "ctr": 0,
-     "position": 81.85714285714286
+     "position": 81.56521739130434
     },
     {
      "keys": [
@@ -1853,9 +1913,9 @@
       "https://rahuy.com.ua/ru/vytrata-palyva-heneratora/"
      ],
      "clicks": 0,
-     "impressions": 25,
+     "impressions": 28,
      "ctr": 0,
-     "position": 81.12
+     "position": 80.92857142857143
     },
     {
      "keys": [
@@ -1873,9 +1933,9 @@
       "https://rahuy.com.ua/ru/vytrata-palyva-heneratora/"
      ],
      "clicks": 0,
-     "impressions": 10,
+     "impressions": 11,
      "ctr": 0,
-     "position": 85.6
+     "position": 86.0909090909091
     },
     {
      "keys": [
@@ -1883,9 +1943,9 @@
       "https://rahuy.com.ua/ru/vytrata-palyva-heneratora/"
      ],
      "clicks": 0,
-     "impressions": 13,
+     "impressions": 14,
      "ctr": 0,
-     "position": 76.92307692307692
+     "position": 76.71428571428571
     },
     {
      "keys": [
@@ -1893,9 +1953,9 @@
       "https://rahuy.com.ua/ru/vytrata-palyva-heneratora/"
      ],
      "clicks": 0,
-     "impressions": 9,
+     "impressions": 10,
      "ctr": 0,
-     "position": 94.44444444444444
+     "position": 94.2
     },
     {
      "keys": [
@@ -1903,9 +1963,9 @@
       "https://rahuy.com.ua/ru/vytrata-palyva-heneratora/"
      ],
      "clicks": 0,
-     "impressions": 12,
+     "impressions": 13,
      "ctr": 0,
-     "position": 93.5
+     "position": 93.46153846153847
     },
     {
      "keys": [
@@ -2193,9 +2253,9 @@
       "https://rahuy.com.ua/kalkulyator-depozytu/"
      ],
      "clicks": 0,
-     "impressions": 7,
+     "impressions": 9,
      "ctr": 0,
-     "position": 90.57142857142857
+     "position": 89
     },
     {
      "keys": [
@@ -2353,9 +2413,9 @@
       "https://rahuy.com.ua/ru/vytrata-palyva-heneratora/"
      ],
      "clicks": 0,
-     "impressions": 13,
+     "impressions": 14,
      "ctr": 0,
-     "position": 76.38461538461539
+     "position": 76.07142857142857
     },
     {
      "keys": [
@@ -2633,9 +2693,9 @@
       "https://rahuy.com.ua/ru/vytrata-palyva-heneratora/"
      ],
      "clicks": 0,
-     "impressions": 13,
+     "impressions": 14,
      "ctr": 0,
-     "position": 77
+     "position": 77.21428571428571
     },
     {
      "keys": [
@@ -2743,9 +2803,9 @@
       "https://rahuy.com.ua/vytrata-palyva-heneratora/"
      ],
      "clicks": 0,
-     "impressions": 9,
+     "impressions": 10,
      "ctr": 0,
-     "position": 68
+     "position": 69.8
     },
     {
      "keys": [
@@ -2943,9 +3003,9 @@
       "https://rahuy.com.ua/ru/taryfy-komunalni-posluhy/"
      ],
      "clicks": 0,
-     "impressions": 3,
+     "impressions": 5,
      "ctr": 0,
-     "position": 9.666666666666666
+     "position": 9.8
     },
     {
      "keys": [
@@ -3129,6 +3189,16 @@
     },
     {
      "keys": [
+      "тариф на свет кривой рог 2026",
+      "https://rahuy.com.ua/ru/taryfy-komunalni-posluhy/"
+     ],
+     "clicks": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 1
+    },
+    {
+     "keys": [
       "тарифи жкг 2026",
       "https://rahuy.com.ua/taryfy-komunalni-posluhy/"
      ],
@@ -3166,6 +3236,16 @@
      "impressions": 1,
      "ctr": 0,
      "position": 61
+    },
+    {
+     "keys": [
+      "тарифы в дружковке",
+      "https://rahuy.com.ua/ru/taryfy-komunalni-posluhy/"
+     ],
+     "clicks": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 63
     },
     {
      "keys": [
@@ -3479,6 +3559,16 @@
     },
     {
      "keys": [
+      "як вирахувати річний відсоток",
+      "https://rahuy.com.ua/kalkulyator-vidsotkiv/"
+     ],
+     "clicks": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 74
+    },
+    {
+     "keys": [
       "як знайти пдв від суми",
       "https://rahuy.com.ua/kalkulyator-pdv/"
      ],
@@ -3603,9 +3693,9 @@
       "https://rahuy.com.ua/vytrata-palyva-heneratora/"
      ],
      "clicks": 0,
-     "impressions": 15,
+     "impressions": 16,
      "ctr": 0,
-     "position": 87.33333333333333
+     "position": 87.0625
     },
     {
      "keys": [
@@ -3683,9 +3773,9 @@
       "https://rahuy.com.ua/kalkulyator-depozytu/"
      ],
      "clicks": 0,
-     "impressions": 14,
+     "impressions": 22,
      "ctr": 0,
-     "position": 81.78571428571429
+     "position": 81.5909090909091
     },
     {
      "keys": [
@@ -3693,9 +3783,9 @@
       "https://rahuy.com.ua/kredyt-rozstrochka/"
      ],
      "clicks": 0,
-     "impressions": 10,
+     "impressions": 18,
      "ctr": 0,
-     "position": 89
+     "position": 89.44444444444444
     },
     {
      "keys": [
@@ -3992,9 +4082,27 @@
      "impressions": 217,
      "ctr": 0,
      "position": 38.433179723502306
+    },
+    {
+     "keys": [
+      "2026-12-31"
+     ],
+     "clicks": 3,
+     "impressions": 169,
+     "ctr": 0.01775147928994083,
+     "position": 38.46153846153846
     }
    ],
    "pages": [
+    {
+     "keys": [
+      "https://rahuy.com.ua/ru/kalkulyator-alimentiv/"
+     ],
+     "clicks": 2,
+     "impressions": 61,
+     "ctr": 0.03278688524590164,
+     "position": 10.147540983606557
+    },
     {
      "keys": [
       "https://rahuy.com.ua/"
@@ -4006,30 +4114,39 @@
     },
     {
      "keys": [
-      "https://rahuy.com.ua/ru/kalkulyator-alimentiv/"
-     ],
-     "clicks": 1,
-     "impressions": 55,
-     "ctr": 0.01818181818181818,
-     "position": 10.6
-    },
-    {
-     "keys": [
       "https://rahuy.com.ua/ru/kalkulyator-komunalnykh-posluh/"
      ],
      "clicks": 1,
-     "impressions": 180,
-     "ctr": 0.005555555555555556,
-     "position": 16.672222222222224
+     "impressions": 195,
+     "ctr": 0.005128205128205128,
+     "position": 15.907692307692308
+    },
+    {
+     "keys": [
+      "https://rahuy.com.ua/ru/kredyt-rozstrochka/"
+     ],
+     "clicks": 1,
+     "impressions": 71,
+     "ctr": 0.014084507042253521,
+     "position": 41.985915492957744
+    },
+    {
+     "keys": [
+      "https://rahuy.com.ua/ru/taryfy-komunalni-posluhy/"
+     ],
+     "clicks": 1,
+     "impressions": 225,
+     "ctr": 0.0044444444444444444,
+     "position": 15.382222222222222
     },
     {
      "keys": [
       "https://rahuy.com.ua/taryfy-komunalni-posluhy/"
      ],
      "clicks": 1,
-     "impressions": 255,
-     "ctr": 0.00392156862745098,
-     "position": 13.627450980392156
+     "impressions": 266,
+     "ctr": 0.0037593984962406013,
+     "position": 13.703007518796992
     },
     {
      "keys": [
@@ -4045,36 +4162,36 @@
       "https://rahuy.com.ua/akumulyator-invertor/"
      ],
      "clicks": 0,
-     "impressions": 34,
+     "impressions": 35,
      "ctr": 0,
-     "position": 46.94117647058823
+     "position": 45.885714285714286
     },
     {
      "keys": [
       "https://rahuy.com.ua/kalkulyator-alimentiv/"
      ],
      "clicks": 0,
-     "impressions": 24,
+     "impressions": 28,
      "ctr": 0,
-     "position": 23.375
+     "position": 21.178571428571427
     },
     {
      "keys": [
       "https://rahuy.com.ua/kalkulyator-dekretnykh/"
      ],
      "clicks": 0,
-     "impressions": 22,
+     "impressions": 23,
      "ctr": 0,
-     "position": 55.86363636363637
+     "position": 53.869565217391305
     },
     {
      "keys": [
       "https://rahuy.com.ua/kalkulyator-depozytu/"
      ],
      "clicks": 0,
-     "impressions": 106,
+     "impressions": 123,
      "ctr": 0,
-     "position": 78.49056603773585
+     "position": 78.70731707317073
     },
     {
      "keys": [
@@ -4090,9 +4207,9 @@
       "https://rahuy.com.ua/kalkulyator-komunalnykh-posluh/"
      ],
      "clicks": 0,
-     "impressions": 196,
+     "impressions": 203,
      "ctr": 0,
-     "position": 10.964285714285714
+     "position": 10.729064039408867
     },
     {
      "keys": [
@@ -4108,9 +4225,9 @@
       "https://rahuy.com.ua/kalkulyator-pdv/"
      ],
      "clicks": 0,
-     "impressions": 53,
+     "impressions": 54,
      "ctr": 0,
-     "position": 69
+     "position": 69.11111111111111
     },
     {
      "keys": [
@@ -4126,27 +4243,27 @@
       "https://rahuy.com.ua/kalkulyator-vidsotkiv/"
      ],
      "clicks": 0,
-     "impressions": 8,
+     "impressions": 11,
      "ctr": 0,
-     "position": 7.25
+     "position": 13.909090909090908
     },
     {
      "keys": [
       "https://rahuy.com.ua/kredyt-rozstrochka/"
      ],
      "clicks": 0,
-     "impressions": 35,
+     "impressions": 43,
      "ctr": 0,
-     "position": 36.285714285714285
+     "position": 46.27906976744186
     },
     {
      "keys": [
       "https://rahuy.com.ua/potuzhnist-invertora/"
      ],
      "clicks": 0,
-     "impressions": 11,
+     "impressions": 12,
      "ctr": 0,
-     "position": 61.18181818181818
+     "position": 56.333333333333336
     },
     {
      "keys": [
@@ -4171,18 +4288,18 @@
       "https://rahuy.com.ua/ru/"
      ],
      "clicks": 0,
-     "impressions": 97,
+     "impressions": 109,
      "ctr": 0,
-     "position": 16.051546391752577
+     "position": 17.779816513761467
     },
     {
      "keys": [
       "https://rahuy.com.ua/ru/akumulyator-invertor/"
      ],
      "clicks": 0,
-     "impressions": 2,
+     "impressions": 3,
      "ctr": 0,
-     "position": 84
+     "position": 59
     },
     {
      "keys": [
@@ -4216,36 +4333,27 @@
       "https://rahuy.com.ua/ru/kalkulyator-pdv/"
      ],
      "clicks": 0,
-     "impressions": 59,
+     "impressions": 64,
      "ctr": 0,
-     "position": 15.152542372881356
+     "position": 15.75
     },
     {
      "keys": [
       "https://rahuy.com.ua/ru/kalkulyator-vidpusknykh/"
      ],
      "clicks": 0,
-     "impressions": 95,
+     "impressions": 97,
      "ctr": 0,
-     "position": 28.442105263157895
+     "position": 28.04123711340206
     },
     {
      "keys": [
       "https://rahuy.com.ua/ru/kalkulyator-vidsotkiv/"
      ],
      "clicks": 0,
-     "impressions": 28,
+     "impressions": 35,
      "ctr": 0,
-     "position": 10.392857142857142
-    },
-    {
-     "keys": [
-      "https://rahuy.com.ua/ru/kredyt-rozstrochka/"
-     ],
-     "clicks": 0,
-     "impressions": 69,
-     "ctr": 0,
-     "position": 43
+     "position": 13.571428571428571
     },
     {
      "keys": [
@@ -4279,36 +4387,27 @@
       "https://rahuy.com.ua/ru/spozhyvannia-elektroenerhii/"
      ],
      "clicks": 0,
-     "impressions": 19,
+     "impressions": 23,
      "ctr": 0,
-     "position": 53.05263157894737
-    },
-    {
-     "keys": [
-      "https://rahuy.com.ua/ru/taryfy-komunalni-posluhy/"
-     ],
-     "clicks": 0,
-     "impressions": 203,
-     "ctr": 0,
-     "position": 15.980295566502463
+     "position": 45.26086956521739
     },
     {
      "keys": [
       "https://rahuy.com.ua/ru/vytrata-palyva-heneratora/"
      ],
      "clicks": 0,
-     "impressions": 402,
+     "impressions": 436,
      "ctr": 0,
-     "position": 78.06467661691542
+     "position": 78.1559633027523
     },
     {
      "keys": [
       "https://rahuy.com.ua/ru/zarplata-na-ruky/"
      ],
      "clicks": 0,
-     "impressions": 47,
+     "impressions": 50,
      "ctr": 0,
-     "position": 15.446808510638299
+     "position": 15
     },
     {
      "keys": [
@@ -4324,18 +4423,18 @@
       "https://rahuy.com.ua/spozhyvannia-elektroenerhii/"
      ],
      "clicks": 0,
-     "impressions": 26,
+     "impressions": 27,
      "ctr": 0,
-     "position": 35.15384615384615
+     "position": 34.18518518518518
     },
     {
      "keys": [
       "https://rahuy.com.ua/vytrata-palyva-heneratora/"
      ],
      "clicks": 0,
-     "impressions": 70,
+     "impressions": 72,
      "ctr": 0,
-     "position": 53.214285714285715
+     "position": 54.083333333333336
     },
     {
      "keys": [
@@ -4375,9 +4474,7 @@
      "lastCrawl": "2026-12-23T21:51:23Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/kalkulyator-alimentiv/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/kalkulyator-dekretnykh/",
@@ -4404,9 +4501,7 @@
      "lastCrawl": "2026-12-22T16:32:42Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/kalkulyator-fop/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/kalkulyator-komunalnykh-posluh/",
@@ -4444,9 +4539,7 @@
      "lastCrawl": "2026-12-23T01:00:01Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/kalkulyator-pdv/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/kalkulyator-vidpusknykh/",
@@ -4455,7 +4548,9 @@
      "lastCrawl": "2026-12-18T23:04:47Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/kalkulyator-vidpusknykh/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/kalkulyator-vidsotkiv/",
@@ -4482,7 +4577,9 @@
      "lastCrawl": "2026-12-22T23:18:04Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/kredyt-rozstrochka/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/podatok-na-olx/",
@@ -4525,6 +4622,15 @@
      "sitemaps": []
     },
     {
+     "url": "https://rahuy.com.ua/rozmytnennia-avto/",
+     "verdict": "NEUTRAL",
+     "coverage": "Невідома Google URL-адреса",
+     "lastCrawl": null,
+     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+     "canonical": null,
+     "sitemaps": []
+    },
+    {
      "url": "https://rahuy.com.ua/shcho-zminytsia-2027/",
      "verdict": "PASS",
      "coverage": "Надіслано та проіндексовано",
@@ -4553,7 +4659,9 @@
      "lastCrawl": "2026-12-24T01:35:18Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/taryfy-komunalni-posluhy/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/vytrata-palyva-heneratora/",
@@ -4562,7 +4670,9 @@
      "lastCrawl": "2026-12-22T04:43:08Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/vytrata-palyva-heneratora/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/zarplata-na-ruky/",
@@ -4591,9 +4701,7 @@
      "lastCrawl": "2026-12-17T12:32:36Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/ru/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/ru/kalkulyator-alimentiv/",
@@ -4675,9 +4783,7 @@
      "lastCrawl": "2026-12-19T16:51:21Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/ru/kalkulyator-pdv/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/ru/kalkulyator-vidpusknykh/",
@@ -4686,7 +4792,9 @@
      "lastCrawl": "2026-12-18T19:52:14Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/ru/kalkulyator-vidpusknykh/",
-     "sitemaps": []
+     "sitemaps": [
+      "https://rahuy.com.ua/sitemap.xml"
+     ]
     },
     {
      "url": "https://rahuy.com.ua/ru/kalkulyator-vidsotkiv/",
@@ -4695,9 +4803,7 @@
      "lastCrawl": "2026-12-26T00:26:08Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/ru/kalkulyator-vidsotkiv/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/ru/kalkulyator-zarplaty-vchytelia/",
@@ -4760,6 +4866,15 @@
      ]
     },
     {
+     "url": "https://rahuy.com.ua/ru/rozmytnennia-avto/",
+     "verdict": "NEUTRAL",
+     "coverage": "Невідома Google URL-адреса",
+     "lastCrawl": null,
+     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+     "canonical": null,
+     "sitemaps": []
+    },
+    {
      "url": "https://rahuy.com.ua/ru/shcho-zminytsia-2027/",
      "verdict": "PASS",
      "coverage": "Надіслано та проіндексовано",
@@ -4788,9 +4903,7 @@
      "lastCrawl": "2026-12-17T14:56:12Z",
      "fetch": "SUCCESSFUL",
      "canonical": "https://rahuy.com.ua/ru/taryfy-komunalni-posluhy/",
-     "sitemaps": [
-      "https://rahuy.com.ua/sitemap.xml"
-     ]
+     "sitemaps": []
     },
     {
      "url": "https://rahuy.com.ua/ru/vytrata-palyva-heneratora/",
@@ -5062,19 +5175,19 @@
     {
      "count": 10,
      "dimensions": {
-      "requestPath": "/taryfy-komunalni-posluhy/"
+      "requestPath": "/kalkulyator-pdv/"
      },
      "sum": {
-      "visits": 10
+      "visits": 0
      }
     },
     {
      "count": 10,
      "dimensions": {
-      "requestPath": "/kalkulyator-pdv/"
+      "requestPath": "/taryfy-komunalni-posluhy/"
      },
      "sum": {
-      "visits": 0
+      "visits": 10
      }
     },
     {
@@ -5123,60 +5236,6 @@
      },
      "count": 1,
      "dimensions": {
-      "countryName": "FR",
-      "datetimeHour": "2026-12-31T10:00:00Z",
-      "deviceType": "mobile",
-      "refererHost": "www.google.com",
-      "requestPath": "/ru/kredyt-rozstrochka/",
-      "userAgentBrowser": "ChromeMobile",
-      "userAgentOS": "iOS"
-     },
-     "sum": {
-      "visits": 1
-     }
-    },
-    {
-     "avg": {
-      "sampleInterval": 1
-     },
-     "count": 2,
-     "dimensions": {
-      "countryName": "PL",
-      "datetimeHour": "2026-12-31T15:00:00Z",
-      "deviceType": "mobile",
-      "refererHost": "www.google.com",
-      "requestPath": "/ru/kalkulyator-alimentiv/",
-      "userAgentBrowser": "ChromeMobile",
-      "userAgentOS": "Android"
-     },
-     "sum": {
-      "visits": 2
-     }
-    },
-    {
-     "avg": {
-      "sampleInterval": 1
-     },
-     "count": 1,
-     "dimensions": {
-      "countryName": "UA",
-      "datetimeHour": "2026-12-31T23:00:00Z",
-      "deviceType": "mobile",
-      "refererHost": "www.google.com",
-      "requestPath": "/ru/taryfy-komunalni-posluhy/",
-      "userAgentBrowser": "ChromeMobile",
-      "userAgentOS": "Android"
-     },
-     "sum": {
-      "visits": 1
-     }
-    },
-    {
-     "avg": {
-      "sampleInterval": 1
-     },
-     "count": 1,
-     "dimensions": {
       "countryName": "UA",
       "datetimeHour": "2027-01-01T14:00:00Z",
       "deviceType": "mobile",
@@ -5184,6 +5243,42 @@
       "requestPath": "/ru/kalkulyator-komunalnykh-posluh/",
       "userAgentBrowser": "ChromeMobile",
       "userAgentOS": "iOS"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2027-01-02T10:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "",
+      "requestPath": "/kalkulyator-komunalnykh-posluh/",
+      "userAgentBrowser": "Chrome",
+      "userAgentOS": "Linux"
+     },
+     "sum": {
+      "visits": 1
+     }
+    },
+    {
+     "avg": {
+      "sampleInterval": 1
+     },
+     "count": 1,
+     "dimensions": {
+      "countryName": "UA",
+      "datetimeHour": "2027-01-02T12:00:00Z",
+      "deviceType": "desktop",
+      "refererHost": "www.google.com",
+      "requestPath": "/kalkulyator-komunalnykh-posluh/",
+      "userAgentBrowser": "Safari",
+      "userAgentOS": "MacOSX"
      },
      "sum": {
       "visits": 1
